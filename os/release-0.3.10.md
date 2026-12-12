@@ -36,3 +36,12 @@ Pages answers with an RSA certificate (`CN=*.github.io`, Let's Encrypt YR2,
 RSA-PSS), so the handshake never completes. Until the client can check an RSA
 signature, `update check` keeps using the API, and an update is limited to 60
 requests an hour per address.
+
+## A record longer than the caller asks for
+
+`tls_read` copied at most `cap` bytes of a record and threw the rest away. A
+16 KiB record with a 16000-byte buffer lost 384 bytes every time, silently: the
+6 MiB image came down about 140 KiB short, and every byte after the first lost
+run was at the wrong offset, so the hash never matched. The plaintext left over
+now waits in `tls_app` for the next read. The download then runs from the site
+in one request: 6,105,088 bytes, 0 resumes, 0 stalls, hash match.
