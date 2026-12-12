@@ -1,34 +1,38 @@
 # nvll OS 0.3.10
 
-The download and the update no longer go through the GitHub API.
-
-## What changed
-
-- **The manifest and the image live on this site.** `update check` reads
-  `https://sushiboii2.github.io/Nvll/os/stable-os.json`, and `update download`
-  fetches the `url` in that file. Nothing in the OS calls `api.github.com` any
-  more, so the 60-request-an-hour limit per address no longer applies to an
-  update, and the host that refused this client's TLS hello is gone.
-- **The manifest is JSON**: `version`, `size`, `sha256`, `url`, `notes`. The
-  OS reads those fields and checks the SHA-256 of the file it wrote.
-- The rest is 0.3.9: the retransmission timer (1000 ms, doubling to 8000 ms,
-  five tries), the window probe ACK once a second, the six-second stall
-  watchdog with a `Range` resume, and `update apply` writing only the EFI
-  partition so files stay.
+The update target for 0.3.9. It adds the retransmission timer and makes
+`update apply` work on an installed disk.
 
 ## The image
 
-- `os/nvll-os-0.3.10.iso`, 6000640 bytes
-- sha256 `c9682e47fcf0b35a08235e31eb74b2fe8928fc0bd731f3376408085f00fb344f`
+- `os/nvll-os-0.3.10.iso`, 5998592 bytes
+- sha256 `eeec6e7cc224912068ed61e18b4a075d90bb37f879ec53c230ef9481d2a890e3`
 
-The previous image, `os/nvll-os-0.3.9.iso`, is kept for one version back:
-sha256 `059514bc73950d69568c5550da6fa8f0afa13eef6f844b585522ec9049975696`.
+The image before it, `os/nvll-os-0.3.9.iso`, is kept for one version back:
+sha256 `6336e2ea2e587e111f00041e4894a12b32511f4d6eaeb95928dbc0f8b776ee05`.
 
-## Still weak
+Download either one and write it to a USB stick or open it as a CD.
 
-- one request for the whole image, resumed with `Range` after a stall; the
-  link still loses about one segment in seven, so a download usually takes
-  one or two resumes
-- the retransmission timer has not been seen firing; the recovery comes from
-  the stall watchdog
-- an image is 6 MB, so the site keeps two versions and no more
+## What 0.3.10 does
+
+- **A retransmission timer.** A segment that is not acknowledged is sent again
+  after 1000 ms, doubling to 8000 ms, five tries.
+- **Window probe acks** once a second while a receive waits, and every wait
+  also stops after a fixed number of polls, so a frozen clock cannot hang.
+- **A stall watchdog.** Six seconds of silence ends the attempt, and
+  `update download` resumes at the last byte written with a `Range` request.
+  A finished download prints the segments resent, the RTO, the probes, the
+  stalls and the resumes.
+- **`update apply` works.** It hashes the file again and writes only the EFI
+  system partition, so files in nvlfs stay. Shown on a disk installed with
+  0.3.9: check, download, apply, reboot with no disc, `about` said 0.3.10 and
+  `/keep.txt` was still there.
+
+## About the manifest on this page
+
+`os/stable-os.json` is the update manifest for the site. The running OS still
+reads its manifest from the GitHub API: this client has no RSA, and GitHub
+Pages answers with an RSA certificate (`CN=*.github.io`, Let's Encrypt YR2,
+RSA-PSS), so the handshake never completes. Until the client can check an RSA
+signature, `update check` keeps using the API, and an update is limited to 60
+requests an hour per address.
