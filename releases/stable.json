@@ -1,0 +1,50 @@
+{
+  "channel": "stable",
+  "version": "1.3.3",
+  "releaseDate": "2026-12-11T13:18:40.2035089+00:00",
+  "minSupportedVersion": "1.0.0",
+  "architecture": "x64",
+  "installer": {
+    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-browser-1.3.3-x64-setup.exe",
+    "fileName": "nvll-browser-1.3.3-x64-setup.exe",
+    "size": 73709568,
+    "sha256": "512a969d0f55d88801b43f2eb2712a37c3953acfb11dc9d7ccfc99bcc44c930e"
+  },
+  "releaseNotes": [
+    {
+      "type": "improved",
+      "text": "The whole window now uses the same quiet chrome as the refreshed Files, Notes, Editor and Video apps: near-black surfaces, light text, mono accents, the same tooltip, menu, button, list row, scrollbar and empty-state styles."
+    },
+    {
+      "type": "improved",
+      "text": "The tab strip is tighter. The close button and favicon line up, the active tab has a thin light line, and the new-tab button sits right after the last tab. The address bar has a clearer focus ring."
+    },
+    {
+      "type": "improved",
+      "text": "Bookmarks, notes and reading list panels share one panel header, 340 pixel width and the same empty state. The bookmarks list shows rows and draws only what is on screen, so a long list opens at once."
+    },
+    {
+      "type": "improved",
+      "text": "History, Downloads, Settings, dialogs and prompts follow the same spacing scale. The 13 row menu and its submenus fit the window at its smallest size."
+    },
+    {
+      "type": "improved",
+      "text": "The window appears about 22 percent sooner. The ad filter lists load off the UI thread, page scripts run together, and favicon, star and menu lookups are cached. The bookmarks panel opens in about 55 to 75 ms instead of about 550 ms. No new network calls and still no telemetry."
+    },
+    {
+      "type": "new",
+      "text": "Version 1.3.3 for Windows x64. Earlier installers stay online."
+    }
+  ],
+  "releaseNotesUrl": "https://sushiboii2.github.io/Nvll/#release-notes",
+  "signature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "heNWN2CmmuLR\u002Bq/lcFJ8Br8otDOnM7f2unk9UzE5wn0smvDy\u002BMYpdb2BUmXq4gxyv0\u002BedB0lv0Un4DMe1seXHcqqju9l7jrMWKTVUNESWtDqfje11WV6BFq97S1Py0Q/rSaQoOfg6ZC\u002BvNE5NbWBgi83RuAAu4ntLxVVHqprskbjElR8PVyQ0VdD\u002Bi4ymJ80lZet5fwpW/2jqZDwL8BaK4iAxp6nTky2mlTr5TSVuYGaY2nJrnHkNByyqbtMgYMyfsjoae\u002BTx6leYdP14kT/Yo1z2O4CHE7qHVTPylAzxZNtvYmC8rZN8blxNnxxul/wX2h98/opH/rQ3I\u002BqH6be8mh6BOW1CmQawYPy4QLx2ly8b0IoE94PVwKlb1OavJ7JuygTCkgR\u002Bsn1xguqXR5rCAHR0L0fPFb1kxUARFAlH7OrlV3G76OwRcLaHgbsVhMMTnj1PoF6XTcUfuiIBAwvB4HYVZOaxHPWzk8ImlPCCCfSsvSaafV8RnBSgJ2NSvGX"
+  },
+  "architectureSignature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "IUE2RGkR915fd\u002Bsau4OXw0QjomLlx/h2vdPFp04DswRrZES4U8kPheKpbUcbMzqunml4g38qAZ1P48lTkJhJ/8kmWRUvibRNFLPmQqMIPMaHGplmMmgMYXAfSHSxEACqOqndpKve\u002B98Pwo2bSWaUiRBWHq0wYGHb5wge2vSme\u002BPXSGTJn06f5IiGhe3ha67T247Ald4z9NThKQShmNXSc0rp/s3n1xgxWx4rpAVFYUD9rmkhSIEQ5jczV1OMtnXoNbBipL/U9ogYuZYINoOHYQDlcfmCKrMjbshbVxcqGdxSoREXqNGy/qBxIj2qVtthsjtzOKzoxDa1\u002BvUiqWPSapP\u002Bpk98alH93RwR2vpIhckQCE0kjFsvFMMYvJeCWPI8KwZ2ab7GudYxO1O0qrUoKDtNRDjxd5sriwzc5NeI4EzhkOizO2fsRe0CyhXwjRQoEEgvCOj6tbuax1UHhwE8/uPmGaQjISDGUKfeaq6F46HptuBDc22OTv8r1dB7vIa8"
+  }
+}

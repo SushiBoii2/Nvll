@@ -1,0 +1,34 @@
+{
+  "channel": "stable",
+  "version": "0.2.2",
+  "releaseDate": "2026-12-12T00:19:04.4707706+00:00",
+  "minSupportedVersion": "0.1.0",
+  "architecture": "x64",
+  "installer": {
+    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-launcher-0.2.2-x64-setup.exe",
+    "fileName": "nvll-launcher-0.2.2-x64-setup.exe",
+    "size": 69613568,
+    "sha256": "cf8f1153c5aacfe8d53f375d8a1e67437df5402f6034c547764346945d01ef11"
+  },
+  "releaseNotes": [
+    {
+      "type": "new",
+      "text": "Installing or updating nvll Editor now registers it in the Windows Open with list for text files. Removing nvll Editor takes those entries out again before the folder is deleted."
+    },
+    {
+      "type": "new",
+      "text": "Settings has an Open with row with a Remove button, so the nvll Editor entries can be taken out without removing the app."
+    }
+  ],
+  "releaseNotesUrl": "https://sushiboii2.github.io/Nvll/#release-notes",
+  "signature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "ZHk8BcwNKsWfBwt7Hdmjxf2euBg3YCGyJdW041crZamr2U8\u002BnbhOARa6TEe/rbvvKO8ZPU9/RJlATE84/G7Eq/SGj6ooW3Mx2D4RJs4claHBcKWqOgAtwaERQl5JgoN2E7M5/KzvBh5lNuj\u002BmAYLXCIA2xRCAI/osmcIvgjPCjMuZbgNC\u002BJrJxwzLOX7xbqvRRPobEZ3pYESJEc8I3VhUF8D2bcOhX1MCQFASZTjonF\u002BbE6uCUr3p\u002BY6STc\u002B1t4\u002BxtJaw6gApM6NrAV/70lVR\u002BUXDFK76wnqAFDCkhpptA\u002B6LAJnx7Xi0Ea5skfxPsyQJl0PceRtzNjTnUAXlDRgoPiYrDmApQe3E2NP51dtn1sOUSDnJn1YwlYIskk3ghO6JtxXwr2mCwV2iX2g\u002BBbf\u002BQVLoVHqMOVM9spEio76jmSz4405sPKXRelXd5vKRvrTL/vqPUHGxe44HDKHwwKhJLzJF1E12GzpUtydY9nUA3owInOs7IlUrNBX1a7CW3Hz"
+  },
+  "architectureSignature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "BI0zgS2I\u002BJHIUGn7F7UpDVaPuLhSilV4L0aaRALpuLF0iAid68noxZpZXhE34gspLxBLvKlmq2uQq2UnceuJPRYQ/MP7we0LMR8NYaf7HkbZP/r8VpRKj11v32n4PW/nyg9gvFpRAcMfUtyUiMG7D6Yd/7tLgLwk8QpAa37f\u002Bvn6h8nQ5QDjZpgMZOEIe2qSl3oVUDJ\u002Bi/YFuz/k5lBbkMz5aA0dda2wv7ZsY\u002BDcPD8pjiUnTz6lgXiVpvF\u002BS14t\u002BJleAVoZPcdxckADA40ZvRN/U4cm8IXg5r5OLvZqQh0QKELchDJATtj80NjI2abzh\u002BRzYbY\u002BAOwpmqMob2exchLnClR\u002BJzCb2gXi6Hf7t\u002B9Hhas9oVBPcBtvQmyBc09Wf1PrUk15AMRcE2N/PrqDZLX0DbWKl0IMo2N0JyjJE8CdRcPZhAGXmAdg1QS5XywZfj0Mu/hXCPrhoNphzYDvA5kAT0UPe/n7RbBXVuqmfrDXVy9Q8f0LFZD73li5WxgU"
+  }
+}
