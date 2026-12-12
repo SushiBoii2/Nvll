@@ -1,0 +1,50 @@
+{
+  "channel": "stable",
+  "version": "1.3.0",
+  "releaseDate": "2026-12-10T22:34:36.104455+00:00",
+  "minSupportedVersion": "1.0.0",
+  "architecture": "arm64",
+  "installer": {
+    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-browser-1.3.0-arm64-setup.exe",
+    "fileName": "nvll-browser-1.3.0-arm64-setup.exe",
+    "size": 68977152,
+    "sha256": "eaaacfe8a9e283b4cf060d3e009e0a7cd23394339a3a3b11549d3c4a32b85f71"
+  },
+  "releaseNotes": [
+    {
+      "type": "new",
+      "text": "Save page writes a page to disk from the main menu, next to the reading list. Choose one self-contained .mhtml file, or a complete .html page with its own _files folder. Text, images and styles open later without the internet, including Chinese, Japanese and Arabic pages."
+    },
+    {
+      "type": "new",
+      "text": "Read aloud uses the Windows voices. Start, pause, resume and stop from a bar above the page, with a speed menu from 0.75\u00D7 to 2\u00D7. The sentence being read is highlighted and scrolls into view. A page with no readable text gets a plain message."
+    },
+    {
+      "type": "new",
+      "text": "A memory reading sits in the toolbar. It refreshes every 20 seconds without blocking the window. Click it for a list of open tabs sorted by memory, largest first, with a Sleep button on each awake tab."
+    },
+    {
+      "type": "new",
+      "text": "Start-up mode restores either every saved tab or only the active tab. Active tab only starts faster, and the full saved session stays available from Menu \u2192 Reopen last session. The crash restore bar still appears after an unclean exit."
+    },
+    {
+      "type": "new",
+      "text": "Background tabs now sleep on their own after 10 or 15 minutes, default 10. The active tab, tabs playing audio, pinned apps, sites on the allow list and tabs with a half-filled form stay awake. Both settings are under Performance."
+    },
+    {
+      "type": "new",
+      "text": "Version 1.3.0 for Windows x64 and ARM64. Earlier installers stay online."
+    }
+  ],
+  "releaseNotesUrl": "https://sushiboii2.github.io/Nvll/#release-notes",
+  "signature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "Fb4EN\u002Bmijjyc5u0JzXFWMadKdStC/28pMEI\u002BdLHaM7TCHFs3Geqbqc2VumbNC9GnstRvv5mfowMvgjOVw0LXezRh31H/OXNDZtiAYImqS9bRAgLozAKJbmcBDf1lqG4tdHNH0raRvFE7i5UlnOk7auOCz4pT/wDMmj0Xb/Y401LkEZwov4OGpCf/F7TiHsSv4tdBuSWx9MGmn79vLlHBDHiSN5lmdJCjxptQAK1GzUdYPW5pZhQ0b2BwMtvkc0Fjva3dkaTdfZdcQF\u002BJBL5dxpNcvRROCW1v/leHkc3IarY/Ban7RvTsKURIVHbW/lfpi2yY0zVfK7StRiKEXwuU1Fbi7o5rbFSDVtaPmEGX2qu\u002BgTAuq3MUCwGjWdwBgl2YUojLMOL3onRkuqdltwo8AnaBfzh9xf3qIwdr0Wi\u002BuzA/dtIZsUKFe9zKLKQPP8C1f8ZbhDGL2WJs6UyG\u002BNP5uRzkoOA0Bgi/ftuwCbiy6Rslc\u002BnLZTkkarjAMswfRlwQ"
+  },
+  "architectureSignature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "lWKVgN988MuwYO4J24k8LFxpuraKFSt4tzRulAS99Bnr6Z8YEow0qG\u002B2eFwa3bO3DyL354ZxVywpQfrQFr4BHrwoc9VTKgftmJWJyDd7Urp2oMpg1sZrL4GLWgv2XZ3XJCkJS2BqbomO/7RCDbrRV\u002B\u002BMIslCF\u002B5jadNucfg0jTzpxrUA0o9K29sKdyf8jEkbpL1Tf2ysmg68Lhkr2WmyuhywCjXx/v/Wf0JBLhztrBG9xBH8z78\u002BN6ab8BV/oBuO3deHxkagpGMu5briOJ6GnzN0dxiSMb0v7uZLNcpmq210iRV9eO9GsSgVit\u002BBrzTa4eCWIgHkJrCV7C05OKIK7Y5hyFNl2EPqjrF5iWe6WNj7KumyFh8l\u002BhsgFKpgbwQSfc2Kip7WNGrSaoqEvH8vwnK5uz0m\u002B5zPQm0END01Rtsr2/en0CM/3OzkisWrlCjektSISkmT\u002BPoXqFNuf\u002B3kl9Ulzofthoy1B1xzbwoyhLz8Stq6Qd19aha3yPFsuwYp"
+  }
+}

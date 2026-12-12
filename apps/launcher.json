@@ -1,0 +1,30 @@
+{
+  "channel": "stable",
+  "version": "0.2.5",
+  "releaseDate": "2026-12-12T04:13:19.8773767+00:00",
+  "minSupportedVersion": "0.1.0",
+  "architecture": "x64",
+  "installer": {
+    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-launcher-0.2.5-x64-setup.exe",
+    "fileName": "nvll-launcher-0.2.5-x64-setup.exe",
+    "size": 69618176,
+    "sha256": "89d8484a50310a95059e8ff223f9b42823e49373bcf755f7874f9b1e767478fa"
+  },
+  "releaseNotes": [
+    {
+      "type": "new",
+      "text": "The caret and focus ring use the lighter purple #A585CB, which reads clearly on the dark panel. Selected rows and the progress bar keep the dark accent."
+    }
+  ],
+  "releaseNotesUrl": "https://sushiboii2.github.io/Nvll/apps/#release-notes",
+  "signature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "Ppl1wyGvHR9ZTVpNceC6WrSdomCRcs2ewFYdK/zCvTyfz0TNqGWffr4ddYszkpX5XojCyif/EqBc8tXSi271DW1tPnx\u002BE\u002Barm1mbvS0l6hFF2BFVc6s6r5WeSpnBHBGteGVeA1PG0rsbcrpC3ryD1m0PYe1hcYbUsr5pYMhL9Ci9amtPcaXMZe6oOIJ/TbebHBsIsniVheuzhMmPuIpVwKHGMQLOqHud5XjtVOf9blPV0Fgwhgj6v1xlBUHH47GYxE9U\u002BULdTgK1lNbfM4optoyD1UG8sDUPfabYrpz8gjio\u002Be4E/Cpp/Q\u002Bf05T7wTYK7gUugFptnyioCBrRBQNkWebPW4MpE0Hz06NkxSU0WfKtnlp0W1psA1jnEugBVEKrwPrkcgNFAW3hg5KIl57\u002BQN\u002B3orNRqTBHNPHDf/jGGaN8FhWhl2eDoFUfcCGwJZA5CphPvy0j0yvE0xcDDud4r1DXCjeO6wmqqkJ5S4oDB4A6CN\u002BVQpOOYsOGE9f/e6Ez"
+  },
+  "architectureSignature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "IxZurOJEEpUmrWY7gaaH\u002BNrbdqTQatJsiRqXw/cFWNuMjHiouezmR7soERRisZ44oiPJVGetB938xrcT6u3qBPlpPmKcg7PWiIdSLiPnzmwOkfoZFG9qxfm1uzSv5pAI7FWuRsmtwjXnkaYktKYBZKH7wC0SrpbwPBoVXwQuawfSmuGaZfccSUmD2w2IMn5ZgZHcRGrNBsQJV7kg0u7qcEriOxXMbRwl66ixbYQh\u002BsZanWAjWQKGSYwNZkQ8hzcW2YVB6771WSXnxDsKLmEtp1tAae1p43BTYUR2im49HyojlSDXWk8jHn/Fwg5AEoMJDczEnvWg4hpNaX26JagZxnGxHKTo4c51Hd04C7CbUH3qcenzr/3s/341yi5JSD4c0C23JmtHhSgibr2KF0b6gM4FggLlg/hjyUbZ3BDDSwOhtPWcad02NvZ7QU8jya94SNlqV8kS3MeSPD/lFX/Oley4/rgVTveUJYHzwhtx2c7lnyqA7iLdImXrynf/vfyK"
+  }
+}

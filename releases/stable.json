@@ -1,0 +1,34 @@
+{
+  "channel": "stable",
+  "version": "1.3.8",
+  "releaseDate": "2026-12-12T07:28:53.881165+00:00",
+  "minSupportedVersion": "1.0.0",
+  "architecture": "x64",
+  "installer": {
+    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-browser-1.3.8-x64-setup.exe",
+    "fileName": "nvll-browser-1.3.8-x64-setup.exe",
+    "size": 73721344,
+    "sha256": "2e2b277359103f50842bc89c978c39b1a16a001ecc2255114f4cd498f1f336eb"
+  },
+  "releaseNotes": [
+    {
+      "type": "fix",
+      "text": "The installer and the update manifest moved to free hosting with no allowance: the setup file is a release asset on GitHub and the manifest is served from the app site. The old host reached its allowance and returned an error to everyone."
+    },
+    {
+      "type": "fix",
+      "text": "The app now checks for updates at the new address. This is the only change, and it is needed once: anyone on 1.3.7 or older must install this version by hand one time, because their copy still asks the old host."
+    }
+  ],
+  "releaseNotesUrl": "https://sushiboii2.github.io/Nvll/#release-notes",
+  "signature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "VsTJrYenkgpeMD5I02n6v\u002B2UbrhPzvjN1cmpVJNx0YnWHdWD/TAZkggfC6wTGFqRwIWHRKkgSZ6zaez2x7OnQB0Z0Sev10\u002BVsU2tAJOLG9MdkLbMo\u002Bip04iWJaKSHieDQ92LjcXV/6K04TVAqVQcN7uTL6gezPmG\u002BrkR1gLFbLtD0C0uWcaw4H64G0812yzy8hPa3Utu8LJoOOVWVVOrdIqSUn55Ujh9pm/1\u002BGPnuxc9GY8MB0tIyqnIx7wOVMfL/5E56Wmjo6nwRA\u002B32M5RJG1KmO3uq9OtYeALHduOKYUztCgukB7bfU7MWCONnu71XSWmcHYOlOWtUuj6gMDxs6bvmJgmErIHOX4yIFxQUBb3QRIimSZmjczBqQVSSIzPJTjO5\u002B7hSN4FRbrskkokRuamMF1iQsyw5xSS05zSsM35lCf7s\u002BJbTZ1qZlZqiVlyEqnTBLtLKbVv/ypKGFrKC49YpEqzTYMLf7sl7RsxmlYLpU1B0JQhb4yvs2pC/\u002BnR"
+  },
+  "architectureSignature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "i3NG89tke0Je3Nu7UR/97cbKkIoZJ/W5FqWl63tij32F2rVUw7YCvo8QIee7LU82iKaIhErVlyf\u002BM/GHvFwu5zlH3Xlkq8LVknkSO666/j5smTLIv2sZvH7H1BfkGEVuBxFNhmzgdeW4trPs23fzRrMi9w0Qe9d23YzQa\u002Bt4Y9FKA/t4vtjgLzGpw4M6X/7nOs96Z6f3KNIQL7ZluvpA1Z60c4ml8WRaTXuxvkBajQNdbsJEAH1sUMoiToI6wlsgCrfEmv0HykkWBzCTprPZfHBi3emC83QtfPkzv3XexscYoK\u002BJ60IYC/xtKhDqqxeeJN138UkMtKgHG6ZIddLdPkGLqxBZQ/i3FLdosx78qlZzEQMXuYkW9SneyGwK3nXxfkZK53aw7y7/9N0IN6XpOH/ggJ0y5SdNYdUUVzebhyu6V1xJhm2CgKeDgSZ05QWGuSIG7Pq1QCBSHA79Wv1MZiT6tD8z0EdqN3A1qBJFXCjyFfqIgO3m9g2DcgWue0fH"
+  }
+}
