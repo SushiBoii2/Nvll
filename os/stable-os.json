@@ -1,0 +1,15 @@
+{
+  "version": "0.3.10",
+  "size": 6000640,
+  "sha256": "c9682e47fcf0b35a08235e31eb74b2fe8928fc0bd731f3376408085f00fb344f",
+  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.10.iso",
+  "notes": "https://sushiboii2.github.io/Nvll/os/release-0.3.10.md",
+  "previous": [
+    {
+      "version": "0.3.9",
+      "size": 6000640,
+      "sha256": "059514bc73950d69568c5550da6fa8f0afa13eef6f844b585522ec9049975696",
+      "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.9.iso"
+    }
+  ]
+}
