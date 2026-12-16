@@ -1,7 +1,7 @@
 {
-  "version": "0.3.23",
-  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.23.iso",
-  "notes": "compress-toolkit",
-  "size": 8032256,
-  "sha256": "36406d4460b8f0b9f667e8a45c714bad7b8506115a0c6175193d6429bd0faf04"
+  "version": "0.3.24",
+  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.24.iso",
+  "notes": "read-viewer",
+  "size": 8263680,
+  "sha256": "ac9bca26d74e0fc48e5f6bc7376358c8b340e15f5bbcf90b81c2c0828365a280"
 }
