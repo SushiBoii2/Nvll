@@ -1,0 +1,223 @@
+{
+  "id": "home",
+  "name": "nvll Home",
+  "shortDescription": "A local start page with today's date, Open Tasks, recent files, pinned Notes and one search box that finds across Tasks, Notes, Files and Board.",
+  "version": "1.0.2",
+  "size": "66.3 MB",
+  "sizeBytes": 69502431,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/home",
+  "order": 14,
+  "guide": {
+    "firstStart": [
+      "Install nvll Home from the nvll Launcher shelf, or unpack the release ZIP and open nvll-home.exe.",
+      "The top of the window shows today's date and an Open Tasks button.",
+      "Below the search box are two panels: Recent files on the left and Pinned Notes on the right.",
+      "Everything is local. nvll Home reads the data folders of the other nvll apps and opens files and apps already on this PC."
+    ],
+    "basicJob": {
+      "title": "Find something across your nvll apps",
+      "steps": [
+        "Click the search box at the top.",
+        "Type a word, for example a task name, a note title or text, a file name, or a board card title.",
+        "The panels hide and the results list shows matches with a source label: Tasks, Notes, Files or Board.",
+        "Double-click a result or select it and press Enter to open it.",
+        "Clear the search box to return to Recent files and Pinned Notes."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Open nvll Tasks from the start page",
+        "steps": [
+          "Click Open Tasks at the top right of the window.",
+          "nvll Home starts the installed nvll Tasks app from the nvll Launcher apps folder.",
+          "If nvll Tasks is not installed, the status line says so. Install it from nvll Launcher first."
+        ]
+      },
+      {
+        "title": "Open a recent file",
+        "steps": [
+          "Look at the Recent files panel on the left.",
+          "Double-click a file, or select it and press Enter. Windows opens the file with its default app.",
+          "The list shows the newest files with these extensions in Documents, Desktop and Downloads: md, txt, csv, tsv, zip, pdf, epub, log and json."
+        ]
+      },
+      {
+        "title": "Open a pinned note",
+        "steps": [
+          "Pin a note in nvll Notes. Pinned notes appear in the Pinned Notes panel on the right.",
+          "Double-click a note, or select it and press Enter, to open the note file.",
+          "The panel reads the pinned list from %LOCALAPPDATA%\\nvll\\notes\\.app\\state.json."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Start page",
+      "items": [
+        {
+          "name": "Today's date",
+          "what": "Shows the current weekday, day, month and year, for example Wednesday, 16 December 2026.",
+          "how": "Top left of the window, updated each time the app starts."
+        },
+        {
+          "name": "Open Tasks",
+          "what": "Starts nvll Tasks from the installed apps folder (%LOCALAPPDATA%\\nvll\\apps\\nvll-tasks\\<version>). If it is not installed the status line says so.",
+          "how": "Click Open Tasks at the top right."
+        },
+        {
+          "name": "Recent files",
+          "what": "Lists up to 12 recently changed files (md, txt, csv, tsv, zip, pdf, epub, log, json) found in Documents, Desktop and Downloads, newest first. Double-click or press Enter to open one with its Windows app.",
+          "how": "The Recent files panel on the left."
+        },
+        {
+          "name": "Pinned Notes",
+          "what": "Lists notes pinned in nvll Notes with their title and relative path. Double-click or press Enter to open the Markdown file.",
+          "how": "The Pinned Notes panel on the right."
+        },
+        {
+          "name": "Empty panel messages",
+          "what": "Shows No recent files found. or No pinned notes. when a panel has nothing to list.",
+          "how": "Shown in the middle of an empty panel."
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "items": [
+        {
+          "name": "Search box",
+          "what": "One box that searches Tasks, Notes, Files and Board as you type. Results appear after a short pause.",
+          "how": "Click the search box at the top and type, or press Ctrl+F to focus it."
+        },
+        {
+          "name": "Tasks results",
+          "what": "Finds tasks in tasks.txt whose text contains the search text. Shows up to 5. Double-click or press Enter to start nvll Tasks.",
+          "how": "Type in the search box; results show with the Tasks label."
+        },
+        {
+          "name": "Notes results",
+          "what": "Finds Markdown notes whose title or text contains the search text, with a short snippet around the match. Up to 20 notes are checked from the Notes folder. Double-click to open the note file.",
+          "how": "Type in the search box; results show with the Notes label."
+        },
+        {
+          "name": "Files results",
+          "what": "Finds files whose name contains the search text in Documents, Desktop and Downloads up to 3 folders deep. Shows up to 8. Double-click to open the file.",
+          "how": "Type in the search box; results show with the Files label."
+        },
+        {
+          "name": "Board results",
+          "what": "Finds cards in nvll Board whose title or text contains the search text. Shows up to 5. Double-click to start nvll Board.",
+          "how": "Type in the search box; results show with the Board label."
+        },
+        {
+          "name": "Result summary",
+          "what": "Shows the total count and the count for each source, for example 3 results · Tasks 1 · Notes 1 · Files 1 · Board 0.",
+          "how": "Above the results list."
+        },
+        {
+          "name": "Focus the search box",
+          "what": "Moves the cursor to the search box and selects its text.",
+          "how": "Press Ctrl+F."
+        }
+      ]
+    },
+    {
+      "name": "Data folders and settings",
+      "items": [
+        {
+          "name": "Where the data comes from",
+          "what": "nvll Home reads %LOCALAPPDATA%\\nvll\\tasks\\tasks.txt, %LOCALAPPDATA%\\nvll\\notes for Markdown notes and .app\\state.json for pins, %LOCALAPPDATA%\\nvll\\board\\board.nvllboard.json for board cards, and Documents, Desktop and Downloads for files.",
+          "how": "Automatic."
+        },
+        {
+          "name": "Change the Tasks folder",
+          "what": "Reads tasks.txt from another folder.",
+          "how": "Set NVLL_TASKS_DATA_DIR before starting nvll Home.",
+          "setting": "NVLL_TASKS_DATA_DIR"
+        },
+        {
+          "name": "Change the Notes folder",
+          "what": "Reads pinned notes and search text from another notes folder.",
+          "how": "Set NVLL_NOTES_DATA_DIR before starting nvll Home.",
+          "setting": "NVLL_NOTES_DATA_DIR"
+        },
+        {
+          "name": "Change the Board folder",
+          "what": "Reads board cards from another board folder.",
+          "how": "Set NVLL_BOARD_DATA_DIR before starting nvll Home.",
+          "setting": "NVLL_BOARD_DATA_DIR"
+        },
+        {
+          "name": "Change the files folders",
+          "what": "Searches and lists recent files from the listed folders instead of Documents, Desktop and Downloads.",
+          "how": "Set NVLL_HOME_RECENT_DIRS to folder paths separated by semicolons.",
+          "setting": "NVLL_HOME_RECENT_DIRS"
+        },
+        {
+          "name": "Change the installed apps folder",
+          "what": "Looks for installed apps in another apps folder.",
+          "how": "Set NVLL_HOME_APPS_DIR or NVLL_LAUNCHER_APPS_DIR.",
+          "setting": "NVLL_HOME_APPS_DIR"
+        },
+        {
+          "name": "Home data folder and log",
+          "what": "nvll Home writes home.log to %LOCALAPPDATA%\\nvll\\home.",
+          "how": "Set NVLL_HOME_DATA_DIR to use another data folder.",
+          "setting": "NVLL_HOME_DATA_DIR"
+        },
+        {
+          "name": "Window controls and theme",
+          "what": "Drag the title bar to move the window and double-click it to maximize or restore. The window is resizable with a minimum size of 620 by 460. The dark nvll theme is always used.",
+          "how": "Title bar and window buttons."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "Search looks at file names only, not inside file contents, except for Notes.",
+    "Recent files and file search look in Documents, Desktop and Downloads only, up to 3 folders deep, and skip hidden folders.",
+    "Pinned Notes opens the Markdown file with its Windows default app; it does not pass the note to a specific Notes window.",
+    "There are no accounts, no cloud sync, no widgets, no weather and no web search."
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "version": "1.0.2",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Shared shelf look and portable folder.",
+      "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
+      "points": [
+        "Shared theme and accent",
+        "Shared settings window",
+        "Portable folder"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "A local start page with the date, Open Tasks, recent files, pinned Notes and one search box.",
+      "points": [
+        "Local start page",
+        "Recent files",
+        "One search"
+      ]
+    }
+  ]
+}

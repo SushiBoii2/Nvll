@@ -1,0 +1,511 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zip and unzip with a progress bar. Open an archive like a folder, browse inside, extract one file or all, and make a ZIP from picked files or a folder using built-in code. Version 1.0.2, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0F0F10">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/compress.html">
+  <title>nvll Compress documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Compress</span></p>
+        <h1 class="docs-title">nvll Compress</h1>
+        <p class="docs-lede">Zip and unzip with a progress bar. Open an archive like a folder, browse inside, extract one file or all, and make a ZIP from picked files or a folder using built-in code.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="compress" data-doc-field="version">1.0.2</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="compress" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/compress</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Compress</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Compress from the nvll Launcher shelf, or unpack the release ZIP and open nvll-compress.exe.</li>
+            <li>Click Open archive to pick a .zip file, or start the app with a path: nvll-compress.exe C:\Downloads\files.zip.</li>
+            <li>The archive opens at its top folder. Folders show as rows; double-click a folder to open it and click Up to go back.</li>
+            <li>The Extract to box starts as a folder beside the archive with the archive name. Change it or click Browse… to pick another folder.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Open a ZIP, browse inside, extract one file and extract all</h3>
+            <ol class="docs-steps">
+            <li>Click Open archive and pick a .zip file.</li>
+            <li>Double-click a folder row to enter it. Click Up to return to the parent folder.</li>
+            <li>Click a file row and click Extract file. The progress bar fills and the status bar shows the saved path.</li>
+            <li>Click Extract all to unpack every file and folder into the Extract to folder.</li>
+            <li>Click Zip files… or Zip folder… to make a new ZIP. The new archive opens in the same window.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Make a ZIP from a folder</h4>
+            <ol class="docs-steps">
+              <li>Click Zip folder… in the toolbar and pick a folder.</li>
+              <li>nvll Compress writes &lt;folder name&gt;.zip beside the folder. The folder itself becomes the top folder inside the ZIP.</li>
+              <li>When it finishes, the new ZIP opens in the archive view and the status bar shows its path.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Make a ZIP from picked files</h4>
+            <ol class="docs-steps">
+              <li>Click Zip files… and pick one or more files in the file dialog.</li>
+              <li>nvll Compress writes &lt;first file name&gt;.zip beside the first picked file and adds each picked file at the top level of the ZIP.</li>
+              <li>The new ZIP opens in the archive view.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Delete or replace a file inside an archive</h4>
+            <ol class="docs-steps">
+              <li>There is no delete or rename inside an archive. Extract the archive to a folder instead.</li>
+              <li>Use Extract all, edit the files in the Extract to folder, then use Zip folder… on that folder.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">20 functions in 4 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-open-and-browse-an-archive">Open and browse an archive</a></li>
+          <li><a href="#group-extract">Extract</a></li>
+          <li><a href="#group-create-a-zip">Create a ZIP</a></li>
+          <li><a href="#group-status-data-and-window">Status, data and window</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-open-and-browse-an-archive">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Open and browse an archive</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-compress-1">
+            <h4 class="docs-fn__name">Open archive</h4>
+            <p class="docs-fn__what">Opens a file picker for .zip files and loads the archive entries. The entries load from the ZIP central directory so browsing is instant.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Open archive in the toolbar, or press Ctrl+O.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-2">
+            <h4 class="docs-fn__name">Open an archive from the command line</h4>
+            <p class="docs-fn__what">Starts nvll Compress with that ZIP already open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Run nvll-compress.exe with a .zip file path.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-3">
+            <h4 class="docs-fn__name">Open a folder inside the archive</h4>
+            <p class="docs-fn__what">Shows the files and subfolders inside that folder. The path line shows where you are.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Double-click a folder row, or select it and press Enter.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-4">
+            <h4 class="docs-fn__name">Go up one folder</h4>
+            <p class="docs-fn__what">Moves the view back to the parent folder. At the top folder it does nothing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Up in the path bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-5">
+            <h4 class="docs-fn__name">Entry list columns</h4>
+            <p class="docs-fn__what">Shows Name, Type (Folder or File), Size and Compressed size for each direct child of the current folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The list in the middle of the window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-6">
+            <h4 class="docs-fn__name">Archive path line</h4>
+            <p class="docs-fn__what">Shows the open archive name and your folder path inside it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The line below the toolbar.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-extract">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Extract</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-compress-7">
+            <h4 class="docs-fn__name">Extract to folder</h4>
+            <p class="docs-fn__what">The folder where extracted files go. It starts as a new folder beside the archive, named after the archive, and can be edited.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The Extract to box below the path bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-8">
+            <h4 class="docs-fn__name">Browse destination</h4>
+            <p class="docs-fn__what">Opens a folder picker and puts the chosen folder in the Extract to box.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Browse… beside the Extract to box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-9">
+            <h4 class="docs-fn__name">Extract file</h4>
+            <p class="docs-fn__what">Extracts the selected file from the archive into the Extract to folder under its path inside the archive. The progress bar shows bytes copied. Folder rows cannot be extracted with this button.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a file row and click Extract file.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-10">
+            <h4 class="docs-fn__name">Extract all</h4>
+            <p class="docs-fn__what">Extracts every file and folder in the archive into the Extract to folder. Files are written in order and the progress bar tracks entries finished.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Extract all in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-11">
+            <h4 class="docs-fn__name">Progress bar</h4>
+            <p class="docs-fn__what">Fills from 0 to 100 percent during extract and zip jobs and stays at 100 when the job finishes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The bar above the status line.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-12">
+            <h4 class="docs-fn__name">Unsafe path check</h4>
+            <p class="docs-fn__what">An archive entry that would write outside the Extract to folder stops the job with an error. Nothing outside the destination is written.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-create-a-zip">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Create a ZIP</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-compress-13">
+            <h4 class="docs-fn__name">Zip files…</h4>
+            <p class="docs-fn__what">Opens a file picker that accepts several files. The ZIP is written beside the first file with the first file's name, and each file is added at the top level. The new ZIP then opens in the window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Zip files… in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-14">
+            <h4 class="docs-fn__name">Zip folder…</h4>
+            <p class="docs-fn__what">Opens a folder picker. The ZIP is written beside the folder as &lt;folder name&gt;.zip and the folder contents are added inside a top folder with the folder name.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Zip folder… in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-15">
+            <h4 class="docs-fn__name">Compression</h4>
+            <p class="docs-fn__what">Files are deflated with the standard ZIP format from System.IO.Compression. No external tool or paid service is used.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic during zip jobs.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-16">
+            <h4 class="docs-fn__name">Replacing a ZIP with the same name</h4>
+            <p class="docs-fn__what">Making a ZIP with the same name as an existing file replaces it without a separate warning dialog.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Zip a folder or files again with the same name.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-status-data-and-window">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Status, data and window</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-compress-17">
+            <h4 class="docs-fn__name">Status line</h4>
+            <p class="docs-fn__what">Shows the last action, the entry count when an archive opens, the saved path after an extract and the new ZIP path after a zip job. Errors show here too.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The bottom line of the window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-18">
+            <h4 class="docs-fn__name">Data folder and log</h4>
+            <p class="docs-fn__what">nvll Compress writes compress.log to %LOCALAPPDATA%\nvll\compress.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set NVLL_COMPRESS_DATA_DIR to use another data folder for the log.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_COMPRESS_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-19">
+            <h4 class="docs-fn__name">Window controls and shortcuts</h4>
+            <p class="docs-fn__what">Drag the title bar to move the window and double-click it to maximize or restore. Ctrl+O opens an archive. The window is resizable with a minimum size of 680 by 440.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Title bar and keyboard shortcuts.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-compress-20">
+            <h4 class="docs-fn__name">Dark theme</h4>
+            <p class="docs-fn__what">nvll Compress always uses the dark nvll theme with purple for focus, selection and the caret.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Built in; there is no setting.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Compress, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-0-2" data-app="compress" data-version="1.0.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Compress</span>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-1" data-app="compress" data-version="1.0.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Compress</span>
+              <div class="timeline__version"><span>v1.0.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look and portable folder.</h3>
+              <p>This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.</p>
+              <ul class="timeline__points">
+                <li>Shared theme and accent</li>
+                <li>Shared settings window</li>
+                <li>Portable folder</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="compress" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Compress</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>Zip and unzip files with a progress bar. Browse an archive like a folder, extract one file or all, or make a ZIP.</p>
+              <ul class="timeline__points">
+                <li>Zip and unzip</li>
+                <li>Browse archives</li>
+                <li>Extract one or all</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>Only the ZIP format is supported. There are no password-protected ZIPs, no 7z, RAR or tar archives and no compression level control.</li>
+            <li>There is no delete, rename or add-inside action for entries in an open archive.</li>
+            <li>Extracted files go under their path inside the archive; there is no option to flatten folders.</li>
+            <li>Zip jobs overwrite an existing ZIP with the same name without asking.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="tables.html">← nvll Tables</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="settings.html">nvll Settings →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="browser.html">nvll Browser</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

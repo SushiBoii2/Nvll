@@ -1,0 +1,21 @@
+nvll source notice
+==================
+
+The nvll source code is closed. It is not published, and it is not
+available for reuse in any form.
+
+This repository is private and holds the source and its history.
+
+The public repository `Nvll` holds only:
+
+- the nvll website and its static files;
+- the published installers, apps and the shared media tools pack;
+- the catalogues that the launcher and the website read.
+
+Everything that was published before 12 December 2026 stays under the
+terms it shipped with. The licence in this repository applies to future
+code only. It takes nothing back.
+
+Third-party components keep their own licences. That includes FFmpeg in
+the nvll media tools pack (see the licence file inside the pack), and
+the fonts and libraries named in the build files.

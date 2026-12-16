@@ -1,0 +1,110 @@
+{
+  "id": "today",
+  "name": "nvll Today",
+  "order": 14,
+  "shortDescription": "A local timeline of today's activity, a wrapped review of a month or a year from the same data, and one trash with restore for files and notes. It also shows crash note count.",
+  "version": "1.0.0",
+  "size": "66.3 MB",
+  "sizeBytes": 69496422,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/today",
+  "guide": {
+    "firstStart": [
+      "Install nvll Today from the nvll Launcher shelf, or unpack the ZIP and open nvll-today.exe.",
+      "The Today tab lists local events from every nvll app, newest first. Click Refresh to load new lines.",
+      "The Wrapped tab shows a review of the current month or year. Click Month or Year to switch.",
+      "The Trash tab lists files and notes deleted in nvll apps. Select one and click Restore to put it back."
+    ],
+    "basicJob": {
+      "title": "Review today and restore a deleted item",
+      "steps": [
+        "Open nvll Today. The Today tab shows today's open, save, theme, delete, restore and crash events.",
+        "Click Wrapped and choose Month or Year to see counts, active days and top apps.",
+        "Click Trash. Select an item and click Restore. The item returns to its original path and leaves the trash.",
+        "All events stay in events.jsonl inside the shelf data folder. Nothing goes on the network."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Run a local plugin hook",
+        "steps": [
+          "Open the shelf data folder and create a plugins folder.",
+          "Put a .ps1, .cmd, .bat or .exe file in plugins. It runs on each event with NVLL_EVENT_APP, NVLL_EVENT_ACTION and NVLL_EVENT_DETAIL.",
+          "Open or save in any nvll app, then check hooks.log in the plugins folder."
+        ]
+      },
+      {
+        "title": "Try one trash",
+        "steps": [
+          "In nvll Files select a file and press Delete, or delete a note in nvll Notes.",
+          "Open nvll Today and click Trash. The item is listed with its original path and app.",
+          "Select it and click Restore. It goes back to its original folder."
+        ]
+      },
+      {
+        "title": "Use a user theme text file",
+        "steps": [
+          "Create theme.txt in the shelf data folder.",
+          "Add lines such as theme=contrast and accent=purple.",
+          "Start any nvll app. The text file overrides shelf.json."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Today and Wrapped",
+      "items": [
+        {
+          "name": "Today timeline",
+          "what": "A local list of events recorded by every nvll app: open, close, save, theme, delete, restore and crash.",
+          "how": "Open the Today tab and click Refresh."
+        },
+        {
+          "name": "Wrapped review",
+          "what": "Counts for a month or a year from the same events.jsonl data: active days, top apps, saves, deletes, restores and crash notes.",
+          "how": "Open the Wrapped tab and click Month or Year."
+        }
+      ]
+    },
+    {
+      "name": "Trash, hooks and crash notes",
+      "items": [
+        {
+          "name": "One trash",
+          "what": "Files deleted in nvll Files and notes deleted in nvll Notes move to one trash folder. Restore puts them back.",
+          "how": "Open the Trash tab, select an item and click Restore."
+        },
+        {
+          "name": "Local plugin hooks",
+          "what": "Small .ps1, .cmd, .bat or .exe scripts in the plugins folder run on each app event. No network is used.",
+          "how": "Create the plugins folder, add a script, then open or save in an nvll app."
+        },
+        {
+          "name": "Local crash notes",
+          "what": "Each app writes a short text report to the crash-notes folder when it fails.",
+          "how": "Open the crash-notes folder in the shelf data folder after a failure."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "No network calls from plugin hooks.",
+    "No cloud sync or accounts."
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "Today, wrapped review and one trash.",
+      "summary": "nvll Today is a new shelf app with a local activity timeline, a month or year wrapped review and one trash with restore.",
+      "points": [
+        "Today timeline",
+        "Wrapped month and year",
+        "One trash with restore",
+        "Crash note count"
+      ]
+    }
+  ]
+}

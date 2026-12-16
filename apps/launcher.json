@@ -1,0 +1,38 @@
+{
+  "channel": "stable",
+  "version": "0.2.9",
+  "releaseDate": "2026-12-16T16:05:22.425666+00:00",
+  "minSupportedVersion": "0.1.0",
+  "architecture": "x64",
+  "installer": {
+    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-launcher-0.2.9-x64-setup.exe",
+    "fileName": "nvll-launcher-0.2.9-x64-setup.exe",
+    "size": 69634560,
+    "sha256": "d5a4458cb44453e8e6ee7b2013939128e41b6adc8713a81cd8a7b83fe7188103"
+  },
+  "releaseNotes": [
+    {
+      "type": "new",
+      "text": "The launcher now follows High contrast and the theme.txt user theme, writes local events for plugin hooks, and saves a local crash note on failure."
+    },
+    {
+      "type": "new",
+      "text": "Autostart rules start chosen apps with the launcher and close them after the idle sleep time set in nvll Settings."
+    },
+    {
+      "type": "fix",
+      "text": "The launcher keeps its data, apps and packs inside the portable folder when nvll-portable.flag is present."
+    }
+  ],
+  "releaseNotesUrl": "https://sushiboii2.github.io/Nvll/#release-notes",
+  "signature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "hQyjR7RqSez8inOWYY84MANVOBwgiXG\u002Bd4uCYa\u002B6BqZ3V50fAZYPBAndOpXzJ96Re1gBa6eKsZufq/WULFXCv69t8oDpGkhSM3Gf30qiP5t3yDiGYGxXjRY1xWYIGRLcY\u002BkeeyMLHxF\u002BiUX7gKcBk3DCdcGzq4OBIpXBTVAIViFuyJWOpG4vscfsBuw8FJGG6sewyvhe0qFKCp4d\u002BOFFznbYRp/8DEOtbu1IZqj3OrSbc5S\u002BhRwSk3mEkH1wSu\u002B8RR9Ea70BLBcs9C9A5EtWhknazyUrsy0czv3yWTJ67A/WxY70\u002BoowKZK5NZGVRb7xr3nxI\u002BiBNrSlUKyUCcGd6CIDFEb9xM7T2BibLV\u002BOoiQOv\u002BGqQJzDl4RhSCMY3UjiLJ9FMSttI7dyqDmTaQCqkqwHUIyInV1Xz07cMnSpJAr41IRqkTdGcF2dK4c5vcTnicPUP882GqL1/ZJ81GUHefhojMlRx1O6/XyLpZh4Gq8xJ5nverTv4GtCSVqkB0Kq"
+  },
+  "architectureSignature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "asxa/yxLVHaZMldFK0WNeJubpN1/sJOFzEoljB7Tx4rxTbwmsSsX2Y3zBNRzif2W5DPQSowmx3\u002B3MQipRsl/8LwoZS3z4Bz7uELp7lfVigJDqeTEtULdX\u002B/pA3\u002BDLxgj1PfV8ZneuTM5cMSmiUBvCImSm396N7R6dsLwQyIZopXiYukxCaT3tIX9zdY7llyJzIGHXNUsx9aS7setSKx4\u002B9GmFz9V9xYYaXwGZq\u002B35cvw/sZ0EIyYuPl\u002B9W0CU0zK41kIcUSgtmp3VjnKKI4\u002BYbHMiyHj1MnRLUMaR1Gh6m2GkTm4D4vFzJKihfjoUYiTiJpDfF/1m96zxxt8S1wAyFqsFlAS7dM\u002BK3XBnI2ZAW6PyseCUwAjzIjuVfXO8KVOowApoowj6x4q\u002B5GR0Qbzcm8LQ4VLFRKPQMngOf83ZgCKvGYlxRzop71UjTbKNLp\u002BRHtJw5R5tTARRFFJeoWxTm8sXnzrfcW\u002B8Hg9Y1Xl9G2yJ4kn7fIycRxwO8NF4Kd8"
+  }
+}

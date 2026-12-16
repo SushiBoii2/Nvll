@@ -1,0 +1,38 @@
+{
+  "channel": "stable",
+  "version": "1.4.1",
+  "releaseDate": "2026-12-16T04:02:37.0790232+00:00",
+  "minSupportedVersion": "1.0.0",
+  "architecture": "x64",
+  "installer": {
+    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-browser-1.4.1-x64-setup.exe",
+    "fileName": "nvll-browser-1.4.1-x64-setup.exe",
+    "size": 73730560,
+    "sha256": "5381182cacc7d197d960a2c54e9c1575da3853828d76a67e467f889fec154e99"
+  },
+  "releaseNotes": [
+    {
+      "type": "new",
+      "text": "A tab left idle for the set time now drops its page when it sleeps and reloads when you pick it. Settings, Performance, Sleep a tab after accepts any whole number from 1 to 240 minutes; the default stays 10 minutes and the on/off switch is unchanged."
+    },
+    {
+      "type": "improved",
+      "text": "Setting Sleep a tab after to 1 minute lets you see idle tab sleep without changing any other option."
+    },
+    {
+      "type": "fixed",
+      "text": "The per-site shield switch now applies only to pages on that site. Pausing one site no longer lets its trackers load on other sites."
+    }
+  ],
+  "releaseNotesUrl": "https://sushiboii2.github.io/Nvll/#release-notes",
+  "signature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "fOkakF4mJe1NsqG/5pvoPR8rjlaD7H7TExVMUwI5Hr0mgGHOSzIFMCz\u002BnNv/dqfuc3\u002BAoi0GGM5UkbOcqoAhXzogJeipd7Nep/363J/I1ImvmuVB6Dclr0cPEf90jCxc5tpeC/h/2MlDu0cBOx4GVhIXZd0j\u002BkYuCm3gjTfQxiVKsEUjMjruOgcq\u002BO03abyQgUpcx4EYifdfTbBjU3LKhsX1nj3XhpeFi299/MPZFqODvlNPjyFdLy9YsUz3k0qlPiD/k\u002B1VOR4fJNpHnY9GHhEDC3JIJQIjpLXLAk9lcQOtQBuBYnPq5jUhBxK4ve0VcIpytyz2i4\u002BaLAncppAKVw39Bsla5LmiH83NHa/cJw0F21O7X/E5RkiIgoLE1yu20zP3d5PvtM6e9sE7kMWvZtNZyMoCq6Ken\u002BmVKwrC\u002Ba0B7NeIpapwZHfqsZ3kxn8dVnf6Ap\u002B1e\u002BFMfYFCw708gNV0Pl5qqIefAT4aXzu4yLQQZWipr2pRRO2Su76O6x9b"
+  },
+  "architectureSignature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "amy93m9fufcVuQ2UthuBbr1LmPmzqZArNYfvXHJNqDle/j6DyAORbWhCcyQ20ssv7s/Z8vFP1X4UY3PUOlcDWHBkux7h4hZ32eWq9i4BAFJoYFTZCduHzjDgIoBwqA6qGGRqQMlLzVs9LqE06xh0/oWAvsoTCxVDzc/a3QyeZeYbeKMkLED5pQQU2o8deRwpj\u002B2xwezQx2aVoj0lO9OEXV0\u002B4Q3e0mm3Npyy9Fw0VtNL/ca1bLoAH\u002BOJbG\u002Br6GElQRGE2BZlPOP5IOMtqQzUiPdpzAGg6D2ofQ\u002BkxLRndVWfU/3phkvE5MsCH82NRZNw558CDG7iWRjPEQGf7YZzBHTfPT1EXRNeHNLWf4A4ZrZMVcQGit3CxikHuYRbe4ZPdWSaa0/g7FQ89Neki2NBOxZFZgm2dxDNBeCMPPGnrOd7ILMzMLJ23Ysy9m9r/9gqa5K25ns8VuulnX4re3a\u002B1jHWEuX4NdG8kjZkcvfkHXWIji7Kzi65RIB5KzvhoRoO"
+  }
+}

@@ -1,0 +1,159 @@
+{
+  "id": "phone",
+  "name": "nvll Phone",
+  "order": 18,
+  "shortDescription": "Phone companion in the phone browser over your local network. Files, Notes, Browser and Transfer, plus a QR code on A6 for code handoff. No account, no cloud.",
+  "version": "1.0.2",
+  "size": "66.3 MB",
+  "sizeBytes": 69510054,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/phone",
+  "guide": {
+    "firstStart": [
+      "Install nvll Phone from the nvll Launcher shelf, or unpack the release ZIP and open nvll-phone.exe.",
+      "nvll Phone starts a small local web server on a free port and shows an address and a QR code.",
+      "Connect the phone to the same Wi-Fi, scan the QR code or type the address in the phone browser, and pick Files, Notes, Browser or Transfer.",
+      "Everything stays on A6 and the local network. There is no account and no cloud."
+    ],
+    "basicJob": {
+      "title": "Move a file or note between A6 and the phone",
+      "steps": [
+        "Click Add file to share and pick a file. The phone can download it from Files.",
+        "On the phone, open Files or Transfer and choose a file in Send a file to A6. It lands in the Received on A6 list.",
+        "In Notes, read PC notes or type a title and text to save a new note on A6.",
+        "In Browser, open links shared from A6, or save a link from the phone.",
+        "Click File QR or Link QR on A6, then scan the code with the phone to receive that file or link directly."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Send a file from A6 to the phone",
+        "steps": [
+          "Click Add file to share on A6 and pick a file.",
+          "Click File QR or choose the file on the phone Files page.",
+          "The phone downloads the file."
+        ]
+      },
+      {
+        "title": "Send a file from the phone to A6",
+        "steps": [
+          "Open Files or Transfer in the phone browser.",
+          "Choose a file and tap Send to A6.",
+          "The file appears under RECEIVED ON A6 in nvll Phone."
+        ]
+      },
+      {
+        "title": "Hand off a link with a QR code",
+        "steps": [
+          "Type a title and link on A6 and click Save link.",
+          "Click Link QR.",
+          "Scan the QR code on the phone; the phone browser opens the shared link."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Phone shelf in the browser",
+      "items": [
+        {
+          "name": "Files",
+          "what": "Lists files shared from A6 for download and has a form to send a file from the phone to A6.",
+          "how": "Open the address from the QR code, then tap Files."
+        },
+        {
+          "name": "Notes",
+          "what": "Reads .md notes in the phone data notes folder and adds notes from the phone.",
+          "how": "Tap Notes, then pick a note or type a title and text and save."
+        },
+        {
+          "name": "Browser",
+          "what": "Shows links shared from A6 and adds a link from the phone. Tapping a link opens it in the phone browser.",
+          "how": "Tap Browser, then open a link or fill the link form."
+        },
+        {
+          "name": "Transfer",
+          "what": "One page to send a file or link to A6 and see files received from the phone.",
+          "how": "Tap Transfer, choose a file, or type a link, then send."
+        }
+      ]
+    },
+    {
+      "name": "Code handoff on A6",
+      "items": [
+        {
+          "name": "Local address and QR",
+          "what": "Shows the local-network address with a random path token and a QR code made offline by nvll Phone.",
+          "how": "Click Home QR or copy the address into the phone browser."
+        },
+        {
+          "name": "File QR and Link QR",
+          "what": "File QR encodes a short item link that downloads a shared file; Link QR encodes a short go link that redirects to a saved link.",
+          "how": "Share a file or save a link, then click File QR or Link QR and scan it on the phone."
+        },
+        {
+          "name": "No account, local only",
+          "what": "The tiny HTTP server listens only for the random token path. Data stays in the phone data folder on A6; no cloud or account is used.",
+          "how": "Use it on the same Wi-Fi or local network as A6."
+        }
+      ]
+    },
+    {
+      "name": "Local data",
+      "items": [
+        {
+          "name": "Phone data folder",
+          "what": "share holds files for the phone, inbox holds files from the phone, notes holds .md notes and links.json holds shared links.",
+          "how": "Open the nvll phone data folder under %LOCALAPPDATA%\\nvll\\phone or the portable data\\phone folder."
+        },
+        {
+          "name": "Plugin events and crash notes",
+          "what": "nvll Phone writes local events for plugin hooks on open, close, share, upload, note and link, and saves a short crash note on failure.",
+          "how": "Add a script in the plugins folder or open nvll Today."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "A native Android APK; the first version runs in the phone browser over the local network.",
+    "Cloud sync, remote access outside the local network and accounts.",
+    "Full editing of shelf files on the phone; Files downloads and uploads whole files."
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "version": "1.0.2",
+      "title": "Uses the local network address with a gateway.",
+      "summary": "The phone address prefers the active network adapter with a gateway, so the QR code points at the Wi-Fi or LAN address of A6.",
+      "points": [
+        "LAN address with gateway",
+        "Phone browser shelf",
+        "QR code handoff"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Phone window opens cleanly.",
+      "summary": "Uses the shared shelf button style so the phone companion window opens on the installed copy.",
+      "points": [
+        "Shared shelf button style",
+        "Files and notes both ways",
+        "QR code handoff"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "Phone companion and code handoff.",
+      "summary": "A local phone shelf in the browser with Files, Notes, Browser and Transfer, plus an offline QR code on A6 for a shared file or link.",
+      "points": [
+        "Local phone browser shelf",
+        "Files and notes both ways",
+        "QR code handoff",
+        "No account or cloud"
+      ]
+    }
+  ]
+}

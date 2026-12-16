@@ -1,0 +1,222 @@
+{
+  "id": "compress",
+  "name": "nvll Compress",
+  "shortDescription": "Zip and unzip with a progress bar. Open an archive like a folder, browse inside, extract one file or all, and make a ZIP from picked files or a folder using built-in code.",
+  "version": "1.0.2",
+  "size": "66.3 MB",
+  "sizeBytes": 69500178,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/compress",
+  "order": 13,
+  "guide": {
+    "firstStart": [
+      "Install nvll Compress from the nvll Launcher shelf, or unpack the release ZIP and open nvll-compress.exe.",
+      "Click Open archive to pick a .zip file, or start the app with a path: nvll-compress.exe C:\\Downloads\\files.zip.",
+      "The archive opens at its top folder. Folders show as rows; double-click a folder to open it and click Up to go back.",
+      "The Extract to box starts as a folder beside the archive with the archive name. Change it or click Browse… to pick another folder."
+    ],
+    "basicJob": {
+      "title": "Open a ZIP, browse inside, extract one file and extract all",
+      "steps": [
+        "Click Open archive and pick a .zip file.",
+        "Double-click a folder row to enter it. Click Up to return to the parent folder.",
+        "Click a file row and click Extract file. The progress bar fills and the status bar shows the saved path.",
+        "Click Extract all to unpack every file and folder into the Extract to folder.",
+        "Click Zip files… or Zip folder… to make a new ZIP. The new archive opens in the same window."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Make a ZIP from a folder",
+        "steps": [
+          "Click Zip folder… in the toolbar and pick a folder.",
+          "nvll Compress writes <folder name>.zip beside the folder. The folder itself becomes the top folder inside the ZIP.",
+          "When it finishes, the new ZIP opens in the archive view and the status bar shows its path."
+        ]
+      },
+      {
+        "title": "Make a ZIP from picked files",
+        "steps": [
+          "Click Zip files… and pick one or more files in the file dialog.",
+          "nvll Compress writes <first file name>.zip beside the first picked file and adds each picked file at the top level of the ZIP.",
+          "The new ZIP opens in the archive view."
+        ]
+      },
+      {
+        "title": "Delete or replace a file inside an archive",
+        "steps": [
+          "There is no delete or rename inside an archive. Extract the archive to a folder instead.",
+          "Use Extract all, edit the files in the Extract to folder, then use Zip folder… on that folder."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Open and browse an archive",
+      "items": [
+        {
+          "name": "Open archive",
+          "what": "Opens a file picker for .zip files and loads the archive entries. The entries load from the ZIP central directory so browsing is instant.",
+          "how": "Click Open archive in the toolbar, or press Ctrl+O."
+        },
+        {
+          "name": "Open an archive from the command line",
+          "what": "Starts nvll Compress with that ZIP already open.",
+          "how": "Run nvll-compress.exe with a .zip file path."
+        },
+        {
+          "name": "Open a folder inside the archive",
+          "what": "Shows the files and subfolders inside that folder. The path line shows where you are.",
+          "how": "Double-click a folder row, or select it and press Enter."
+        },
+        {
+          "name": "Go up one folder",
+          "what": "Moves the view back to the parent folder. At the top folder it does nothing.",
+          "how": "Click Up in the path bar."
+        },
+        {
+          "name": "Entry list columns",
+          "what": "Shows Name, Type (Folder or File), Size and Compressed size for each direct child of the current folder.",
+          "how": "The list in the middle of the window."
+        },
+        {
+          "name": "Archive path line",
+          "what": "Shows the open archive name and your folder path inside it.",
+          "how": "The line below the toolbar."
+        }
+      ]
+    },
+    {
+      "name": "Extract",
+      "items": [
+        {
+          "name": "Extract to folder",
+          "what": "The folder where extracted files go. It starts as a new folder beside the archive, named after the archive, and can be edited.",
+          "how": "The Extract to box below the path bar."
+        },
+        {
+          "name": "Browse destination",
+          "what": "Opens a folder picker and puts the chosen folder in the Extract to box.",
+          "how": "Click Browse… beside the Extract to box."
+        },
+        {
+          "name": "Extract file",
+          "what": "Extracts the selected file from the archive into the Extract to folder under its path inside the archive. The progress bar shows bytes copied. Folder rows cannot be extracted with this button.",
+          "how": "Select a file row and click Extract file."
+        },
+        {
+          "name": "Extract all",
+          "what": "Extracts every file and folder in the archive into the Extract to folder. Files are written in order and the progress bar tracks entries finished.",
+          "how": "Click Extract all in the toolbar."
+        },
+        {
+          "name": "Progress bar",
+          "what": "Fills from 0 to 100 percent during extract and zip jobs and stays at 100 when the job finishes.",
+          "how": "The bar above the status line."
+        },
+        {
+          "name": "Unsafe path check",
+          "what": "An archive entry that would write outside the Extract to folder stops the job with an error. Nothing outside the destination is written.",
+          "how": "Automatic."
+        }
+      ]
+    },
+    {
+      "name": "Create a ZIP",
+      "items": [
+        {
+          "name": "Zip files…",
+          "what": "Opens a file picker that accepts several files. The ZIP is written beside the first file with the first file's name, and each file is added at the top level. The new ZIP then opens in the window.",
+          "how": "Click Zip files… in the toolbar."
+        },
+        {
+          "name": "Zip folder…",
+          "what": "Opens a folder picker. The ZIP is written beside the folder as <folder name>.zip and the folder contents are added inside a top folder with the folder name.",
+          "how": "Click Zip folder… in the toolbar."
+        },
+        {
+          "name": "Compression",
+          "what": "Files are deflated with the standard ZIP format from System.IO.Compression. No external tool or paid service is used.",
+          "how": "Automatic during zip jobs."
+        },
+        {
+          "name": "Replacing a ZIP with the same name",
+          "what": "Making a ZIP with the same name as an existing file replaces it without a separate warning dialog.",
+          "how": "Zip a folder or files again with the same name."
+        }
+      ]
+    },
+    {
+      "name": "Status, data and window",
+      "items": [
+        {
+          "name": "Status line",
+          "what": "Shows the last action, the entry count when an archive opens, the saved path after an extract and the new ZIP path after a zip job. Errors show here too.",
+          "how": "The bottom line of the window."
+        },
+        {
+          "name": "Data folder and log",
+          "what": "nvll Compress writes compress.log to %LOCALAPPDATA%\\nvll\\compress.",
+          "how": "Set NVLL_COMPRESS_DATA_DIR to use another data folder for the log.",
+          "setting": "NVLL_COMPRESS_DATA_DIR"
+        },
+        {
+          "name": "Window controls and shortcuts",
+          "what": "Drag the title bar to move the window and double-click it to maximize or restore. Ctrl+O opens an archive. The window is resizable with a minimum size of 680 by 440.",
+          "how": "Title bar and keyboard shortcuts."
+        },
+        {
+          "name": "Dark theme",
+          "what": "nvll Compress always uses the dark nvll theme with purple for focus, selection and the caret.",
+          "how": "Built in; there is no setting."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "Only the ZIP format is supported. There are no password-protected ZIPs, no 7z, RAR or tar archives and no compression level control.",
+    "There is no delete, rename or add-inside action for entries in an open archive.",
+    "Extracted files go under their path inside the archive; there is no option to flatten folders.",
+    "Zip jobs overwrite an existing ZIP with the same name without asking."
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "version": "1.0.2",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Shared shelf look and portable folder.",
+      "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
+      "points": [
+        "Shared theme and accent",
+        "Shared settings window",
+        "Portable folder"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "Zip and unzip files with a progress bar. Browse an archive like a folder, extract one file or all, or make a ZIP.",
+      "points": [
+        "Zip and unzip",
+        "Browse archives",
+        "Extract one or all"
+      ]
+    }
+  ]
+}

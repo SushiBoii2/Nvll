@@ -1,0 +1,1258 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Markdown notes as plain .md files, with live preview, folders, tags, pinning, search, quick capture, history, a note-link graph, vault ZIP export and password-locked notes. Version 1.2.7, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0F0F10">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/notes.html">
+  <title>nvll Notes documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Notes</span></p>
+        <h1 class="docs-title">nvll Notes</h1>
+        <p class="docs-lede">Markdown notes as plain .md files, with live preview, folders, tags, pinning, search, quick capture, history, a note-link graph, vault ZIP export and password-locked notes.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="notes" data-doc-field="version">1.2.7</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="notes" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/notes</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Notes</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Notes from the nvll Launcher shelf, or unpack the release ZIP and open nvll-notes.exe.</li>
+            <li>The window opens with a Welcome note. The left sidebar lists pinned notes, notes, folders and tags.</li>
+            <li>Your notes are plain .md files in %LOCALAPPDATA%\nvll\notes.</li>
+            <li>The Markdown preview is on the right. Press Ctrl+E to hide or show it.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Write and save your first note</h3>
+            <ol class="docs-steps">
+            <li>Press Ctrl+N, or click New note.</li>
+            <li>Type a name and press Enter. nvll Notes makes a .md file with a # heading and opens it.</li>
+            <li>Click in the text area and type your note in Markdown.</li>
+            <li>Look at the preview on the right. It shows the formatted note as you type.</li>
+            <li>Stop typing and wait one moment. The header shows Saving..., then Saved with the time.</li>
+            <li>Press Ctrl+S to save at once at any time.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Find a note</h4>
+            <ol class="docs-steps">
+              <li>Press Ctrl+F, or click the Search notes box in the sidebar.</li>
+              <li>Type a word from the title or the text. Results show as you type.</li>
+              <li>Double-click a result, or press Down and then Enter, to open the note.</li>
+              <li>Press Esc to clear the search and go back to the full list.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Put notes in folders and add tags</h4>
+            <ol class="docs-steps">
+              <li>Click Folder, or press Ctrl+Shift+N, to make a folder. Type a name and press Enter.</li>
+              <li>Click a folder row in the sidebar. New notes go in that folder. The footer shows the folder name.</li>
+              <li>To move a note, drag it onto a folder row, or right-click the note and choose Move to folder.</li>
+              <li>Type #tag in the note text. The tag appears under TAGS in the sidebar.</li>
+              <li>Click a tag under TAGS to show every note with that tag.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Take a quick note from another app</h4>
+            <ol class="docs-steps">
+              <li>Press Ctrl+Alt+N in any app while nvll Notes is open.</li>
+              <li>Type the text in the Quick capture window.</li>
+              <li>Press Ctrl+Enter, or click Save.</li>
+              <li>nvll Notes saves the note in the Inbox folder, opens it, and lists it in the sidebar.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Restore an older version of a note</h4>
+            <ol class="docs-steps">
+              <li>Open the note.</li>
+              <li>Click History. A menu lists the saved older copies by date and time.</li>
+              <li>Pick a time. The older text replaces the current text.</li>
+              <li>The current text is kept as a version first, so you can pick it again in History.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Delete a note or folder and undo it</h4>
+            <ol class="docs-steps">
+              <li>Select the note and click Delete, or right-click a folder and choose Delete folder....</li>
+              <li>Click Delete in the confirmation dialog.</li>
+              <li>Click Undo in the bar at the bottom within 12 seconds to put the note or folder back.</li>
+              <li>After 12 seconds, or after you close the app, the deleted item is removed.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-6">
+            <h4 class="docs-task__title">Import and export notes</h4>
+            <ol class="docs-steps">
+              <li>Click Import and pick one or more .md or .txt files. They are copied into the current folder as .md files.</li>
+              <li>Click Export to save the open note as a .md or .txt file where you pick.</li>
+              <li>Right-click a folder and choose Export notes in this folder... to save every note in that folder as a .md file in the folder you pick.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-7">
+            <h4 class="docs-task__title">See how notes link to each other</h4>
+            <ol class="docs-steps">
+              <li>Open a note and add a Markdown link to another note, for example [Planning](Planning.md) or [Ideas](sub/Ideas.md). The target is a normal .md file in your notes folder.</li>
+              <li>Click Graph in the toolbar, or press Ctrl+G. The graph shows every note as a node and each note link as a line.</li>
+              <li>Drag a node to move it. Drag empty space to pan. Use the mouse wheel, or Zoom in and Zoom out, to change the size.</li>
+              <li>Click a node to open that note in the editor. Click Close, or press Esc, to return to the note.</li>
+              <li>Links to web pages, anchors and missing notes do not make lines, and links inside code blocks are ignored.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-8">
+            <h4 class="docs-task__title">Export the whole vault as one ZIP</h4>
+            <ol class="docs-steps">
+              <li>Click Export vault in the toolbar.</li>
+              <li>Pick a file name for the .zip file and click Save.</li>
+              <li>Open the ZIP. Every note is a .md file with the same folder paths as in the vault.</li>
+              <li>The .app folder is left out, so settings, the vault password file and version history stay out of the export.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-9">
+            <h4 class="docs-task__title">Lock a note with the vault password</h4>
+            <ol class="docs-steps">
+              <li>Open the note and click Lock in the toolbar.</li>
+              <li>The first lock asks you to make a vault password of at least 6 characters. Later locks ask for the same password.</li>
+              <li>The sidebar shows a lock mark and the note header says locked. A locked note stays marked locked after you open it and after a restart.</li>
+              <li>When you open a locked note, enter the vault password. A wrong password keeps the note closed and keeps the dialog open.</li>
+              <li>To remove a lock, open the note, click Remove lock and enter the vault password.</li>
+              <li>The password is stored only as a PBKDF2-SHA256 hash in .app/vault.json. There is no password reset: if you forget it, delete .app/vault.json to clear the lock.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-10">
+            <h4 class="docs-task__title">Open a note sent from Files or nvll Search</h4>
+            <ol class="docs-steps">
+              <li>In nvll Files, right-click a .md or .txt file and pick Send to, then nvll Notes. In nvll Search, find a note and press Enter.</li>
+              <li>If the note is already in the Notes vault, nvll Notes opens it. A note outside the vault is copied into the vault first and then opened.</li>
+              <li>The status line says that the file was imported or opened from Send to.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">96 functions in 13 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-sidebar-and-notes-list">Sidebar and notes list</a></li>
+          <li><a href="#group-create-rename-and-arrange-notes">Create, rename and arrange notes</a></li>
+          <li><a href="#group-markdown-preview">Markdown preview</a></li>
+          <li><a href="#group-search-and-tags">Search and tags</a></li>
+          <li><a href="#group-folder-actions">Folder actions</a></li>
+          <li><a href="#group-note-context-menu">Note context menu</a></li>
+          <li><a href="#group-delete-and-undo">Delete and undo</a></li>
+          <li><a href="#group-import-export-and-history">Import, export and history</a></li>
+          <li><a href="#group-quick-capture">Quick capture</a></li>
+          <li><a href="#group-note-graph">Note graph</a></li>
+          <li><a href="#group-window-and-appearance">Window and appearance</a></li>
+          <li><a href="#group-files-and-data">Files and data</a></li>
+          <li><a href="#group-keyboard-shortcuts">Keyboard shortcuts</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-sidebar-and-notes-list">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Sidebar and notes list</h3>
+            <span class="docs-count">10</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-1">
+            <h4 class="docs-fn__name">Open a note</h4>
+            <p class="docs-fn__what">Loads the note into the editor and the preview. The open note has the accent background in the sidebar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a note title in the sidebar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-2">
+            <h4 class="docs-fn__name">Pinned list</h4>
+            <p class="docs-fn__what">Shows pinned notes at the top of the sidebar under PINNED.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Sidebar, PINNED section.</dd></div>
+              <div><dt>Setting</dt><dd>state.json Pinned</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-3">
+            <h4 class="docs-fn__name">Notes list</h4>
+            <p class="docs-fn__what">Shows notes that are not in a folder under NOTES. Notes in folders sit below each folder row.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Sidebar, NOTES section.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-4">
+            <h4 class="docs-fn__name">Folder rows</h4>
+            <p class="docs-fn__what">Lists each folder in the notes folder. A folder row with subfolders is indented.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Sidebar, folder rows below the notes.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-5">
+            <h4 class="docs-fn__name">Choose the folder for new notes</h4>
+            <p class="docs-fn__what">Sets the folder that receives new notes and imported files. The footer shows New notes in that folder. It does not filter the list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a folder row, or right-click the folder and choose Open.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-6">
+            <h4 class="docs-fn__name">Tag list</h4>
+            <p class="docs-fn__what">Lists every tag found in the notes, in lowercase, under TAGS.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Sidebar, TAGS section. Type #tag in a note to add one.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-7">
+            <h4 class="docs-fn__name">Resize the sidebar</h4>
+            <p class="docs-fn__what">Changes the sidebar width. The app saves the width.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the divider between the sidebar and the editor. Minimum width is 180 px.</dd></div>
+              <div><dt>Setting</dt><dd>state.json SidebarWidth</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-8">
+            <h4 class="docs-fn__name">Empty state</h4>
+            <p class="docs-fn__what">Shows No note open with a New note button when no note is open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start with an empty notes folder, or open no note.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-9">
+            <h4 class="docs-fn__name">Welcome note</h4>
+            <p class="docs-fn__what">Makes a Welcome.md file when the notes folder has no .md files.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start nvll Notes for the first time with an empty notes folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-10">
+            <h4 class="docs-fn__name">Startup note</h4>
+            <p class="docs-fn__what">Opens the note you had open last, or the first note by title.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start nvll Notes.</dd></div>
+              <div><dt>Setting</dt><dd>state.json LastNote</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-create-rename-and-arrange-notes">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Create, rename and arrange notes</h3>
+            <span class="docs-count">12</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-11">
+            <h4 class="docs-fn__name">New note</h4>
+            <p class="docs-fn__what">Asks for a name, makes &lt;name&gt;.md with a # heading, and opens it in the current folder. A duplicate name gets a number suffix.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click New note, press Ctrl+N, click New note in the empty state, or right-click a note or folder and choose New note in this folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-12">
+            <h4 class="docs-fn__name">New folder</h4>
+            <p class="docs-fn__what">Asks for a name and makes a folder inside the current folder. New notes then go in the new folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Folder, press Ctrl+Shift+N, or right-click a note or folder and choose New folder here or New folder inside.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-13">
+            <h4 class="docs-fn__name">Rename note</h4>
+            <p class="docs-fn__what">Changes the file name on disk and the first # heading. Pinned entries and version history follow the note.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Rename, press F2 when focus is not in a text box, or right-click the note and choose Rename....</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-14">
+            <h4 class="docs-fn__name">Pin or unpin a note</h4>
+            <p class="docs-fn__what">Puts the note at the top under PINNED, or takes it out of that list. nvll Notes saves the list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Pin, press Ctrl+P, or right-click the note and choose Pin to the top or Unpin.</dd></div>
+              <div><dt>Setting</dt><dd>state.json Pinned</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-15">
+            <h4 class="docs-fn__name">Duplicate note</h4>
+            <p class="docs-fn__what">Copies the note beside itself with copy in the file name and heading, and opens the copy.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the note and choose Duplicate.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-16">
+            <h4 class="docs-fn__name">Move note to a folder</h4>
+            <p class="docs-fn__what">Moves the note file into another folder. Pinned entries and the open note follow it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the note and choose Move to folder, then pick a folder. Choose Notes (no folder) to move it out of a folder. Choose New folder... to make a new folder in the notes root and move the note there.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-17">
+            <h4 class="docs-fn__name">Drag a note to a folder</h4>
+            <p class="docs-fn__what">Moves the note into the folder you drop it on.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag a note row from the sidebar and drop it on a folder row.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-18">
+            <h4 class="docs-fn__name">Note title</h4>
+            <p class="docs-fn__what">The title is the first non-empty line when that line starts with # . If not, the title is the file name.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type a # Title line at the top of the note.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-19">
+            <h4 class="docs-fn__name">Auto-save</h4>
+            <p class="docs-fn__what">Saves the note about 0.65 seconds after you stop typing. The header shows Saving... and then Saved with the time. It also saves when the window loses focus, when you open another note, and when you close the window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in the editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-20">
+            <h4 class="docs-fn__name">Save now</h4>
+            <p class="docs-fn__what">Saves the open note at once and shows Saved with the time.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+S.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-21">
+            <h4 class="docs-fn__name">Text editor</h4>
+            <p class="docs-fn__what">Plain text editing with word wrap. Enter makes a new line and Tab inserts a tab. Spell check is off.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click in the text area and type or paste text.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-22">
+            <h4 class="docs-fn__name">Undo and redo in the editor</h4>
+            <p class="docs-fn__what">Steps back or forward in the editor text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+Z for undo and Ctrl+Shift+Z for redo while the editor has focus.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-markdown-preview">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Markdown preview</h3>
+            <span class="docs-count">11</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-23">
+            <h4 class="docs-fn__name">Show or hide the preview</h4>
+            <p class="docs-fn__what">Shows or hides the Markdown preview pane on the right. nvll Notes saves the choice.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Preview, or press Ctrl+E.</dd></div>
+              <div><dt>Setting</dt><dd>state.json PreviewVisible</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-24">
+            <h4 class="docs-fn__name">Live preview</h4>
+            <p class="docs-fn__what">Renders the note text as Markdown about 0.22 seconds after a change.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Keep the preview on and type in the editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-25">
+            <h4 class="docs-fn__name">Headings and paragraphs</h4>
+            <p class="docs-fn__what">Renders # to ###### headings and plain paragraphs.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start a line with # and a space. Use 1 to 6 # marks for the heading level.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-26">
+            <h4 class="docs-fn__name">Bullets and numbered lists</h4>
+            <p class="docs-fn__what">Renders a bullet for lines that start with -, * or +, and a numbered item for lines that start with a number and a dot.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start a line with - , * , + , or 1. in the editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-27">
+            <h4 class="docs-fn__name">Quotes</h4>
+            <p class="docs-fn__what">Renders a quoted paragraph with a line on the left.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start a line with &gt; and a space.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-28">
+            <h4 class="docs-fn__name">Code blocks</h4>
+            <p class="docs-fn__what">Renders text between two lines of three backticks in a monospace box.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Put ``` on a line before and after the code.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-29">
+            <h4 class="docs-fn__name">Inline formatting</h4>
+            <p class="docs-fn__what">Renders **bold**, *italic*, `inline code`, ~~strikethrough~~, and [text](url) links.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Use those Markdown markers in the editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-30">
+            <h4 class="docs-fn__name">Horizontal rule</h4>
+            <p class="docs-fn__what">Draws a dividing line.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Put ---, *** or ___ on its own line.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-31">
+            <h4 class="docs-fn__name">Open a link from the preview</h4>
+            <p class="docs-fn__what">Opens http and https links in the default browser. Other link targets do nothing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a link in the preview pane.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-32">
+            <h4 class="docs-fn__name">Preview length limit</h4>
+            <p class="docs-fn__what">The preview renders at most 300 lines or 40,000 characters. A banner says the preview is shortened. The editor still shows the full note.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a long note with the preview on.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-33">
+            <h4 class="docs-fn__name">Resize the preview</h4>
+            <p class="docs-fn__what">Changes the width of the editor pane and the preview pane.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the divider between the editor and the preview.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-search-and-tags">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Search and tags</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-34">
+            <h4 class="docs-fn__name">Search as you type</h4>
+            <p class="docs-fn__what">Matches the note title and the full note text. Results show a title and a short snippet. Up to 200 notes show.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in the Search notes box in the sidebar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-35">
+            <h4 class="docs-fn__name">Search by tag</h4>
+            <p class="docs-fn__what">Shows only notes that contain the tag when the search starts with #.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type #tag in the Search notes box, or click a tag under TAGS.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-36">
+            <h4 class="docs-fn__name">Open a search result</h4>
+            <p class="docs-fn__what">Opens the note and clears the search box.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Double-click a result, or select it and press Enter.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-37">
+            <h4 class="docs-fn__name">Go from the search box to the results</h4>
+            <p class="docs-fn__what">Moves focus to the first result.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Down in the search box while results show.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-38">
+            <h4 class="docs-fn__name">Clear search</h4>
+            <p class="docs-fn__what">Empties the search box and shows the notes list again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Esc in the search box or in the results list, or click Clear search when no notes match.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-39">
+            <h4 class="docs-fn__name">Tags in note text</h4>
+            <p class="docs-fn__what">Finds #tags in the note text. A tag starts with a letter and has 2 to 32 letters, digits, underscores or hyphens. Tags inside code blocks and in # heading lines are ignored. Tags are not links.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type #tag in a note. The tag shows under TAGS in lowercase.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-folder-actions">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Folder actions</h3>
+            <span class="docs-count">8</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-40">
+            <h4 class="docs-fn__name">Open folder</h4>
+            <p class="docs-fn__what">Sets the folder for new notes and imports.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a folder row and choose Open, or click the folder row.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-41">
+            <h4 class="docs-fn__name">New note in this folder</h4>
+            <p class="docs-fn__what">Asks for a name and makes a note inside that folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a folder or note and choose New note in this folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-42">
+            <h4 class="docs-fn__name">New folder inside</h4>
+            <p class="docs-fn__what">Makes a subfolder inside the folder you right-clicked.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a folder and choose New folder inside. Right-click a note and choose New folder here to use the note folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-43">
+            <h4 class="docs-fn__name">Rename folder</h4>
+            <p class="docs-fn__what">Asks for a new name and renames the folder on disk. Pinned entries, the new-note folder and the open note follow it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the folder and choose Rename folder....</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-44">
+            <h4 class="docs-fn__name">Delete folder</h4>
+            <p class="docs-fn__what">Asks for confirmation and shows how many notes are in the folder. Deletes the folder and its notes. The Undo bar shows for 12 seconds.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the folder and choose Delete folder....</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-45">
+            <h4 class="docs-fn__name">Export notes in a folder</h4>
+            <p class="docs-fn__what">Asks for a destination folder and saves every note in the folder and its subfolders there as .md files. A name that already exists gets a number suffix. An empty folder shows a message.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the folder and choose Export notes in this folder....</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-46">
+            <h4 class="docs-fn__name">Copy folder path</h4>
+            <p class="docs-fn__what">Copies the full folder path to the clipboard.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the folder and choose Copy folder path.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-47">
+            <h4 class="docs-fn__name">Show folder in Explorer</h4>
+            <p class="docs-fn__what">Opens Windows Explorer at the folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the folder and choose Show folder in Explorer.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-note-context-menu">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Note context menu</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-48">
+            <h4 class="docs-fn__name">Open note from the menu</h4>
+            <p class="docs-fn__what">Opens the note without changing the sidebar selection.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the note and choose Open.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-49">
+            <h4 class="docs-fn__name">Rename note from the menu</h4>
+            <p class="docs-fn__what">Renames a note that you right-clicked, even when it is not open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the note and choose Rename....</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-50">
+            <h4 class="docs-fn__name">Export note from the menu</h4>
+            <p class="docs-fn__what">Saves a copy of that note as .md or .txt where you pick.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the note and choose Export....</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-51">
+            <h4 class="docs-fn__name">Copy note path</h4>
+            <p class="docs-fn__what">Copies the full file path of the note to the clipboard.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the note and choose Copy path.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-52">
+            <h4 class="docs-fn__name">Show note in Explorer</h4>
+            <p class="docs-fn__what">Opens Windows Explorer with the note file selected.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the note and choose Show in Explorer.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-53">
+            <h4 class="docs-fn__name">Note details</h4>
+            <p class="docs-fn__what">Shows a window with title, folder, file path, size in bytes, changed date, word count and tags.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the note and choose Details....</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-delete-and-undo">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Delete and undo</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-54">
+            <h4 class="docs-fn__name">Delete note</h4>
+            <p class="docs-fn__what">Asks for confirmation and deletes the note. nvll Notes keeps it in a temporary undo folder for 12 seconds so Undo can put it back. If you do not undo, the note is removed when the undo bar ends or at the next start. The tooltip says Move note to the Recycle Bin, but the note does not go to the Windows Recycle Bin.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Delete on an open note, or right-click a note and choose Delete....</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-55">
+            <h4 class="docs-fn__name">Delete folder and its notes</h4>
+            <p class="docs-fn__what">Asks for confirmation and deletes the folder and all notes in it. The same 12-second Undo applies.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a folder and choose Delete folder....</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-56">
+            <h4 class="docs-fn__name">Undo a delete</h4>
+            <p class="docs-fn__what">Puts the last deleted note or folder back where it was. If a file with that name exists now, the restored item gets a number suffix. Only the most recent delete can be undone.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Undo in the bar at the bottom of the window within 12 seconds.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-57">
+            <h4 class="docs-fn__name">Delete confirmation dialog</h4>
+            <p class="docs-fn__what">A themed dialog with the item name and Delete and Cancel buttons.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Delete or choose Delete.... Enter confirms and Esc cancels.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-import-export-and-history">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Import, export and history</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-58">
+            <h4 class="docs-fn__name">Import notes</h4>
+            <p class="docs-fn__what">Copies the .md and .txt files you pick into the current folder as .md files. Other file types are skipped. The app opens the most recently changed note.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Import and pick one or more files.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-59">
+            <h4 class="docs-fn__name">Export the open note</h4>
+            <p class="docs-fn__what">Saves a copy of the open note as .md or .txt where you pick.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Export and pick a file name and type.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-60">
+            <h4 class="docs-fn__name">Version history</h4>
+            <p class="docs-fn__what">Keeps up to 20 older saved copies of each note. The History menu lists up to 10 copies by date and time. Pick a time to restore that text. The current text is saved as a version first. History follows the note when you rename it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open the note and click History, then pick a time. If the note has no older copy, the menu says No older versions yet.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-quick-capture">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Quick capture</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-61">
+            <h4 class="docs-fn__name">Open Quick capture</h4>
+            <p class="docs-fn__what">Opens a small window to write a note without leaving the app you are in. The Ctrl+Alt+N hotkey works while nvll Notes is open. If another app uses that hotkey, the status bar says so; the Quick capture button still works.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+Alt+N from any app, or click Quick capture.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-62">
+            <h4 class="docs-fn__name">Save a quick note</h4>
+            <p class="docs-fn__what">Saves the text as a note in the Inbox folder with the title Quick and the date and time. The note opens in the main window and shows in the sidebar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in Quick capture, then click Save or press Ctrl+Enter.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-63">
+            <h4 class="docs-fn__name">Empty quick note</h4>
+            <p class="docs-fn__what">Closes the Quick capture window without making a note when the text is empty or only spaces.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Save or press Ctrl+Enter with an empty box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-64">
+            <h4 class="docs-fn__name">Close Quick capture</h4>
+            <p class="docs-fn__what">Closes the window and throws away the typed text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Esc, click Cancel, or click the close button.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-65">
+            <h4 class="docs-fn__name">Move the Quick capture window</h4>
+            <p class="docs-fn__what">Moves the small window on the screen.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag its header.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-note-graph">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Note graph</h3>
+            <span class="docs-count">8</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-66">
+            <h4 class="docs-fn__name">Open the graph view</h4>
+            <p class="docs-fn__what">Shows a graph of all notes in the notes folder. Each note is a node; each local note link is a grey line. The graph opens in place of the editor and preview.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Graph in the toolbar, or press Ctrl+G.</dd></div>
+              <div><dt>Setting</dt><dd>state.json (no graph positions are saved)</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-67">
+            <h4 class="docs-fn__name">Note links in the graph</h4>
+            <p class="docs-fn__what">Edges come only from the existing Markdown link syntax [text](target). A local target must end in .md and resolve to an existing note in the notes folder. Relative paths resolve from the source note folder first, then from the notes root. A leading slash is root-relative, and URL-encoded paths such as My%20Note.md work. http, https, mailto, #anchor links, non-.md targets and missing notes are ignored. Links inside code blocks and inline code are ignored. Self-links and repeated links between the same pair make one line or none.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Write a normal Markdown link in a note, for example [Planning](Planning.md), [Ideas](sub/Ideas.md) or [Team](/Team.md), save the note, then open Graph.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-68">
+            <h4 class="docs-fn__name">Drag a graph node</h4>
+            <p class="docs-fn__what">Moves one note node on the graph plane. Dragging a node does not open the note. The position stays until the graph is closed or reopened.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag a node with the left mouse button.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-69">
+            <h4 class="docs-fn__name">Zoom and pan the graph</h4>
+            <p class="docs-fn__what">Changes the size and position of the graph plane. Zoom is kept between 25% and 250%. The graph status shows the current zoom percentage.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Use the mouse wheel over the graph, click Zoom in or Zoom out, drag empty space with the left mouse button to pan, or click Fit to bring every node back into view.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-70">
+            <h4 class="docs-fn__name">Open a note from the graph</h4>
+            <p class="docs-fn__what">Opens the clicked node note in the editor and closes the graph. The note title, preview and sidebar selection update as usual.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a node. Press Esc or click Close to leave the graph without opening another note.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-71">
+            <h4 class="docs-fn__name">Graph selection and colours</h4>
+            <p class="docs-fn__what">The open note starts selected with a dark purple outline and purple lines to its linked notes. Nodes are near-black and grey; purple marks only selection or focus.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a node or open the graph while a note is open.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-72">
+            <h4 class="docs-fn__name">Graph status and controls</h4>
+            <p class="docs-fn__what">The graph header shows the number of notes, the number of links and the zoom percentage. Zoom in, Zoom out, Fit and Close controls sit beside it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Look at the graph header, or use the toolbar buttons above the graph.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-73">
+            <h4 class="docs-fn__name">Close the graph view</h4>
+            <p class="docs-fn__what">Returns to the open note in the editor. If no note is open, the empty state appears.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Close, press Esc or Ctrl+G.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-window-and-appearance">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Window and appearance</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-74">
+            <h4 class="docs-fn__name">Window controls</h4>
+            <p class="docs-fn__what">Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 960 by 600.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-75">
+            <h4 class="docs-fn__name">Follow the Windows theme</h4>
+            <p class="docs-fn__what">nvll Notes follows the Windows app theme and switches between the dark and light nvll colours when Windows changes. There is no theme button in the app.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Change Choose your app mode in Windows Settings, Personalization, Colors.</dd></div>
+              <div><dt>Setting</dt><dd>Windows app mode</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-76">
+            <h4 class="docs-fn__name">Remember window and session</h4>
+            <p class="docs-fn__what">Saves the window position, size and maximized state, the last open note, the last folder for new notes, the preview state, the sidebar width and the pinned list. Restores them at the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Use the app normally and close it.</dd></div>
+              <div><dt>Setting</dt><dd>state.json Window, LastNote, LastFolder, PreviewVisible, SidebarWidth, Pinned</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-77">
+            <h4 class="docs-fn__name">Title bar note label</h4>
+            <p class="docs-fn__what">Shows the title of the open note in the title bar. The window title also includes the note title.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a note.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-78">
+            <h4 class="docs-fn__name">Status bar</h4>
+            <p class="docs-fn__what">Shows the word count for the open note, the folder for new notes, status messages such as Renamed or Saved, and the app version line.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bottom of the window.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-files-and-data">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Files and data</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-79">
+            <h4 class="docs-fn__name">Notes folder</h4>
+            <p class="docs-fn__what">Notes are plain UTF-8 .md files in %LOCALAPPDATA%\nvll\notes. Folders in the sidebar are subfolders on disk. The .app folder inside holds state.json, history and notes.log and is not listed as notes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open the notes folder in Explorer from any note or folder context menu.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_NOTES_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-80">
+            <h4 class="docs-fn__name">Change the data folder</h4>
+            <p class="docs-fn__what">Sets another folder as the notes folder. Use it before you start the app.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set the environment variable NVLL_NOTES_DATA_DIR to a folder path, then start nvll Notes.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_NOTES_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-81">
+            <h4 class="docs-fn__name">Safe file writes</h4>
+            <p class="docs-fn__what">Each save writes a temporary file and then replaces the note file. A failed save shows Not saved in the header and the reason in a tooltip.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic on every save.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-82">
+            <h4 class="docs-fn__name">Version history folder</h4>
+            <p class="docs-fn__what">Older copies live in %LOCALAPPDATA%\nvll\notes\.app\history. Each note has its own subfolder and keeps up to 20 copies.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic on every save that changes the text.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-83">
+            <h4 class="docs-fn__name">Log file</h4>
+            <p class="docs-fn__what">Writes errors and status messages to %LOCALAPPDATA%\nvll\notes\.app\notes.log.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-keyboard-shortcuts">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Keyboard shortcuts</h3>
+            <span class="docs-count">13</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-notes-84">
+            <h4 class="docs-fn__name">New note</h4>
+            <p class="docs-fn__what">Makes a note in the current folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+N</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-85">
+            <h4 class="docs-fn__name">New folder</h4>
+            <p class="docs-fn__what">Makes a folder inside the current folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Shift+N</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-86">
+            <h4 class="docs-fn__name">Rename the open note</h4>
+            <p class="docs-fn__what">Asks for a new note name.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>F2, when focus is not in a text box</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-87">
+            <h4 class="docs-fn__name">Pin or unpin the open note</h4>
+            <p class="docs-fn__what">Toggles the pinned state of the open note.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+P</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-88">
+            <h4 class="docs-fn__name">Save now</h4>
+            <p class="docs-fn__what">Saves the open note at once.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+S</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-89">
+            <h4 class="docs-fn__name">Focus the search box</h4>
+            <p class="docs-fn__what">Moves focus to the search box and selects its text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+F</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-90">
+            <h4 class="docs-fn__name">Show or hide the preview</h4>
+            <p class="docs-fn__what">Toggles the Markdown preview pane.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+E</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-91">
+            <h4 class="docs-fn__name">Undo in the editor</h4>
+            <p class="docs-fn__what">Steps back one change in the editor text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Z while the editor has focus</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-92">
+            <h4 class="docs-fn__name">Redo in the editor</h4>
+            <p class="docs-fn__what">Steps forward one change in the editor text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Shift+Z while the editor has focus</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-93">
+            <h4 class="docs-fn__name">Open Quick capture from any app</h4>
+            <p class="docs-fn__what">Opens the Quick capture window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Alt+N</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-94">
+            <h4 class="docs-fn__name">Save a quick note</h4>
+            <p class="docs-fn__what">Saves the text in Quick capture.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Enter in Quick capture</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-95">
+            <h4 class="docs-fn__name">Clear search or close a small window</h4>
+            <p class="docs-fn__what">Clears the search, cancels a prompt or confirmation, or closes Quick capture, details or history.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Esc</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-notes-96">
+            <h4 class="docs-fn__name">Open the selected search result</h4>
+            <p class="docs-fn__what">Opens the note in the search results.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Enter in the search results list, or Down in the search box and then Enter</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Notes, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-2-7" data-app="notes" data-version="1.2.7">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Notes</span>
+              <div class="timeline__version"><span>v1.2.7</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>Deleted notes and folders move to one shared trash with restore. This build also records open, save and restore events, runs local hooks, and writes local crash notes.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-6" data-app="notes" data-version="1.2.6">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Notes</span>
+              <div class="timeline__version"><span>v1.2.6</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Open a note sent from Files.</h3>
+              <p>nvll Notes accepts a .md or .txt file from the command line or from the Files Send to menu. A note already in the vault opens; another file is imported and then opened.</p>
+              <ul class="timeline__points">
+                <li>Send to from Files</li>
+                <li>Import and open</li>
+                <li>Open from nvll Search</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-5" data-app="notes" data-version="1.2.5">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Notes</span>
+              <div class="timeline__version"><span>v1.2.5</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Export the vault and lock a note.</h3>
+              <p>One button saves the whole vault as a ZIP of Markdown files with folders kept. Notes can be locked with a vault password and ask for it before opening.</p>
+              <ul class="timeline__points">
+                <li>Export vault ZIP</li>
+                <li>Password-locked notes</li>
+                <li>Stays locked after restart</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-4" data-app="notes" data-version="1.2.4">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Notes</span>
+              <div class="timeline__version"><span>v1.2.4</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">See how notes link.</h3>
+              <p>Graph view shows notes as nodes and their existing Markdown links as lines. Drag, zoom and click a note to open it.</p>
+              <ul class="timeline__points">
+                <li>Graph view</li>
+                <li>Existing links</li>
+                <li>Drag, zoom, open</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-3" data-app="notes" data-version="1.2.3">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Notes</span>
+              <div class="timeline__version"><span>v1.2.3</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Version 1.2.3.</h3>
+              <p>A new Windows x64 build with shared shelf fixes and themed dialogs.</p>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-0" data-app="notes" data-version="1.2.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Notes</span>
+              <div class="timeline__version"><span>v1.2.0</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look.</h3>
+              <p>Notes gets the shared nvll palette, right-click menus and themed dialogs.</p>
+              <ul class="timeline__points">
+                <li>Shared palette</li>
+                <li>Right-click menus</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="notes" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Notes</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>Plain Markdown notes with live preview, folders, tags, pinning, search, quick capture and history.</p>
+              <ul class="timeline__points">
+                <li>Plain Markdown</li>
+                <li>Live preview</li>
+                <li>Folders and tags</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>Move note to the Recycle Bin: the Delete button tooltip says this, but the app does not use the Windows Recycle Bin. NoteStore.Delete with SHFileOperation exists in the code and is never called; Delete moves the note to a temporary holding folder for a 12-second Undo instead.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="files.html">← nvll Files</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="editor.html">nvll Editor →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="browser.html">nvll Browser</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

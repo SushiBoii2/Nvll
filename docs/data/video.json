@@ -1,0 +1,931 @@
+{
+  "id": "video",
+  "name": "nvll Video",
+  "shortDescription": "A timeline video editor for Windows with video, audio and text tracks, masks, keyframes, an audio waveform under the timeline and H.264 MP4 export.",
+  "version": "1.4.3",
+  "size": "66.4 MB",
+  "sizeBytes": 69654208,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/video",
+  "guide": {
+    "firstStart": [
+      "Open nvll Video. A blank project named Untitled opens.",
+      "If a banner says FFmpeg is missing, choose Get media tools. The app needs the media tools pack to read media and export video.",
+      "Choose Import and pick a video, audio file or image. Each file is added to the media bin and to the timeline.",
+      "Press Space to play the preview.",
+      "Choose Save project to give the project a name. The project file ends in .nvll-video."
+    ],
+    "basicJob": {
+      "title": "Cut a clip and export an MP4",
+      "steps": [
+        "Choose Import and pick a video file. The clip lands on the V1 track.",
+        "Click the clip on the timeline to select it.",
+        "Click the timeline at the point where you want to cut. The playhead moves there.",
+        "Click Split, or press S. The clip is cut into two clips.",
+        "Click the part you do not want and press Delete.",
+        "Click Export. In the Export video window pick the resolution, frame rate and quality, then click Export.",
+        "Wait for the status line to say the export is finished. The MP4 file is at the path in the FILE box."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Add a title over the video",
+        "steps": [
+          "Move the playhead to the time where the text must start.",
+          "Click + Text in the TRACKS area. The app adds a text clip to the active video track, or makes a new video track if needed.",
+          "Type the text in the TEXT box in the CLIP panel.",
+          "Set Size and Colour.",
+          "In TEXT ANIMATION pick an In style and an Out style, then click Apply animation.",
+          "Drag the ends of the text clip on the timeline to change how long it shows."
+        ]
+      },
+      {
+        "title": "Put a picture or video over the main track",
+        "steps": [
+          "Click + Video to add an overlay track such as V2.",
+          "Drag a file from the media bin onto V2 at the time you want, or drag a file from Explorer onto V2.",
+          "Click the clip on V2 to select it.",
+          "In the OVERLAY area change X, Y, Scale, Angle and Opacity.",
+          "Drag the clip sideways on the timeline to move it in time."
+        ]
+      },
+      {
+        "title": "Fade music in and out",
+        "steps": [
+          "Import an audio file. It goes on the A1 track.",
+          "Click the audio clip to select it.",
+          "In the AUDIO FADES area set In and Out, or drag the round fade handles at the top of the clip on the timeline.",
+          "Set Volume if the music is too loud or too quiet.",
+          "Press Space to hear the result in the preview."
+        ]
+      },
+      {
+        "title": "Add a crossfade between two clips",
+        "steps": [
+          "Put two clips next to each other on V1 or A1.",
+          "Click the second clip to select it.",
+          "In TRANSITION IN pick Crossfade or Dissolve.",
+          "Set the duration with the slider below the list.",
+          "Press Space to check the overlap in the preview."
+        ]
+      },
+      {
+        "title": "Export only part of the timeline",
+        "steps": [
+          "Move the playhead to the start of the part you want, then click Set in.",
+          "Move the playhead to the end of the part you want, then click Set out.",
+          "Click Export. The Export video window shows the export range.",
+          "Click Export. Only the range between IN and OUT is written.",
+          "Click Clear on the timeline header to export the full timeline again."
+        ]
+      },
+      {
+        "title": "Recover an autosaved project",
+        "steps": [
+          "Start nvll Video. If an autosave is newer than the saved project, the app asks Open the autosave?",
+          "Choose Yes to open it.",
+          "Choose Save project to keep it under a file name.",
+          "You can also click Recent and choose Open autosave… at any time."
+        ]
+      },
+      {
+        "title": "See the audio waveform under the timeline",
+        "steps": [
+          "Add an audio clip, or a video clip that has sound, to the timeline.",
+          "Wait for the status next to Zoom to say Waveform ready.",
+          "The WAVE strip under the tracks shows the mixed peak waveform of all sound at the same time scale as the clips. Muted tracks are left out; solo tracks show only themselves.",
+          "Click the waveform strip to move the playhead to a sound, then press S or click Split to cut on the beat."
+        ]
+      },
+      {
+        "title": "Save the current frame as a PNG",
+        "steps": [
+          "Put the playhead over a video or image clip. Wait for the preview frame to show.",
+          "Press G. nvll Video encodes the current preview frame as a PNG named frame-YYYYMMDD-HHmmss.png.",
+          "The file goes in the Files grabs folder: %LOCALAPPDATA%\\nvll\\files\\Grabs, or <portable root>\\data\\files\\Grabs in portable mode. nvll Files opens that folder with the new frame selected.",
+          "The status line says Saved frame to Files: <file name>. If no frame is ready, it says there is no frame to grab."
+        ]
+      },
+      {
+        "title": "Read the waveform strip",
+        "steps": [
+          "The WAVE strip under the timeline shows a thin outlined envelope with a centre line. A steady tone shows as a narrow band, not a filled block.",
+          "Quiet gaps break the outline, and louder parts of the sound make the outline taller.",
+          "Click or drag on the strip to move the playhead, then split with S."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Project",
+      "items": [
+        {
+          "name": "Open project",
+          "what": "Opens a saved .nvll-video or .json project. Asks to save changes first if the current project has unsaved edits. Warns when a media file in the project is missing.",
+          "how": "Click Open project in the toolbar, or press Ctrl+O. Pick the file."
+        },
+        {
+          "name": "Save project",
+          "what": "Saves the project as a .nvll-video JSON file. The first save asks for a name and folder. Later saves write to the same file. A dot after the name in the title strip means there are unsaved edits.",
+          "how": "Click Save project in the toolbar, or press Ctrl+S."
+        },
+        {
+          "name": "Save prompt on close",
+          "what": "When the project has unsaved edits and you close the window, a dialog asks Save changes to this project? Yes saves, No closes without saving, Cancel stays open.",
+          "how": "Click the close button, or close the window."
+        },
+        {
+          "name": "Recent projects",
+          "what": "Shows up to 10 recent project files. A missing file is marked (missing) and cannot be opened. Also offers Open autosave… when an autosave file exists.",
+          "how": "Click Recent in the toolbar, then click a project name."
+        },
+        {
+          "name": "Undo",
+          "what": "Goes back one edit. The app keeps the last 60 edits. Undo covers clip edits, inspector sliders, track changes and keyframes.",
+          "how": "Click Undo in the toolbar, or press Ctrl+Z."
+        },
+        {
+          "name": "Redo",
+          "what": "Repeats an edit that was undone.",
+          "how": "Click Redo in the toolbar, press Ctrl+Y, or press Ctrl+Shift+Z."
+        },
+        {
+          "name": "Autosave",
+          "what": "Saves the open project to autosave.nvll-video every 20 seconds while there are unsaved edits. The status bar shows Autosaved HH:mm.",
+          "how": "Runs by itself while the project has edits."
+        },
+        {
+          "name": "Autosave recovery",
+          "what": "At start, if an autosave is newer than the saved project, the app asks Open the autosave? Open autosave… in the Recent menu does the same.",
+          "how": "At start answer Yes to Open the autosave?, or click Recent, then Open autosave…."
+        },
+        {
+          "name": "Window controls and placement",
+          "what": "Drag the title strip to move the window. The minimize, maximize and close buttons are at the top right. Window position, size and maximized state are remembered for the next start.",
+          "how": "Drag the top strip. Click the buttons at the top right."
+        },
+        {
+          "name": "Theme follows Windows",
+          "what": "The app uses its light or dark theme from the Windows app theme setting and changes when Windows changes.",
+          "how": "Change Settings > Personalization > Colors > Choose your app mode in Windows.",
+          "setting": "Windows app mode"
+        }
+      ]
+    },
+    {
+      "name": "Media bin and import",
+      "items": [
+        {
+          "name": "Import media",
+          "what": "Opens a file dialog for several files at once. Each file is read with ffprobe, added to the media bin and placed on the timeline: video and images go to the active video track (V1 if no overlay track is active) and audio goes to A1. A new project takes the name of the first imported file.",
+          "how": "Click Import in the toolbar, press Ctrl+I, or click Import media in the empty media bin."
+        },
+        {
+          "name": "Import files…",
+          "what": "The same import action, shown under the media list when the bin has items.",
+          "how": "Click Import files… under the media list."
+        },
+        {
+          "name": "Drop files on the window",
+          "what": "Files dropped on the window are imported the same way as the Import button. They go on the active track (V1 or A1 when no overlay or extra audio track is active).",
+          "how": "Drag files from Explorer onto the nvll Video window."
+        },
+        {
+          "name": "Drop media on a track",
+          "what": "Drops media from the media bin or from Explorer on a track at the drop time. Video and images dropped on an overlay video track start at that time. V1 adds them to the end. Audio dropped on A1 is added to the end. Audio dropped on V1 goes to A1; video dropped on A1 goes to V1. A lock on the track blocks the drop.",
+          "how": "Drag a file from the media bin or Explorer onto a timeline track."
+        },
+        {
+          "name": "Double-click media item",
+          "what": "Adds the media to the timeline. Video and images go to the active overlay track at the playhead if one is active, otherwise to the end of V1. Audio always goes to the end of A1; when an overlay track is active, the active track switches back to V1 and the status line says audio goes on A1.",
+          "how": "Double-click an item in the media bin."
+        },
+        {
+          "name": "Add at playhead (media menu)",
+          "what": "Adds the media at the playhead. Video goes to the active overlay track if one is active, otherwise to the end of V1. Audio goes to the active extra audio track at the playhead, or makes a new audio track at the playhead. If 8 extra audio tracks already exist it goes to the end of A1 and says so.",
+          "how": "Right-click an item in the media bin, then choose Add at playhead."
+        },
+        {
+          "name": "Add to end (media menu)",
+          "what": "Adds the media to the end of its sequential track: V1 for video and images, A1 for audio.",
+          "how": "Right-click an item in the media bin, then choose Add to end."
+        },
+        {
+          "name": "Reveal in Explorer",
+          "what": "Opens File Explorer at the media file and selects it.",
+          "how": "Right-click an item in the media bin, then choose Reveal in Explorer."
+        },
+        {
+          "name": "Remove from project",
+          "what": "Removes the media from the bin and removes every clip made from it. It asks first when the media is on the timeline. The file on disk is not deleted.",
+          "how": "Right-click an item in the media bin, then choose Remove from project."
+        },
+        {
+          "name": "Media properties",
+          "what": "Shows the file name, kind, full path, length, size or audio presence, and how many clips use it.",
+          "how": "Right-click an item in the media bin, then choose Properties…."
+        },
+        {
+          "name": "Supported media types",
+          "what": "The import dialog accepts video MP4, MOV, MKV, WebM, AVI and M4V; audio MP3, WAV, M4A, AAC, FLAC and OGG; images PNG, JPG, JPEG, BMP, GIF and WEBP. The All files filter allows other files, and ffprobe decides what they are. Images get a 5 second clip by default.",
+          "how": "Click Import and look at the file type list."
+        }
+      ]
+    },
+    {
+      "name": "Tracks",
+      "items": [
+        {
+          "name": "Track layout",
+          "what": "The timeline shows video tracks above audio tracks. V1 is the main video track and A1 the main audio track. Extra video tracks are named V2, V3 and so on; extra audio tracks are named A2, A3 and so on. V1 and A1 play clips one after another from the start. Overlay and extra audio tracks place each clip at its own start time.",
+          "how": "Click a clip header or a track header to pick the active track. The TRACKS area shows Active track: V1 (or the current name)."
+        },
+        {
+          "name": "+ Video",
+          "what": "Adds an overlay video track above V1. The limit is 8 overlay video tracks. The new track becomes the active track.",
+          "how": "Click + Video under TRACKS, or right-click a track header and choose Add video track."
+        },
+        {
+          "name": "+ Audio",
+          "what": "Adds an extra audio track below A1. The limit is 8 extra audio tracks. The new track becomes active.",
+          "how": "Click + Audio under TRACKS, or right-click a track header and choose Add audio track."
+        },
+        {
+          "name": "+ Text",
+          "what": "Adds a text clip at the playhead to the active video track, or makes a new overlay track when none is active. The new clip starts with the text Your text, lasts 4 seconds, has size 72 and colour #EDEDEF. The TEXT box gets focus with the text selected.",
+          "how": "Click + Text under TRACKS."
+        },
+        {
+          "name": "Remove track",
+          "what": "Removes the active overlay or extra audio track and its clips. V1 and A1 stay; the app says so when they are active.",
+          "how": "Click Remove under TRACKS."
+        },
+        {
+          "name": "Move track up / down",
+          "what": "Moves the active overlay or extra audio track up or down in its group. Tracks without a custom name are renumbered in the new order.",
+          "how": "Click Up or Down under TRACKS."
+        },
+        {
+          "name": "Rename track",
+          "what": "Gives an overlay or extra audio track a custom name. A custom name is kept when tracks move.",
+          "how": "Right-click the track header, then choose Rename track…."
+        },
+        {
+          "name": "Delete track",
+          "what": "Deletes an overlay or extra audio track after a confirmation that names the track and warns about its clips.",
+          "how": "Right-click the track header, then choose Delete track."
+        },
+        {
+          "name": "Mute / unmute track",
+          "what": "Turns the sound of a track off or on. The picture of a video track stays. The MUTE box on the track header shows MUTED when sound is off; the right-click menu also has Mute / Unmute.",
+          "how": "Click the MUTE box on the track header, or right-click the track header and choose Mute or Unmute."
+        },
+        {
+          "name": "Solo track",
+          "what": "Makes other tracks silent while it is on. When a video track is soloed, only soloed video tracks show their picture. SOLO shows on the track header when it is on.",
+          "how": "Right-click the track header, then choose Solo. Choose Solo off to end it."
+        },
+        {
+          "name": "Lock track",
+          "what": "Stops clips on the track from being selected, moved, trimmed or dropped on. Clicking the track says it is locked. LOCKED shows on the track header when it is on.",
+          "how": "Right-click the track header, then choose Lock track. Choose Unlock track to end it."
+        }
+      ]
+    },
+    {
+      "name": "Timeline editing",
+      "items": [
+        {
+          "name": "Select a clip",
+          "what": "Selects a clip and shows its controls in the CLIP panel. The clip's track becomes the active track.",
+          "how": "Click the clip on the timeline. Press Escape to select nothing."
+        },
+        {
+          "name": "Move the playhead",
+          "what": "Moves the playhead to a time. You can click the ruler or empty timeline space, drag across the ruler or empty space, or drag the playhead marker. The preview frame follows the playhead.",
+          "how": "Click or drag on the timeline ruler or empty track space."
+        },
+        {
+          "name": "Move a clip in time",
+          "what": "Moves a clip on an overlay or extra audio track left or right. It snaps to the playhead, the start and clip edges.",
+          "how": "Drag the body of the clip sideways on its track."
+        },
+        {
+          "name": "Reorder sequential clips",
+          "what": "Changes the order of clips on V1 or A1. Clips play in the new order from the start.",
+          "how": "Drag the body of a V1 or A1 clip sideways and drop it at a new place."
+        },
+        {
+          "name": "Trim a clip by dragging",
+          "what": "Makes a clip shorter or longer by dragging its left or right edge. A video clip cannot be made longer than its source. A text clip or image can be made longer. Snapping applies.",
+          "how": "Drag the left or right edge of a clip on the timeline."
+        },
+        {
+          "name": "Trim start to playhead",
+          "what": "Removes the part of the selected clip before the playhead. The playhead must be inside the clip.",
+          "how": "Select a clip, put the playhead inside it, then click Trim start in the CLIP panel."
+        },
+        {
+          "name": "Trim end to playhead",
+          "what": "Removes the part of the selected clip after the playhead. The playhead must be inside the clip.",
+          "how": "Select a clip, put the playhead inside it, then click Trim end in the CLIP panel."
+        },
+        {
+          "name": "Split at playhead",
+          "what": "Cuts a clip into two clips at the playhead. It works on the selected clip, or on the V1 clip under the playhead when nothing is selected. The playhead must be inside the clip.",
+          "how": "Click Split in the toolbar, press S, or right-click the clip and choose Cut at playhead."
+        },
+        {
+          "name": "Split here",
+          "what": "Cuts a clip at the time you right-clicked, even when the playhead is elsewhere.",
+          "how": "Right-click the clip at the wanted time, then choose Split here."
+        },
+        {
+          "name": "Delete clip",
+          "what": "Deletes the selected clip from the timeline. The media stays in the bin.",
+          "how": "Click Delete in the toolbar, press Delete, or right-click the clip and choose Delete."
+        },
+        {
+          "name": "Duplicate clip",
+          "what": "Makes a copy of the selected clip. On V1 or A1 the copy is placed right after the original. On an overlay or extra audio track the copy starts at the end of the original. Copies keep text, colour, volume, opacity, scale, angle, position and fades.",
+          "how": "Click Duplicate in the toolbar or CLIP panel, press Ctrl+D, or right-click the clip and choose Duplicate."
+        },
+        {
+          "name": "Copy clip",
+          "what": "Copies the selected clip to an internal clipboard for Paste at playhead. Only one clip is held at a time.",
+          "how": "Right-click the clip, then choose Copy."
+        },
+        {
+          "name": "Paste at playhead",
+          "what": "Pastes the copied clip. On an overlay or extra audio track it starts at the playhead. On V1 or A1 it is inserted after the right-clicked clip or at the end. Audio clips paste on audio lists and video or text clips on video lists. Paste at playhead in the empty timeline menu uses the active track.",
+          "how": "Right-click the clip or empty track space, then choose Paste at playhead."
+        },
+        {
+          "name": "Rename clip",
+          "what": "Gives the clip a label shown on the timeline and in the CLIP panel.",
+          "how": "Right-click the clip, then choose Rename…. Type a name and click OK."
+        },
+        {
+          "name": "Set speed",
+          "what": "Sets the playback speed of a clip to 0.5x, 0.75x, 1x, 1.25x, 1.5x or 2x. The clip length on the timeline changes to match the source.",
+          "how": "Right-click the clip, choose Set speed, then pick a speed."
+        },
+        {
+          "name": "Detach audio",
+          "what": "Moves the sound of a selected video clip to an extra audio track at the same start time. The picture clip keeps its place and its sound is muted. The app makes a new audio track when needed; the limit is 8 extra audio tracks.",
+          "how": "Right-click a video clip that has sound, then choose Detach audio."
+        },
+        {
+          "name": "Restore audio",
+          "what": "Removes the detached sound clip from its audio track and turns the video clip's own sound back on.",
+          "how": "Right-click the muted video clip, then choose Restore audio."
+        },
+        {
+          "name": "Copy clip properties",
+          "what": "Shows the clip name, kind, source, in and out times, timeline position, duration, speed, sound state and fades, plus text or transform values.",
+          "how": "Right-click the clip, then choose Properties…."
+        },
+        {
+          "name": "Move clip left / right by button",
+          "what": "Moves an overlay clip 0.5 seconds earlier or later. On V1 or A1 it swaps the selected clip with its neighbour.",
+          "how": "Select a clip, then click Move left or Move right in the CLIP panel."
+        },
+        {
+          "name": "Timeline zoom slider",
+          "what": "Changes the timeline scale from 18 to 400 pixels per second. The zoom level is remembered for the next start.",
+          "how": "Drag the Zoom slider at the right of the TIMELINE header."
+        },
+        {
+          "name": "Zoom with the mouse wheel",
+          "what": "Zooms the timeline in or out around the mouse pointer.",
+          "how": "Hold Ctrl and turn the mouse wheel over the timeline."
+        },
+        {
+          "name": "Zoom to fit",
+          "what": "Fits the whole timeline in the visible width.",
+          "how": "Right-click empty timeline space, then choose Zoom to fit."
+        },
+        {
+          "name": "Scroll the timeline",
+          "what": "Scrolls a long or tall timeline. Scroll bars appear when needed.",
+          "how": "Use the scroll bars of the timeline area, or zoom out with the Zoom slider or Ctrl+wheel."
+        },
+        {
+          "name": "Set in point",
+          "what": "Marks the start of the export range at the playhead. The area outside the range is dimmed and marked IN on the ruler.",
+          "how": "Click Set in in the TIMELINE header."
+        },
+        {
+          "name": "Set out point",
+          "what": "Marks the end of the export range at the playhead. The playhead must be after the in point. OUT shows on the ruler.",
+          "how": "Click Set out in the TIMELINE header."
+        },
+        {
+          "name": "Clear in and out points",
+          "what": "Removes the in and out points so the full timeline is exported again.",
+          "how": "Click Clear in the TIMELINE header."
+        },
+        {
+          "name": "Snapping",
+          "what": "When you move, trim or drop a clip, its edges snap to the playhead, the timeline start and nearby clip edges.",
+          "how": "Runs by itself while you drag or trim clips and drop media."
+        }
+      ]
+    },
+    {
+      "name": "Preview and transport",
+      "items": [
+        {
+          "name": "Play / pause",
+          "what": "Plays or pauses the preview with sound. When the project has changed, the app first builds the low-resolution preview proxy; playback starts when it is ready. Playback starts from the beginning when the playhead is at the end.",
+          "how": "Click the play button under the preview, or press Space."
+        },
+        {
+          "name": "Seek slider",
+          "what": "Moves the playhead to any point in the timeline and shows that frame.",
+          "how": "Click or drag the slider next to the time readout under the preview."
+        },
+        {
+          "name": "Previous / next frame",
+          "what": "Moves the playhead one frame back or forward at the export frame rate.",
+          "how": "Click ◀ frame or frame ▶ in the TIMELINE header, or press the Left or Right arrow key."
+        },
+        {
+          "name": "Time readout",
+          "what": "Shows the current playhead time and the full timeline length as minutes, seconds and milliseconds.",
+          "how": "Shown beside the play button under the preview."
+        },
+        {
+          "name": "Paused frame preview",
+          "what": "Shows the frame at the playhead. A single clip on V1 without overlays or transitions is read directly with ffmpeg. Overlays and transitions use the composite preview, the same graph as export. A still image is shown as is.",
+          "how": "Move the playhead, or pause playback."
+        },
+        {
+          "name": "Proxy preview quality",
+          "what": "Playback uses a low-resolution proxy built with ffmpeg: 640x360 at 30 fps normally, or 480x270 at 24 fps for a heavy timeline (more than 18 video clips or longer than 5 minutes). The badge at the top right of the preview and the PREVIEW area show the size. Export always uses full quality.",
+          "how": "Shown in the preview and the PREVIEW area of the inspector."
+        },
+        {
+          "name": "Preview without picture",
+          "what": "When the project has no video clip, the preview says There is no picture. Export will use black video.",
+          "how": "Shown in the preview area."
+        }
+      ]
+    },
+    {
+      "name": "Clip settings: overlay, text, audio, transitions",
+      "items": [
+        {
+          "name": "Overlay position X and Y",
+          "what": "Moves an overlay clip sideways (X) or up and down (Y) as a percentage of the frame. The range is -100 to 100, default 0 (centred).",
+          "how": "Select a clip on an overlay track, then use X and Y in the OVERLAY area of the CLIP panel."
+        },
+        {
+          "name": "Overlay scale",
+          "what": "Scales an overlay clip from 10% to 200%, default 100%.",
+          "how": "Select an overlay clip, then use Scale in the OVERLAY area."
+        },
+        {
+          "name": "Overlay angle",
+          "what": "Rotates an overlay clip from -180 to 180 degrees, default 0.",
+          "how": "Select an overlay clip, then use Angle in the OVERLAY area."
+        },
+        {
+          "name": "Overlay opacity",
+          "what": "Sets overlay transparency from 0% (invisible) to 100% (solid), default 100%.",
+          "how": "Select an overlay clip, then use Opacity in the OVERLAY area."
+        },
+        {
+          "name": "Text content",
+          "what": "Edits the words of a text clip. Line breaks are allowed.",
+          "how": "Select a text clip, then type in the TEXT box in the CLIP panel."
+        },
+        {
+          "name": "Text size",
+          "what": "Sets the text size from 12 to 200 pixels. A new text clip starts at 72 pixels.",
+          "how": "Select a text clip, then drag the Size slider.",
+          "setting": "Size"
+        },
+        {
+          "name": "Text colour",
+          "what": "Sets the text colour from seven palette colours: #EDEDEF, #0F0F10, #9A9C9F, #4A2B6B, #5C3A84, #8A6D3B and #7A3B3B. New text starts as #EDEDEF.",
+          "how": "Select a text clip, then pick a colour in the Colour list.",
+          "setting": "Colour"
+        },
+        {
+          "name": "Text animation In and Out",
+          "what": "Picks an entrance and exit style for a text clip: None, Fade, Slide from left, Slide from right, Slide from bottom, Slide from top, Pop, Typewriter, Word by word or Letter by letter. The styles are written as normal keys or, for Typewriter, Word by word and Letter by letter, as a text reveal.",
+          "how": "Select a text clip, pick In and Out under TEXT ANIMATION, then click Apply animation.",
+          "setting": "Text animation In / Out"
+        },
+        {
+          "name": "Text animation time",
+          "what": "Sets how long the text animation takes, from 0.2 to 3 seconds. The default is 0.6 seconds.",
+          "how": "Select a text clip, then drag Time under TEXT ANIMATION.",
+          "setting": "Time"
+        },
+        {
+          "name": "Text animation offset",
+          "what": "Delays the animation from the start (In) or from the end (Out) of the clip, from 0 up to the clip length.",
+          "how": "Select a text clip, then drag Offset under TEXT ANIMATION.",
+          "setting": "Offset"
+        },
+        {
+          "name": "Apply text animation",
+          "what": "Writes the chosen In and Out styles, time and offset to the text clip. Changing the In or Out list alone does not change the clip until you click this button; time and offset apply at once.",
+          "how": "Click Apply animation under TEXT ANIMATION."
+        },
+        {
+          "name": "Transition type",
+          "what": "Adds a transition to a clip on V1 or A1: None, Crossfade, Dissolve, Fade from black or Fade to black. Crossfade and Dissolve overlap the previous clip; the other two fade this clip at its start or end. Overlay clips use the OVERLAY controls instead and do not show this area.",
+          "how": "Select a V1 or A1 clip, then pick a type in TRANSITION IN.",
+          "setting": "Transition in"
+        },
+        {
+          "name": "Transition duration",
+          "what": "Sets the transition length from 0.1 to 3 seconds, limited by the clip length. The default is 0.5 seconds.",
+          "how": "Select a V1 or A1 clip, then drag the slider under TRANSITION IN.",
+          "setting": "Transition duration"
+        },
+        {
+          "name": "Audio fade in",
+          "what": "Fades the start of a clip on A1 or an extra audio track in from silence, up to 5 seconds or half the clip length.",
+          "how": "Select the audio clip, then drag In under AUDIO FADES, or drag the round fade handle at the top left of the clip on the timeline.",
+          "setting": "Fade in"
+        },
+        {
+          "name": "Audio fade out",
+          "what": "Fades the end of a clip on A1 or an extra audio track out to silence, up to 5 seconds or half the clip length.",
+          "how": "Select the audio clip, then drag Out under AUDIO FADES, or drag the round fade handle at the top right of the clip on the timeline.",
+          "setting": "Fade out"
+        },
+        {
+          "name": "Clip volume",
+          "what": "Sets the sound level of a clip on A1 or an extra audio track from 0% to 200%. New clips start at 100%.",
+          "how": "Select the audio clip, then drag Volume under AUDIO FADES.",
+          "setting": "Volume"
+        }
+      ]
+    },
+    {
+      "name": "Masks",
+      "items": [
+        {
+          "name": "Mask shape",
+          "what": "Puts a mask on a clip on an overlay video track: None, Rectangle, Ellipse or Pen. The mask limits where the clip shows. The Pen shape uses a fixed four-point diamond. The mask is centred by default and covers 60% of the frame width and height.",
+          "how": "Select an overlay clip, then pick a shape in the MASK area of the CLIP panel.",
+          "setting": "Mask shape"
+        },
+        {
+          "name": "Mask feather",
+          "what": "Softens the mask edge from 0 to 80. A higher value gives a wider soft edge.",
+          "how": "Select an overlay clip with a mask, then drag Feather.",
+          "setting": "Feather"
+        },
+        {
+          "name": "Invert mask",
+          "what": "Shows the clip outside the mask shape instead of inside it.",
+          "how": "Select an overlay clip with a mask, then tick Invert.",
+          "setting": "Invert"
+        },
+        {
+          "name": "Mask size and position",
+          "what": "The mask size and position follow the mask keys in the KEYFRAMES panel: Mask X (%), Mask Y (%), Mask width and Mask height. These keys appear only after a mask shape is chosen.",
+          "how": "Select an overlay clip with a mask, then use the KEYFRAMES panel and pick a Mask property."
+        }
+      ]
+    },
+    {
+      "name": "Keyframes",
+      "items": [
+        {
+          "name": "Keyframe property list",
+          "what": "Chooses the property to keyframe on the selected clip on an overlay or extra audio track. Choices are Position X (%), Position Y (%), Scale, Rotation (deg), Opacity and, on audio clips, Volume. A text clip also has Text size and Text colour. A clip with a mask also has Mask X (%), Mask Y (%), Mask width and Mask height. The list opens on a property that already has keys when one exists.",
+          "how": "Select a clip on an overlay or extra audio track, then pick a property in the KEYFRAMES panel."
+        },
+        {
+          "name": "Add key at playhead",
+          "what": "Adds a key on the chosen property at the clip time of the playhead, with the value the property has at that moment. If a key already exists there, its value is updated to the current value.",
+          "how": "Move the playhead to the wanted time inside the clip, then click Add key."
+        },
+        {
+          "name": "Delete key",
+          "what": "Deletes the selected key, or the key nearest the playhead when no key is selected.",
+          "how": "Select a key in the key list, then click Delete key."
+        },
+        {
+          "name": "Key list",
+          "what": "Lists the keys on the chosen property with time, value and ease. Click a key to select it.",
+          "how": "Click a row in the list under Add key and Delete key."
+        },
+        {
+          "name": "Key ease",
+          "what": "Sets the curve shape from one key to the next: Linear, Ease in, Ease out, Ease in-out or Bezier. New keys start as Ease in-out.",
+          "how": "Select a key, then pick a value in the Ease list.",
+          "setting": "Ease"
+        },
+        {
+          "name": "Curve editor",
+          "what": "Draws the property curve for the clip and marks each key with a dot and the playhead with a line. The curve matches what export writes. Click near a key dot to select it; click elsewhere in the graph to move the playhead to that clip time.",
+          "how": "Use the graph in the KEYFRAMES panel."
+        },
+        {
+          "name": "Bezier handles",
+          "what": "When a key is selected and has a next key, two round handles show the curve between them. Drag a handle to change the curve; the key switches to the Bezier ease.",
+          "how": "Select a key, then drag a round handle in the curve editor."
+        },
+        {
+          "name": "Previous / next key",
+          "what": "Moves the playhead to the previous or next key on the chosen property.",
+          "how": "Click ◀ or ▶ under the curve editor."
+        },
+        {
+          "name": "Value at playhead",
+          "what": "Shows the value of the chosen property at the current clip time.",
+          "how": "Shown beside the ◀ and ▶ buttons."
+        }
+      ]
+    },
+    {
+      "name": "Export",
+      "items": [
+        {
+          "name": "Open Export video window",
+          "what": "Opens the export window for the timeline or the in to out range. It is disabled while the timeline is empty. It warns when media is missing or FFmpeg is missing.",
+          "how": "Click Export in the toolbar, click Export video… in the CLIP panel, or press Ctrl+E."
+        },
+        {
+          "name": "Export file path",
+          "what": "Sets the output file. The default is the project folder (or the Videos folder when the project is not saved) with the name <project name>-export.mp4. If the name has no .mp4 ending, the app adds it.",
+          "how": "Type in the FILE box in the Export video window."
+        },
+        {
+          "name": "Browse export path",
+          "what": "Opens a save dialog to pick the MP4 file name and folder, starting in the current folder.",
+          "how": "Click Browse in the Export video window."
+        },
+        {
+          "name": "Resolution",
+          "what": "Sets the output size: 1280 x 720 HD, 1920 x 1080 Full HD, 2560 x 1440 QHD or 3840 x 2160 4K UHD. The default comes from the project's last export setting (1920 x 1080 for a new project).",
+          "how": "Pick a value in the RESOLUTION list.",
+          "setting": "Resolution"
+        },
+        {
+          "name": "Frame rate",
+          "what": "Sets the output frame rate to 24, 25, 30, 50 or 60 frames per second. The default is 30.",
+          "how": "Pick a value in the FRAME RATE list.",
+          "setting": "Frame rate"
+        },
+        {
+          "name": "Quality",
+          "what": "Sets the export quality from 1 to 10: Draft (1-2), Light (3-4), Standard (5-6), High (7-8) or Maximum (9-10). The default is 6 (Standard). The window shows the matching bitrate estimate.",
+          "how": "Drag the QUALITY slider.",
+          "setting": "Quality"
+        },
+        {
+          "name": "Hardware encoding",
+          "what": "When ticked, the app tries the hardware H.264 encoders that FFmpeg reports (h264_nvenc, h264_qsv, h264_amf) and then uses software libx264 if none works. When not ticked, it uses software libx264 directly.",
+          "how": "Tick or untick Use hardware encoding when available in the Export video window.",
+          "setting": "Use hardware encoding when available"
+        },
+        {
+          "name": "Export summary",
+          "what": "Shows the format, size, frame rate, quality and bitrate estimate, plus the export range and the number of video and audio clips. Also shows the FFmpeg version from the media tools pack.",
+          "how": "Shown in the Export video window."
+        },
+        {
+          "name": "Start export",
+          "what": "Writes the MP4 with FFmpeg. The video is H.264 (yuv420p, faststart) and the audio is AAC at 192 kbps, 48 kHz, stereo. The app writes a temporary file and moves it into place on success. When the project is saved, the export settings are saved with it.",
+          "how": "Click Export in the Export video window."
+        },
+        {
+          "name": "Export progress and cancel",
+          "what": "Shows a progress bar, percent and status while FFmpeg runs. Cancel export stops the job and deletes the partial file. Closing the window during an export also cancels it. Esc closes the window when no export is running.",
+          "how": "Click Cancel export, or close the window, or wait for the export to finish."
+        },
+        {
+          "name": "Export range",
+          "what": "When in and out points are set on the timeline, only that range is exported. With no points, the full timeline is exported. Audio-only timelines export black video with sound.",
+          "how": "Set in and out points in the TIMELINE header, then start an export."
+        }
+      ]
+    },
+    {
+      "name": "Media tools pack (FFmpeg)",
+      "items": [
+        {
+          "name": "FFmpeg status",
+          "what": "The status bar says ffmpeg ready or ffmpeg missing. When it is missing, a banner across the window says FFmpeg is missing and that the shared media tools pack is needed to import and export. Import, drop and export are then blocked with a message.",
+          "how": "Shown in the banner and at the bottom right of the window."
+        },
+        {
+          "name": "Get media tools",
+          "what": "Downloads the shared nvll Media Tools pack from the nvll site catalogue, checks its byte size and SHA-256, and unpacks it to %LOCALAPPDATA%\\nvll\\packs\\nvll-media-tools\\<version>\\Tools\\ffmpeg. The banner shows download progress and says when the pack is installed. The launcher can install the same pack with nvll Video.",
+          "how": "Click Get media tools in the FFmpeg missing banner."
+        },
+        {
+          "name": "Where the app looks for FFmpeg",
+          "what": "The app looks first in a tools\\ffmpeg folder beside the program, then in the shared packs folder. It needs both ffmpeg.exe and ffprobe.exe.",
+          "how": "Automatic at startup. The banner hides when the tools are found."
+        }
+      ]
+    },
+    {
+      "name": "Keyboard shortcuts",
+      "items": [
+        {
+          "name": "Play or pause",
+          "what": "Starts or pauses preview playback. Does not run while the cursor is in a text box.",
+          "how": "Space"
+        },
+        {
+          "name": "Split at playhead",
+          "what": "Splits the selected clip, or the V1 clip under the playhead, at the playhead.",
+          "how": "S"
+        },
+        {
+          "name": "Delete clip",
+          "what": "Deletes the selected clip. Does not run while the cursor is in a text box.",
+          "how": "Delete"
+        },
+        {
+          "name": "Duplicate clip",
+          "what": "Duplicates the selected clip.",
+          "how": "Ctrl+D"
+        },
+        {
+          "name": "Undo",
+          "what": "Goes back one edit.",
+          "how": "Ctrl+Z"
+        },
+        {
+          "name": "Redo",
+          "what": "Repeats an undone edit.",
+          "how": "Ctrl+Shift+Z or Ctrl+Y"
+        },
+        {
+          "name": "Save project",
+          "what": "Saves the project. Works even while the cursor is in a text box.",
+          "how": "Ctrl+S"
+        },
+        {
+          "name": "Open project",
+          "what": "Opens the project file dialog.",
+          "how": "Ctrl+O"
+        },
+        {
+          "name": "Import media",
+          "what": "Opens the import file dialog.",
+          "how": "Ctrl+I"
+        },
+        {
+          "name": "Open export",
+          "what": "Opens the Export video window.",
+          "how": "Ctrl+E"
+        },
+        {
+          "name": "Step one frame back or forward",
+          "what": "Moves the playhead one frame. Does not run with Ctrl or Shift held.",
+          "how": "Left arrow or Right arrow"
+        },
+        {
+          "name": "Clear selection",
+          "what": "Selects nothing on the timeline.",
+          "how": "Escape"
+        },
+        {
+          "name": "Zoom timeline",
+          "what": "Zooms in or out around the pointer.",
+          "how": "Ctrl and mouse wheel over the timeline"
+        }
+      ]
+    },
+    {
+      "name": "Command line",
+      "items": [
+        {
+          "name": "--project <file>",
+          "what": "Opens a project on start when the file exists.",
+          "how": "nvll-video.exe --project \"C:\\path\\project.nvll-video\""
+        },
+        {
+          "name": "--media <files...>",
+          "what": "Imports one or more media files on start.",
+          "how": "nvll-video.exe --media \"C:\\path\\clip.mp4\""
+        }
+      ]
+    },
+    {
+      "name": "Files and data",
+      "items": [
+        {
+          "name": "Data folder",
+          "what": "Keeps state.json (window, recent projects, zoom), autosave.nvll-video, the cache folder (preview proxies, mask and text images) and video.log in %LOCALAPPDATA%\\nvll\\video.",
+          "how": "Shown at the path C:\\Users\\<name>\\AppData\\Local\\nvll\\video."
+        },
+        {
+          "name": "Data and pack folder overrides",
+          "what": "The environment variables NVLL_VIDEO_DATA_DIR and NVLL_PACKS_DIR change the data folder and the shared packs folder.",
+          "how": "Set the variable before you start the app."
+        },
+        {
+          "name": "Project info",
+          "what": "The PROJECT area shows the number of media items, clips and tracks, the timeline length and the project file path, or Not saved yet.",
+          "how": "Shown at the bottom of the CLIP panel."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "The right-click menus show key hints Ctrl+C (Copy), Ctrl+V (Paste at playhead), F2 (Rename) and Home (Go to start), and the empty timeline menu shows Ctrl+0 (Zoom to fit). Those keys are not handled by the window keyboard code, so they do not work yet. The menu items themselves work with the mouse.",
+    "The KEYFRAMES panel has no control to type or drag a keyframe value. Add key copies the value at the playhead. You can change easing and drag Bezier handles, and text animation presets write their own values.",
+    "The Pen mask shape always uses a fixed four-point diamond. There is no control to edit the points.",
+    "Clips on extra audio tracks (A2 and up) show the OVERLAY and MASK areas in the inspector, but those controls do not change audio. Mask keys are also offered there.",
+    "V1 video sound has no volume or fade controls in the inspector; the sound plays at 100%. Volume and fade controls appear on A1 and extra audio track clips.",
+    "The media bin hint says double-click adds a clip at the playhead, but on V1 and A1 it adds the clip to the end of the track. Only an active overlay video track places it at the playhead.",
+    "Dropping audio on an extra audio track (A2 and up) sends it to A1 instead. Audio dropped on an overlay video track stays on that video track and is not mixed as sound. Video dropped on an extra audio track stays on that audio track and has no picture. Drag audio from the bin and use Add at playhead to place sound on A2 and up."
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "version": "1.4.3",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.4.2",
+      "title": "Grab a frame and a lighter waveform.",
+      "summary": "Press G to save the current frame as a PNG in the Files grabs folder and open it in nvll Files. The waveform strip now draws a thin outline instead of a solid block.",
+      "points": [
+        "G grabs a PNG frame",
+        "Opens in Files",
+        "Thin waveform outline"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.4.1",
+      "title": "Waveform under the timeline.",
+      "summary": "A waveform strip under all tracks shows the mixed sound for audio clips and video clips with audio, so cuts can land on the sound.",
+      "points": [
+        "Bottom waveform strip",
+        "Audio and video sound",
+        "Click to scrub"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.4.0",
+      "title": "Masks and curves.",
+      "summary": "Masks follow their keyframes, an Invert option is added, and a curve editor shapes keyframes.",
+      "points": [
+        "Keyed masks",
+        "Invert",
+        "Curve editor"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.3.0",
+      "title": "A real video timeline.",
+      "summary": "Multi-track timeline with video, audio and text tracks, clip editing and H.264 MP4 export.",
+      "points": [
+        "Multi-track timeline",
+        "Text tracks",
+        "MP4 export"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "version": "1.1.0",
+      "title": "Overlays and undo.",
+      "summary": "Adds overlay tracks, transitions and undo. Trim and reorder controls land in the same build.",
+      "points": [
+        "Overlays",
+        "Transitions",
+        "Undo"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "A local video editor for Windows with imports, a timeline and export.",
+      "points": [
+        "Local editor",
+        "Timeline"
+      ]
+    }
+  ]
+}

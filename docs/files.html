@@ -1,0 +1,1018 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Windows file manager with tabs, split panes, search, previews, a disk map and a Recycle Bin. Version 1.2.7, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0F0F10">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/files.html">
+  <title>nvll Files documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Files</span></p>
+        <h1 class="docs-title">nvll Files</h1>
+        <p class="docs-lede">Windows file manager with tabs, split panes, search, previews, a disk map and a Recycle Bin.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="files" data-doc-field="version">1.2.7</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="files" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/files</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Files</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Open nvll Files from the Start menu or from nvll Launcher.</li>
+            <li>The first window opens in your home folder with one tab.</li>
+            <li>The sidebar lists Quick access, the drives under This PC, and Favourites.</li>
+            <li>Use the address box or the sidebar to go to another folder.</li>
+            <li>The preview pane is on by default. Select a file to see its preview.</li>
+            <li>Choose Details, Grid or Map in the toolbar to change how the folder looks.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Copy a file to another folder</h3>
+            <ol class="docs-steps">
+            <li>Open the folder that holds the file.</li>
+            <li>Click the file once to select it. Hold Ctrl to select more items.</li>
+            <li>Click Copy in the toolbar, or press Ctrl+C.</li>
+            <li>Open the target folder. Use another tab, or turn on Split to show two panes.</li>
+            <li>Click Paste, or press Ctrl+V.</li>
+            <li>If the folder already has an item with that name, nvll Files adds &quot; (2)&quot; to the new name.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Find a file in a folder and its subfolders</h4>
+            <ol class="docs-steps">
+              <li>Open the folder where the search should start.</li>
+              <li>Click the search box, or press Ctrl+F.</li>
+              <li>Type part of the file name. Results appear as you type.</li>
+              <li>The status bar shows the number of results. The search stops at 4000 matches.</li>
+              <li>Press Esc in the search box, or click Clear search, to go back to the folder.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Rename an item</h4>
+            <ol class="docs-steps">
+              <li>Select one item in the list.</li>
+              <li>Press F2, click Rename in the toolbar, or right-click the item and choose Rename.</li>
+              <li>Type the new name and press Enter.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Delete an item</h4>
+            <ol class="docs-steps">
+              <li>Select the items you want to remove.</li>
+              <li>Click Delete in the toolbar, press Delete, or right-click and choose Delete. The items go to the Recycle Bin.</li>
+              <li>To delete for good, press Shift+Delete and confirm the warning. Items deleted this way do not go to the Recycle Bin.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Move a file between two folders</h4>
+            <ol class="docs-steps">
+              <li>Click Split in the toolbar to show a second pane.</li>
+              <li>Open the source folder in one pane and the target folder in the other.</li>
+              <li>Select the file in the source pane and press Ctrl+X.</li>
+              <li>Click in the target pane and press Ctrl+V.</li>
+              <li>You can also drag the file from one pane onto the other pane.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Pin a folder to the sidebar</h4>
+            <ol class="docs-steps">
+              <li>Open the folder you want to keep.</li>
+              <li>Click Pin current folder at the bottom of the sidebar.</li>
+              <li>The folder appears under Favourites. Click it to open it in the active pane.</li>
+              <li>To remove it, right-click it under Favourites and choose Unpin from favourites.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-6">
+            <h4 class="docs-task__title">See what takes space in a folder</h4>
+            <ol class="docs-steps">
+              <li>Open the folder you want to measure.</li>
+              <li>Click Map in the toolbar. The map sizes each block by the bytes in the item, including files in subfolders.</li>
+              <li>Hover over a block to see its size and full path in the strip under the map.</li>
+              <li>Click a folder block to open that folder and see its own map.</li>
+              <li>Click Details or Grid in the toolbar to go back to the file list.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-7">
+            <h4 class="docs-task__title">Preview a photo or a text file</h4>
+            <ol class="docs-steps">
+              <li>If the preview pane is hidden, click Preview in the toolbar.</li>
+              <li>Select one file. An image shows in the preview pane. A text file shows its first 800 lines with line numbers.</li>
+              <li>To clear the preview, press Esc while the file list has focus.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-8">
+            <h4 class="docs-task__title">Send a file to another nvll app</h4>
+            <ol class="docs-steps">
+              <li>Open the folder that holds the file and right-click the file once.</li>
+              <li>Move the pointer to Send to and pick nvll Editor, nvll Notes or nvll Board.</li>
+              <li>nvll Editor opens the file in a tab. nvll Notes copies a .md or .txt file into the vault and opens it. nvll Board puts the file on the board as a file or image card and saves the board.</li>
+              <li>The status line at the bottom of nvll Files says where the file was sent. If the app is not installed, it says so instead.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">69 functions in 13 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-tabs">Tabs</a></li>
+          <li><a href="#group-navigation">Navigation</a></li>
+          <li><a href="#group-sidebar-and-favourites">Sidebar and favourites</a></li>
+          <li><a href="#group-files-and-folders">Files and folders</a></li>
+          <li><a href="#group-views-sorting-and-sizes">Views, sorting and sizes</a></li>
+          <li><a href="#group-search">Search</a></li>
+          <li><a href="#group-preview-pane">Preview pane</a></li>
+          <li><a href="#group-split-view">Split view</a></li>
+          <li><a href="#group-hidden-and-system-files">Hidden and system files</a></li>
+          <li><a href="#group-text-files-and-nvll-editor">Text files and nvll Editor</a></li>
+          <li><a href="#group-window-theme-and-saved-state">Window, theme and saved state</a></li>
+          <li><a href="#group-data-and-folders">Data and folders</a></li>
+          <li><a href="#group-send-to-and-command-line">Send to and command line</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-tabs">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Tabs</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-1">
+            <h4 class="docs-fn__name">New tab</h4>
+            <p class="docs-fn__what">Opens a new tab in the same folder as the active tab. There is no keyboard shortcut for a new tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click + at the right end of the tab strip.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-2">
+            <h4 class="docs-fn__name">Switch tabs</h4>
+            <p class="docs-fn__what">Makes another tab active and shows its folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-3">
+            <h4 class="docs-fn__name">Close a tab</h4>
+            <p class="docs-fn__what">Closes the tab. If it is the only tab in the pane, the pane goes back to your home folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the x on the tab, middle-click the tab, or right-click the tab and choose Close tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-4">
+            <h4 class="docs-fn__name">Close other tabs</h4>
+            <p class="docs-fn__what">Closes every other tab in the same pane and keeps the chosen tab open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the tab and choose Close other tabs.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-navigation">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Navigation</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-5">
+            <h4 class="docs-fn__name">Back</h4>
+            <p class="docs-fn__what">Goes to the previous folder in this tab's history.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Back arrow in the pane bar, or Alt+Left.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-6">
+            <h4 class="docs-fn__name">Forward</h4>
+            <p class="docs-fn__what">Goes to the next folder in this tab's history.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Forward arrow in the pane bar, or Alt+Right.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-7">
+            <h4 class="docs-fn__name">Up</h4>
+            <p class="docs-fn__what">Goes to the parent folder. Disabled at a drive root.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Up arrow in the pane bar, or Alt+Up.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-8">
+            <h4 class="docs-fn__name">Go to a path</h4>
+            <p class="docs-fn__what">Opens the folder you type in the address box. Environment variables and quotes are accepted. Esc puts the current path back.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the address box or press Ctrl+L, type the path, then press Enter or click Go to this path.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-9">
+            <h4 class="docs-fn__name">Refresh the folder</h4>
+            <p class="docs-fn__what">Reads the current folder again. If a search is active, it runs the search again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>F5, or right-click empty space and choose Refresh.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-10">
+            <h4 class="docs-fn__name">Current folder label</h4>
+            <p class="docs-fn__what">Shows the name of the current folder in the title band. Hover over it to see the full path.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic in the title band.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-sidebar-and-favourites">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Sidebar and favourites</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-11">
+            <h4 class="docs-fn__name">Quick access</h4>
+            <p class="docs-fn__what">Opens Desktop, Documents, Downloads, Pictures, Music or Videos in the active pane. Downloads points to the Downloads folder in your user profile.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a link under Quick access in the sidebar. The folder opens in the active pane.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-12">
+            <h4 class="docs-fn__name">This PC drives</h4>
+            <p class="docs-fn__what">Lists each ready drive with its volume label and drive letter.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a drive under This PC in the sidebar to open its root folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-13">
+            <h4 class="docs-fn__name">Pin a folder</h4>
+            <p class="docs-fn__what">Adds the current folder to Favourites in the sidebar. The list is saved for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Pin current folder at the bottom of the sidebar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-14">
+            <h4 class="docs-fn__name">Open a pinned folder</h4>
+            <p class="docs-fn__what">Opens a folder from Favourites in the active pane.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the folder under Favourites in the sidebar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-15">
+            <h4 class="docs-fn__name">Unpin a folder</h4>
+            <p class="docs-fn__what">Removes a folder from Favourites.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the folder under Favourites and choose Unpin from favourites.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-16">
+            <h4 class="docs-fn__name">Resize the sidebar</h4>
+            <p class="docs-fn__what">Changes the width of the sidebar. The width returns to the default on the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the divider between the sidebar and the file panes.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-files-and-folders">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Files and folders</h3>
+            <span class="docs-count">17</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-17">
+            <h4 class="docs-fn__name">Open an item</h4>
+            <p class="docs-fn__what">A folder opens in the same tab. A file opens with its Windows default app. A supported text file opens in nvll Editor when the Text files button is on.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Double-click the item, select it and press Enter, or right-click it and choose Open.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-18">
+            <h4 class="docs-fn__name">Open in a new tab</h4>
+            <p class="docs-fn__what">Opens the selected folder in a new tab, or the folder that holds the selected file.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click an item and choose Open in a new tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-19">
+            <h4 class="docs-fn__name">Open with nvll Editor</h4>
+            <p class="docs-fn__what">Opens the selected text file in nvll Editor. This menu item is enabled only for supported text file types and works even when the Text files button is off.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a text file and choose Open with nvll Editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-20">
+            <h4 class="docs-fn__name">Open with</h4>
+            <p class="docs-fn__what">Shows the Windows Open with dialog for the selected file.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a file and choose Open with…</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-21">
+            <h4 class="docs-fn__name">Reveal in Explorer</h4>
+            <p class="docs-fn__what">Opens File Explorer with the selected item selected.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click an item and choose Reveal in Explorer.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-22">
+            <h4 class="docs-fn__name">Copy path</h4>
+            <p class="docs-fn__what">Copies the full path of the selected item to the clipboard. The status bar says &quot;Path copied.&quot;</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click an item and choose Copy path.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-23">
+            <h4 class="docs-fn__name">New folder</h4>
+            <p class="docs-fn__what">Asks for a name and creates a folder in the current folder. If the name already exists, nvll Files adds a number such as &quot; (2)&quot;.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>New folder in the toolbar, Ctrl+Shift+N, right-click empty space and choose New folder, or the New folder button shown in an empty folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-24">
+            <h4 class="docs-fn__name">Rename</h4>
+            <p class="docs-fn__what">Asks for a new name and renames the selected item. Select one item only. A name with characters Windows does not allow, or a name already in use, shows an error.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select one item, then click Rename in the toolbar, press F2, or right-click the item and choose Rename.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-25">
+            <h4 class="docs-fn__name">Copy</h4>
+            <p class="docs-fn__what">Puts the selected items on the clipboard for a copy.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Copy in the toolbar, Ctrl+C, or right-click an item and choose Copy.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-26">
+            <h4 class="docs-fn__name">Cut</h4>
+            <p class="docs-fn__what">Puts the selected items on the clipboard for a move.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Cut in the toolbar, Ctrl+X, or right-click an item and choose Cut.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-27">
+            <h4 class="docs-fn__name">Paste</h4>
+            <p class="docs-fn__what">Copies or moves the clipboard items into the current folder. It works with items copied or cut in nvll Files, and with files copied in File Explorer. Name clashes get a number such as &quot; (2)&quot;. A cut into the same folder is refused.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Paste in the toolbar, Ctrl+V, or right-click and choose Paste (on an item or on empty space).</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-28">
+            <h4 class="docs-fn__name">Delete to the Recycle Bin</h4>
+            <p class="docs-fn__what">Sends the selected items to the Recycle Bin. nvll Files only deletes items that sit directly in the folder you are looking at.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Delete in the toolbar, the Delete key, or right-click an item and choose Delete.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-29">
+            <h4 class="docs-fn__name">Delete permanently</h4>
+            <p class="docs-fn__what">Deletes the selected items for good after a confirmation dialog. Items deleted this way do not go to the Recycle Bin.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select the items and press Shift+Delete, then choose Yes in the warning.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-30">
+            <h4 class="docs-fn__name">Select all</h4>
+            <p class="docs-fn__what">Selects every item in the current list or search results.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+A.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-31">
+            <h4 class="docs-fn__name">Drag and drop</h4>
+            <p class="docs-fn__what">Drag selected items out of the window, or drop files onto the list. A drop on a folder row puts the items in that folder. A drop inside nvll Files moves the items. A drop from File Explorer copies the items. Hold Shift while you start a drag to make an external drop a move.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag with the mouse. Drop on a folder row, the other pane, or another app.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-32">
+            <h4 class="docs-fn__name">Properties</h4>
+            <p class="docs-fn__what">Shows a read-only dialog with Name, Path, Type, Size, Created, Date changed and Attributes (Read-only, Hidden, System, Archive, Folder or Normal). A folder size reads &quot;Calculated on demand&quot; until you run Calculate folder sizes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click an item and choose Properties. Press Esc, Enter or Close to close the dialog.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-33">
+            <h4 class="docs-fn__name">Empty folder panel</h4>
+            <p class="docs-fn__what">Shows a short hint and a New folder button when the folder has no items.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic when a folder is empty. Click New folder to create one there.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-views-sorting-and-sizes">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Views, sorting and sizes</h3>
+            <span class="docs-count">10</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-34">
+            <h4 class="docs-fn__name">Details view</h4>
+            <p class="docs-fn__what">Shows items as rows with Name, Size, Type and Date changed columns. This is the default view and it is saved for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Details in the toolbar, or right-click empty space and choose View then Details.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-35">
+            <h4 class="docs-fn__name">Grid view</h4>
+            <p class="docs-fn__what">Shows items as large icons in a grid. The choice is saved for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Grid in the toolbar, or right-click empty space and choose View then Grid.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-36">
+            <h4 class="docs-fn__name">Sort by column</h4>
+            <p class="docs-fn__what">Sorts the list by Name, Size, Type or Date changed. Click the same column again to reverse the order. An arrow on the header shows the current column and direction. Folders stay at the top. Name sorting is natural (item 2 comes before item 10). The sort is saved for each folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a column header in Details view.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-37">
+            <h4 class="docs-fn__name">Sort from the folder menu</h4>
+            <p class="docs-fn__what">Sorts by Name, Date changed, Size or Type. Choosing the current sort column again reverses the order.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click empty space and choose Sort by, then a column.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-38">
+            <h4 class="docs-fn__name">Calculate folder sizes</h4>
+            <p class="docs-fn__what">Adds up the size of each folder shown in the active pane and writes it in the Size column.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Sizes in the toolbar, or click Hidden in the toolbar and choose Calculate folder sizes.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-39">
+            <h4 class="docs-fn__name">Disk map view</h4>
+            <p class="docs-fn__what">Shows the active pane's current folder as a treemap. Each block is one item, sized by total bytes. A folder block includes all files in its subfolders. Folders with no files still get a small block. The choice is saved for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Map in the toolbar, or right-click empty space and choose View then Map.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-40">
+            <h4 class="docs-fn__name">Disk map sizes and limits</h4>
+            <p class="docs-fn__what">Counts file bytes in subfolders, skips inaccessible folders and reparse points, and stops early on very large trees. Very large folders show the largest 160 blocks and say when the scan stopped early.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open the folder and click Map.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-41">
+            <h4 class="docs-fn__name">Hover a disk map block</h4>
+            <p class="docs-fn__what">Shows the item name, whether it is a folder or a file, its size and its full path in the strip below the map. The block tooltip repeats the size and path.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Move the pointer over a block.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-42">
+            <h4 class="docs-fn__name">Open a folder from the disk map</h4>
+            <p class="docs-fn__what">Opens the folder in the active pane and builds a new map for it. Clicking a file block selects the file and shows its preview.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a folder block.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-43">
+            <h4 class="docs-fn__name">Empty folder on the disk map</h4>
+            <p class="docs-fn__what">Shows a plain message instead of blocks when the current folder has no visible items.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open an empty folder and choose Map.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-search">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Search</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-44">
+            <h4 class="docs-fn__name">Search this folder and below</h4>
+            <p class="docs-fn__what">Searches the current folder and all its subfolders by name as you type. Results replace the file list and update as matches are found. The search stops at 4000 matches. Hidden and system items are included only when those options are on.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the search box or press Ctrl+F, type part of a name, then press Enter to start at once.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-45">
+            <h4 class="docs-fn__name">Clear search</h4>
+            <p class="docs-fn__what">Leaves the search results and shows the current folder again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Empty the search box, press Esc in the search box, or click Clear search on the No matches panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-46">
+            <h4 class="docs-fn__name">Move to search results</h4>
+            <p class="docs-fn__what">Passes keyboard focus from the search box to the results list so the arrow keys work.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Down in the search box.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-preview-pane">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Preview pane</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-47">
+            <h4 class="docs-fn__name">Show or hide the preview pane</h4>
+            <p class="docs-fn__what">Turns the preview pane on or off. The pane is on by default and the choice is saved for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Preview in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-48">
+            <h4 class="docs-fn__name">Preview an image</h4>
+            <p class="docs-fn__what">Shows a scaled preview of png, jpg, jpeg, gif, bmp, tif, tiff and ico files. The title line shows the type, size and date changed.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Show the preview pane and select one image file.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-49">
+            <h4 class="docs-fn__name">Preview a text file</h4>
+            <p class="docs-fn__what">Shows the first 800 lines with line numbers in a scrollable pane. Lines longer than 600 characters are cut. Files with a text extension, or files with no extension up to 256 KB, are tried as text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Show the preview pane and select one text file.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-50">
+            <h4 class="docs-fn__name">Preview a folder or other file type</h4>
+            <p class="docs-fn__what">A folder shows its type, date changed and the note &quot;Folder. Select a file to preview it.&quot; Other file types show &quot;No preview for this file type. Open it to view it.&quot;</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Show the preview pane and select the folder or file.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-51">
+            <h4 class="docs-fn__name">Clear the preview</h4>
+            <p class="docs-fn__what">Resets the preview pane to &quot;Nothing selected&quot;.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Esc while the file list has focus.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-52">
+            <h4 class="docs-fn__name">Resize the preview pane</h4>
+            <p class="docs-fn__what">Changes the width of the preview pane.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the divider between the file panes and the preview pane.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-split-view">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Split view</h3>
+            <span class="docs-count">2</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-53">
+            <h4 class="docs-fn__name">Split</h4>
+            <p class="docs-fn__what">Shows a second file pane beside the first. Each pane has its own tabs, history, address box and search box. Choose Split again to hide the second pane. The state is saved for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Split in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-54">
+            <h4 class="docs-fn__name">Switch the active pane</h4>
+            <p class="docs-fn__what">Toolbar actions and keyboard shortcuts act on the active pane. The active pane also controls the title label, the drive free space and the preview.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click in a pane or focus it from the keyboard.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-hidden-and-system-files">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Hidden and system files</h3>
+            <span class="docs-count">2</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-55">
+            <h4 class="docs-fn__name">Show hidden files</h4>
+            <p class="docs-fn__what">Shows hidden files and folders: items with the Windows hidden attribute and names that start with a dot. Turning it on also shows system items. The choice is saved for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Hidden in the toolbar and tick Show hidden files.</dd></div>
+              <div><dt>Setting</dt><dd>Show hidden files</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-56">
+            <h4 class="docs-fn__name">Show system files</h4>
+            <p class="docs-fn__what">Shows items with the Windows System attribute. The choice is saved for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Hidden in the toolbar and tick Show system files.</dd></div>
+              <div><dt>Setting</dt><dd>Show system files</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-text-files-and-nvll-editor">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Text files and nvll Editor</h3>
+            <span class="docs-count">1</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-57">
+            <h4 class="docs-fn__name">Text files button</h4>
+            <p class="docs-fn__what">Sets what happens when you open a supported text file. When on (default), the file opens in nvll Editor. When off, it opens with the Windows default app. The button is bright when on and dim when off. If nvll Editor is not installed, the status bar says so and the file does not open. The choice is saved for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Text files in the toolbar. Hover over it to read the current state. Supported files: .txt, .md, .markdown, .json, .py, .js, .ts, .cs, .css, .html, .htm, .xml, .yml, .yaml, .ini, .log, .nvl, .sh, .bat, .ps1 and .csv.</dd></div>
+              <div><dt>Setting</dt><dd>Text files button</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-window-theme-and-saved-state">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Window, theme and saved state</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-58">
+            <h4 class="docs-fn__name">Minimize, maximize and close</h4>
+            <p class="docs-fn__what">The window buttons in the top right corner minimize, maximize or restore, and close the app. Closing saves the current state.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the window buttons in the top right corner.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-59">
+            <h4 class="docs-fn__name">Move the window</h4>
+            <p class="docs-fn__what">Drag the title band to move the window. Double-click the title band to maximize or restore it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag or double-click the title band.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-60">
+            <h4 class="docs-fn__name">Theme</h4>
+            <p class="docs-fn__what">nvll Files follows the Windows app light or dark setting. It changes when Windows changes, and there is no theme option inside the app.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic from the Windows personalisation setting.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-61">
+            <h4 class="docs-fn__name">Remember window and layout</h4>
+            <p class="docs-fn__what">Saves the window size, position and maximized state, plus each pane's tabs, active tab, back and forward history, view mode, preview visibility, split state, pinned folders and per-folder sort orders. Saved every 5 seconds and on exit.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-62">
+            <h4 class="docs-fn__name">Status bar</h4>
+            <p class="docs-fn__what">Shows the current path or action message on the left. On the right it shows the free and total space of the current drive, and the build version with &quot;Part of the nvll ecosystem&quot;. In release 1.2.3 the version text reads v1.2.1.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic at the bottom of the window.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-data-and-folders">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Data and folders</h3>
+            <span class="docs-count">2</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-63">
+            <h4 class="docs-fn__name">NVLL_FILES_DATA_DIR</h4>
+            <p class="docs-fn__what">Sets the folder where nvll Files keeps its state file and log, instead of %LOCALAPPDATA%\nvll\files.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set the environment variable before you start the app.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-64">
+            <h4 class="docs-fn__name">Data files</h4>
+            <p class="docs-fn__what">Keeps state.json (settings, layout, tabs and pinned folders) and files.log (diagnostic log) in %LOCALAPPDATA%\nvll\files.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic. Open the folder in nvll Files to inspect the files.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-send-to-and-command-line">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Send to and command line</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-files-65">
+            <h4 class="docs-fn__name">Send to submenu</h4>
+            <p class="docs-fn__what">A submenu in the file right-click menu with nvll Editor, nvll Notes and nvll Board. It is enabled for files and dimmed for folders.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a file and point at Send to.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-66">
+            <h4 class="docs-fn__name">Send to nvll Editor</h4>
+            <p class="docs-fn__what">Starts the installed nvll Editor with the file path so the file opens in a tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a file, Send to, nvll Editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-67">
+            <h4 class="docs-fn__name">Send to nvll Notes</h4>
+            <p class="docs-fn__what">Starts nvll Notes with the file path. A .md or .txt file is copied into the Notes vault and opened; other file types show a message.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a file, Send to, nvll Notes.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-68">
+            <h4 class="docs-fn__name">Send to nvll Board</h4>
+            <p class="docs-fn__what">Starts nvll Board with --send-file. Board adds the file as a file card, or as an image card for image types, and saves the board.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a file, Send to, nvll Board.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-files-69">
+            <h4 class="docs-fn__name">Open folder or select file from a link</h4>
+            <p class="docs-fn__what">Accepts --folder PATH to open a folder, or --select PATH to open the folder and select the file. nvll Search and the Video frame grab use these.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start nvll-files.exe with --folder or --select and a path.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Files, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-2-7" data-app="files" data-version="1.2.7">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Files</span>
+              <div class="timeline__version"><span>v1.2.7</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>Normal Delete in nvll Files now moves files to one shared trash with restore in nvll Today. This build also records open events, follows the shared theme and writes local crash notes.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-6" data-app="files" data-version="1.2.6">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Files</span>
+              <div class="timeline__version"><span>v1.2.6</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Send a file to another nvll app.</h3>
+              <p>Right-click a file in nvll Files and use Send to for nvll Editor, nvll Notes or nvll Board. nvll Files can also open with --folder or --select from other apps.</p>
+              <ul class="timeline__points">
+                <li>Send to menu</li>
+                <li>Editor, Notes, Board</li>
+                <li>--folder and --select</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-5" data-app="files" data-version="1.2.5">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Files</span>
+              <div class="timeline__version"><span>v1.2.5</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">See where the space goes.</h3>
+              <p>The new disk map shows the current folder as blocks sized by bytes. Hover for the path, and click a folder to open it.</p>
+              <ul class="timeline__points">
+                <li>Disk map</li>
+                <li>Size and path on hover</li>
+                <li>Click to open</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-4" data-app="files" data-version="1.2.4">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Files</span>
+              <div class="timeline__version"><span>v1.2.4</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Version 1.2.4.</h3>
+              <p>A new Windows x64 build with the shared shelf look and faster loading.</p>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-0" data-app="files" data-version="1.2.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Files</span>
+              <div class="timeline__version"><span>v1.2.0</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look.</h3>
+              <p>Files gets the shared nvll palette, right-click menus and themed dialogs.</p>
+              <ul class="timeline__points">
+                <li>Shared palette</li>
+                <li>Right-click menus</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="files" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Files</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>Tabs, split panes, search, previews and the Recycle Bin in a quiet file manager.</p>
+              <ul class="timeline__points">
+                <li>Tabs</li>
+                <li>Split panes</li>
+                <li>Search</li>
+                <li>Recycle Bin</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="browser.html">← nvll Browser</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="notes.html">nvll Notes →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="browser.html">nvll Browser</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

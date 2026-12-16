@@ -1,0 +1,683 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local PDF and EPUB reader with page navigation, zoom, contents, bookmarks and highlights saved to nvll Notes. Version 1.0.2, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0F0F10">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/read.html">
+  <title>nvll Read documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Read</span></p>
+        <h1 class="docs-title">nvll Read</h1>
+        <p class="docs-lede">A local PDF and EPUB reader with page navigation, zoom, contents, bookmarks and highlights saved to nvll Notes.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="read" data-doc-field="version">1.0.2</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="read" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/read</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Read</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Read from the nvll Launcher shelf, or unpack the release ZIP and open nvll-read.exe.</li>
+            <li>The window opens empty with “Open a PDF or EPUB file” and an Open file button. The status line reads “Offline reader”.</li>
+            <li>Click Open, press Ctrl+O, or click Open file in the empty state to pick a .pdf or .epub file.</li>
+            <li>PDF pages are drawn by the Windows PDF engine. EPUB books are read from the file on this PC. Bookmarks are stored in %LOCALAPPDATA%\nvll\read\bookmarks.json.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Highlight a PDF page into nvll Notes</h3>
+            <ol class="docs-steps">
+            <li>Click Open and pick a PDF. Enter the page to highlight with Next page, Previous page, the arrow keys or the CONTENTS list.</li>
+            <li>Click Highlight. The “Save highlight to Notes” dialog opens with “Highlight on page N” in the text box, where N is the current page.</li>
+            <li>Type or paste the passage in the box. Click Save to Notes or press Enter; click Cancel or press Esc to close without saving.</li>
+            <li>nvll Read adds the highlight to %LOCALAPPDATA%\nvll\notes\Reading highlights - &lt;book name&gt;.md and writes “Saved highlight to Notes: Reading highlights - &lt;book name&gt;.md” in the status line.</li>
+            <li>Open nvll Notes to read the highlight. It has a link back to the book file at #page=N.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Open a PDF or EPUB</h4>
+            <ol class="docs-steps">
+              <li>Click Open, press Ctrl+O, or click Open file in the empty state.</li>
+              <li>The native file picker shows Books (*.pdf;*.epub), PDF (*.pdf) and EPUB (*.epub) filters.</li>
+              <li>Pick a file. The title bar shows the file name; the bottom-right shows the full path; the status line shows the book title and page count.</li>
+              <li>You can also start nvll-read.exe with a file path, and with --page N to start at a page or chapter. If you pass --page before the file, it still applies.</li>
+              <li>If the file cannot be opened, the status line shows “Could not open the file.” and the reason, and the empty state stays visible.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Move through pages and zoom</h4>
+            <ol class="docs-steps">
+              <li>Click Previous page or Next page in the toolbar to move one page or chapter at a time. The page label shows your position, for example 3 / 12.</li>
+              <li>Press Left or Right to move back or forward when focus is not inside the EPUB text pane.</li>
+              <li>Click Zoom out or Zoom in, or press Ctrl+Minus or Ctrl+Plus, to change zoom by 25%. The range is 50% to 300%; zoom resets to 100% when you open another book.</li>
+              <li>For an EPUB, scroll the text pane with the mouse wheel or scroll bar to read within the chapter.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Jump with Contents</h4>
+            <ol class="docs-steps">
+              <li>Look at the CONTENTS list on the left. For a PDF it shows the file's outline entries when one can be read; otherwise it lists Page 1, Page 2 and so on.</li>
+              <li>For an EPUB it shows the book's navigation entries, then the NCX entries, or chapter titles when neither is present.</li>
+              <li>Click an entry to jump to that page, chapter or section. The current entry stays selected as you move.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Add, visit and remove bookmarks</h4>
+            <ol class="docs-steps">
+              <li>Go to the page you want and click Bookmark. The page is added under BOOKMARKS; the status line shows “Bookmarked page N.”</li>
+              <li>Click a bookmark in the list to jump to its page. Bookmarks are sorted by page.</li>
+              <li>To remove a bookmark, go to that page and click Remove. The status line shows “Bookmark removed.”</li>
+              <li>Bookmarks are saved for each file path in bookmarks.json and stay after you close the app.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Highlight text in an EPUB</h4>
+            <ol class="docs-steps">
+              <li>Open an EPUB and drag the mouse over the passage in the reading pane to select it.</li>
+              <li>Click Highlight. The selected text is used at once, without a dialog window.</li>
+              <li>If nothing is selected, the status line says “Select text in the book first, then click Highlight.”</li>
+              <li>nvll Read adds the highlight to Reading highlights - &lt;book name&gt;.md in nvll Notes, with the page number and a link back to the file.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">37 functions in 7 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-open-and-read">Open and read</a></li>
+          <li><a href="#group-zoom">Zoom</a></li>
+          <li><a href="#group-contents-list">Contents list</a></li>
+          <li><a href="#group-bookmarks">Bookmarks</a></li>
+          <li><a href="#group-highlights-to-nvll-notes">Highlights to nvll Notes</a></li>
+          <li><a href="#group-epub-support-details">EPUB support details</a></li>
+          <li><a href="#group-window-shortcuts-and-data">Window, shortcuts and data</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-open-and-read">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Open and read</h3>
+            <span class="docs-count">11</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-read-1">
+            <h4 class="docs-fn__name">Open file</h4>
+            <p class="docs-fn__what">Opens a native picker for .pdf and .epub files. Picking a file loads it and resets zoom to 100%. The picker starts in the current book's folder when one is open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Open in the toolbar, or press Ctrl+O.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-2">
+            <h4 class="docs-fn__name">Open from empty state</h4>
+            <p class="docs-fn__what">Opens the same file picker when no book is open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Open file in the middle of the empty window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-3">
+            <h4 class="docs-fn__name">Unsupported file message</h4>
+            <p class="docs-fn__what">Shows “Choose a PDF or EPUB file.” in the status line and keeps the current view.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Pick a file that is not .pdf or .epub.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-4">
+            <h4 class="docs-fn__name">Command-line file and page</h4>
+            <p class="docs-fn__what">Opens the file at start. --page N starts at page or chapter N for a PDF or EPUB; the value is clamped to the book length.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>nvll-read.exe &quot;C:\path\book.pdf&quot; --page 3, or nvll-read.exe --page 3 &quot;C:\path\book.epub&quot;</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-5">
+            <h4 class="docs-fn__name">Previous page</h4>
+            <p class="docs-fn__what">Moves to the previous PDF page, or the previous EPUB chapter. At the first page it does nothing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Previous page in the toolbar, or press Left when focus is not inside the EPUB reading pane.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-6">
+            <h4 class="docs-fn__name">Next page</h4>
+            <p class="docs-fn__what">Moves to the next PDF page, or the next EPUB chapter. At the last page it does nothing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Next page in the toolbar, or press Right when focus is not inside the EPUB reading pane.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-7">
+            <h4 class="docs-fn__name">Page label</h4>
+            <p class="docs-fn__what">Shows the current page and total pages, for example 4 / 24. For EPUB it counts chapters; it shows — / — before a book loads.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Toolbar, between the Previous and Next buttons.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-8">
+            <h4 class="docs-fn__name">PDF page view</h4>
+            <p class="docs-fn__what">Shows the current PDF page as an image, centered in a scrolling pane. Pages scroll with the scroll bars when the page is wider or taller than the window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a PDF.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-9">
+            <h4 class="docs-fn__name">EPUB reading pane</h4>
+            <p class="docs-fn__what">Shows one EPUB chapter as selectable text with headings, paragraphs, lists, quotes, code, images and horizontal rules. Links are shown in muted colour and are not clickable. Select text with the mouse to copy or highlight.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open an EPUB.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-10">
+            <h4 class="docs-fn__name">Title and file path</h4>
+            <p class="docs-fn__what">The title bar shows the file name. The bottom-right status shows the full file path, with the path as a tooltip, trimmed with an ellipsis if it is long.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a book.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-11">
+            <h4 class="docs-fn__name">Status line</h4>
+            <p class="docs-fn__what">Shows messages such as “Opening file…”, “Page 3 of 12 · book.pdf”, chapter title and page count, bookmark and highlight messages, or errors.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bottom left of the window.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-zoom">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Zoom</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-read-12">
+            <h4 class="docs-fn__name">Zoom in</h4>
+            <p class="docs-fn__what">Increases zoom by 25% up to 300%. For a PDF the page is drawn again at the new size; for an EPUB the text zoom changes at once.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Zoom in in the toolbar, or press Ctrl+Plus (Ctrl and + or the = key).</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-13">
+            <h4 class="docs-fn__name">Zoom out</h4>
+            <p class="docs-fn__what">Decreases zoom by 25% down to 50%. For a PDF the page is drawn again at the new size; for an EPUB the text zoom changes at once.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Zoom out in the toolbar, or press Ctrl+Minus (Ctrl and -).</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-14">
+            <h4 class="docs-fn__name">Zoom label</h4>
+            <p class="docs-fn__what">Shows the current zoom from 50% to 300%, starting at 100% each time a book opens.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Toolbar, between Zoom out and Zoom in.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-contents-list">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Contents list</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-read-15">
+            <h4 class="docs-fn__name">PDF outline</h4>
+            <p class="docs-fn__what">Lists the outline entries read from the PDF, with each title jumping to its page. When no outline can be read, the list falls back to Page 1, Page 2 and so on for every page.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>CONTENTS list on the left. Click an entry to jump.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-16">
+            <h4 class="docs-fn__name">EPUB contents</h4>
+            <p class="docs-fn__what">Lists the EPUB 3 navigation entries, or the EPUB 2 NCX entries, or chapter titles when neither is present. Entries that point to a section jump to that section and scroll it into view; entries without an anchor go to the top of the chapter.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>CONTENTS list on the left. Click an entry to jump.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-17">
+            <h4 class="docs-fn__name">Current contents selection</h4>
+            <p class="docs-fn__what">Marks the contents entry for the PDF page or EPUB chapter you are reading.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Move pages or chapters; the list follows.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-bookmarks">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Bookmarks</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-read-18">
+            <h4 class="docs-fn__name">Add bookmark</h4>
+            <p class="docs-fn__what">Adds the current page or EPUB chapter to the book's bookmark list with the current date and time. A page can be bookmarked once; a second try shows “Page N is already bookmarked.” The list is saved at once and sorted by page.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Go to the page and click Bookmark in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-19">
+            <h4 class="docs-fn__name">Remove bookmark</h4>
+            <p class="docs-fn__what">Removes the bookmark on the current page. If there is none, the status line shows “No bookmark on page N.”</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Go to the bookmarked page and click Remove in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-20">
+            <h4 class="docs-fn__name">Bookmarks list</h4>
+            <p class="docs-fn__what">Shows “Page N” for PDF bookmarks and “Page N · &lt;chapter title&gt;” for EPUB bookmarks. Clicking a row jumps to that page or chapter.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>BOOKMARKS list on the left, below CONTENTS.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-21">
+            <h4 class="docs-fn__name">Bookmark storage</h4>
+            <p class="docs-fn__what">Stores bookmarks per book in bookmarks.json, keyed by the book's full path and matched without regard to letter case. The data folder is %LOCALAPPDATA%\nvll\read.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>bookmarks.json</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-highlights-to-nvll-notes">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Highlights to nvll Notes</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-read-22">
+            <h4 class="docs-fn__name">Highlight in a PDF</h4>
+            <p class="docs-fn__what">Opens the “Save highlight to Notes” dialog with “Highlight on page N” pre-filled in the Highlight text box and a hint that the quote saves into nvll Notes with a link back to the page. Edit or replace the text, then save. The PDF page is an image, so there is no text selection on the page itself.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Go to the page and click Highlight in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-23">
+            <h4 class="docs-fn__name">Highlight in an EPUB</h4>
+            <p class="docs-fn__what">Saves the text currently selected in the EPUB reading pane at once, without a dialog. If no text is selected, the status line shows “Select text in the book first, then click Highlight.”</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select text with the mouse in the EPUB pane, then click Highlight in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-24">
+            <h4 class="docs-fn__name">Save or cancel a PDF highlight</h4>
+            <p class="docs-fn__what">Save to Notes (or Enter) writes the highlight and closes the dialog. Cancel (or Esc) closes the dialog without writing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Save to Notes or Cancel in the highlight dialog; Enter or Esc.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-25">
+            <h4 class="docs-fn__name">Highlight note file</h4>
+            <p class="docs-fn__what">Writes Markdown to %LOCALAPPDATA%\nvll\notes\Reading highlights - &lt;book file name without extension&gt;.md. The first highlight creates the file with a heading and the book path. Each highlight adds a heading like “## Page N · 2026-12-16 14:05”, the quote as a Markdown block quote, and a link like [Open book.pdf at page N](file:///...#page=N).</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic when a highlight is saved.</dd></div>
+              <div><dt>Setting</dt><dd>Reading highlights - &lt;book&gt;.md</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-26">
+            <h4 class="docs-fn__name">Highlight length and empty quote</h4>
+            <p class="docs-fn__what">A quote is trimmed; a long quote is cut at 4000 characters with an ellipsis. If the PDF highlight box is empty, the quote text becomes “Page N”.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic when saving.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-27">
+            <h4 class="docs-fn__name">Save confirmation and errors</h4>
+            <p class="docs-fn__what">On success the status line shows “Saved highlight to Notes: Reading highlights - &lt;book&gt;.md”. On failure it shows “Could not save the highlight.” and the reason, and logs the error.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic after Save to Notes or Highlight.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-28">
+            <h4 class="docs-fn__name">Notes folder location</h4>
+            <p class="docs-fn__what">Highlights go to the shared nvll Notes folder, %LOCALAPPDATA%\nvll\notes. Set NVLL_NOTES_DATA_DIR to use another Notes folder; nvll Read and nvll Notes must use the same folder to see the same notes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic; use the environment variable before starting the app.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_NOTES_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-epub-support-details">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">EPUB support details</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-read-29">
+            <h4 class="docs-fn__name">EPUB structure</h4>
+            <p class="docs-fn__what">Reads the EPUB package (container.xml, OPF, spine) locally from the .epub ZIP file. Chapters are listed by chapter in spine order; the contents list uses EPUB 3 nav entries when present, then EPUB 2 NCX, then chapter titles. Book title comes from the OPF title, or the file name if missing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a .epub file.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-30">
+            <h4 class="docs-fn__name">Images and formatting</h4>
+            <p class="docs-fn__what">Renders headings, paragraphs, bold, italic, code, block quotes, ordered and unordered lists, preformatted text, images inside the EPUB (up to 640 by 800 pixels) and horizontal rules. Tables are read as their text content; CSS layout is not applied.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open an EPUB chapter.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-31">
+            <h4 class="docs-fn__name">EPUB errors</h4>
+            <p class="docs-fn__what">An invalid EPUB, a missing container.xml, missing package file, DRM-protected book or damaged archive shows “Could not open the file.” with the reason in the status line. If one chapter fails to parse, its raw text is shown in muted colour and the error is logged.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a bad or protected EPUB.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-window-shortcuts-and-data">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Window, shortcuts and data</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-read-32">
+            <h4 class="docs-fn__name">Window controls</h4>
+            <p class="docs-fn__what">Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 780 by 520.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-33">
+            <h4 class="docs-fn__name">Dark theme</h4>
+            <p class="docs-fn__what">nvll Read always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Built in; there is no setting.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-34">
+            <h4 class="docs-fn__name">Keyboard shortcuts</h4>
+            <p class="docs-fn__what">Ctrl+O opens a book. Ctrl+Plus zooms in and Ctrl+Minus zooms out by 25%. Left and Right move to the previous or next page or chapter when focus is not in the EPUB reading pane.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+O, Ctrl+Plus, Ctrl+Minus, Left, Right</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-35">
+            <h4 class="docs-fn__name">Data folder</h4>
+            <p class="docs-fn__what">Holds bookmarks.json and read.log. The default is %LOCALAPPDATA%\nvll\read.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_READ_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-36">
+            <h4 class="docs-fn__name">Change the data folder</h4>
+            <p class="docs-fn__what">Sets another folder for bookmarks.json and read.log. Set it before you start the app.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set the environment variable NVLL_READ_DATA_DIR to a folder path, then start nvll Read.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_READ_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-read-37">
+            <h4 class="docs-fn__name">Log file</h4>
+            <p class="docs-fn__what">Writes opened files, contents jumps, outline or EPUB parse errors and highlight saves to read.log in the data folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>read.log</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Read, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-0-2" data-app="read" data-version="1.0.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Read</span>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-1" data-app="read" data-version="1.0.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Read</span>
+              <div class="timeline__version"><span>v1.0.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look and portable folder.</h3>
+              <p>This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.</p>
+              <ul class="timeline__points">
+                <li>Shared theme and accent</li>
+                <li>Shared settings window</li>
+                <li>Portable folder</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="read" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Read</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>A local PDF and EPUB reader with page navigation, zoom, contents, bookmarks and highlights saved to nvll Notes.</p>
+              <ul class="timeline__points">
+                <li>PDF and EPUB</li>
+                <li>Contents</li>
+                <li>Notes highlights</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>A PDF page is shown as an image. You cannot select text on the page; Highlight opens a text dialog for you to type or paste the quote.</li>
+            <li>Links in an EPUB are shown as text and are not clickable.</li>
+            <li>No search inside a book, no editing, no text-to-speech, no EPUB CSS layout, and no reopening of the last book at start. The app does not open itself from a PDF or EPUB file association unless you pass the file on the command line.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="terminal.html">← nvll Terminal</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="board.html">nvll Board →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="browser.html">nvll Browser</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

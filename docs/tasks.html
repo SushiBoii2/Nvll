@@ -1,0 +1,705 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A plain-text task list with typed due dates, sectioned into Today, Upcoming and None, saved to tasks.txt. Version 1.0.2, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0F0F10">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/tasks.html">
+  <title>nvll Tasks documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Tasks</span></p>
+        <h1 class="docs-title">nvll Tasks</h1>
+        <p class="docs-lede">A plain-text task list with typed due dates, sectioned into Today, Upcoming and None, saved to tasks.txt.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="tasks" data-doc-field="version">1.0.2</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="tasks" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/tasks</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Tasks</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Tasks from the nvll Launcher shelf, or unpack the release ZIP and open nvll-tasks.exe.</li>
+            <li>The window opens with a New task box at the top and an empty list below. The bottom-left status line reads Plain text file · 0 tasks.</li>
+            <li>Tasks are stored as plain text in %LOCALAPPDATA%\nvll\tasks\tasks.txt. The full path is shown at the bottom right of the window.</li>
+            <li>The task box has focus at start. Type a task and press Enter, or click Add.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Add a task with a due date</h3>
+            <ol class="docs-steps">
+            <li>Click the New task box and type “Pay rent tomorrow”. Press Enter, or click Add.</li>
+            <li>nvll Tasks takes “tomorrow” out of the task text and uses it as the due date. The row shows “Pay rent” in the UPCOMING section with the label Tomorrow.</li>
+            <li>Click the checkbox at the left of the row. The row becomes strikethrough, the checkbox stays ticked, and the status line counts it as done.</li>
+            <li>Click Edit, or double-click the row, to change the text or due date. Click Save or press Enter to keep the change; click Cancel or press Esc to close without changing it.</li>
+            <li>To remove a task, click Delete on its row. The task is removed and tasks.txt is saved at once.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Reschedule or edit a task</h4>
+            <ol class="docs-steps">
+              <li>Click Edit on the task row, or double-click the row.</li>
+              <li>The Edit task window opens with Task and Due date boxes. The task text is selected.</li>
+              <li>Change the text, the due date, or both. The Due date box accepts typed dates such as tomorrow, next friday or 2026-12-20.</li>
+              <li>Click Save or press Enter. Click Cancel or press Esc to leave the task unchanged.</li>
+              <li>If the task text itself contains a date, that date sets the due date and the Due date box is ignored.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Tick or untick a task</h4>
+            <ol class="docs-steps">
+              <li>Click the checkbox at the left of the row.</li>
+              <li>The task is saved at once. When ticked, the text gets a strikethrough and the status line updates the open and done counts.</li>
+              <li>Click the checkbox again to mark it open.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">See what is due today and what is overdue</h4>
+            <ol class="docs-steps">
+              <li>Look at the TODAY section. It holds tasks with a due date of today or earlier, and tasks with no date are under NONE.</li>
+              <li>An open task with a due date earlier than today shows its due label in the warning colour, with the exact date in the tooltip.</li>
+              <li>Tasks with a future date are in UPCOMING, sorted by date, then open before done, then text.</li>
+              <li>Each section header shows its item count, for example TODAY · 2.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Use tasks.txt in another app or back it up</h4>
+            <ol class="docs-steps">
+              <li>Open %LOCALAPPDATA%\nvll\tasks\tasks.txt in any text editor. Each line is one task.</li>
+              <li>An open task starts with [ ] and a finished task starts with [x], followed by the task text.</li>
+              <li>A due date is written at the end as due:YYYY-MM-DD, for example [ ] Pay rent due:2026-12-17.</li>
+              <li>Back up or copy the file to keep your tasks. The app reads tasks.txt when it starts; changes made outside the app show after you close and open nvll Tasks again.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">43 functions in 6 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-add-tasks">Add tasks</a></li>
+          <li><a href="#group-task-list-and-sections">Task list and sections</a></li>
+          <li><a href="#group-edit-tick-and-delete-tasks">Edit, tick and delete tasks</a></li>
+          <li><a href="#group-typed-dates">Typed dates</a></li>
+          <li><a href="#group-plain-text-file-and-data">Plain text file and data</a></li>
+          <li><a href="#group-window-theme-and-shortcuts">Window, theme and shortcuts</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-add-tasks">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Add tasks</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tasks-1">
+            <h4 class="docs-fn__name">New task box</h4>
+            <p class="docs-fn__what">Takes the text for a new task. A hint shows “Add a task… try “Pay rent tomorrow”” while the box is empty.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the New task box at the top of the window, or press Ctrl+N to focus it and select its text.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-2">
+            <h4 class="docs-fn__name">Add a task</h4>
+            <p class="docs-fn__what">Adds the text as an open task, clears the box, saves tasks.txt and puts the cursor back in the task box. Empty text is ignored.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type a task in the New task box and click Add.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-3">
+            <h4 class="docs-fn__name">Add a task with Enter</h4>
+            <p class="docs-fn__what">Adds the task the same as the Add button.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Enter in the New task box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-4">
+            <h4 class="docs-fn__name">Add a task with a typed date</h4>
+            <p class="docs-fn__what">Pulls a date out of the task text, uses it as the due date, and keeps the rest as the task title. The date can sit anywhere in the text after a space, and you can put “on” before it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type the date in the task, for example “Pay rent tomorrow” or “Dentist next friday”, then press Enter or click Add.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-5">
+            <h4 class="docs-fn__name">Focus the task box</h4>
+            <p class="docs-fn__what">Moves focus to the New task box and selects any text in it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+N anywhere in the window.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-task-list-and-sections">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Task list and sections</h3>
+            <span class="docs-count">9</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tasks-6">
+            <h4 class="docs-fn__name">TODAY section</h4>
+            <p class="docs-fn__what">Shows tasks due today or earlier, including overdue tasks. Rows are sorted by due date, then open before done, then text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Task list, TODAY section. Its header shows the count.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-7">
+            <h4 class="docs-fn__name">UPCOMING section</h4>
+            <p class="docs-fn__what">Shows tasks due after today, sorted by due date, then open before done, then text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Task list, UPCOMING section. Its header shows the count.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-8">
+            <h4 class="docs-fn__name">NONE section</h4>
+            <p class="docs-fn__what">Shows tasks with no due date, in the order they were added. Its header shows the count.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Task list, NONE section.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-9">
+            <h4 class="docs-fn__name">Empty section message</h4>
+            <p class="docs-fn__what">Shows “Nothing here.” in an empty TODAY or UPCOMING section, and “No tasks without a date.” in an empty NONE section.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open the app when a section has no tasks.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-10">
+            <h4 class="docs-fn__name">Empty list</h4>
+            <p class="docs-fn__what">Shows “No tasks yet.” and a short hint when tasks.txt has no tasks. The status line shows Plain text file · 0 tasks.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start with no tasks, or delete every task.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-11">
+            <h4 class="docs-fn__name">Task row</h4>
+            <p class="docs-fn__what">Shows a checkbox, the task text, the due label, an Edit button and a Delete button. Hovering highlights the row; a done task has strikethrough text in muted colour.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Each task in the list shows as one row.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-12">
+            <h4 class="docs-fn__name">Due label</h4>
+            <p class="docs-fn__what">Shows Today, Tomorrow, Yesterday, a short date such as Dec 20 for dates in the same year, or yyyy-mm-dd for other years. The tooltip shows the exact yyyy-mm-dd date. An open task in the past shows the label in the warning colour.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Task row, between the task text and the Edit button.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-13">
+            <h4 class="docs-fn__name">Status line</h4>
+            <p class="docs-fn__what">Shows the plain-text note, the number of open tasks and the number of done tasks, for example Plain text file · 2 open · 1 done. It also shows save errors or other messages.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bottom left of the window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-14">
+            <h4 class="docs-fn__name">File path label</h4>
+            <p class="docs-fn__what">Shows the full path to tasks.txt and shows it as a tooltip when hovered.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bottom right of the window.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-edit-tick-and-delete-tasks">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Edit, tick and delete tasks</h3>
+            <span class="docs-count">8</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tasks-15">
+            <h4 class="docs-fn__name">Edit a task</h4>
+            <p class="docs-fn__what">Opens the Edit task window with Task and Due date boxes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Edit on the task row, or double-click the task row.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-16">
+            <h4 class="docs-fn__name">Task text box</h4>
+            <p class="docs-fn__what">Holds the task title. A date typed here is pulled out as the due date when you save. A blank title shows “Enter a task.” and keeps the dialog open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Edit task window, Task box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-17">
+            <h4 class="docs-fn__name">Due date box</h4>
+            <p class="docs-fn__what">Holds the due date. It accepts typed dates such as tomorrow, next friday or 2026-12-20. Leave it empty for no due date. A date in the Task text box wins over this box.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Edit task window, Due date box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-18">
+            <h4 class="docs-fn__name">Save an edit</h4>
+            <p class="docs-fn__what">Updates the task text and due date, saves tasks.txt and redraws the list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Save or press Enter in the Edit task window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-19">
+            <h4 class="docs-fn__name">Cancel an edit</h4>
+            <p class="docs-fn__what">Closes the Edit task window without changing the task.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Cancel or press Esc in the Edit task window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-20">
+            <h4 class="docs-fn__name">Tick off a task</h4>
+            <p class="docs-fn__what">Marks the task done, draws a strikethrough, saves tasks.txt and redraws the list. Done tasks stay in their section.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the checkbox at the left of the task row.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-21">
+            <h4 class="docs-fn__name">Untick a task</h4>
+            <p class="docs-fn__what">Marks a done task open again, removes the strikethrough, saves and redraws.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the ticked checkbox at the left of the task row.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-22">
+            <h4 class="docs-fn__name">Delete a task</h4>
+            <p class="docs-fn__what">Removes the task from the list and saves tasks.txt at once. There is no confirmation dialog and no undo.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Delete on the task row.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-typed-dates">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Typed dates</h3>
+            <span class="docs-count">10</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tasks-23">
+            <h4 class="docs-fn__name">Today, tomorrow and yesterday</h4>
+            <p class="docs-fn__what">Sets the due date to today, the next day or the previous day.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type today, tomorrow or yesterday in the task, for example “Call Alex tomorrow”.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-24">
+            <h4 class="docs-fn__name">Weekday names</h4>
+            <p class="docs-fn__what">Sets the next matching weekday. A bare weekday skips today when today is that weekday. “next” also moves to the same weekday next week; “this” keeps today when today is that weekday.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type monday to sunday, optionally with this or next, for example “Gym next monday”.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-25">
+            <h4 class="docs-fn__name">In N days or weeks</h4>
+            <p class="docs-fn__what">Adds N days or N weeks to today.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in 3 days or in 2 weeks, for example “Review in 2 weeks”.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-26">
+            <h4 class="docs-fn__name">Next week</h4>
+            <p class="docs-fn__what">Sets the due date to 7 days from today.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type next week in the task.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-27">
+            <h4 class="docs-fn__name">ISO date</h4>
+            <p class="docs-fn__what">Sets a date from year, month and day.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type a date like 2026-12-20 in the task or in the Due date box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-28">
+            <h4 class="docs-fn__name">Slash date</h4>
+            <p class="docs-fn__what">Reads month/day with an optional year, for example 12/20 or 12/20/2026. A two-digit year gets 2000 added. With no year, a date already past rolls to next year.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type the date with slashes in the task or in the Due date box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-29">
+            <h4 class="docs-fn__name">Month name and day</h4>
+            <p class="docs-fn__what">Reads a month name and day, with optional ordinal endings and an optional year, for example Dec 20, December 20th or Dec 20, 2027. With no year, a date already past rolls to next year.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type the date in the task or in the Due date box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-30">
+            <h4 class="docs-fn__name">Day and month name</h4>
+            <p class="docs-fn__what">Reads a day and month name, with optional ordinal endings and an optional year, for example 20 Dec or 20th December 2027. With no year, a date already past rolls to next year.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type the date in the task or in the Due date box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-31">
+            <h4 class="docs-fn__name">Optional “on”</h4>
+            <p class="docs-fn__what">Lets you write “on” before the date without “on” becoming part of the task title.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type a date such as “Call Alex on friday”.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-32">
+            <h4 class="docs-fn__name">Date removed from task text</h4>
+            <p class="docs-fn__what">One date is taken out of the task text and becomes the due date. Extra spaces and leading separators are cleaned up. If no date matches, the whole input stays as the task text and the task has no due date.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Add a date to the task text and press Enter.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-plain-text-file-and-data">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Plain text file and data</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tasks-33">
+            <h4 class="docs-fn__name">tasks.txt format</h4>
+            <p class="docs-fn__what">One task per line in UTF-8 text. An open task starts with [ ] and a finished task starts with [x] (or [X]). A due date is written at the end as due:YYYY-MM-DD. For example: [ ] Pay rent due:2026-12-17 or [x] Call Alex.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open %LOCALAPPDATA%\nvll\tasks\tasks.txt in any text editor.</dd></div>
+              <div><dt>Setting</dt><dd>tasks.txt</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-34">
+            <h4 class="docs-fn__name">Load tasks</h4>
+            <p class="docs-fn__what">Reads tasks.txt at start. Lines that do not match the checkbox format or have empty text are skipped. The app does not watch tasks.txt for changes while it is open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start nvll Tasks. To pick up outside edits, close and open the app again.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-35">
+            <h4 class="docs-fn__name">Save tasks</h4>
+            <p class="docs-fn__what">Every add, edit, tick change and delete writes tasks.txt at once. It writes tasks.txt.tmp first and then replaces tasks.txt. A failed save shows “Could not save:” plus the reason in the status line.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic after each change.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-36">
+            <h4 class="docs-fn__name">Data folder</h4>
+            <p class="docs-fn__what">Holds tasks.txt and tasks.log. The default is %LOCALAPPDATA%\nvll\tasks.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the file path label tooltip to read the path, or open the folder in Explorer.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_TASKS_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-37">
+            <h4 class="docs-fn__name">Change the data folder</h4>
+            <p class="docs-fn__what">Sets another folder for tasks.txt and tasks.log. Set it before you start the app.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set the environment variable NVLL_TASKS_DATA_DIR to a folder path, then start nvll Tasks.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_TASKS_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-38">
+            <h4 class="docs-fn__name">Log file</h4>
+            <p class="docs-fn__what">Writes errors and status messages to tasks.log in the data folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>tasks.log</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-window-theme-and-shortcuts">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Window, theme and shortcuts</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tasks-39">
+            <h4 class="docs-fn__name">Window controls</h4>
+            <p class="docs-fn__what">Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 520 by 420.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-40">
+            <h4 class="docs-fn__name">Dark theme</h4>
+            <p class="docs-fn__what">nvll Tasks always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Built in; there is no setting.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-41">
+            <h4 class="docs-fn__name">Focus task box shortcut</h4>
+            <p class="docs-fn__what">Puts the cursor in the New task box and selects its text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+N</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-42">
+            <h4 class="docs-fn__name">Add task shortcut</h4>
+            <p class="docs-fn__what">Adds the task in the New task box.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Enter in the New task box</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tasks-43">
+            <h4 class="docs-fn__name">Save or cancel an edit</h4>
+            <p class="docs-fn__what">Save keeps the task change; Cancel closes the Edit task window without changing the task.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Enter to save, Esc to cancel in the Edit task window</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Tasks, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-0-2" data-app="tasks" data-version="1.0.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Tasks</span>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-1" data-app="tasks" data-version="1.0.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Tasks</span>
+              <div class="timeline__version"><span>v1.0.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look and portable folder.</h3>
+              <p>This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.</p>
+              <ul class="timeline__points">
+                <li>Shared theme and accent</li>
+                <li>Shared settings window</li>
+                <li>Portable folder</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="tasks" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Tasks</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>A plain-text task list with due dates, grouped into Today, Upcoming and None. It saves to tasks.txt.</p>
+              <ul class="timeline__points">
+                <li>Plain text</li>
+                <li>Due dates</li>
+                <li>Today and Upcoming</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>No reminders, notifications, repeating tasks, search, filters or task priority. Due date labels are the only grouping.</li>
+            <li>There is no undo for Delete and no confirmation dialog.</li>
+            <li>The app does not watch tasks.txt for changes while it is open; outside edits appear after a restart.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="video.html">← nvll Video</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="player.html">nvll Player →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="browser.html">nvll Browser</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking. Version 1.0.2, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0F0F10">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/player.html">
+  <title>nvll Player documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Player</span></p>
+        <h1 class="docs-title">nvll Player</h1>
+        <p class="docs-lede">A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="player" data-doc-field="version">1.0.2</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="player" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/player</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Player</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Player from the nvll Launcher shelf, or unpack the release ZIP and open nvll-player.exe.</li>
+            <li>The window opens with an empty playlist (“No folder picked”) and a black viewing area that says “Pick a folder with audio or video”. The status line reads “Offline · local files only”.</li>
+            <li>Click Open folder and pick a folder. nvll Player lists the supported audio and video files in the top level of that folder, sorted by name.</li>
+            <li>The last folder, last file, volume and saved positions are kept in %LOCALAPPDATA%\nvll\player\state.json. On the next start, the last folder is loaded again.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Play a file from a folder and move to the next one</h3>
+            <ol class="docs-steps">
+            <li>Click Open folder and choose a folder with audio or video files. The playlist shows the files and the file count; the first file is selected and ready.</li>
+            <li>Click Play in the middle, or press Space. The status line shows “Playing” with the file name, and the position and duration show above the volume slider.</li>
+            <li>Click Next or Previous to change file. A file picked with Next or Previous starts playing at once. You can also click any file in the playlist.</li>
+            <li>Press Left or Right to jump back or forward 5 seconds, or drag the Seek slider to any point.</li>
+            <li>Press Space again to pause. nvll Player saves the position for that file and resumes there next time you open it.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Use the real Open folder picker</h4>
+            <ol class="docs-steps">
+              <li>Click Open folder. A native Windows folder picker opens with the title “Pick a media folder”.</li>
+              <li>Pick a folder and click Select Folder. nvll Player lists its supported media files at the top level only; subfolders are not scanned.</li>
+              <li>If the folder has no supported files, the status line says “No playable files in that folder.” and the viewing area keeps a message.</li>
+              <li>The folder path shows in the top bar and the file count shows above the playlist.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Move with Previous and Next</h4>
+            <ol class="docs-steps">
+              <li>Click Previous or Next under the viewing area. Each press selects the file before or after the current file in the playlist.</li>
+              <li>The new file starts playing at once if the playlist has a neighbour. At the first or last file, the button stays on that file and does nothing.</li>
+              <li>You can also click any row in the playlist. That file starts playing at once.</li>
+              <li>Saved positions belong to each file path, so going back to a file resumes its own saved position.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Seek with the keyboard or slider</h4>
+            <ol class="docs-steps">
+              <li>Press Left to jump back 5 seconds or Right to jump forward 5 seconds. nvll Player keeps the position between the start and the end of the file.</li>
+              <li>Drag the Seek slider to a point in the file. The time label shows current time and total duration, such as 1:05 / 4:20.</li>
+              <li>Seeking needs a loaded file with a known duration.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Change volume and keep it</h4>
+            <ol class="docs-steps">
+              <li>Drag the volume slider at the bottom right. It goes from 0 to 100; the default is 80.</li>
+              <li>nvll Player saves the volume in state.json and restores it at the next start.</li>
+              <li>To save the position of the current file, pause it or close the window. While a file plays, the position is also saved every 5 seconds.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Open a file or folder from a shortcut or another app</h4>
+            <ol class="docs-steps">
+              <li>Start nvll-player.exe with --folder &quot;C:\path\to\folder&quot; to open that folder and select its first file.</li>
+              <li>Start nvll-player.exe with --file &quot;C:\path\to\file.mp4&quot; (or pass the file path as the argument) to load the file's folder with that file selected.</li>
+              <li>The command line opens the folder and file in the same window. The last folder is saved for the next start.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">29 functions in 4 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-folder-and-playlist">Folder and playlist</a></li>
+          <li><a href="#group-playback-controls">Playback controls</a></li>
+          <li><a href="#group-position-resume-and-volume">Position, resume and volume</a></li>
+          <li><a href="#group-data-and-shortcuts">Data and shortcuts</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-folder-and-playlist">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Folder and playlist</h3>
+            <span class="docs-count">9</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-player-1">
+            <h4 class="docs-fn__name">Open folder</h4>
+            <p class="docs-fn__what">Opens the native Windows folder picker titled “Pick a media folder” and loads the supported audio and video files from the top level of the chosen folder, sorted by name. Subfolders are not scanned. The first file is selected; a file is loaded but not played until you press Play.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Open folder in the top bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-2">
+            <h4 class="docs-fn__name">Folder path label</h4>
+            <p class="docs-fn__what">Shows the current folder path in the top bar, with the full path as a tooltip. It shows “No folder picked” before a folder is loaded.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Top bar, next to Open folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-3">
+            <h4 class="docs-fn__name">Playlist count</h4>
+            <p class="docs-fn__what">Shows the number of supported files in the folder, for example “4 files”.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Top of the playlist, right of PLAYLIST.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-4">
+            <h4 class="docs-fn__name">Playlist</h4>
+            <p class="docs-fn__what">Lists each supported media file by name. Hovering shows the full path. Clicking a file loads it and starts playback at once.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a row in the playlist on the left.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-5">
+            <h4 class="docs-fn__name">Supported file types</h4>
+            <p class="docs-fn__what">Audio: .mp3, .wav, .wma, .m4a, .aac, .flac, .ogg, .opus. Video: .mp4, .m4v, .mov, .wmv, .avi, .mkv, .webm. The app lists files by extension; actual playback depends on the codecs installed on Windows.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Put supported files in the folder and click Open folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-6">
+            <h4 class="docs-fn__name">Empty folder message</h4>
+            <p class="docs-fn__what">Shows “This folder has no audio or video files.” in the viewing area and “No playable files in that folder.” in the status line.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a folder that has no supported files.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-7">
+            <h4 class="docs-fn__name">Audio placeholder</h4>
+            <p class="docs-fn__what">For audio files, the viewing area shows the file name and “Audio file” instead of video.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select an audio file.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-8">
+            <h4 class="docs-fn__name">Last folder restored</h4>
+            <p class="docs-fn__what">Loads the last folder and selects its last file at the next start. It does not start playing by itself.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Close the app and open it again.</dd></div>
+              <div><dt>Setting</dt><dd>state.json LastFolder, LastFile</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-9">
+            <h4 class="docs-fn__name">Command-line folder or file</h4>
+            <p class="docs-fn__what">Opens a folder with --folder or a file with --file (or a bare file path). Passing a file loads its folder with that file selected.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>nvll-player.exe --folder &lt;folder&gt;, or nvll-player.exe --file &lt;file&gt;, or nvll-player.exe &lt;file&gt;</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-playback-controls">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Playback controls</h3>
+            <span class="docs-count">9</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-player-10">
+            <h4 class="docs-fn__name">Play or pause button</h4>
+            <p class="docs-fn__what">Starts or pauses the selected file. The button label and icon switch between Play and Pause, and the status line shows the playing file or the paused state.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Play / Pause under the viewing area, or press Space.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-11">
+            <h4 class="docs-fn__name">Play or pause shortcut</h4>
+            <p class="docs-fn__what">Toggles playback of the selected file.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Space</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-12">
+            <h4 class="docs-fn__name">Previous file</h4>
+            <p class="docs-fn__what">Loads and plays the file before the current file in the playlist. At the first file it does nothing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the Previous button (left of Play), or select a playlist row.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-13">
+            <h4 class="docs-fn__name">Next file</h4>
+            <p class="docs-fn__what">Loads and plays the file after the current file in the playlist. At the last file it does nothing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the Next button (right of Play), or select a playlist row.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-14">
+            <h4 class="docs-fn__name">Seek slider</h4>
+            <p class="docs-fn__what">Moves the playback position through the file. The time label shows the current position and duration, such as 0:42 / 3:15. It shows 0:00 / 0:00 before a file loads.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the Seek slider below the playback buttons.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-15">
+            <h4 class="docs-fn__name">Seek back 5 seconds</h4>
+            <p class="docs-fn__what">Moves the playback position back 5 seconds, not before the start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Left when no modifier is held.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-16">
+            <h4 class="docs-fn__name">Seek forward 5 seconds</h4>
+            <p class="docs-fn__what">Moves the playback position forward 5 seconds, not past the end.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Right when no modifier is held.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-17">
+            <h4 class="docs-fn__name">End of file</h4>
+            <p class="docs-fn__what">Stops at the end, resets the saved position for that file to 0, and sets the status line to “Finished.” It does not move to the next file by itself.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Let a file play to the end.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-18">
+            <h4 class="docs-fn__name">Playback error</h4>
+            <p class="docs-fn__what">Stops playback and shows “Could not play this file.” with the reason in the status line. The error is also written to player.log.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a file that Windows cannot decode.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-position-resume-and-volume">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Position, resume and volume</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-player-19">
+            <h4 class="docs-fn__name">Resume a file</h4>
+            <p class="docs-fn__what">When a file opens, nvll Player seeks to its saved position if the saved point is more than 0.5 seconds in and at least 1 second before the end. The status line shows “Resumed at” and the time. Otherwise the file starts at 0:00.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Play or pause a file, then reopen it from the playlist or the same folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-20">
+            <h4 class="docs-fn__name">Save the current position</h4>
+            <p class="docs-fn__what">Saves the position of the current file when you pause, switch files, or close the window. While a file plays, it also saves every 5 seconds.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic while playing, when pausing, when switching files and when closing.</dd></div>
+              <div><dt>Setting</dt><dd>state.json Positions</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-21">
+            <h4 class="docs-fn__name">Volume slider</h4>
+            <p class="docs-fn__what">Sets playback volume from 0 to 100. The value is applied at once, saved in state.json and restored at the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the Volume slider at the bottom right.</dd></div>
+              <div><dt>Setting</dt><dd>state.json Volume</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-22">
+            <h4 class="docs-fn__name">Status line</h4>
+            <p class="docs-fn__what">Shows messages such as Ready · video, Playing &lt;file&gt;, Resumed at 1:23, Finished., or an error. The right side shows the state: Loading, Playing or Paused.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bottom of the window.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-data-and-shortcuts">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Data and shortcuts</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-player-23">
+            <h4 class="docs-fn__name">State file</h4>
+            <p class="docs-fn__what">Keeps LastFolder, LastFile, Volume and the Positions map from file path to seconds in JSON.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>state.json</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-24">
+            <h4 class="docs-fn__name">Data folder</h4>
+            <p class="docs-fn__what">Holds state.json and player.log. The default is %LOCALAPPDATA%\nvll\player.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_PLAYER_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-25">
+            <h4 class="docs-fn__name">Change the data folder</h4>
+            <p class="docs-fn__what">Sets another folder for state.json and player.log. Set it before you start the app.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set the environment variable NVLL_PLAYER_DATA_DIR to a folder path, then start nvll Player.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_PLAYER_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-26">
+            <h4 class="docs-fn__name">Log file</h4>
+            <p class="docs-fn__what">Writes loaded files, media errors and state errors to player.log in the data folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>player.log</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-27">
+            <h4 class="docs-fn__name">Window controls</h4>
+            <p class="docs-fn__what">Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 720 by 480.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-28">
+            <h4 class="docs-fn__name">Dark theme</h4>
+            <p class="docs-fn__what">nvll Player always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Built in; there is no setting.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-player-29">
+            <h4 class="docs-fn__name">Keyboard shortcuts</h4>
+            <p class="docs-fn__what">Space toggles play and pause. Left and Right seek back and forward 5 seconds when no modifier key is held.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Space, Left, Right</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Player, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-0-2" data-app="player" data-version="1.0.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Player</span>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-1" data-app="player" data-version="1.0.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Player</span>
+              <div class="timeline__version"><span>v1.0.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look and portable folder.</h3>
+              <p>This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.</p>
+              <ul class="timeline__points">
+                <li>Shared theme and accent</li>
+                <li>Shared settings window</li>
+                <li>Portable folder</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="player" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Player</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking.</p>
+              <ul class="timeline__points">
+                <li>Folder playlist</li>
+                <li>Resume</li>
+                <li>Keyboard seeking</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>End of file stops on “Finished.”; playback does not advance to the next file automatically.</li>
+            <li>No playlist editing, shuffle, repeat, playback speed, subtitles, drag and drop or media library. Files are read only from the top level of the picked folder.</li>
+            <li>Codec support depends on Windows Media Foundation. A listed file type may not play if the needed codec is not installed.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="tasks.html">← nvll Tasks</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="terminal.html">nvll Terminal →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="browser.html">nvll Browser</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

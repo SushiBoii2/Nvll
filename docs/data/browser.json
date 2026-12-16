@@ -1,0 +1,1285 @@
+{
+  "id": "browser",
+  "name": "nvll Browser",
+  "shortDescription": "A Windows browser around Microsoft Edge WebView2 with tabs, bookmarks, private windows and local data.",
+  "version": "1.4.3",
+  "size": "70.3 MB",
+  "sizeBytes": 73676688,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64 and ARM64",
+  "source": "src/Nvll.Browser, src/Nvll.Core and web/",
+  "guide": {
+    "firstStart": [
+      "Open nvll Browser from the Start menu or from the nvll Launcher shelf.",
+      "The start page opens with a search box, shortcut tiles and your recent pages.",
+      "Type an address or search words in the address bar and press Enter.",
+      "The three-dot menu holds the main tools. Press Ctrl+, to open Settings.",
+      "nvll keeps its data in your local app data folder, normally %LOCALAPPDATA%\\nvll."
+    ],
+    "basicJob": {
+      "title": "Open a site, bookmark it and find it again",
+      "steps": [
+        "Type the site address in the address bar and press Enter.",
+        "Click the star in the toolbar, or press Ctrl+D, to save the page as a bookmark.",
+        "Click the bookmark in the bookmarks bar to open it again. If the bar is hidden, turn on Show the bookmarks bar in Settings.",
+        "Press Ctrl+Shift+B to open the bookmarks panel and search your bookmarks.",
+        "Type part of the site name in the address bar to see the bookmark in the suggestions.",
+        "Press Ctrl+Shift+T to reopen a tab you closed by mistake."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Keep a page for offline reading",
+        "steps": [
+          "Open the page you want to keep.",
+          "Click the reading list icon in the toolbar.",
+          "Choose Save this page for offline reading.",
+          "Wait for the message that the page and its images are saved.",
+          "Open the same menu, choose Reading list, then choose Open on the saved page."
+        ]
+      },
+      {
+        "title": "Pause ad blocking for one site",
+        "steps": [
+          "Open the site.",
+          "Click the shield in the toolbar.",
+          "Clear the tick on Block ads and trackers on this site. The page reloads.",
+          "Use the same box to turn blocking on again for that site."
+        ]
+      },
+      {
+        "title": "Save and fill a password",
+        "steps": [
+          "Open Settings with Ctrl+, then choose Security and click Open vault.",
+          "Create a master password of 8 to 256 characters. nvll turns it into a key and encrypts vault.dat with AES-GCM. nvll cannot recover a lost master password.",
+          "Choose Add login and save a site login, or sign in to a site while the vault is unlocked and choose Save login when nvll asks.",
+          "Open the site again. When the login form shows the nvll Fill button, click it and choose Fill login.",
+          "Click Lock in the vault when you finish, or let the vault lock after the idle time set in Settings → Security."
+        ]
+      },
+      {
+        "title": "Take a screenshot",
+        "steps": [
+          "Open the page.",
+          "Click the camera icon in the toolbar.",
+          "Choose Full page, Visible part or Select region….",
+          "For a region, drag a box on the page.",
+          "In the preview window, choose Copy or Save to Downloads."
+        ]
+      },
+      {
+        "title": "Change the theme or dark tone",
+        "steps": [
+          "Open Settings with Ctrl+, and choose Appearance.",
+          "Choose Dark, Light or System under Theme.",
+          "Choose Graphite or Ink under Dark tone. Ink uses true black for OLED screens."
+        ]
+      },
+      {
+        "title": "Put idle tabs to sleep",
+        "steps": [
+          "Open Settings → Performance.",
+          "Keep Sleep inactive tabs on, then set Sleep a tab after from 1 to 240 minutes. The default is 10 minutes.",
+          "Add site names to Never sleep these sites if those sites must stay awake.",
+          "Click Sleep background tabs to sleep them now, or click the memory badge and choose Sleep on one tab."
+        ]
+      },
+      {
+        "title": "Use the command bar",
+        "steps": [
+          "Press Ctrl+K anywhere in nvll Browser. The command bar opens over the window with the cursor in its search box.",
+          "Type part of a tab title, bookmark title or address, setting name, page title or nvll:// address. Use Up and Down to move through the results.",
+          "Press Enter to run the selected result. A tab result switches to that tab, a bookmark or page loads in a new tab, and a setting opens its section in Settings.",
+          "Type an address or search words that are not in the list and press Enter on Open to navigate or search with the default engine.",
+          "Press Esc or Ctrl+K to close the command bar without running anything. It works with the keyboard only."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Tabs and windows",
+      "items": [
+        {
+          "name": "Open a new tab",
+          "what": "Opens a new tab at the New tab address from Settings → Homepage. The default is the nvll start page.",
+          "how": "Press Ctrl+T, click + at the end of the tab strip, or choose Menu → New tab."
+        },
+        {
+          "name": "Open a new window",
+          "what": "Opens a second browser window. All nvll windows share one history, bookmark list and settings file.",
+          "how": "Press Ctrl+N or choose Menu → New window."
+        },
+        {
+          "name": "Open a new private window",
+          "what": "Opens a window with a PRIVATE mark where every tab is private. Private tabs use a temporary profile, keep no history and are not saved in the session.",
+          "how": "Press Ctrl+Shift+N or choose Menu → Privacy → New private window."
+        },
+        {
+          "name": "Switch tabs",
+          "what": "Shows another open tab.",
+          "how": "Click the tab. Press Ctrl+1 to Ctrl+8 for the first eight tabs, Ctrl+9 for the last tab, Ctrl+Tab or Ctrl+Shift+Tab for the next or previous tab."
+        },
+        {
+          "name": "Reorder tabs",
+          "what": "Moves a tab to a new place in the tab strip or vertical tab column. The order is saved with the session.",
+          "how": "Drag a tab left or right, or up and down in the vertical tab column."
+        },
+        {
+          "name": "Scroll the tab strip",
+          "what": "Moves the top tab strip left or right when many tabs are open.",
+          "how": "Turn the mouse wheel over the tab strip."
+        },
+        {
+          "name": "Close a tab",
+          "what": "Closes the tab. If the only tab is the nvll start page, nvll keeps it open.",
+          "how": "Press Ctrl+W, click X on the tab, or middle-click the tab."
+        },
+        {
+          "name": "Close other tabs",
+          "what": "Closes every tab in the window except the one you right-clicked.",
+          "how": "Right-click a tab → Close other tabs."
+        },
+        {
+          "name": "Close tabs to the right",
+          "what": "Closes every tab after the one you right-clicked.",
+          "how": "Right-click a tab → Close tabs to the right."
+        },
+        {
+          "name": "Reopen a closed tab",
+          "what": "Reopens the most recently closed normal tab at its old place. nvll remembers up to 20 closed normal tabs for the session. Private tabs are not kept.",
+          "how": "Press Ctrl+Shift+T, right-click a tab → Undo closed tab, or choose Menu → Tools → Reopen closed tab."
+        },
+        {
+          "name": "Duplicate tab",
+          "what": "Opens the same address in a new tab. A private tab duplicates as a private tab.",
+          "how": "Right-click a tab → Duplicate tab."
+        },
+        {
+          "name": "Put a tab to sleep",
+          "what": "Unloads a background tab and keeps its address, title and scroll position. nvll cannot sleep the tab you are viewing; it switches to another tab first, or asks you to open one more tab.",
+          "how": "Right-click a tab → Sleep now."
+        },
+        {
+          "name": "Wake a sleeping tab",
+          "what": "Resumes the tab or loads the page again and restores its scroll position. A moon mark shows a sleeping tab.",
+          "how": "Click the tab, or choose Wake tab on the tab cover."
+        },
+        {
+          "name": "Search open tabs",
+          "what": "Opens a small window that lists every open tab. Type to filter by title, address or site. Use Up and Down then Enter or a click to open a tab. Esc or a click outside closes the window.",
+          "how": "Press Ctrl+Shift+A, click the magnifier beside +, or choose Menu → Tools → Search open tabs."
+        },
+        {
+          "name": "Vertical tabs",
+          "what": "Moves the tab list to a column on the left. The column shows a tab count, a new tab button, sleep marks, close buttons and drag reordering. Quiet mode hides it.",
+          "how": "Settings → Appearance → Vertical tabs.",
+          "setting": "Vertical tabs"
+        },
+        {
+          "name": "Save the current tabs as a workspace",
+          "what": "Saves the current normal tabs as a named set. Private tabs are not saved. nvll prompts for a name and replaces a workspace with the same name.",
+          "how": "Click the workspace icon left of the tab search button → Save current tabs…"
+        },
+        {
+          "name": "Open a saved workspace",
+          "what": "Opens the tabs from a saved workspace in new tabs. The current tabs stay open.",
+          "how": "Click the workspace icon → choose the workspace name."
+        },
+        {
+          "name": "Manage workspaces",
+          "what": "Renames or deletes saved workspaces. Deleting a workspace leaves its open tabs alone.",
+          "how": "Click the workspace icon → Manage workspaces → choose a workspace → Rename… or Delete."
+        },
+        {
+          "name": "Pinned apps dock",
+          "what": "A narrow column of pinned sites and nvll pages. Click a pin to open it in a new tab, right-click a pin for Open in a new tab or Remove from dock, or drag pins to reorder. Up to 30 pins. Pinned sites never sleep automatically. Quiet mode hides the dock.",
+          "how": "Menu → Panels and layout → Pinned apps or Pin this page to dock. In the dock, the + button opens Pin this page, Pin an address… and Hide the dock."
+        },
+        {
+          "name": "Split view",
+          "what": "Shows two tabs side by side in one window. Drag the line between them to change the widths. With one tab open, nvll opens the New tab address in the right side.",
+          "how": "Press Ctrl+Shift+S, click the split icon in the toolbar, or choose Menu → Panels and layout → Split view."
+        },
+        {
+          "name": "Split view controls",
+          "what": "Swap sides moves the two pages to the other side. Single view closes the split and keeps the active page. Closing a split tab, or switching to a tab outside the split, also leaves split view.",
+          "how": "Split bar → Swap sides or Single view."
+        },
+        {
+          "name": "Restore the session after a crash",
+          "what": "If nvll did not close normally, a bar at the top offers the last tabs. Restore session reloads them; Not now dismisses the offer.",
+          "how": "Restore bar → Restore session or Not now."
+        },
+        {
+          "name": "Reopen the last session",
+          "what": "Opens the tabs from the last saved session again. This also works after a clean exit. If there is no saved session, nvll shows a message.",
+          "how": "Menu → Tools → Reopen last session."
+        },
+        {
+          "name": "Move, maximize and close the window",
+          "what": "The window has its own title band and window buttons.",
+          "how": "Drag the title band to move the window. Double-click the title band to maximize or restore. Use the buttons at the top right to minimize, maximize and close. Alt+F4 closes the window."
+        },
+        {
+          "name": "Focus timer",
+          "what": "A small timer in the toolbar. While it runs, the toolbar shows the time left. When it ends, nvll shows a Focus session complete message. Each full minute is added to today's total, which resets each day.",
+          "how": "Click the clock icon in the toolbar. Choose 15, 25 or 45, or type 1 to 180 minutes, then Start. Pause/Resume and Reset control the timer."
+        },
+        {
+          "name": "Focus timer options",
+          "what": "Play a sound when time ends plays a Windows sound at the end. Block these sites while the timer runs shows a This site is paused for focus page for the listed sites while the timer runs and is not paused. One site per line; subdomains are included; up to 20 sites.",
+          "how": "Focus timer popup → option boxes and site list."
+        }
+      ]
+    },
+    {
+      "name": "Navigation and address bar",
+      "items": [
+        {
+          "name": "Open an address or search",
+          "what": "An address opens the site. A plain domain gets https://, except localhost and loopback addresses. Other text becomes a search with the default search engine. mailto: and tel: links open in their Windows app. Other schemes such as javascript: are treated as a search.",
+          "how": "Type in the address bar and press Enter."
+        },
+        {
+          "name": "Back and Forward",
+          "what": "Go to the previous or next page in this tab.",
+          "how": "Press Alt+Left or Alt+Right, or click the arrow buttons in the toolbar."
+        },
+        {
+          "name": "Reload",
+          "what": "Loads the current page again.",
+          "how": "Press F5, click the reload button in the toolbar, or use Settings → Shortcuts & gestures to change the key.",
+          "note": "The toolbar tooltip and the tab menu show Ctrl+R, but Ctrl+R is not bound. The Reload action is F5 by default."
+        },
+        {
+          "name": "Stop loading",
+          "what": "Stops the current page load.",
+          "how": "Press Esc, or click the stop button in the toolbar while a page loads."
+        },
+        {
+          "name": "Start page (Home)",
+          "what": "Opens the built-in start page (nvll://newtab) in the current tab. If the start page is already open, nvll reloads it. This is always the built-in page, even when New tab address is set to another site.",
+          "how": "Press Alt+Home or click the Home button in the toolbar."
+        },
+        {
+          "name": "Address suggestions",
+          "what": "While you type, the address bar lists matching bookmarks and history entries and a Search for row. With an empty address bar it shows recent bookmarks and history. Use Up and Down then Enter, or Esc to close the list.",
+          "how": "Type in the address bar, or press Ctrl+L to focus it."
+        },
+        {
+          "name": "Connection status icon",
+          "what": "The icon at the left of the address bar shows connection information in its tooltip: a lock for HTTPS, nvll internal page, Not secure for HTTP, or Local page for local files.",
+          "how": "Point at the icon at the left of the address bar."
+        },
+        {
+          "name": "Find in page",
+          "what": "Finds text on the current page as you type and highlights all matches. The bar shows the match count, for example 3 / 12. Enter or the down button goes to the next match, Shift+Enter or the up button goes back. Esc or X closes the bar.",
+          "how": "Press Ctrl+F or F3, or choose Menu → Find in page. F3 and Shift+F3 move between matches."
+        },
+        {
+          "name": "Page zoom",
+          "what": "Changes the page zoom in steps from 25% to 500%. A small badge shows the new percentage. Zoom applies to the active tab.",
+          "how": "Press Ctrl+plus, Ctrl+minus or Ctrl+0, or choose Menu → Zoom → Zoom in, Zoom out or Actual size."
+        },
+        {
+          "name": "Print",
+          "what": "Opens the Windows print dialog for the active page.",
+          "how": "Press Ctrl+P or choose Menu → Tools → Print."
+        },
+        {
+          "name": "Quiet mode",
+          "what": "Hides the title band, toolbar, bookmarks bar and side rails so only the page shows. A 6px strip at the top or any key press brings the bars back for 4 seconds. Esc or the shortcut leaves quiet mode. The session saves quiet mode per window.",
+          "how": "Press Ctrl+Shift+Q or click the quiet mode icon in the toolbar."
+        },
+        {
+          "name": "View source",
+          "what": "Reads the page HTML and opens it as plain text in a new tab. Works on web pages, not on nvll pages or local files.",
+          "how": "Right-click a tab → View source, or right-click the page background → View source."
+        },
+        {
+          "name": "Copy link",
+          "what": "Copies the page address to the clipboard.",
+          "how": "Right-click a tab → Copy link, or right-click the page background → Copy link."
+        },
+        {
+          "name": "nvll internal addresses",
+          "what": "nvll has built-in pages: nvll://newtab, nvll://settings, nvll://bookmarks, nvll://history, nvll://downloads, nvll://passwords, nvll://performance and nvll://about. A Settings section can be opened directly with an anchor, for example nvll://settings#privacy. Unknown nvll:// text becomes a search.",
+          "how": "Type the address in the address bar."
+        },
+        {
+          "name": "Open a .onion address",
+          "what": "A .onion address opens only when Onion mode is on and Tor is connected. When Onion mode is off, nvll blocks the address and shows an Onion mode is off page.",
+          "how": "Type the .onion address. Turn on Onion mode in Settings → Onion mode first."
+        }
+      ]
+    },
+    {
+      "name": "Bookmarks",
+      "items": [
+        {
+          "name": "Bookmark this page",
+          "what": "Adds the current web page to your bookmarks. The star fills in when the page is saved. Works on http and https pages only.",
+          "how": "Click the star in the toolbar, or press Ctrl+D."
+        },
+        {
+          "name": "Remove a bookmark",
+          "what": "Removes the current page from your bookmarks.",
+          "how": "Click the filled star again, right-click the tab → Remove bookmark, or right-click the page background → Remove bookmark."
+        },
+        {
+          "name": "Bookmarks bar",
+          "what": "Shows top-level bookmarks and folders under the toolbar when the setting is on and at least one bookmark exists. Click a bookmark to open it in the current tab. Click a folder for a menu of its items and nested folders. Manage opens the Bookmarks page.",
+          "how": "Settings → Appearance → Show the bookmarks bar.",
+          "setting": "Show the bookmarks bar"
+        },
+        {
+          "name": "Bookmarks panel",
+          "what": "A side panel with search, folder breadcrumbs, Edit and Delete buttons on each row, Add page, New folder and Manage all. Click a folder to open it, or a bookmark to open it in the current tab. Drag a bookmark onto a folder to move it, onto the All crumb to move it to the top level, or onto another bookmark to reorder. Opening this panel closes the reading list or custom CSS panel.",
+          "how": "Press Ctrl+Shift+B or choose Menu → Bookmarks → Bookmarks panel."
+        },
+        {
+          "name": "Add page from the bookmarks panel",
+          "what": "Opens the bookmark editor with the current page title and address. Choose a title, address and folder, then save. A message appears if no web page is open.",
+          "how": "Bookmarks panel → Add page."
+        },
+        {
+          "name": "New folder in the bookmarks panel",
+          "what": "Opens the folder dialog with a name and a parent folder.",
+          "how": "Bookmarks panel → New folder."
+        },
+        {
+          "name": "Edit a bookmark or folder",
+          "what": "Changes the title and address of a bookmark, or renames a folder, and moves it to another folder.",
+          "how": "Bookmarks panel → pencil button on the row, or Bookmarks page → Edit or Rename."
+        },
+        {
+          "name": "Delete a bookmark or folder",
+          "what": "Asks for confirmation, then removes the bookmark or folder. Deleting a folder removes everything inside it. This cannot be undone.",
+          "how": "Bookmarks panel → trash button on the row, or Bookmarks page → Delete."
+        },
+        {
+          "name": "Manage bookmarks page",
+          "what": "Opens the full Bookmarks page. It shows bookmarks and folders with counts, and has forms to add bookmarks and folders, search, import and export.",
+          "how": "Menu → Bookmarks → Manage bookmarks, click Manage on the bookmarks bar, or choose Manage all in the bookmarks panel."
+        },
+        {
+          "name": "Add a bookmark on the Bookmarks page",
+          "what": "Adds a bookmark from a form with Title, Address and Folder (Top level or a folder).",
+          "how": "Bookmarks page → Add a bookmark → fill the form → Add bookmark."
+        },
+        {
+          "name": "Create a folder on the Bookmarks page",
+          "what": "Creates a new folder with a name and parent folder.",
+          "how": "Bookmarks page → New folder → fill the form → Create folder."
+        },
+        {
+          "name": "Search bookmarks",
+          "what": "Filters the list by title or address as you type. A bookmark found in a folder shows its folder path.",
+          "how": "Bookmarks page → Search bookmarks box, or Bookmarks panel → search box."
+        },
+        {
+          "name": "Open, edit and move bookmarks on the page",
+          "what": "Each bookmark has Open, Edit, Top level (when inside a folder) and Delete buttons. Each folder has Add inside, Rename and Delete buttons. Drag a row onto a folder to move it, or onto another bookmark to reorder it.",
+          "how": "Bookmarks page → row buttons or drag and drop."
+        },
+        {
+          "name": "Import bookmarks from a file",
+          "what": "Opens a file dialog for an HTML bookmarks file, nvll JSON or a Chrome or Edge Bookmarks file. nvll adds the bookmarks it finds and reports the count.",
+          "how": "Bookmarks page → Import file, or Settings → Bookmarks → Import file."
+        },
+        {
+          "name": "Import Chrome or Edge data",
+          "what": "Finds the newest Chrome or Edge profile on this PC and imports its bookmarks and history. nvll reads a copy of the locked history file, so Chrome or Edge can stay open. nvll reports the counts and any warning.",
+          "how": "Bookmarks page → Import browser data, or Settings → Bookmarks → Import browser data."
+        },
+        {
+          "name": "Export bookmarks",
+          "what": "Saves all bookmarks and folders to an HTML file, or to a JSON file when you choose a .json file name.",
+          "how": "Bookmarks page → Export, or Settings → Bookmarks → Export."
+        }
+      ]
+    },
+    {
+      "name": "History",
+      "items": [
+        {
+          "name": "History page",
+          "what": "Lists visited pages grouped by day, with time, title, address and visit count. Click a row to open the page in the current tab. Search filters the list. Delete removes one entry. Clear history asks, then removes every visit.",
+          "how": "Press Ctrl+H, choose Menu → History, or type nvll://history."
+        },
+        {
+          "name": "History in Settings",
+          "what": "Settings → History has search, Delete on each row, Clear history and Keep history for. Entries older than the number of days are removed on the next launch. The default is 90 days; the range is 1 to 3650.",
+          "how": "Settings → History.",
+          "setting": "Keep history for"
+        },
+        {
+          "name": "What history keeps",
+          "what": "nvll records normal tabs only. Private tabs are never recorded. History stays on this PC. Clearing history does not remove bookmarks, settings or downloads.",
+          "how": "Automatic."
+        }
+      ]
+    },
+    {
+      "name": "Downloads",
+      "items": [
+        {
+          "name": "Download bar",
+          "what": "A bar at the bottom of the window shows the latest download, its progress and Open, Show in folder, All and X buttons. Open works for a completed file. Show in folder selects the file in Explorer. All opens the Downloads page. X hides the bar for the rest of the session.",
+          "how": "Appears when a download starts. Use the buttons on the bar."
+        },
+        {
+          "name": "Downloads page",
+          "what": "Lists downloads with state, size, speed and time left. Each row shows the actions that fit its state: Pause, Cancel, Resume, Retry, Remove, Open and Show in folder. The page also has Open folder, Change folder and Clear finished.",
+          "how": "Press Ctrl+J, click the download icon in the toolbar, choose Menu → Downloads, or type nvll://downloads."
+        },
+        {
+          "name": "Pause and resume a download",
+          "what": "Pause stops the transfer and keeps the part of the file already saved. Resume continues it when the server supports ranges. Retry starts a failed, interrupted, cancelled or paused download again.",
+          "how": "Downloads page → Pause or Resume or Retry."
+        },
+        {
+          "name": "Cancel or remove a download",
+          "what": "Cancel stops an active download. Remove cancels an active download and removes its record from the list; it does not delete a file already on disk.",
+          "how": "Downloads page → Cancel or Remove."
+        },
+        {
+          "name": "Clear finished downloads",
+          "what": "Removes the entries that are no longer active from the Downloads list.",
+          "how": "Downloads page → Clear finished."
+        },
+        {
+          "name": "Download folder",
+          "what": "Chooses the folder where files are saved and opens it in Explorer. The default is your Windows Downloads folder.",
+          "how": "Settings → Downloads → Download folder → Change or Open, or Downloads page → Change folder or Open folder.",
+          "setting": "Download folder"
+        },
+        {
+          "name": "Ask where to save",
+          "what": "Shows a save dialog for each normal download. Private tab downloads always show a save dialog.",
+          "how": "Settings → Downloads → Ask where to save.",
+          "setting": "Ask where to save"
+        },
+        {
+          "name": "Private downloads",
+          "what": "A download from a private tab always asks where to save and is not added to the Downloads list.",
+          "how": "Start a download in a private tab."
+        },
+        {
+          "name": "Recent downloads in Settings",
+          "what": "Settings → Downloads lists up to four recent downloads with an Open button. Open opens a completed file or shows its folder.",
+          "how": "Settings → Downloads → Recent downloads."
+        },
+        {
+          "name": "Downloaded files are not run",
+          "what": "nvll does not run downloaded files. The only executable nvll runs is a verified update installer, and only after you click Install.",
+          "how": "Automatic."
+        }
+      ]
+    },
+    {
+      "name": "Passwords and autofill",
+      "items": [
+        {
+          "name": "Create the password vault",
+          "what": "Sets one master password of 8 to 256 characters. nvll builds a key from the master password with PBKDF2-SHA256 and a random salt stored in the file, then encrypts the saved logins with AES-GCM in vault.dat in your data folder (%LOCALAPPDATA%\\nvll\\vault.dat by default). The file holds no master password or key. nvll cannot recover a lost master password. The vault does not depend on your Windows account. DPAPI is used only once, to read an older logins.dat file when you first create the vault; it does not protect vault.dat or its key.",
+          "how": "Settings → Security → Open vault, then choose Create vault. Or type nvll://passwords."
+        },
+        {
+          "name": "Unlock and lock the vault",
+          "what": "Enter the master password to unlock the vault. nvll builds the key again from that password and the salt stored in vault.dat, then decrypts the file with AES-GCM. The key and logins stay in memory only while the vault is unlocked. Lock clears them at once. The vault also locks itself after the idle time set in Lock the vault after (1 to 120 minutes, default 5). A wrong master password does not unlock the vault, and nvll cannot recover it.",
+          "how": "Password vault page → Unlock or Lock. Settings → Security → Lock the vault after.",
+          "setting": "Lock the vault after"
+        },
+        {
+          "name": "Add a login",
+          "what": "Saves a site address, user name and password in the vault. Generate fills a new 20-character password. The site address must be an http or https address.",
+          "how": "Password vault page → Add login → fill the form → Save."
+        },
+        {
+          "name": "Edit a login",
+          "what": "Changes the site address, user name or password of a saved login.",
+          "how": "Password vault page → Edit → change the fields → Save."
+        },
+        {
+          "name": "Remove a login",
+          "what": "Asks for confirmation, then removes that saved login. Clear data in Settings → Privacy removes all saved logins.",
+          "how": "Password vault page → Remove."
+        },
+        {
+          "name": "Search logins",
+          "what": "Filters the vault list by site address or user name.",
+          "how": "Password vault page → Search sites and user names box."
+        },
+        {
+          "name": "Fill a login from the vault",
+          "what": "Fills the user name and password into the most recent normal web page tab. Filling works only when that page has the same scheme, host and port as the saved login. If the last web page is another site, nvll shows a message instead.",
+          "how": "Password vault page → Fill."
+        },
+        {
+          "name": "Copy a password",
+          "what": "Copies the saved password to the clipboard. nvll clears the clipboard after 20 seconds if it still holds that password.",
+          "how": "Password vault page → Copy."
+        },
+        {
+          "name": "Fill a login on a web page",
+          "what": "When the vault is unlocked and a normal tab shows a login form, nvll adds a small Fill button to the form. Click it and confirm Fill saved login? The page gets the login for its exact origin only. Private tabs never fill a login.",
+          "how": "Login form on a web page → Fill → Fill login."
+        },
+        {
+          "name": "Save a login from a web page",
+          "what": "After you submit a login form in a normal tab while the vault is unlocked, nvll can ask Save this login? Choose Save login to store it. A locked vault and private tabs do not offer this.",
+          "how": "Sign in on a web page → Save this login? → Save login."
+        },
+        {
+          "name": "Password status in Settings",
+          "what": "Settings → Security shows the saved login count when the vault is unlocked, or Locked or Not set up when it is locked.",
+          "how": "Settings → Security → Password vault."
+        }
+      ]
+    },
+    {
+      "name": "Content blocking and privacy",
+      "items": [
+        {
+          "name": "Content blocking",
+          "what": "Blocks ad and tracker requests with EasyList, EasyPrivacy, AdGuard DNS and the built-in tracker list, and hides matching page elements. On by default. Top-level page loads are not blocked by the lists.",
+          "how": "Settings → Privacy → Content blocking.",
+          "setting": "Content blocking"
+        },
+        {
+          "name": "Shield button",
+          "what": "Shows the number of requests blocked on the current page, up to 99+. The count resets on each new page. The menu shows the site name, the page count, the per-site blocking box, the rule and cosmetic rule counts, and a link to manage filter lists.",
+          "how": "Click the shield icon in the toolbar."
+        },
+        {
+          "name": "Pause or resume blocking for one site",
+          "what": "One switch per site, saved by host. When off, all blocking stops for that site only, including the built-in tracker list and third-party scripts and trackers requested by its pages, and the page reloads. Other sites keep blocking. The menu label changes between Pause ad blocking on this site and Resume ad blocking on this site.",
+          "how": "Shield menu → Block ads and trackers on this site, or Menu → Privacy → Pause ad blocking on this site."
+        },
+        {
+          "name": "Update filter lists",
+          "what": "Settings → Privacy shows the current rule count and date. Update now downloads EasyList, EasyPrivacy and AdGuard DNS over HTTPS and reports the result.",
+          "how": "Settings → Privacy → Filter lists → Update now."
+        },
+        {
+          "name": "Blocked this session",
+          "what": "Shows how many requests have been stopped in this session by the filter lists and built-in tracker list.",
+          "how": "Settings → Privacy → Blocked this session."
+        },
+        {
+          "name": "Send Do Not Track",
+          "what": "Adds DNT: 1 and Sec-GPC: 1 headers to web requests. Sites may ignore them. On by default.",
+          "how": "Settings → Privacy → Send Do Not Track.",
+          "setting": "Send Do Not Track"
+        },
+        {
+          "name": "Fingerprint protection",
+          "what": "Makes canvas, WebGL, audio, font and other reads return the same values on every site. The screen reports 1920×1080 and the time zone reports UTC. It does not hide your IP address, WebRTC, cookies or user agent. Off by default. Changes apply to open tabs at once.",
+          "how": "Settings → Privacy → Fingerprint protection.",
+          "setting": "Fingerprint protection"
+        },
+        {
+          "name": "Clear cookies on exit",
+          "what": "Removes cookies, site storage and cache when the last normal window closes. History stays. Off by default.",
+          "how": "Settings → Privacy → Clear cookies on exit.",
+          "setting": "Clear cookies on exit"
+        },
+        {
+          "name": "Cookies and site data button",
+          "what": "Opens a menu for the current site with the cookie count, Clear cookies for this site, Clear this site when nvll closes, the number of sites cleared on close, and Manage all sites in Settings. It is disabled on nvll pages and local files.",
+          "how": "Click the cookie icon in the toolbar."
+        },
+        {
+          "name": "Clear cookies for this site",
+          "what": "Deletes the cookies and site data for the current site and reports how many cookies were cleared.",
+          "how": "Cookie icon → Clear cookies for this site."
+        },
+        {
+          "name": "Clear-on-close sites",
+          "what": "Sites on this list lose their cookies and site data when nvll closes. Add a site from the cookie button. Settings → Privacy → Clear on close lists the sites and has Remove on each row. The list stays, so the next visit is cleared too.",
+          "how": "Cookie icon → Clear this site when nvll closes, or Settings → Privacy → Clear on close."
+        },
+        {
+          "name": "Clear browsing data",
+          "what": "Asks for confirmation, then removes cookies, site storage, disk cache and saved logins. History, bookmarks, downloads and notes stay.",
+          "how": "Settings → Privacy → Stored data → Clear data."
+        },
+        {
+          "name": "Block popups",
+          "what": "Stops windows that open without a click. Links you click that ask for a new window open in a new tab. A captcha on Cloudflare Turnstile, reCAPTCHA or hCaptcha can still open its check window. On by default.",
+          "how": "Settings → Security → Block popups.",
+          "setting": "Block popups"
+        },
+        {
+          "name": "HTTPS and certificate errors",
+          "what": "nvll blocks pages with an invalid or expired certificate and never offers to bypass the warning. Settings → Security shows HTTPS and certificates as Enforced.",
+          "how": "Automatic."
+        },
+        {
+          "name": "Website permissions",
+          "what": "A site that asks for the camera, microphone, location, notifications, clipboard or motion and light sensors shows a dialog with Block, Allow once and Allow. Allow saves a rule for that site and permission. Allow once does not save a rule.",
+          "how": "Answer the site permission dialog."
+        },
+        {
+          "name": "Manage website permissions",
+          "what": "Settings → Security → Website permissions lists each saved rule as Allowed or Blocked. Remove deletes one rule. Clear all asks, then removes every rule, so sites ask again.",
+          "how": "Settings → Security → Website permissions."
+        },
+        {
+          "name": "Onion mode",
+          "what": "Sends page traffic through up to three SOCKS5 hops and then a Tor proxy that you run. It is experimental. Turn it on, set the Tor address, then restart nvll. While it is on, QUIC and WebRTC direct UDP are off. If Tor or a hop fails, pages do not load: nvll fails closed. The toolbar shows an ONION mark. nvll does not include Tor and cannot supply VPN accounts.",
+          "how": "Settings → Onion mode → Turn on Onion mode, then Restart nvll.",
+          "setting": "Turn on Onion mode"
+        },
+        {
+          "name": "Tor proxy address and check",
+          "what": "Sets the SOCKS5 address of your Tor, default 127.0.0.1:9050. Check connection tests Tor and the enabled hops without changing the live chain. Status shows whether Tor answers, the active endpoint and any hop that did not answer. A new address applies after a restart.",
+          "how": "Settings → Onion mode → Tor proxy → Check connection.",
+          "setting": "Tor proxy"
+        },
+        {
+          "name": "Onion VPN hops",
+          "what": "Up to three optional SOCKS5 proxies before Tor. nvll connects hop 1, then hop 2, then hop 3, then Tor. Each hop has an enable switch, host, port, username and password. Change of hops needs a restart. Sign-in details stay in your local settings file.",
+          "how": "Settings → Onion mode → VPN hops.",
+          "setting": "VPN hops"
+        },
+        {
+          "name": "Onion restart bar",
+          "what": "When Onion mode settings change, a bar at the top says a restart is needed. Restart nvll restarts the browser to apply the change. Onion settings opens Settings → Onion mode.",
+          "how": "Restart bar → Restart nvll or Onion settings."
+        }
+      ]
+    },
+    {
+      "name": "Reading, notes and saving",
+      "items": [
+        {
+          "name": "Save a page for offline reading",
+          "what": "Extracts the article text and downloads up to 30 images (up to 8 MB each) into your data folder. The saved page opens with no network. Saving an address that is already saved points to the saved copy. Works on web pages, not on nvll pages.",
+          "how": "Click the reading list icon → Save this page for offline reading, or choose Menu → Save and read later → Save page for offline reading."
+        },
+        {
+          "name": "Reading list panel",
+          "what": "Lists saved pages newest first with site, save time and an unread dot. Click a row or Open to open the local copy in a new tab and mark it read. The Mark as read or unread button and menu item toggles the mark. Delete saved page asks and removes the local article and images. A count badge shows the total.",
+          "how": "Click the reading list icon → Reading list, or choose Menu → Save and read later → Reading list."
+        },
+        {
+          "name": "Save the whole page",
+          "what": "Saves a web page to a file. Choose Single file (.mhtml) or Web page, complete (.html plus a resource folder), then choose the file name. Works on web pages, not on nvll pages or an asleep tab.",
+          "how": "Menu → Save and read later → Save page, or right-click a tab or page background → Save page…"
+        },
+        {
+          "name": "Saved page bar",
+          "what": "Shows the saved file name and Open, Show in folder and Hide. Open opens the saved file in its Windows app. Show in folder selects the file in Explorer. A saved page bar hides itself after 10 seconds.",
+          "how": "Save a page, then use the bar under the toolbar."
+        },
+        {
+          "name": "Read aloud",
+          "what": "Reads the page with the installed Windows voices and highlights the current sentence. nvll picks an installed voice for the page language when one is available. Clicking Read aloud again for the same tab pauses or resumes. Changing tabs or closing the window stops it. A page with no readable text shows a message.",
+          "how": "Click the speaker icon in the toolbar, or choose Menu → Save and read later → Read aloud."
+        },
+        {
+          "name": "Read aloud controls",
+          "what": "Pause and Resume control the voice. Stop ends reading and removes the highlight. The speed button offers 0.75×, 1×, 1.25×, 1.5× and 2×. The bar shows Reading X of Y and a progress bar.",
+          "how": "Read aloud bar → Pause/Resume, speed button or Stop."
+        },
+        {
+          "name": "Notes panel",
+          "what": "A side panel that keeps highlighted text and notes on pages. It shows a count, a search box, an All pages / This page switch, note cards with page title, date, highlight and note, and Close.",
+          "how": "Click the Notes icon in the toolbar, press Ctrl+Shift+L, or choose Menu → Panels and layout → Notes."
+        },
+        {
+          "name": "Highlight selection and add a note",
+          "what": "Reads the selected text on the page, asks for an optional note, saves the highlight with page title and address, and marks matching text on the page. If nothing is selected, nvll asks you to select words first.",
+          "how": "Select text on a page → Notes panel → Highlight selection."
+        },
+        {
+          "name": "Edit or delete a note",
+          "what": "Double-click a note card, or right-click it → Edit note, to change the note text. Right-click → Delete note removes the note.",
+          "how": "Notes panel → double-click a card or right-click a card."
+        },
+        {
+          "name": "Export notes",
+          "what": "Export page saves the notes for the current page as a Markdown file. Export all saves every note as a Markdown file. The file has page titles, URLs, dates, quoted highlights and note text.",
+          "how": "Notes panel → Export page or Export all."
+        },
+        {
+          "name": "Take a screenshot",
+          "what": "Captures the full page, the visible part or a region you drag on the page. A preview window opens with Copy, Save to Downloads and Close. The PNG goes to your download folder with the page title, date and capture kind in the name. Esc closes the preview.",
+          "how": "Click the camera icon in the toolbar → Full page, Visible part or Select region…."
+        },
+        {
+          "name": "Custom CSS for this site",
+          "what": "Saves local CSS for the current site host and its subdomains. The panel shows the host, Use current site, the list of saved rules, a CSS box, Apply this CSS on this site, Apply CSS, Delete rule and status text. Up to 100 rules and 60,000 characters each. nvll reports CSS that does not apply. nvll pages and local files cannot have rules.",
+          "how": "Menu → Tools → Custom CSS for this site."
+        }
+      ]
+    },
+    {
+      "name": "Appearance and layout",
+      "items": [
+        {
+          "name": "Theme",
+          "what": "Chooses Dark, Light or System. System follows the Windows light or dark setting. The default is System.",
+          "how": "Settings → Appearance → Theme.",
+          "setting": "Theme"
+        },
+        {
+          "name": "Dark tone",
+          "what": "Chooses Graphite or Ink. Ink uses true black for OLED screens. It applies when the theme is dark.",
+          "how": "Settings → Appearance → Dark tone.",
+          "setting": "Dark tone"
+        },
+        {
+          "name": "Density",
+          "what": "Chooses Comfortable or Compact spacing for internal pages.",
+          "how": "Settings → Appearance → Density.",
+          "setting": "Density"
+        },
+        {
+          "name": "Interface animations",
+          "what": "Turns short fades and slides on or off for tabs, side panels and internal pages. nvll also follows the Windows animation setting. Off gives a still interface.",
+          "how": "Settings → Appearance → Interface animations.",
+          "setting": "Interface animations"
+        },
+        {
+          "name": "Show the bookmarks bar",
+          "what": "Shows or hides the bookmarks bar under the toolbar. The bar stays hidden while there are no bookmarks.",
+          "how": "Settings → Appearance → Show the bookmarks bar.",
+          "setting": "Show the bookmarks bar"
+        },
+        {
+          "name": "Vertical tabs",
+          "what": "Moves the tab strip to a column on the left. Turn it off to bring the top strip back.",
+          "how": "Settings → Appearance → Vertical tabs.",
+          "setting": "Vertical tabs"
+        },
+        {
+          "name": "Tab sounds",
+          "what": "Plays a short quiet tone when a tab opens, closes or switches. Start tabs stay quiet. On by default.",
+          "how": "Settings → Appearance → Tab sounds.",
+          "setting": "Tab sounds"
+        }
+      ]
+    },
+    {
+      "name": "Search, start page and weather",
+      "items": [
+        {
+          "name": "Default search engine",
+          "what": "Chooses the engine for address bar searches and the new tab search box. Built-in engines are DuckDuckGo (default), Google, Bing, Brave Search and Wikipedia.",
+          "how": "Settings → Search engine → Default engine.",
+          "setting": "Default engine"
+        },
+        {
+          "name": "Add a custom search engine",
+          "what": "Adds an engine from a Name and a search URL. Put {query} where the search term goes. If it is missing, nvll adds q={query}. The new engine joins the list and the Default engine menu.",
+          "how": "Settings → Search engine → Add a custom engine → Add engine."
+        },
+        {
+          "name": "Remove a custom search engine",
+          "what": "Removes a custom engine from the list. Built-in engines have no Remove button. If you remove the default engine, nvll switches to the first engine in the list.",
+          "how": "Settings → Search engine → Engines → Remove."
+        },
+        {
+          "name": "New tab address",
+          "what": "Sets the page new tabs open. Use nvll://newtab for the built-in page or a web address. Use nvll resets it to nvll://newtab. The Home button still opens the built-in start page.",
+          "how": "Settings → Homepage → New tab address.",
+          "setting": "New tab address"
+        },
+        {
+          "name": "Startup behaviour",
+          "what": "Chooses what happens at launch: Restore previous session reopens the saved tabs and windows after a clean exit; Open the new tab page opens the start page; Open specific pages opens the Startup pages. After a crash, nvll still offers the last tabs in a restore bar.",
+          "how": "Settings → Homepage → At startup.",
+          "setting": "At startup"
+        },
+        {
+          "name": "Tabs to restore",
+          "what": "Chooses All tabs or Active tab only for session restore. Active tab only starts faster and opens the active tab of the first saved window. Other saved tabs stay available from Menu → Tools → Reopen last session until you close nvll.",
+          "how": "Settings → Homepage → Tabs to restore.",
+          "setting": "Tabs to restore"
+        },
+        {
+          "name": "Startup pages",
+          "what": "A list of addresses, one per line, opened at launch when At startup is Open specific pages.",
+          "how": "Settings → Homepage → Startup pages.",
+          "setting": "Startup pages"
+        },
+        {
+          "name": "Start page (new tab page)",
+          "what": "The built-in page at nvll://newtab with a clock and date, an optional weather line, a search box, shortcut tiles, recent pages, bookmarks, a settings button and the version. Press / to focus the search box; Esc clears the box and leaves it.",
+          "how": "Open a new tab, press Alt+Home, or type nvll://newtab."
+        },
+        {
+          "name": "Shortcut tiles",
+          "what": "Up to 16 tiles on the start page. Click a tile to open its site. Edit shows the edit and remove buttons and an Add tile; drag tiles to reorder them; Done finishes. The tile dialog takes a Name and an Address and accepts http and https addresses only.",
+          "how": "Start page → Edit → Add or pencil button, or drag a tile."
+        },
+        {
+          "name": "Clock",
+          "what": "Shows the time and date above the start page search box. Options: 24-hour clock and seconds on the clock.",
+          "how": "Settings → Homepage → New tab page → Clock, 24-hour clock, Seconds on the clock.",
+          "setting": "Clock, 24-hour clock, Seconds on the clock"
+        },
+        {
+          "name": "Weather",
+          "what": "Shows one small line near the start page clock, for example 14°C · Clear · Melbourne, Australia. The provider is Open-Meteo. Results are cached for 15 minutes. When weather is off, nvll makes no weather request. Click the weather line on the start page to open this setting.",
+          "how": "Settings → Homepage → New tab page → Weather and Weather place.",
+          "setting": "Weather, Weather place"
+        },
+        {
+          "name": "Recently visited on the start page",
+          "what": "Shows up to six recent pages from local history. Click one to open it. Private tabs are never listed. The History link opens the History page.",
+          "how": "Settings → Homepage → New tab page → Recently visited.",
+          "setting": "Recently visited"
+        },
+        {
+          "name": "Bookmarks on the start page",
+          "what": "Shows up to six bookmarks. Click one to open it. The All link opens the Bookmarks page.",
+          "how": "Settings → Homepage → New tab page → Bookmarks.",
+          "setting": "Bookmarks"
+        },
+        {
+          "name": "Start page background",
+          "what": "Chooses the background pattern of the start page: Grid, Dots or Plain.",
+          "how": "Settings → Homepage → New tab page → Background.",
+          "setting": "Background"
+        }
+      ]
+    },
+    {
+      "name": "Performance and memory",
+      "items": [
+        {
+          "name": "Memory meter",
+          "what": "A badge in the toolbar shows how much memory nvll is using across its processes. It updates every 20 seconds. The tooltip gives the total and the process count.",
+          "how": "Read the MB badge in the toolbar."
+        },
+        {
+          "name": "Tabs by memory popup",
+          "what": "Shows tabs with approximate renderer memory, Active on the current tab, Asleep on sleeping tabs and a Sleep button on other tabs. The last list is kept so a second open is quick. Click outside or press Esc to close it.",
+          "how": "Click the memory badge in the toolbar."
+        },
+        {
+          "name": "Performance page",
+          "what": "Shows live figures every 2 seconds: Memory, CPU, Open tabs, Processes, Startup time and Trackers blocked, plus a process tree with name, PID, memory and CPU. It also has Suspend background tabs, Clear cache and an Engine settings link.",
+          "how": "Type nvll://performance in the address bar."
+        },
+        {
+          "name": "Performance section in Settings",
+          "what": "Shows the same live figures and the tab sleep, cache and engine controls in one place.",
+          "how": "Settings → Performance."
+        },
+        {
+          "name": "Sleep inactive tabs",
+          "what": "Puts background tabs to sleep after the idle time. A sleeping tab drops its page and reloads when you pick it. nvll skips the active tab, tabs playing audio, pinned sites, sites on the allow list and tabs with changed form fields. Asleep tabs show a moon mark. On by default.",
+          "how": "Settings → Performance → Sleep inactive tabs.",
+          "setting": "Sleep inactive tabs"
+        },
+        {
+          "name": "Sleep delay",
+          "what": "Sets the idle time before a background tab sleeps, from 1 to 240 minutes. The default is 10 minutes.",
+          "how": "Settings → Performance → Sleep a tab after.",
+          "setting": "Sleep a tab after"
+        },
+        {
+          "name": "Never sleep these sites",
+          "what": "A list of sites, one per line, that automatic sleep skips. Subdomains match too. Up to 200 sites.",
+          "how": "Settings → Performance → Never sleep these sites.",
+          "setting": "Never sleep these sites"
+        },
+        {
+          "name": "Sleep early when memory is tight",
+          "what": "Puts one background tab to sleep before its idle time when memory load is high. On by default.",
+          "how": "Settings → Performance → Sleep early when memory is tight.",
+          "setting": "Sleep early when memory is tight"
+        },
+        {
+          "name": "Sleep background tabs now",
+          "what": "Puts every background tab to sleep at once and releases its page. Picking the tab reloads it. For one tab, use the tab right-click menu Sleep now or the Sleep button in the memory popup.",
+          "how": "Settings → Performance → Sleep background tabs, or Performance page → Suspend background tabs."
+        },
+        {
+          "name": "Disk cache limit",
+          "what": "Sets a cache limit in megabytes. 0 leaves the limit to the engine. The default is 512 MB. The change applies after a restart.",
+          "how": "Settings → Performance → Disk cache limit.",
+          "setting": "Disk cache limit"
+        },
+        {
+          "name": "Hardware acceleration",
+          "what": "Uses the GPU for rendering. Turn it off only if pages render incorrectly. The change applies after a restart. On by default.",
+          "how": "Settings → Performance → Hardware acceleration.",
+          "setting": "Hardware acceleration"
+        },
+        {
+          "name": "Clear cache",
+          "what": "Asks for confirmation, then removes cookies, site storage and disk cache. Saved logins, history, bookmarks and downloads stay.",
+          "how": "Settings → Performance → Disk cache → Clear cache, or Performance page → Clear cache."
+        },
+        {
+          "name": "Crash recovery",
+          "what": "If a page process ends, nvll loads the tab again. If it stops again within 20 seconds, or the page stops responding, the tab shows an error page with Try again. An asleep tab shows Wake tab.",
+          "how": "Automatic. Use Try again or Wake tab on the tab page."
+        }
+      ]
+    },
+    {
+      "name": "Updates and about",
+      "items": [
+        {
+          "name": "Check for updates now",
+          "what": "Checks the update manifest and shows Installed, Latest stable and Released, a progress bar, a status line and the release notes. The status says when you have the latest version, when a version is available, or what failed.",
+          "how": "Settings → Updates → Check now, or Settings → About → Check for updates."
+        },
+        {
+          "name": "Automatic update checks",
+          "what": "Checks shortly after launch, then every six hours. On by default.",
+          "how": "Settings → Updates → Check automatically.",
+          "setting": "Check automatically"
+        },
+        {
+          "name": "Download updates automatically",
+          "what": "Starts the update download in the background after a check finds a newer version. nvll never runs the installer without you. On by default.",
+          "how": "Settings → Updates → Download automatically.",
+          "setting": "Download automatically"
+        },
+        {
+          "name": "Update bar",
+          "what": "A bar under the toolbar announces an update. The main button reads Update, Download update, Downloading… or Install and restart. Release notes opens Settings → Updates. Later and X hide the bar.",
+          "how": "Use the buttons on the update bar."
+        },
+        {
+          "name": "Download and install an update",
+          "what": "Download update saves the installer and checks it against the signed SHA-256. Install and restart starts the updater, closes nvll and restarts it. The updater runs the new build's self-test and restores the previous version if the start fails. Works only in the installed copy. A copy installed by nvll Launcher shows nvll Launcher handles updates and hides these controls.",
+          "how": "Settings → Updates → Download update, then Install and restart."
+        },
+        {
+          "name": "Remind me later",
+          "what": "Hides the current update notice. A later check can offer the update again.",
+          "how": "Settings → Updates → Remind me later, or the update bar → Later or X."
+        },
+        {
+          "name": "Update endpoint",
+          "what": "Advanced field for the update manifest address. Save keeps a new value. The endpoint must use HTTPS, and a manifest must carry a valid nvll signature before nvll downloads anything. The official endpoint is the nvll site releases/stable.json for x64 and releases/stable-arm64.json for ARM64.",
+          "how": "Settings → Updates → Advanced: update endpoint → Save.",
+          "setting": "Advanced: update endpoint"
+        },
+        {
+          "name": "Release channel",
+          "what": "Settings → Updates shows a Stable chip. The channel value is stable. There is no selector yet for a beta channel.",
+          "how": "Settings → Updates → Release channel."
+        },
+        {
+          "name": "Update manifests by architecture",
+          "what": "x64 reads releases/stable.json (currently 1.4.1) and ARM64 reads releases/stable-arm64.json (currently 1.3.0). A manifest for the other architecture is rejected.",
+          "how": "Automatic."
+        },
+        {
+          "name": "Release notes for an update",
+          "what": "After a check, Settings → Updates lists the release notes from the manifest with a Release date.",
+          "how": "Settings → Updates → Release notes."
+        },
+        {
+          "name": "About nvll Browser page",
+          "what": "Shows the version, Windows architecture, rendering engine, OS, install folder and profile and data path. It shows a note when nvll Launcher installed this copy. Buttons open the nvll website, release notes, the data folder and the logs folder.",
+          "how": "Type nvll://about in the address bar."
+        },
+        {
+          "name": "About page in Settings",
+          "what": "Shows version, engine, OS, install folder, data folder and downloads folder. Actions: Open nvll website, Open data folder, Open logs, Set as default browser and Check for updates.",
+          "how": "Settings → About nvll Browser."
+        },
+        {
+          "name": "Set as default browser",
+          "what": "Opens the Windows default apps screen or the nvll default-apps page so you can choose nvll. Windows asks for confirmation; nvll never changes the default silently. The button is disabled when nvll is not installed, and the status line says so.",
+          "how": "Settings → About nvll Browser → Set as default browser."
+        },
+        {
+          "name": "Open data folder and logs",
+          "what": "Opens the nvll data folder or the logs folder in Explorer.",
+          "how": "Settings → About nvll Browser → Open data folder or Open logs, or the same buttons on nvll://about."
+        }
+      ]
+    },
+    {
+      "name": "Keyboard and mouse",
+      "items": [
+        {
+          "name": "Window and tab shortcuts",
+          "what": "Ctrl+T new tab; Ctrl+N new window; Ctrl+Shift+N new private window; Ctrl+W close tab; Ctrl+Shift+T reopen closed tab; Ctrl+Tab next tab; Ctrl+Shift+Tab previous tab; Ctrl+1 to Ctrl+8 select tab 1 to 8; Ctrl+9 select the last tab; Ctrl+Shift+A search open tabs; Ctrl+Shift+S split view; Alt+F4 close window.",
+          "how": "Press the keys."
+        },
+        {
+          "name": "Page shortcuts",
+          "what": "Ctrl+L focus the address bar; Ctrl+F find in page; F3 and Shift+F3 next or previous match; Ctrl+P print; Ctrl+plus, Ctrl+minus and Ctrl+0 zoom; Ctrl+D bookmark; Ctrl+H history; Ctrl+, settings; Ctrl+Shift+B bookmarks panel; Ctrl+J downloads; Alt+Left back; Alt+Right forward; Alt+Home start page; F5 reload; Ctrl+Shift+L notes panel; Ctrl+Shift+Q quiet mode; Esc stops loading, leaves quiet mode, closes find, closes suggestion lists or leaves the address bar.",
+          "how": "Press the keys."
+        },
+        {
+          "name": "Bookmarks manager shortcut label",
+          "what": "The Settings → Shortcuts & gestures → Always on table lists Ctrl+Shift+B as Bookmarks manager, but the shortcut opens the Bookmarks panel. Use Menu → Bookmarks → Manage bookmarks or Manage all in the panel for the bookmarks page.",
+          "how": "Ctrl+Shift+B opens the bookmarks panel.",
+          "note": "Label mismatch in the Settings shortcut table: Ctrl+Shift+B opens the bookmarks panel, not the bookmarks manager page."
+        },
+        {
+          "name": "New private tab label",
+          "what": "The Settings → Shortcuts & gestures → Always on table lists Ctrl+Shift+N as New private tab, but the shortcut opens a new private window. There is no button to open a private tab inside a normal window.",
+          "how": "Ctrl+Shift+N opens a new private window.",
+          "note": "Label mismatch in the Settings shortcut table: Ctrl+Shift+N opens a new private window; there is no private-tab action in a normal window."
+        },
+        {
+          "name": "Change a keyboard shortcut",
+          "what": "The Settings → Shortcuts & gestures table lists 13 configurable actions: Back, Forward, Reload, Start page, New tab, Close tab, Reopen closed tab, Next tab, Previous tab, Split view, Downloads, Notes panel and Quiet mode. Click the keys button, press the new combination, or press Esc to cancel. Changes work at once.",
+          "how": "Settings → Shortcuts & gestures → click a keys button."
+        },
+        {
+          "name": "Change a mouse gesture",
+          "what": "Click a gesture button, then hold the right mouse button and draw a short path. L is left, R is right, U is up and D is down. Up to four directions. Esc cancels. Gestures work on web pages, not on nvll pages.",
+          "how": "Settings → Shortcuts & gestures → click a gesture button, then right-drag on a web page."
+        },
+        {
+          "name": "Reset shortcuts and gestures",
+          "what": "Reset next to one action puts its key and gesture back to the default. Reset all resets every action.",
+          "how": "Settings → Shortcuts & gestures → Reset or Reset all."
+        },
+        {
+          "name": "Default mouse gestures",
+          "what": "Back L; Forward R; Reload D; Start page has no gesture; New tab U; Close tab LD; Reopen closed tab RD; Next tab UR; Previous tab UL; Split view UD; Downloads DU; Notes panel LR; Quiet mode RL.",
+          "how": "Hold the right mouse button on a web page and draw the letters."
+        },
+        {
+          "name": "Tab right-click menu",
+          "what": "Duplicate tab, Sleep now, Close tab, Close other tabs, Close tabs to the right, Undo closed tab, Reload, Copy link, Save page…, View source, and Bookmark this page or Remove bookmark (only the one that applies shows). Items are disabled or hidden when they do not apply to that tab.",
+          "how": "Right-click a tab."
+        },
+        {
+          "name": "Page right-click menu",
+          "what": "Back, Forward, Reload, Copy link, Save page…, View source and Bookmark this page or Remove bookmark. nvll shows this menu only on the plain page background. Right-clicks in text fields, on links or images keep the WebView2 menu for cut, copy, paste, spell-check and Copy image.",
+          "how": "Right-click the plain background of a web page."
+        },
+        {
+          "name": "Window and mouse actions",
+          "what": "Drag the title band to move the window. Double-click the title band to maximize or restore. Turn the mouse wheel over the tab strip to scroll it. Middle-click a tab to close it. Drag a tab to reorder it.",
+          "how": "Mouse actions on the window, tab strip and tabs."
+        }
+      ]
+    },
+    {
+      "name": "Settings, data and command line",
+      "items": [
+        {
+          "name": "Settings page",
+          "what": "One page with sections: Appearance, Search engine, Homepage, Privacy, Security, Downloads, Bookmarks, History, Onion mode, Performance, Updates, Shortcuts & gestures and About nvll Browser. Changes save automatically and show Saving… and Saved in the header. The top bar links to New tab, History and Downloads.",
+          "how": "Press Ctrl+,, choose Menu → Settings, click the gear on the start page, or type nvll://settings."
+        },
+        {
+          "name": "nvll:// addresses",
+          "what": "nvll://newtab, nvll://settings, nvll://bookmarks, nvll://history, nvll://downloads, nvll://passwords, nvll://performance and nvll://about. Add #privacy, #security, #onion, #downloads, #bookmarks, #history, #performance, #updates, #shortcuts or #about to open a Settings section.",
+          "how": "Type the address in the address bar or follow links on nvll pages."
+        },
+        {
+          "name": "Open nvll with a web address",
+          "what": "Opens one or more addresses in tabs. When nvll is already running, an address sent from another app or a second launch goes to the last active window as a new tab. A second launch with no address opens a new window.",
+          "how": "Pass an address on the command line, or use Open with in Windows."
+        },
+        {
+          "name": "Portable data folder",
+          "what": "Set NVLL_DATA_DIR to keep all nvll data in another folder, including vault.dat. A copy with a different data folder runs beside the installed copy and has its own single-instance lock. The vault file works on another PC with the same master password because it does not depend on the Windows account.",
+          "how": "Set the NVLL_DATA_DIR environment variable before you start nvll-browser.exe."
+        },
+        {
+          "name": "Where nvll keeps data",
+          "what": "By default, the local app data folder %LOCALAPPDATA%\\nvll holds settings.json, bookmarks.json, history.json, downloads.json, session.json, notes.json, reading-list.json, site-css.json and vault.dat. The WebView2 profile is in browser\\default and logs are in logs. Settings → About shows the exact folders on this PC.",
+          "how": "Settings → About nvll Browser, or the buttons Open data folder and Open logs."
+        }
+      ]
+    },
+    {
+      "name": "Command bar",
+      "items": [
+        {
+          "name": "Open the command bar",
+          "what": "Opens a keyboard-only bar that finds a tab, bookmark, setting or page and runs it. Focus goes to the search box.",
+          "how": "Press Ctrl+K, or choose Menu → Tools → Command bar."
+        },
+        {
+          "name": "Search commands",
+          "what": "Filters tabs, bookmarks, Settings sections, nvll pages and recent history pages as you type. The count line shows how many results match.",
+          "how": "Type in the command bar search box after pressing Ctrl+K."
+        },
+        {
+          "name": "Move through results",
+          "what": "Moves the selection down or up the result list.",
+          "how": "Press Down or Up in the command bar."
+        },
+        {
+          "name": "Run a result",
+          "what": "Runs the selected command: switches to a tab, opens a bookmark or page in a new tab, or opens a Settings section.",
+          "how": "Press Enter in the command bar, or double-click a result."
+        },
+        {
+          "name": "Find a tab",
+          "what": "Lists every open tab with its title and address. Running one switches to that tab.",
+          "how": "Press Ctrl+K, type part of the tab title or address, then press Enter on a Tab result."
+        },
+        {
+          "name": "Find a bookmark",
+          "what": "Lists saved bookmarks with their address. Running one opens the bookmark in a new tab.",
+          "how": "Press Ctrl+K, type part of the bookmark title or address, then press Enter on a Bookmark result."
+        },
+        {
+          "name": "Find a setting",
+          "what": "Lists Settings sections: Appearance, Search engine, Homepage, Privacy and content blocking, Security and vault, Onion mode, Downloads, Bookmarks settings, History settings, Performance, Updates, Shortcuts and gestures and About nvll Browser. Running one opens nvll://settings with that section anchor.",
+          "how": "Press Ctrl+K, type the setting name, then press Enter on a Setting result."
+        },
+        {
+          "name": "Find a page",
+          "what": "Lists built-in pages (New tab, Bookmarks, History, Downloads, Passwords, Performance, About, Settings) and recent history pages. Running an internal page opens it with OpenInternal; a history page opens in a new tab.",
+          "how": "Press Ctrl+K, type a page title or address, then press Enter on a Page result."
+        },
+        {
+          "name": "Open typed address or search",
+          "what": "When the typed text is not a listed command, the Open result appears at the end of the list. Running it navigates the active tab with the address bar rules: a URL or domain opens the site, other text searches with the default engine.",
+          "how": "Press Ctrl+K, type an address or search words, then press Enter on Open."
+        },
+        {
+          "name": "Close the command bar",
+          "what": "Closes the bar without running anything. Clicking outside the bar closes it too.",
+          "how": "Press Esc, or press Ctrl+K again."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "Settings → Shortcuts & gestures → Always on lists 'New private tab' for Ctrl+Shift+N. The shortcut opens a new private window, and there is no private-tab action inside a normal window. The docs list the real action as New private window.",
+    "Settings → Shortcuts & gestures → Always on lists Ctrl+Shift+B as 'Bookmarks manager'. The shortcut opens the Bookmarks panel. The docs list the real action and point to Menu → Bookmarks → Manage bookmarks for the Bookmarks page.",
+    "The Reload tooltip and tab menu show Ctrl+R, but Ctrl+R is not bound in the code. Reload is F5 by default (configurable in Settings → Shortcuts & gestures). The docs state F5 and note the mismatch."
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "version": "1.4.3",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.4.2",
+      "title": "Shared shelf look and portable folder.",
+      "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
+      "points": [
+        "Shared theme and accent",
+        "Shared settings window",
+        "Portable folder"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.4.1",
+      "title": "Quiet tabs, one site at a time.",
+      "summary": "Idle tabs drop their page after the set time and reload when picked. The shield now applies to one site only.",
+      "points": [
+        "Idle tab sleep",
+        "Per-site shield",
+        "1 to 240 minutes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.4.0",
+      "title": "One key for everything.",
+      "summary": "Ctrl+K opens a command bar. It finds tabs, bookmarks, history, settings and common actions.",
+      "points": [
+        "Ctrl+K command bar",
+        "Tabs and bookmarks",
+        "Browser actions"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.3.8",
+      "title": "Updates from the site.",
+      "summary": "Browser updates now come from the GitHub Pages manifest. The update check reads the same site files as the launcher.",
+      "points": [
+        "Site manifest",
+        "Signed updates"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "version": "1.3.2",
+      "title": "A shorter menu.",
+      "summary": "The three-dot menu has 13 rows. The rest sit in submenus, and settings moved to the Settings page.",
+      "points": [
+        "Grouped menu",
+        "Submenus",
+        "Settings pages"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "version": "1.3.1",
+      "title": "Fits on a shelf.",
+      "summary": "nvll Browser joins the nvll Launcher shelf. Read aloud sits in one bar, and focus outlines show again.",
+      "points": [
+        "Launcher shelf",
+        "Read aloud",
+        "Visible focus"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "version": "1.2.7",
+      "title": "More ways to keep a page.",
+      "summary": "Adds an offline reading list, tab search, weather on the start page, per-site CSS and a shield switch.",
+      "points": [
+        "Reading list",
+        "Tab search",
+        "Per-site CSS",
+        "Shield switch"
+      ]
+    },
+    {
+      "date": "2026-12-10",
+      "version": "1.2.0",
+      "title": "Privacy got quieter.",
+      "summary": "Adds filter lists, a local password vault and a Privacy page with filter status.",
+      "points": [
+        "Filter lists",
+        "Saved logins",
+        "Filter status"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "version": "1.1.0",
+      "title": "Find, zoom, print.",
+      "summary": "Adds find in page with a match count, page zoom, print and reopen closed tab.",
+      "points": [
+        "Find in page",
+        "Page zoom",
+        "Print"
+      ]
+    },
+    {
+      "date": "2026-12-09",
+      "version": "1.0.0",
+      "title": "The first stable.",
+      "summary": "Tabs, bookmarks, history, downloads, private tabs and tracker blocking, with signed updates.",
+      "points": [
+        "Windows x64",
+        "Signed updates",
+        "Local data"
+      ]
+    }
+  ]
+}

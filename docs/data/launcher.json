@@ -1,0 +1,464 @@
+{
+  "id": "launcher",
+  "name": "nvll Launcher",
+  "shortDescription": "A small Windows shelf that installs nvll apps on request and keeps them updated.",
+  "version": "0.2.9",
+  "size": "66.4 MB",
+  "sizeBytes": 69634560,
+  "sizeKind": "installer",
+  "platform": "Windows x64",
+  "source": "launcher/Nvll.Launcher",
+  "guide": {
+    "firstStart": [
+      "Run the setup file. Keep the default install folder, or choose Browse to pick another folder.",
+      "Untick Create a desktop shortcut or Launch nvll Launcher after installation if you do not want them.",
+      "Choose Install. When the setup shows Installed. The shelf is ready, choose Close.",
+      "Start nvll Launcher from the Start menu if the setup did not start it. The shelf lists the apps from the nvll site.",
+      "No app is installed at first. Choose Get on an app that you want."
+    ],
+    "basicJob": {
+      "title": "Install and open an app from the shelf",
+      "steps": [
+        "Find the app tile on the shelf. Type in Search apps to filter the list if you need to.",
+        "Choose Get on the tile. The tile shows a progress bar and the current step.",
+        "Wait for the status line to say that the app is installed. The tile now shows the installed version and an Open button.",
+        "Choose Open. The app starts from its own folder."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Update an app",
+        "steps": [
+          "Look for a small dot on the tile. It means a newer version is on the shelf.",
+          "Close the app if it is running. An update stops and asks you to close the app first.",
+          "Choose Update, then the version number on the tile. The tile shows download and unpack progress.",
+          "Choose Open when the update finishes."
+        ]
+      },
+      {
+        "title": "Remove an app from this PC",
+        "steps": [
+          "Choose Remove on the app tile.",
+          "Choose Remove again to confirm, or choose Keep to cancel. Only the folder for this app is deleted.",
+          "If the app used a shared pack and no other app uses it, choose Remove pack in the banner that appears, or choose Keep to keep the pack."
+        ]
+      },
+      {
+        "title": "Check for updates at a different time",
+        "steps": [
+          "Choose Check now at the top right of the shelf to check at any time.",
+          "To turn the hourly check on or off, choose the gear button, then tick or untick Check for updates on launch and every hour.",
+          "Choose Done. The launcher still loads the shelf when it starts, and Check now still works when the setting is off."
+        ]
+      },
+      {
+        "title": "Use the tray icon and quit",
+        "steps": [
+          "Choose the X button to hide the window. The launcher keeps running in the tray.",
+          "Click the tray icon once to open the shelf again.",
+          "Right-click the tray icon to open the tray menu. It has Open nvll Launcher, Check for updates now and Quit nvll Launcher.",
+          "Choose Quit nvll Launcher from the tray menu, or from Settings, to stop the launcher completely."
+        ]
+      },
+      {
+        "title": "Update nvll Launcher itself",
+        "steps": [
+          "Wait for the update bar above the shelf. It appears when the site lists a newer launcher version.",
+          "Choose the Update button on the bar. The launcher downloads the setup file and checks its size and SHA-256.",
+          "When the check passes, the setup closes the old copy and starts the new one. Your installed apps stay in place."
+        ]
+      },
+      {
+        "title": "Remove nvll Editor from the Open with list",
+        "steps": [
+          "Choose the gear button to open Settings.",
+          "Find the Open with row and choose Remove.",
+          "Read the status line in Settings. Then choose Done."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Shelf and window",
+      "items": [
+        {
+          "name": "Shelf grid",
+          "what": "Shows one tile for each app in the nvll catalogue, sorted by name. The grid uses three columns on a wide window, two on a narrower window and one on a small window.",
+          "how": "Open the launcher window. Resize the window to change the number of columns."
+        },
+        {
+          "name": "Search apps",
+          "what": "Filters the tiles as you type. It matches the app name and the app description. A count such as 2 of 5 appears beside the box.",
+          "how": "Type in the Search apps box at the top of the shelf."
+        },
+        {
+          "name": "Clear search",
+          "what": "Empties the search box and shows the full shelf again.",
+          "how": "Choose the X button inside the Search apps box, or choose Clear search in the No apps match card."
+        },
+        {
+          "name": "Tile details",
+          "what": "Each tile shows the app name, its version, a short description, and either the download size and architecture or the installed version. A dot on the tile means an update is available.",
+          "how": "Look at the tile on the shelf."
+        },
+        {
+          "name": "Shelf summary",
+          "what": "The line under the Apps heading shows how many apps are on the shelf, how many are installed and how many updates are ready. The footer shows the installed app count and the apps folder.",
+          "how": "Read the line under Apps and the footer at the bottom of the window."
+        },
+        {
+          "name": "Check now",
+          "what": "Fetches the catalogue from the nvll site again and updates the tiles. The text beside the button shows the last check time, or Could not check when a check fails.",
+          "how": "Choose Check now at the top right of the shelf."
+        },
+        {
+          "name": "Move the window",
+          "what": "Moves the window when you drag the title bar.",
+          "how": "Drag the nvll launcher title bar with the left mouse button."
+        },
+        {
+          "name": "Maximize or restore the window",
+          "what": "Switches the window between maximized and its normal size.",
+          "how": "Double-click the title bar."
+        },
+        {
+          "name": "Minimize",
+          "what": "Sends the window to the taskbar.",
+          "how": "Choose the minimize button in the title bar."
+        },
+        {
+          "name": "Close to the tray",
+          "what": "Hides the window and keeps the launcher running in the tray. The first time, a tray notification says that the launcher is still running.",
+          "how": "Choose the X button in the title bar, or close the window."
+        },
+        {
+          "name": "One instance",
+          "what": "If nvll Launcher is already running, starting it again does not open a second copy. The running window comes to the front.",
+          "how": "Start nvll Launcher while it is already open or in the tray."
+        },
+        {
+          "name": "Start in the tray",
+          "what": "Starts the launcher without showing the window. It waits in the tray.",
+          "how": "Start the program with the --tray option, or turn on Start with Windows, in the tray in Settings."
+        }
+      ]
+    },
+    {
+      "name": "Shelf states and errors",
+      "items": [
+        {
+          "name": "Reading the shelf",
+          "what": "Shows a card while the catalogue loads for the first time.",
+          "how": "Open the launcher while the catalogue is still loading."
+        },
+        {
+          "name": "Empty shelf",
+          "what": "Shows The shelf is empty. when the catalogue lists no apps. The Check again button loads the catalogue again.",
+          "how": "Choose Check again in the empty shelf card."
+        },
+        {
+          "name": "No apps match",
+          "what": "Shows this card when a search finds no app. Clear search shows the whole shelf again.",
+          "how": "Choose Clear search in the card."
+        },
+        {
+          "name": "The shelf could not load",
+          "what": "Shows the offline card when the catalogue cannot be fetched and no tiles are shown. It shows the reason, the time of the try, and a Try again button. Installed apps still work.",
+          "how": "Choose Try again in the offline card."
+        },
+        {
+          "name": "Check failed with tiles shown",
+          "what": "Shows a banner with the reason and keeps the apps from the last check on the shelf.",
+          "how": "Let Check now or the hourly check fail while tiles are already on the shelf."
+        }
+      ]
+    },
+    {
+      "name": "App tiles",
+      "items": [
+        {
+          "name": "Get",
+          "what": "Downloads the app ZIP, checks its size and SHA-256, unpacks it and installs it to its own folder. The tile shows a progress bar with the percentage and the current step, such as Downloading, Checking the download, Unpacking or Finishing.",
+          "how": "Choose Get on the app tile."
+        },
+        {
+          "name": "Update",
+          "what": "Downloads the newer version and replaces the installed one. If the app is running, the tile asks you to close it first. After the update, a note tells you if an older version folder is still there.",
+          "how": "Choose Update <version> on the tile, or choose Update to <version> in the tile right-click menu."
+        },
+        {
+          "name": "Open",
+          "what": "Starts the installed app from its own folder.",
+          "how": "Choose Open on the tile, or choose Open in the tile right-click menu."
+        },
+        {
+          "name": "Remove",
+          "what": "Starts the remove step. The tile asks for confirmation with Keep and Remove buttons. Confirm removes only the apps folder for this app. For nvll Editor, it also removes the Open with entries first.",
+          "how": "Choose Remove on the tile or Remove from this PC in the right-click menu, then choose Remove again to confirm or Keep to cancel."
+        },
+        {
+          "name": "Try again",
+          "what": "If a download or install fails, the tile shows the reason and the Get button changes to Try again. Choosing it starts the same install again.",
+          "how": "Choose Try again on the tile after a failed install or update."
+        },
+        {
+          "name": "Get pack",
+          "what": "Downloads a shared pack that an installed app needs but does not have, such as the media tools pack. One copy of a pack serves every app that needs it.",
+          "how": "Choose Get pack on the tile when it appears. The tile shows Needs the shared <name> pack."
+        },
+        {
+          "name": "Shared pack offer",
+          "what": "When you remove the last app that uses a shared pack, a banner offers Remove pack or Keep. Remove pack deletes the pack folder. Keep leaves it for a later install.",
+          "how": "Remove the last app that uses the pack, then choose Remove pack or Keep in the banner above the shelf."
+        },
+        {
+          "name": "Tile right-click menu",
+          "what": "A menu with the actions that apply to the tile now: Open, Update to <version>, Remove from this PC, Reveal folder in Explorer and Copy version. Items that cannot run are left out.",
+          "how": "Right-click the app tile."
+        },
+        {
+          "name": "Reveal folder in Explorer",
+          "what": "Opens the installed version folder for the app in File Explorer.",
+          "how": "Right-click the app tile, then choose Reveal folder in Explorer."
+        },
+        {
+          "name": "Copy version",
+          "what": "Copies the installed version, or the catalogue version when the app is not installed, to the clipboard.",
+          "how": "Right-click the app tile, then choose Copy version."
+        }
+      ]
+    },
+    {
+      "name": "Updates and notifications",
+      "items": [
+        {
+          "name": "Automatic app update check",
+          "what": "Checks the catalogue on launch and every hour. When a newer version appears, the tile gets a dot and, if the launcher was already running, a tray notification appears.",
+          "how": "Leave Check for updates on launch and every hour ticked in Settings.",
+          "setting": "Check for updates on launch and every hour"
+        },
+        {
+          "name": "Update notification",
+          "what": "Shows a tray notification with the name of the app or the count of apps that have a new version. One notification shows for each app version.",
+          "how": "Wait for an update to appear while the launcher is running, or after a manual check."
+        },
+        {
+          "name": "Launcher update bar",
+          "what": "Appears above the shelf when the site lists a newer nvll Launcher version. The button shows Update <version>. It downloads the setup, checks its size and SHA-256, starts the setup, then closes the old copy.",
+          "how": "Choose Update <version> on the bar above the shelf."
+        }
+      ]
+    },
+    {
+      "name": "Tray icon and tray menu",
+      "items": [
+        {
+          "name": "Tray icon",
+          "what": "Shows the launcher in the Windows notification area and keeps the launcher running when the window is hidden. The icon returns after Explorer restarts.",
+          "how": "The icon appears when nvll Launcher starts."
+        },
+        {
+          "name": "Open from the tray",
+          "what": "Shows the shelf window and brings it to the front.",
+          "how": "Click the tray icon once, or right-click it and choose Open nvll Launcher."
+        },
+        {
+          "name": "Check for updates now",
+          "what": "Checks the catalogue for new app versions straight away.",
+          "how": "Right-click the tray icon, then choose Check for updates now."
+        },
+        {
+          "name": "Quit from the tray",
+          "what": "Closes the launcher, saves settings and removes the tray icon.",
+          "how": "Right-click the tray icon, then choose Quit nvll Launcher."
+        },
+        {
+          "name": "Tray menu keys",
+          "what": "The tray menu takes keyboard focus. Escape closes it, and clicking elsewhere closes it.",
+          "how": "Right-click the tray icon, then press Escape or click elsewhere."
+        }
+      ]
+    },
+    {
+      "name": "Settings",
+      "items": [
+        {
+          "name": "Open Settings",
+          "what": "Opens the Settings card over the shelf. It shows the launcher version and architecture.",
+          "how": "Choose the gear button in the title bar."
+        },
+        {
+          "name": "Check for updates on launch and every hour",
+          "what": "Turns the hourly update check on or off and saves the choice. When off, the hourly check stops. The shelf still loads at launch, and Check now still works.",
+          "how": "Settings, then tick or untick Check for updates on launch and every hour.",
+          "setting": "Check for updates on launch and every hour"
+        },
+        {
+          "name": "Start with Windows, in the tray",
+          "what": "Adds or removes a per-user Windows startup entry that starts the launcher with --tray when you sign in. The box shows the current startup state each time Settings opens.",
+          "how": "Settings, then tick or untick Start with Windows, in the tray.",
+          "setting": "Start with Windows, in the tray"
+        },
+        {
+          "name": "Theme",
+          "what": "Shows the current theme. The launcher always follows the Windows light or dark setting and changes when Windows changes.",
+          "how": "Settings, then read the Theme row. Change Windows theme in Windows Settings to switch.",
+          "setting": "Theme"
+        },
+        {
+          "name": "Remove Open with entries",
+          "what": "Removes the nvll Editor entries from the Windows Open with list. A status line in Settings says if it worked. nvll Editor adds the entries again when you install it from the shelf.",
+          "how": "Settings, then choose Remove in the Open with row."
+        },
+        {
+          "name": "Quit nvll Launcher",
+          "what": "Closes the launcher fully and removes the tray icon.",
+          "how": "Settings, then choose Quit nvll Launcher."
+        },
+        {
+          "name": "Close Settings",
+          "what": "Closes the Settings card and returns to the shelf.",
+          "how": "Choose Done, choose the X button, click outside the card, or press Escape."
+        }
+      ]
+    },
+    {
+      "name": "Keyboard shortcuts",
+      "items": [
+        {
+          "name": "Focus the search box",
+          "what": "Moves the cursor to the Search apps box and selects its text.",
+          "how": "Press Ctrl+F in the launcher window."
+        },
+        {
+          "name": "Focus the search box with a slash",
+          "what": "Moves the cursor to the Search apps box when you are not typing in a text box.",
+          "how": "Press / in the launcher window."
+        },
+        {
+          "name": "Escape",
+          "what": "Closes Settings when it is open. Otherwise it clears the search box when it has text.",
+          "how": "Press Escape in the launcher window."
+        }
+      ]
+    },
+    {
+      "name": "Installer and removal",
+      "items": [
+        {
+          "name": "Setup window",
+          "what": "Shows the install folder, a Browse button, two checkboxes and the Install and Cancel buttons. It installs for the current user without administrator rights.",
+          "how": "Run nvll-launcher-<version>-x64-setup.exe."
+        },
+        {
+          "name": "Install folder",
+          "what": "Sets the folder for the launcher program. The default is %LOCALAPPDATA%\\Programs\\nvll Launcher.",
+          "how": "Type in the Install folder box in the setup, or choose Browse."
+        },
+        {
+          "name": "Create a desktop shortcut",
+          "what": "Adds a desktop shortcut when ticked. It is not ticked by default.",
+          "how": "Tick or untick Create a desktop shortcut in the setup."
+        },
+        {
+          "name": "Launch nvll Launcher after installation",
+          "what": "Starts the launcher when the setup finishes. It is ticked by default.",
+          "how": "Tick or untick Launch nvll Launcher after installation in the setup."
+        },
+        {
+          "name": "Silent install options",
+          "what": "The setup takes these options: /S for silent mode, /D=<path> for the install folder, /LAUNCH=0 to skip the start after install, /NOSTARTMENU to skip the Start menu shortcut, /NODESKTOP to skip the desktop shortcut and /NOREG to skip the uninstall registry entry.",
+          "how": "Run the setup file from a command prompt with the options, for example nvll-launcher-0.2.7-x64-setup.exe /S /LAUNCH=0."
+        },
+        {
+          "name": "Remove nvll Launcher",
+          "what": "Opens a removal window with a Remove button and a Cancel button. The launcher, its shortcuts and its registry entry are removed. Installed nvll apps and browser data stay.",
+          "how": "Run nvll-uninstall.exe, or open Windows Settings, Installed apps, find nvll Launcher and choose Uninstall."
+        },
+        {
+          "name": "Also remove launcher settings",
+          "what": "When ticked in the removal window, deletes the launcher settings folder. Installed apps stay.",
+          "how": "Tick Also remove launcher settings in the removal window, then choose Remove. From a command prompt, run nvll-uninstall.exe with the /DATA option."
+        },
+        {
+          "name": "Data folders",
+          "what": "Launcher settings are in %LOCALAPPDATA%\\nvll\\launcher, installed apps in %LOCALAPPDATA%\\nvll\\apps, shared packs in %LOCALAPPDATA%\\nvll\\packs and logs in %LOCALAPPDATA%\\nvll\\logs.",
+          "how": "Open the folders in File Explorer."
+        }
+      ]
+    },
+    {
+      "name": "Command line and environment",
+      "items": [
+        {
+          "name": "--install <app-id>",
+          "what": "Loads the real shelf, then installs one app from it and prints the progress. Add --report <path> to write a JSON report. The command exits with 0 on success.",
+          "how": "Run nvll-launcher.exe --install nvll-video --report report.json."
+        },
+        {
+          "name": "NVLL_LAUNCHER_DATA_DIR, NVLL_LAUNCHER_APPS_DIR and NVLL_LAUNCHER_PACKS_DIR",
+          "what": "Environment variables that override the launcher data folder, the apps folder and the packs folder.",
+          "how": "Set the variables before you start nvll Launcher."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "version": "0.2.9",
+      "title": "Shared look, plugin events and crash notes.",
+      "summary": "The launcher follows the shared theme and accent, High contrast and theme.txt, keeps its files in a portable folder, writes local events for plugin hooks and saves a short crash note. It also starts chosen apps with the launcher and lets them sleep after idle minutes.",
+      "points": [
+        "Shared theme and accent",
+        "High contrast and theme.txt",
+        "Portable folder",
+        "Plugin events and crash notes",
+        "Autostart and sleep rules"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "0.2.8",
+      "title": "Shared shelf look and portable folder.",
+      "summary": "The launcher reads the shared settings shelf.json for theme and accent, and keeps its data, apps and packs inside a portable folder when nvll-portable.flag is present.",
+      "points": [
+        "Shared theme and accent",
+        "Portable folder",
+        "Offline shelf"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "0.2.7",
+      "title": "A steady tray icon.",
+      "summary": "The tray icon shows again. The shelf check is faster, and each update downloads once.",
+      "points": [
+        "Tray icon fix",
+        "Faster shelf check"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "version": "0.2.1",
+      "title": "Update buttons.",
+      "summary": "Apps and the launcher now have Update buttons on the shelf.",
+      "points": [
+        "App updates",
+        "Launcher updates"
+      ]
+    },
+    {
+      "date": "2026-12-12",
+      "version": "0.2.0",
+      "title": "The first shelf.",
+      "summary": "A small launcher installs nvll apps on request. It starts empty and you pick the apps you want.",
+      "points": [
+        "Empty install",
+        "Pick your apps"
+      ]
+    }
+  ]
+}

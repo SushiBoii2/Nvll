@@ -1,0 +1,1993 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A Windows browser around Microsoft Edge WebView2 with tabs, bookmarks, private windows and local data. Version 1.4.3, 70.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0F0F10">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/browser.html">
+  <title>nvll Browser documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Browser</span></p>
+        <h1 class="docs-title">nvll Browser</h1>
+        <p class="docs-lede">A Windows browser around Microsoft Edge WebView2 with tabs, bookmarks, private windows and local data.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="browser" data-doc-field="version">1.4.3</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="browser" data-doc-field="size">70.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64 and ARM64</dd>
+          </div>
+          <div><dt>Source</dt><dd>src/Nvll.Browser, src/Nvll.Core and web/</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Browser</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Open nvll Browser from the Start menu or from the nvll Launcher shelf.</li>
+            <li>The start page opens with a search box, shortcut tiles and your recent pages.</li>
+            <li>Type an address or search words in the address bar and press Enter.</li>
+            <li>The three-dot menu holds the main tools. Press Ctrl+, to open Settings.</li>
+            <li>nvll keeps its data in your local app data folder, normally %LOCALAPPDATA%\nvll.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Open a site, bookmark it and find it again</h3>
+            <ol class="docs-steps">
+            <li>Type the site address in the address bar and press Enter.</li>
+            <li>Click the star in the toolbar, or press Ctrl+D, to save the page as a bookmark.</li>
+            <li>Click the bookmark in the bookmarks bar to open it again. If the bar is hidden, turn on Show the bookmarks bar in Settings.</li>
+            <li>Press Ctrl+Shift+B to open the bookmarks panel and search your bookmarks.</li>
+            <li>Type part of the site name in the address bar to see the bookmark in the suggestions.</li>
+            <li>Press Ctrl+Shift+T to reopen a tab you closed by mistake.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Keep a page for offline reading</h4>
+            <ol class="docs-steps">
+              <li>Open the page you want to keep.</li>
+              <li>Click the reading list icon in the toolbar.</li>
+              <li>Choose Save this page for offline reading.</li>
+              <li>Wait for the message that the page and its images are saved.</li>
+              <li>Open the same menu, choose Reading list, then choose Open on the saved page.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Pause ad blocking for one site</h4>
+            <ol class="docs-steps">
+              <li>Open the site.</li>
+              <li>Click the shield in the toolbar.</li>
+              <li>Clear the tick on Block ads and trackers on this site. The page reloads.</li>
+              <li>Use the same box to turn blocking on again for that site.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Save and fill a password</h4>
+            <ol class="docs-steps">
+              <li>Open Settings with Ctrl+, then choose Security and click Open vault.</li>
+              <li>Create a master password of 8 to 256 characters. nvll turns it into a key and encrypts vault.dat with AES-GCM. nvll cannot recover a lost master password.</li>
+              <li>Choose Add login and save a site login, or sign in to a site while the vault is unlocked and choose Save login when nvll asks.</li>
+              <li>Open the site again. When the login form shows the nvll Fill button, click it and choose Fill login.</li>
+              <li>Click Lock in the vault when you finish, or let the vault lock after the idle time set in Settings → Security.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Take a screenshot</h4>
+            <ol class="docs-steps">
+              <li>Open the page.</li>
+              <li>Click the camera icon in the toolbar.</li>
+              <li>Choose Full page, Visible part or Select region….</li>
+              <li>For a region, drag a box on the page.</li>
+              <li>In the preview window, choose Copy or Save to Downloads.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Change the theme or dark tone</h4>
+            <ol class="docs-steps">
+              <li>Open Settings with Ctrl+, and choose Appearance.</li>
+              <li>Choose Dark, Light or System under Theme.</li>
+              <li>Choose Graphite or Ink under Dark tone. Ink uses true black for OLED screens.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-6">
+            <h4 class="docs-task__title">Put idle tabs to sleep</h4>
+            <ol class="docs-steps">
+              <li>Open Settings → Performance.</li>
+              <li>Keep Sleep inactive tabs on, then set Sleep a tab after from 1 to 240 minutes. The default is 10 minutes.</li>
+              <li>Add site names to Never sleep these sites if those sites must stay awake.</li>
+              <li>Click Sleep background tabs to sleep them now, or click the memory badge and choose Sleep on one tab.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-7">
+            <h4 class="docs-task__title">Use the command bar</h4>
+            <ol class="docs-steps">
+              <li>Press Ctrl+K anywhere in nvll Browser. The command bar opens over the window with the cursor in its search box.</li>
+              <li>Type part of a tab title, bookmark title or address, setting name, page title or nvll:// address. Use Up and Down to move through the results.</li>
+              <li>Press Enter to run the selected result. A tab result switches to that tab, a bookmark or page loads in a new tab, and a setting opens its section in Settings.</li>
+              <li>Type an address or search words that are not in the list and press Enter on Open to navigate or search with the default engine.</li>
+              <li>Press Esc or Ctrl+K to close the command bar without running anything. It works with the keyboard only.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">187 functions in 15 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-tabs-and-windows">Tabs and windows</a></li>
+          <li><a href="#group-navigation-and-address-bar">Navigation and address bar</a></li>
+          <li><a href="#group-bookmarks">Bookmarks</a></li>
+          <li><a href="#group-history">History</a></li>
+          <li><a href="#group-downloads">Downloads</a></li>
+          <li><a href="#group-passwords-and-autofill">Passwords and autofill</a></li>
+          <li><a href="#group-content-blocking-and-privacy">Content blocking and privacy</a></li>
+          <li><a href="#group-reading-notes-and-saving">Reading, notes and saving</a></li>
+          <li><a href="#group-appearance-and-layout">Appearance and layout</a></li>
+          <li><a href="#group-search-start-page-and-weather">Search, start page and weather</a></li>
+          <li><a href="#group-performance-and-memory">Performance and memory</a></li>
+          <li><a href="#group-updates-and-about">Updates and about</a></li>
+          <li><a href="#group-keyboard-and-mouse">Keyboard and mouse</a></li>
+          <li><a href="#group-settings-data-and-command-line">Settings, data and command line</a></li>
+          <li><a href="#group-command-bar">Command bar</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-tabs-and-windows">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Tabs and windows</h3>
+            <span class="docs-count">26</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-1">
+            <h4 class="docs-fn__name">Open a new tab</h4>
+            <p class="docs-fn__what">Opens a new tab at the New tab address from Settings → Homepage. The default is the nvll start page.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+T, click + at the end of the tab strip, or choose Menu → New tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-2">
+            <h4 class="docs-fn__name">Open a new window</h4>
+            <p class="docs-fn__what">Opens a second browser window. All nvll windows share one history, bookmark list and settings file.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+N or choose Menu → New window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-3">
+            <h4 class="docs-fn__name">Open a new private window</h4>
+            <p class="docs-fn__what">Opens a window with a PRIVATE mark where every tab is private. Private tabs use a temporary profile, keep no history and are not saved in the session.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+Shift+N or choose Menu → Privacy → New private window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-4">
+            <h4 class="docs-fn__name">Switch tabs</h4>
+            <p class="docs-fn__what">Shows another open tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the tab. Press Ctrl+1 to Ctrl+8 for the first eight tabs, Ctrl+9 for the last tab, Ctrl+Tab or Ctrl+Shift+Tab for the next or previous tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-5">
+            <h4 class="docs-fn__name">Reorder tabs</h4>
+            <p class="docs-fn__what">Moves a tab to a new place in the tab strip or vertical tab column. The order is saved with the session.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag a tab left or right, or up and down in the vertical tab column.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-6">
+            <h4 class="docs-fn__name">Scroll the tab strip</h4>
+            <p class="docs-fn__what">Moves the top tab strip left or right when many tabs are open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Turn the mouse wheel over the tab strip.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-7">
+            <h4 class="docs-fn__name">Close a tab</h4>
+            <p class="docs-fn__what">Closes the tab. If the only tab is the nvll start page, nvll keeps it open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+W, click X on the tab, or middle-click the tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-8">
+            <h4 class="docs-fn__name">Close other tabs</h4>
+            <p class="docs-fn__what">Closes every tab in the window except the one you right-clicked.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a tab → Close other tabs.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-9">
+            <h4 class="docs-fn__name">Close tabs to the right</h4>
+            <p class="docs-fn__what">Closes every tab after the one you right-clicked.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a tab → Close tabs to the right.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-10">
+            <h4 class="docs-fn__name">Reopen a closed tab</h4>
+            <p class="docs-fn__what">Reopens the most recently closed normal tab at its old place. nvll remembers up to 20 closed normal tabs for the session. Private tabs are not kept.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+Shift+T, right-click a tab → Undo closed tab, or choose Menu → Tools → Reopen closed tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-11">
+            <h4 class="docs-fn__name">Duplicate tab</h4>
+            <p class="docs-fn__what">Opens the same address in a new tab. A private tab duplicates as a private tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a tab → Duplicate tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-12">
+            <h4 class="docs-fn__name">Put a tab to sleep</h4>
+            <p class="docs-fn__what">Unloads a background tab and keeps its address, title and scroll position. nvll cannot sleep the tab you are viewing; it switches to another tab first, or asks you to open one more tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a tab → Sleep now.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-13">
+            <h4 class="docs-fn__name">Wake a sleeping tab</h4>
+            <p class="docs-fn__what">Resumes the tab or loads the page again and restores its scroll position. A moon mark shows a sleeping tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the tab, or choose Wake tab on the tab cover.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-14">
+            <h4 class="docs-fn__name">Search open tabs</h4>
+            <p class="docs-fn__what">Opens a small window that lists every open tab. Type to filter by title, address or site. Use Up and Down then Enter or a click to open a tab. Esc or a click outside closes the window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+Shift+A, click the magnifier beside +, or choose Menu → Tools → Search open tabs.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-15">
+            <h4 class="docs-fn__name">Vertical tabs</h4>
+            <p class="docs-fn__what">Moves the tab list to a column on the left. The column shows a tab count, a new tab button, sleep marks, close buttons and drag reordering. Quiet mode hides it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Appearance → Vertical tabs.</dd></div>
+              <div><dt>Setting</dt><dd>Vertical tabs</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-16">
+            <h4 class="docs-fn__name">Save the current tabs as a workspace</h4>
+            <p class="docs-fn__what">Saves the current normal tabs as a named set. Private tabs are not saved. nvll prompts for a name and replaces a workspace with the same name.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the workspace icon left of the tab search button → Save current tabs…</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-17">
+            <h4 class="docs-fn__name">Open a saved workspace</h4>
+            <p class="docs-fn__what">Opens the tabs from a saved workspace in new tabs. The current tabs stay open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the workspace icon → choose the workspace name.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-18">
+            <h4 class="docs-fn__name">Manage workspaces</h4>
+            <p class="docs-fn__what">Renames or deletes saved workspaces. Deleting a workspace leaves its open tabs alone.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the workspace icon → Manage workspaces → choose a workspace → Rename… or Delete.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-19">
+            <h4 class="docs-fn__name">Pinned apps dock</h4>
+            <p class="docs-fn__what">A narrow column of pinned sites and nvll pages. Click a pin to open it in a new tab, right-click a pin for Open in a new tab or Remove from dock, or drag pins to reorder. Up to 30 pins. Pinned sites never sleep automatically. Quiet mode hides the dock.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Menu → Panels and layout → Pinned apps or Pin this page to dock. In the dock, the + button opens Pin this page, Pin an address… and Hide the dock.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-20">
+            <h4 class="docs-fn__name">Split view</h4>
+            <p class="docs-fn__what">Shows two tabs side by side in one window. Drag the line between them to change the widths. With one tab open, nvll opens the New tab address in the right side.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+Shift+S, click the split icon in the toolbar, or choose Menu → Panels and layout → Split view.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-21">
+            <h4 class="docs-fn__name">Split view controls</h4>
+            <p class="docs-fn__what">Swap sides moves the two pages to the other side. Single view closes the split and keeps the active page. Closing a split tab, or switching to a tab outside the split, also leaves split view.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Split bar → Swap sides or Single view.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-22">
+            <h4 class="docs-fn__name">Restore the session after a crash</h4>
+            <p class="docs-fn__what">If nvll did not close normally, a bar at the top offers the last tabs. Restore session reloads them; Not now dismisses the offer.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Restore bar → Restore session or Not now.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-23">
+            <h4 class="docs-fn__name">Reopen the last session</h4>
+            <p class="docs-fn__what">Opens the tabs from the last saved session again. This also works after a clean exit. If there is no saved session, nvll shows a message.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Menu → Tools → Reopen last session.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-24">
+            <h4 class="docs-fn__name">Move, maximize and close the window</h4>
+            <p class="docs-fn__what">The window has its own title band and window buttons.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the title band to move the window. Double-click the title band to maximize or restore. Use the buttons at the top right to minimize, maximize and close. Alt+F4 closes the window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-25">
+            <h4 class="docs-fn__name">Focus timer</h4>
+            <p class="docs-fn__what">A small timer in the toolbar. While it runs, the toolbar shows the time left. When it ends, nvll shows a Focus session complete message. Each full minute is added to today's total, which resets each day.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the clock icon in the toolbar. Choose 15, 25 or 45, or type 1 to 180 minutes, then Start. Pause/Resume and Reset control the timer.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-26">
+            <h4 class="docs-fn__name">Focus timer options</h4>
+            <p class="docs-fn__what">Play a sound when time ends plays a Windows sound at the end. Block these sites while the timer runs shows a This site is paused for focus page for the listed sites while the timer runs and is not paused. One site per line; subdomains are included; up to 20 sites.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Focus timer popup → option boxes and site list.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-navigation-and-address-bar">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Navigation and address bar</h3>
+            <span class="docs-count">15</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-27">
+            <h4 class="docs-fn__name">Open an address or search</h4>
+            <p class="docs-fn__what">An address opens the site. A plain domain gets https://, except localhost and loopback addresses. Other text becomes a search with the default search engine. mailto: and tel: links open in their Windows app. Other schemes such as javascript: are treated as a search.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in the address bar and press Enter.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-28">
+            <h4 class="docs-fn__name">Back and Forward</h4>
+            <p class="docs-fn__what">Go to the previous or next page in this tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Alt+Left or Alt+Right, or click the arrow buttons in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-29">
+            <h4 class="docs-fn__name">Reload</h4>
+            <p class="docs-fn__what">Loads the current page again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press F5, click the reload button in the toolbar, or use Settings → Shortcuts &amp; gestures to change the key.</dd></div>
+              <div><dt>Note</dt><dd>The toolbar tooltip and the tab menu show Ctrl+R, but Ctrl+R is not bound. The Reload action is F5 by default.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-30">
+            <h4 class="docs-fn__name">Stop loading</h4>
+            <p class="docs-fn__what">Stops the current page load.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Esc, or click the stop button in the toolbar while a page loads.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-31">
+            <h4 class="docs-fn__name">Start page (Home)</h4>
+            <p class="docs-fn__what">Opens the built-in start page (nvll://newtab) in the current tab. If the start page is already open, nvll reloads it. This is always the built-in page, even when New tab address is set to another site.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Alt+Home or click the Home button in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-32">
+            <h4 class="docs-fn__name">Address suggestions</h4>
+            <p class="docs-fn__what">While you type, the address bar lists matching bookmarks and history entries and a Search for row. With an empty address bar it shows recent bookmarks and history. Use Up and Down then Enter, or Esc to close the list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in the address bar, or press Ctrl+L to focus it.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-33">
+            <h4 class="docs-fn__name">Connection status icon</h4>
+            <p class="docs-fn__what">The icon at the left of the address bar shows connection information in its tooltip: a lock for HTTPS, nvll internal page, Not secure for HTTP, or Local page for local files.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Point at the icon at the left of the address bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-34">
+            <h4 class="docs-fn__name">Find in page</h4>
+            <p class="docs-fn__what">Finds text on the current page as you type and highlights all matches. The bar shows the match count, for example 3 / 12. Enter or the down button goes to the next match, Shift+Enter or the up button goes back. Esc or X closes the bar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+F or F3, or choose Menu → Find in page. F3 and Shift+F3 move between matches.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-35">
+            <h4 class="docs-fn__name">Page zoom</h4>
+            <p class="docs-fn__what">Changes the page zoom in steps from 25% to 500%. A small badge shows the new percentage. Zoom applies to the active tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+plus, Ctrl+minus or Ctrl+0, or choose Menu → Zoom → Zoom in, Zoom out or Actual size.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-36">
+            <h4 class="docs-fn__name">Print</h4>
+            <p class="docs-fn__what">Opens the Windows print dialog for the active page.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+P or choose Menu → Tools → Print.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-37">
+            <h4 class="docs-fn__name">Quiet mode</h4>
+            <p class="docs-fn__what">Hides the title band, toolbar, bookmarks bar and side rails so only the page shows. A 6px strip at the top or any key press brings the bars back for 4 seconds. Esc or the shortcut leaves quiet mode. The session saves quiet mode per window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+Shift+Q or click the quiet mode icon in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-38">
+            <h4 class="docs-fn__name">View source</h4>
+            <p class="docs-fn__what">Reads the page HTML and opens it as plain text in a new tab. Works on web pages, not on nvll pages or local files.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a tab → View source, or right-click the page background → View source.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-39">
+            <h4 class="docs-fn__name">Copy link</h4>
+            <p class="docs-fn__what">Copies the page address to the clipboard.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a tab → Copy link, or right-click the page background → Copy link.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-40">
+            <h4 class="docs-fn__name">nvll internal addresses</h4>
+            <p class="docs-fn__what">nvll has built-in pages: nvll://newtab, nvll://settings, nvll://bookmarks, nvll://history, nvll://downloads, nvll://passwords, nvll://performance and nvll://about. A Settings section can be opened directly with an anchor, for example nvll://settings#privacy. Unknown nvll:// text becomes a search.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type the address in the address bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-41">
+            <h4 class="docs-fn__name">Open a .onion address</h4>
+            <p class="docs-fn__what">A .onion address opens only when Onion mode is on and Tor is connected. When Onion mode is off, nvll blocks the address and shows an Onion mode is off page.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type the .onion address. Turn on Onion mode in Settings → Onion mode first.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-bookmarks">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Bookmarks</h3>
+            <span class="docs-count">16</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-42">
+            <h4 class="docs-fn__name">Bookmark this page</h4>
+            <p class="docs-fn__what">Adds the current web page to your bookmarks. The star fills in when the page is saved. Works on http and https pages only.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the star in the toolbar, or press Ctrl+D.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-43">
+            <h4 class="docs-fn__name">Remove a bookmark</h4>
+            <p class="docs-fn__what">Removes the current page from your bookmarks.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the filled star again, right-click the tab → Remove bookmark, or right-click the page background → Remove bookmark.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-44">
+            <h4 class="docs-fn__name">Bookmarks bar</h4>
+            <p class="docs-fn__what">Shows top-level bookmarks and folders under the toolbar when the setting is on and at least one bookmark exists. Click a bookmark to open it in the current tab. Click a folder for a menu of its items and nested folders. Manage opens the Bookmarks page.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Appearance → Show the bookmarks bar.</dd></div>
+              <div><dt>Setting</dt><dd>Show the bookmarks bar</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-45">
+            <h4 class="docs-fn__name">Bookmarks panel</h4>
+            <p class="docs-fn__what">A side panel with search, folder breadcrumbs, Edit and Delete buttons on each row, Add page, New folder and Manage all. Click a folder to open it, or a bookmark to open it in the current tab. Drag a bookmark onto a folder to move it, onto the All crumb to move it to the top level, or onto another bookmark to reorder. Opening this panel closes the reading list or custom CSS panel.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+Shift+B or choose Menu → Bookmarks → Bookmarks panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-46">
+            <h4 class="docs-fn__name">Add page from the bookmarks panel</h4>
+            <p class="docs-fn__what">Opens the bookmark editor with the current page title and address. Choose a title, address and folder, then save. A message appears if no web page is open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks panel → Add page.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-47">
+            <h4 class="docs-fn__name">New folder in the bookmarks panel</h4>
+            <p class="docs-fn__what">Opens the folder dialog with a name and a parent folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks panel → New folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-48">
+            <h4 class="docs-fn__name">Edit a bookmark or folder</h4>
+            <p class="docs-fn__what">Changes the title and address of a bookmark, or renames a folder, and moves it to another folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks panel → pencil button on the row, or Bookmarks page → Edit or Rename.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-49">
+            <h4 class="docs-fn__name">Delete a bookmark or folder</h4>
+            <p class="docs-fn__what">Asks for confirmation, then removes the bookmark or folder. Deleting a folder removes everything inside it. This cannot be undone.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks panel → trash button on the row, or Bookmarks page → Delete.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-50">
+            <h4 class="docs-fn__name">Manage bookmarks page</h4>
+            <p class="docs-fn__what">Opens the full Bookmarks page. It shows bookmarks and folders with counts, and has forms to add bookmarks and folders, search, import and export.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Menu → Bookmarks → Manage bookmarks, click Manage on the bookmarks bar, or choose Manage all in the bookmarks panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-51">
+            <h4 class="docs-fn__name">Add a bookmark on the Bookmarks page</h4>
+            <p class="docs-fn__what">Adds a bookmark from a form with Title, Address and Folder (Top level or a folder).</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks page → Add a bookmark → fill the form → Add bookmark.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-52">
+            <h4 class="docs-fn__name">Create a folder on the Bookmarks page</h4>
+            <p class="docs-fn__what">Creates a new folder with a name and parent folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks page → New folder → fill the form → Create folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-53">
+            <h4 class="docs-fn__name">Search bookmarks</h4>
+            <p class="docs-fn__what">Filters the list by title or address as you type. A bookmark found in a folder shows its folder path.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks page → Search bookmarks box, or Bookmarks panel → search box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-54">
+            <h4 class="docs-fn__name">Open, edit and move bookmarks on the page</h4>
+            <p class="docs-fn__what">Each bookmark has Open, Edit, Top level (when inside a folder) and Delete buttons. Each folder has Add inside, Rename and Delete buttons. Drag a row onto a folder to move it, or onto another bookmark to reorder it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks page → row buttons or drag and drop.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-55">
+            <h4 class="docs-fn__name">Import bookmarks from a file</h4>
+            <p class="docs-fn__what">Opens a file dialog for an HTML bookmarks file, nvll JSON or a Chrome or Edge Bookmarks file. nvll adds the bookmarks it finds and reports the count.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks page → Import file, or Settings → Bookmarks → Import file.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-56">
+            <h4 class="docs-fn__name">Import Chrome or Edge data</h4>
+            <p class="docs-fn__what">Finds the newest Chrome or Edge profile on this PC and imports its bookmarks and history. nvll reads a copy of the locked history file, so Chrome or Edge can stay open. nvll reports the counts and any warning.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks page → Import browser data, or Settings → Bookmarks → Import browser data.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-57">
+            <h4 class="docs-fn__name">Export bookmarks</h4>
+            <p class="docs-fn__what">Saves all bookmarks and folders to an HTML file, or to a JSON file when you choose a .json file name.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bookmarks page → Export, or Settings → Bookmarks → Export.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-history">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">History</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-58">
+            <h4 class="docs-fn__name">History page</h4>
+            <p class="docs-fn__what">Lists visited pages grouped by day, with time, title, address and visit count. Click a row to open the page in the current tab. Search filters the list. Delete removes one entry. Clear history asks, then removes every visit.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+H, choose Menu → History, or type nvll://history.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-59">
+            <h4 class="docs-fn__name">History in Settings</h4>
+            <p class="docs-fn__what">Settings → History has search, Delete on each row, Clear history and Keep history for. Entries older than the number of days are removed on the next launch. The default is 90 days; the range is 1 to 3650.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → History.</dd></div>
+              <div><dt>Setting</dt><dd>Keep history for</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-60">
+            <h4 class="docs-fn__name">What history keeps</h4>
+            <p class="docs-fn__what">nvll records normal tabs only. Private tabs are never recorded. History stays on this PC. Clearing history does not remove bookmarks, settings or downloads.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-downloads">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Downloads</h3>
+            <span class="docs-count">10</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-61">
+            <h4 class="docs-fn__name">Download bar</h4>
+            <p class="docs-fn__what">A bar at the bottom of the window shows the latest download, its progress and Open, Show in folder, All and X buttons. Open works for a completed file. Show in folder selects the file in Explorer. All opens the Downloads page. X hides the bar for the rest of the session.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Appears when a download starts. Use the buttons on the bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-62">
+            <h4 class="docs-fn__name">Downloads page</h4>
+            <p class="docs-fn__what">Lists downloads with state, size, speed and time left. Each row shows the actions that fit its state: Pause, Cancel, Resume, Retry, Remove, Open and Show in folder. The page also has Open folder, Change folder and Clear finished.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+J, click the download icon in the toolbar, choose Menu → Downloads, or type nvll://downloads.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-63">
+            <h4 class="docs-fn__name">Pause and resume a download</h4>
+            <p class="docs-fn__what">Pause stops the transfer and keeps the part of the file already saved. Resume continues it when the server supports ranges. Retry starts a failed, interrupted, cancelled or paused download again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Downloads page → Pause or Resume or Retry.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-64">
+            <h4 class="docs-fn__name">Cancel or remove a download</h4>
+            <p class="docs-fn__what">Cancel stops an active download. Remove cancels an active download and removes its record from the list; it does not delete a file already on disk.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Downloads page → Cancel or Remove.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-65">
+            <h4 class="docs-fn__name">Clear finished downloads</h4>
+            <p class="docs-fn__what">Removes the entries that are no longer active from the Downloads list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Downloads page → Clear finished.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-66">
+            <h4 class="docs-fn__name">Download folder</h4>
+            <p class="docs-fn__what">Chooses the folder where files are saved and opens it in Explorer. The default is your Windows Downloads folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Downloads → Download folder → Change or Open, or Downloads page → Change folder or Open folder.</dd></div>
+              <div><dt>Setting</dt><dd>Download folder</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-67">
+            <h4 class="docs-fn__name">Ask where to save</h4>
+            <p class="docs-fn__what">Shows a save dialog for each normal download. Private tab downloads always show a save dialog.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Downloads → Ask where to save.</dd></div>
+              <div><dt>Setting</dt><dd>Ask where to save</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-68">
+            <h4 class="docs-fn__name">Private downloads</h4>
+            <p class="docs-fn__what">A download from a private tab always asks where to save and is not added to the Downloads list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start a download in a private tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-69">
+            <h4 class="docs-fn__name">Recent downloads in Settings</h4>
+            <p class="docs-fn__what">Settings → Downloads lists up to four recent downloads with an Open button. Open opens a completed file or shows its folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Downloads → Recent downloads.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-70">
+            <h4 class="docs-fn__name">Downloaded files are not run</h4>
+            <p class="docs-fn__what">nvll does not run downloaded files. The only executable nvll runs is a verified update installer, and only after you click Install.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-passwords-and-autofill">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Passwords and autofill</h3>
+            <span class="docs-count">11</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-71">
+            <h4 class="docs-fn__name">Create the password vault</h4>
+            <p class="docs-fn__what">Sets one master password of 8 to 256 characters. nvll builds a key from the master password with PBKDF2-SHA256 and a random salt stored in the file, then encrypts the saved logins with AES-GCM in vault.dat in your data folder (%LOCALAPPDATA%\nvll\vault.dat by default). The file holds no master password or key. nvll cannot recover a lost master password. The vault does not depend on your Windows account. DPAPI is used only once, to read an older logins.dat file when you first create the vault; it does not protect vault.dat or its key.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Security → Open vault, then choose Create vault. Or type nvll://passwords.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-72">
+            <h4 class="docs-fn__name">Unlock and lock the vault</h4>
+            <p class="docs-fn__what">Enter the master password to unlock the vault. nvll builds the key again from that password and the salt stored in vault.dat, then decrypts the file with AES-GCM. The key and logins stay in memory only while the vault is unlocked. Lock clears them at once. The vault also locks itself after the idle time set in Lock the vault after (1 to 120 minutes, default 5). A wrong master password does not unlock the vault, and nvll cannot recover it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Password vault page → Unlock or Lock. Settings → Security → Lock the vault after.</dd></div>
+              <div><dt>Setting</dt><dd>Lock the vault after</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-73">
+            <h4 class="docs-fn__name">Add a login</h4>
+            <p class="docs-fn__what">Saves a site address, user name and password in the vault. Generate fills a new 20-character password. The site address must be an http or https address.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Password vault page → Add login → fill the form → Save.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-74">
+            <h4 class="docs-fn__name">Edit a login</h4>
+            <p class="docs-fn__what">Changes the site address, user name or password of a saved login.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Password vault page → Edit → change the fields → Save.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-75">
+            <h4 class="docs-fn__name">Remove a login</h4>
+            <p class="docs-fn__what">Asks for confirmation, then removes that saved login. Clear data in Settings → Privacy removes all saved logins.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Password vault page → Remove.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-76">
+            <h4 class="docs-fn__name">Search logins</h4>
+            <p class="docs-fn__what">Filters the vault list by site address or user name.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Password vault page → Search sites and user names box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-77">
+            <h4 class="docs-fn__name">Fill a login from the vault</h4>
+            <p class="docs-fn__what">Fills the user name and password into the most recent normal web page tab. Filling works only when that page has the same scheme, host and port as the saved login. If the last web page is another site, nvll shows a message instead.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Password vault page → Fill.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-78">
+            <h4 class="docs-fn__name">Copy a password</h4>
+            <p class="docs-fn__what">Copies the saved password to the clipboard. nvll clears the clipboard after 20 seconds if it still holds that password.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Password vault page → Copy.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-79">
+            <h4 class="docs-fn__name">Fill a login on a web page</h4>
+            <p class="docs-fn__what">When the vault is unlocked and a normal tab shows a login form, nvll adds a small Fill button to the form. Click it and confirm Fill saved login? The page gets the login for its exact origin only. Private tabs never fill a login.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Login form on a web page → Fill → Fill login.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-80">
+            <h4 class="docs-fn__name">Save a login from a web page</h4>
+            <p class="docs-fn__what">After you submit a login form in a normal tab while the vault is unlocked, nvll can ask Save this login? Choose Save login to store it. A locked vault and private tabs do not offer this.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Sign in on a web page → Save this login? → Save login.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-81">
+            <h4 class="docs-fn__name">Password status in Settings</h4>
+            <p class="docs-fn__what">Settings → Security shows the saved login count when the vault is unlocked, or Locked or Not set up when it is locked.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Security → Password vault.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-content-blocking-and-privacy">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Content blocking and privacy</h3>
+            <span class="docs-count">20</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-82">
+            <h4 class="docs-fn__name">Content blocking</h4>
+            <p class="docs-fn__what">Blocks ad and tracker requests with EasyList, EasyPrivacy, AdGuard DNS and the built-in tracker list, and hides matching page elements. On by default. Top-level page loads are not blocked by the lists.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Privacy → Content blocking.</dd></div>
+              <div><dt>Setting</dt><dd>Content blocking</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-83">
+            <h4 class="docs-fn__name">Shield button</h4>
+            <p class="docs-fn__what">Shows the number of requests blocked on the current page, up to 99+. The count resets on each new page. The menu shows the site name, the page count, the per-site blocking box, the rule and cosmetic rule counts, and a link to manage filter lists.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the shield icon in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-84">
+            <h4 class="docs-fn__name">Pause or resume blocking for one site</h4>
+            <p class="docs-fn__what">One switch per site, saved by host. When off, all blocking stops for that site only, including the built-in tracker list and third-party scripts and trackers requested by its pages, and the page reloads. Other sites keep blocking. The menu label changes between Pause ad blocking on this site and Resume ad blocking on this site.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shield menu → Block ads and trackers on this site, or Menu → Privacy → Pause ad blocking on this site.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-85">
+            <h4 class="docs-fn__name">Update filter lists</h4>
+            <p class="docs-fn__what">Settings → Privacy shows the current rule count and date. Update now downloads EasyList, EasyPrivacy and AdGuard DNS over HTTPS and reports the result.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Privacy → Filter lists → Update now.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-86">
+            <h4 class="docs-fn__name">Blocked this session</h4>
+            <p class="docs-fn__what">Shows how many requests have been stopped in this session by the filter lists and built-in tracker list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Privacy → Blocked this session.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-87">
+            <h4 class="docs-fn__name">Send Do Not Track</h4>
+            <p class="docs-fn__what">Adds DNT: 1 and Sec-GPC: 1 headers to web requests. Sites may ignore them. On by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Privacy → Send Do Not Track.</dd></div>
+              <div><dt>Setting</dt><dd>Send Do Not Track</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-88">
+            <h4 class="docs-fn__name">Fingerprint protection</h4>
+            <p class="docs-fn__what">Makes canvas, WebGL, audio, font and other reads return the same values on every site. The screen reports 1920×1080 and the time zone reports UTC. It does not hide your IP address, WebRTC, cookies or user agent. Off by default. Changes apply to open tabs at once.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Privacy → Fingerprint protection.</dd></div>
+              <div><dt>Setting</dt><dd>Fingerprint protection</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-89">
+            <h4 class="docs-fn__name">Clear cookies on exit</h4>
+            <p class="docs-fn__what">Removes cookies, site storage and cache when the last normal window closes. History stays. Off by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Privacy → Clear cookies on exit.</dd></div>
+              <div><dt>Setting</dt><dd>Clear cookies on exit</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-90">
+            <h4 class="docs-fn__name">Cookies and site data button</h4>
+            <p class="docs-fn__what">Opens a menu for the current site with the cookie count, Clear cookies for this site, Clear this site when nvll closes, the number of sites cleared on close, and Manage all sites in Settings. It is disabled on nvll pages and local files.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the cookie icon in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-91">
+            <h4 class="docs-fn__name">Clear cookies for this site</h4>
+            <p class="docs-fn__what">Deletes the cookies and site data for the current site and reports how many cookies were cleared.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Cookie icon → Clear cookies for this site.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-92">
+            <h4 class="docs-fn__name">Clear-on-close sites</h4>
+            <p class="docs-fn__what">Sites on this list lose their cookies and site data when nvll closes. Add a site from the cookie button. Settings → Privacy → Clear on close lists the sites and has Remove on each row. The list stays, so the next visit is cleared too.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Cookie icon → Clear this site when nvll closes, or Settings → Privacy → Clear on close.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-93">
+            <h4 class="docs-fn__name">Clear browsing data</h4>
+            <p class="docs-fn__what">Asks for confirmation, then removes cookies, site storage, disk cache and saved logins. History, bookmarks, downloads and notes stay.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Privacy → Stored data → Clear data.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-94">
+            <h4 class="docs-fn__name">Block popups</h4>
+            <p class="docs-fn__what">Stops windows that open without a click. Links you click that ask for a new window open in a new tab. A captcha on Cloudflare Turnstile, reCAPTCHA or hCaptcha can still open its check window. On by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Security → Block popups.</dd></div>
+              <div><dt>Setting</dt><dd>Block popups</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-95">
+            <h4 class="docs-fn__name">HTTPS and certificate errors</h4>
+            <p class="docs-fn__what">nvll blocks pages with an invalid or expired certificate and never offers to bypass the warning. Settings → Security shows HTTPS and certificates as Enforced.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-96">
+            <h4 class="docs-fn__name">Website permissions</h4>
+            <p class="docs-fn__what">A site that asks for the camera, microphone, location, notifications, clipboard or motion and light sensors shows a dialog with Block, Allow once and Allow. Allow saves a rule for that site and permission. Allow once does not save a rule.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Answer the site permission dialog.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-97">
+            <h4 class="docs-fn__name">Manage website permissions</h4>
+            <p class="docs-fn__what">Settings → Security → Website permissions lists each saved rule as Allowed or Blocked. Remove deletes one rule. Clear all asks, then removes every rule, so sites ask again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Security → Website permissions.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-98">
+            <h4 class="docs-fn__name">Onion mode</h4>
+            <p class="docs-fn__what">Sends page traffic through up to three SOCKS5 hops and then a Tor proxy that you run. It is experimental. Turn it on, set the Tor address, then restart nvll. While it is on, QUIC and WebRTC direct UDP are off. If Tor or a hop fails, pages do not load: nvll fails closed. The toolbar shows an ONION mark. nvll does not include Tor and cannot supply VPN accounts.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Onion mode → Turn on Onion mode, then Restart nvll.</dd></div>
+              <div><dt>Setting</dt><dd>Turn on Onion mode</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-99">
+            <h4 class="docs-fn__name">Tor proxy address and check</h4>
+            <p class="docs-fn__what">Sets the SOCKS5 address of your Tor, default 127.0.0.1:9050. Check connection tests Tor and the enabled hops without changing the live chain. Status shows whether Tor answers, the active endpoint and any hop that did not answer. A new address applies after a restart.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Onion mode → Tor proxy → Check connection.</dd></div>
+              <div><dt>Setting</dt><dd>Tor proxy</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-100">
+            <h4 class="docs-fn__name">Onion VPN hops</h4>
+            <p class="docs-fn__what">Up to three optional SOCKS5 proxies before Tor. nvll connects hop 1, then hop 2, then hop 3, then Tor. Each hop has an enable switch, host, port, username and password. Change of hops needs a restart. Sign-in details stay in your local settings file.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Onion mode → VPN hops.</dd></div>
+              <div><dt>Setting</dt><dd>VPN hops</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-101">
+            <h4 class="docs-fn__name">Onion restart bar</h4>
+            <p class="docs-fn__what">When Onion mode settings change, a bar at the top says a restart is needed. Restart nvll restarts the browser to apply the change. Onion settings opens Settings → Onion mode.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Restart bar → Restart nvll or Onion settings.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-reading-notes-and-saving">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Reading, notes and saving</h3>
+            <span class="docs-count">12</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-102">
+            <h4 class="docs-fn__name">Save a page for offline reading</h4>
+            <p class="docs-fn__what">Extracts the article text and downloads up to 30 images (up to 8 MB each) into your data folder. The saved page opens with no network. Saving an address that is already saved points to the saved copy. Works on web pages, not on nvll pages.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the reading list icon → Save this page for offline reading, or choose Menu → Save and read later → Save page for offline reading.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-103">
+            <h4 class="docs-fn__name">Reading list panel</h4>
+            <p class="docs-fn__what">Lists saved pages newest first with site, save time and an unread dot. Click a row or Open to open the local copy in a new tab and mark it read. The Mark as read or unread button and menu item toggles the mark. Delete saved page asks and removes the local article and images. A count badge shows the total.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the reading list icon → Reading list, or choose Menu → Save and read later → Reading list.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-104">
+            <h4 class="docs-fn__name">Save the whole page</h4>
+            <p class="docs-fn__what">Saves a web page to a file. Choose Single file (.mhtml) or Web page, complete (.html plus a resource folder), then choose the file name. Works on web pages, not on nvll pages or an asleep tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Menu → Save and read later → Save page, or right-click a tab or page background → Save page…</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-105">
+            <h4 class="docs-fn__name">Saved page bar</h4>
+            <p class="docs-fn__what">Shows the saved file name and Open, Show in folder and Hide. Open opens the saved file in its Windows app. Show in folder selects the file in Explorer. A saved page bar hides itself after 10 seconds.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Save a page, then use the bar under the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-106">
+            <h4 class="docs-fn__name">Read aloud</h4>
+            <p class="docs-fn__what">Reads the page with the installed Windows voices and highlights the current sentence. nvll picks an installed voice for the page language when one is available. Clicking Read aloud again for the same tab pauses or resumes. Changing tabs or closing the window stops it. A page with no readable text shows a message.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the speaker icon in the toolbar, or choose Menu → Save and read later → Read aloud.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-107">
+            <h4 class="docs-fn__name">Read aloud controls</h4>
+            <p class="docs-fn__what">Pause and Resume control the voice. Stop ends reading and removes the highlight. The speed button offers 0.75×, 1×, 1.25×, 1.5× and 2×. The bar shows Reading X of Y and a progress bar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Read aloud bar → Pause/Resume, speed button or Stop.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-108">
+            <h4 class="docs-fn__name">Notes panel</h4>
+            <p class="docs-fn__what">A side panel that keeps highlighted text and notes on pages. It shows a count, a search box, an All pages / This page switch, note cards with page title, date, highlight and note, and Close.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the Notes icon in the toolbar, press Ctrl+Shift+L, or choose Menu → Panels and layout → Notes.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-109">
+            <h4 class="docs-fn__name">Highlight selection and add a note</h4>
+            <p class="docs-fn__what">Reads the selected text on the page, asks for an optional note, saves the highlight with page title and address, and marks matching text on the page. If nothing is selected, nvll asks you to select words first.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select text on a page → Notes panel → Highlight selection.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-110">
+            <h4 class="docs-fn__name">Edit or delete a note</h4>
+            <p class="docs-fn__what">Double-click a note card, or right-click it → Edit note, to change the note text. Right-click → Delete note removes the note.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Notes panel → double-click a card or right-click a card.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-111">
+            <h4 class="docs-fn__name">Export notes</h4>
+            <p class="docs-fn__what">Export page saves the notes for the current page as a Markdown file. Export all saves every note as a Markdown file. The file has page titles, URLs, dates, quoted highlights and note text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Notes panel → Export page or Export all.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-112">
+            <h4 class="docs-fn__name">Take a screenshot</h4>
+            <p class="docs-fn__what">Captures the full page, the visible part or a region you drag on the page. A preview window opens with Copy, Save to Downloads and Close. The PNG goes to your download folder with the page title, date and capture kind in the name. Esc closes the preview.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the camera icon in the toolbar → Full page, Visible part or Select region….</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-113">
+            <h4 class="docs-fn__name">Custom CSS for this site</h4>
+            <p class="docs-fn__what">Saves local CSS for the current site host and its subdomains. The panel shows the host, Use current site, the list of saved rules, a CSS box, Apply this CSS on this site, Apply CSS, Delete rule and status text. Up to 100 rules and 60,000 characters each. nvll reports CSS that does not apply. nvll pages and local files cannot have rules.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Menu → Tools → Custom CSS for this site.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-appearance-and-layout">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Appearance and layout</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-114">
+            <h4 class="docs-fn__name">Theme</h4>
+            <p class="docs-fn__what">Chooses Dark, Light or System. System follows the Windows light or dark setting. The default is System.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Appearance → Theme.</dd></div>
+              <div><dt>Setting</dt><dd>Theme</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-115">
+            <h4 class="docs-fn__name">Dark tone</h4>
+            <p class="docs-fn__what">Chooses Graphite or Ink. Ink uses true black for OLED screens. It applies when the theme is dark.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Appearance → Dark tone.</dd></div>
+              <div><dt>Setting</dt><dd>Dark tone</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-116">
+            <h4 class="docs-fn__name">Density</h4>
+            <p class="docs-fn__what">Chooses Comfortable or Compact spacing for internal pages.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Appearance → Density.</dd></div>
+              <div><dt>Setting</dt><dd>Density</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-117">
+            <h4 class="docs-fn__name">Interface animations</h4>
+            <p class="docs-fn__what">Turns short fades and slides on or off for tabs, side panels and internal pages. nvll also follows the Windows animation setting. Off gives a still interface.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Appearance → Interface animations.</dd></div>
+              <div><dt>Setting</dt><dd>Interface animations</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-118">
+            <h4 class="docs-fn__name">Show the bookmarks bar</h4>
+            <p class="docs-fn__what">Shows or hides the bookmarks bar under the toolbar. The bar stays hidden while there are no bookmarks.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Appearance → Show the bookmarks bar.</dd></div>
+              <div><dt>Setting</dt><dd>Show the bookmarks bar</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-119">
+            <h4 class="docs-fn__name">Vertical tabs</h4>
+            <p class="docs-fn__what">Moves the tab strip to a column on the left. Turn it off to bring the top strip back.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Appearance → Vertical tabs.</dd></div>
+              <div><dt>Setting</dt><dd>Vertical tabs</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-120">
+            <h4 class="docs-fn__name">Tab sounds</h4>
+            <p class="docs-fn__what">Plays a short quiet tone when a tab opens, closes or switches. Start tabs stay quiet. On by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Appearance → Tab sounds.</dd></div>
+              <div><dt>Setting</dt><dd>Tab sounds</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-search-start-page-and-weather">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Search, start page and weather</h3>
+            <span class="docs-count">14</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-121">
+            <h4 class="docs-fn__name">Default search engine</h4>
+            <p class="docs-fn__what">Chooses the engine for address bar searches and the new tab search box. Built-in engines are DuckDuckGo (default), Google, Bing, Brave Search and Wikipedia.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Search engine → Default engine.</dd></div>
+              <div><dt>Setting</dt><dd>Default engine</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-122">
+            <h4 class="docs-fn__name">Add a custom search engine</h4>
+            <p class="docs-fn__what">Adds an engine from a Name and a search URL. Put {query} where the search term goes. If it is missing, nvll adds q={query}. The new engine joins the list and the Default engine menu.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Search engine → Add a custom engine → Add engine.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-123">
+            <h4 class="docs-fn__name">Remove a custom search engine</h4>
+            <p class="docs-fn__what">Removes a custom engine from the list. Built-in engines have no Remove button. If you remove the default engine, nvll switches to the first engine in the list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Search engine → Engines → Remove.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-124">
+            <h4 class="docs-fn__name">New tab address</h4>
+            <p class="docs-fn__what">Sets the page new tabs open. Use nvll://newtab for the built-in page or a web address. Use nvll resets it to nvll://newtab. The Home button still opens the built-in start page.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Homepage → New tab address.</dd></div>
+              <div><dt>Setting</dt><dd>New tab address</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-125">
+            <h4 class="docs-fn__name">Startup behaviour</h4>
+            <p class="docs-fn__what">Chooses what happens at launch: Restore previous session reopens the saved tabs and windows after a clean exit; Open the new tab page opens the start page; Open specific pages opens the Startup pages. After a crash, nvll still offers the last tabs in a restore bar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Homepage → At startup.</dd></div>
+              <div><dt>Setting</dt><dd>At startup</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-126">
+            <h4 class="docs-fn__name">Tabs to restore</h4>
+            <p class="docs-fn__what">Chooses All tabs or Active tab only for session restore. Active tab only starts faster and opens the active tab of the first saved window. Other saved tabs stay available from Menu → Tools → Reopen last session until you close nvll.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Homepage → Tabs to restore.</dd></div>
+              <div><dt>Setting</dt><dd>Tabs to restore</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-127">
+            <h4 class="docs-fn__name">Startup pages</h4>
+            <p class="docs-fn__what">A list of addresses, one per line, opened at launch when At startup is Open specific pages.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Homepage → Startup pages.</dd></div>
+              <div><dt>Setting</dt><dd>Startup pages</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-128">
+            <h4 class="docs-fn__name">Start page (new tab page)</h4>
+            <p class="docs-fn__what">The built-in page at nvll://newtab with a clock and date, an optional weather line, a search box, shortcut tiles, recent pages, bookmarks, a settings button and the version. Press / to focus the search box; Esc clears the box and leaves it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a new tab, press Alt+Home, or type nvll://newtab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-129">
+            <h4 class="docs-fn__name">Shortcut tiles</h4>
+            <p class="docs-fn__what">Up to 16 tiles on the start page. Click a tile to open its site. Edit shows the edit and remove buttons and an Add tile; drag tiles to reorder them; Done finishes. The tile dialog takes a Name and an Address and accepts http and https addresses only.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start page → Edit → Add or pencil button, or drag a tile.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-130">
+            <h4 class="docs-fn__name">Clock</h4>
+            <p class="docs-fn__what">Shows the time and date above the start page search box. Options: 24-hour clock and seconds on the clock.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Homepage → New tab page → Clock, 24-hour clock, Seconds on the clock.</dd></div>
+              <div><dt>Setting</dt><dd>Clock, 24-hour clock, Seconds on the clock</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-131">
+            <h4 class="docs-fn__name">Weather</h4>
+            <p class="docs-fn__what">Shows one small line near the start page clock, for example 14°C · Clear · Melbourne, Australia. The provider is Open-Meteo. Results are cached for 15 minutes. When weather is off, nvll makes no weather request. Click the weather line on the start page to open this setting.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Homepage → New tab page → Weather and Weather place.</dd></div>
+              <div><dt>Setting</dt><dd>Weather, Weather place</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-132">
+            <h4 class="docs-fn__name">Recently visited on the start page</h4>
+            <p class="docs-fn__what">Shows up to six recent pages from local history. Click one to open it. Private tabs are never listed. The History link opens the History page.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Homepage → New tab page → Recently visited.</dd></div>
+              <div><dt>Setting</dt><dd>Recently visited</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-133">
+            <h4 class="docs-fn__name">Bookmarks on the start page</h4>
+            <p class="docs-fn__what">Shows up to six bookmarks. Click one to open it. The All link opens the Bookmarks page.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Homepage → New tab page → Bookmarks.</dd></div>
+              <div><dt>Setting</dt><dd>Bookmarks</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-134">
+            <h4 class="docs-fn__name">Start page background</h4>
+            <p class="docs-fn__what">Chooses the background pattern of the start page: Grid, Dots or Plain.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Homepage → New tab page → Background.</dd></div>
+              <div><dt>Setting</dt><dd>Background</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-performance-and-memory">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Performance and memory</h3>
+            <span class="docs-count">13</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-135">
+            <h4 class="docs-fn__name">Memory meter</h4>
+            <p class="docs-fn__what">A badge in the toolbar shows how much memory nvll is using across its processes. It updates every 20 seconds. The tooltip gives the total and the process count.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Read the MB badge in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-136">
+            <h4 class="docs-fn__name">Tabs by memory popup</h4>
+            <p class="docs-fn__what">Shows tabs with approximate renderer memory, Active on the current tab, Asleep on sleeping tabs and a Sleep button on other tabs. The last list is kept so a second open is quick. Click outside or press Esc to close it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the memory badge in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-137">
+            <h4 class="docs-fn__name">Performance page</h4>
+            <p class="docs-fn__what">Shows live figures every 2 seconds: Memory, CPU, Open tabs, Processes, Startup time and Trackers blocked, plus a process tree with name, PID, memory and CPU. It also has Suspend background tabs, Clear cache and an Engine settings link.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type nvll://performance in the address bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-138">
+            <h4 class="docs-fn__name">Performance section in Settings</h4>
+            <p class="docs-fn__what">Shows the same live figures and the tab sleep, cache and engine controls in one place.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Performance.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-139">
+            <h4 class="docs-fn__name">Sleep inactive tabs</h4>
+            <p class="docs-fn__what">Puts background tabs to sleep after the idle time. A sleeping tab drops its page and reloads when you pick it. nvll skips the active tab, tabs playing audio, pinned sites, sites on the allow list and tabs with changed form fields. Asleep tabs show a moon mark. On by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Performance → Sleep inactive tabs.</dd></div>
+              <div><dt>Setting</dt><dd>Sleep inactive tabs</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-140">
+            <h4 class="docs-fn__name">Sleep delay</h4>
+            <p class="docs-fn__what">Sets the idle time before a background tab sleeps, from 1 to 240 minutes. The default is 10 minutes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Performance → Sleep a tab after.</dd></div>
+              <div><dt>Setting</dt><dd>Sleep a tab after</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-141">
+            <h4 class="docs-fn__name">Never sleep these sites</h4>
+            <p class="docs-fn__what">A list of sites, one per line, that automatic sleep skips. Subdomains match too. Up to 200 sites.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Performance → Never sleep these sites.</dd></div>
+              <div><dt>Setting</dt><dd>Never sleep these sites</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-142">
+            <h4 class="docs-fn__name">Sleep early when memory is tight</h4>
+            <p class="docs-fn__what">Puts one background tab to sleep before its idle time when memory load is high. On by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Performance → Sleep early when memory is tight.</dd></div>
+              <div><dt>Setting</dt><dd>Sleep early when memory is tight</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-143">
+            <h4 class="docs-fn__name">Sleep background tabs now</h4>
+            <p class="docs-fn__what">Puts every background tab to sleep at once and releases its page. Picking the tab reloads it. For one tab, use the tab right-click menu Sleep now or the Sleep button in the memory popup.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Performance → Sleep background tabs, or Performance page → Suspend background tabs.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-144">
+            <h4 class="docs-fn__name">Disk cache limit</h4>
+            <p class="docs-fn__what">Sets a cache limit in megabytes. 0 leaves the limit to the engine. The default is 512 MB. The change applies after a restart.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Performance → Disk cache limit.</dd></div>
+              <div><dt>Setting</dt><dd>Disk cache limit</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-145">
+            <h4 class="docs-fn__name">Hardware acceleration</h4>
+            <p class="docs-fn__what">Uses the GPU for rendering. Turn it off only if pages render incorrectly. The change applies after a restart. On by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Performance → Hardware acceleration.</dd></div>
+              <div><dt>Setting</dt><dd>Hardware acceleration</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-146">
+            <h4 class="docs-fn__name">Clear cache</h4>
+            <p class="docs-fn__what">Asks for confirmation, then removes cookies, site storage and disk cache. Saved logins, history, bookmarks and downloads stay.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Performance → Disk cache → Clear cache, or Performance page → Clear cache.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-147">
+            <h4 class="docs-fn__name">Crash recovery</h4>
+            <p class="docs-fn__what">If a page process ends, nvll loads the tab again. If it stops again within 20 seconds, or the page stops responding, the tab shows an error page with Try again. An asleep tab shows Wake tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic. Use Try again or Wake tab on the tab page.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-updates-and-about">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Updates and about</h3>
+            <span class="docs-count">14</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-148">
+            <h4 class="docs-fn__name">Check for updates now</h4>
+            <p class="docs-fn__what">Checks the update manifest and shows Installed, Latest stable and Released, a progress bar, a status line and the release notes. The status says when you have the latest version, when a version is available, or what failed.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Updates → Check now, or Settings → About → Check for updates.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-149">
+            <h4 class="docs-fn__name">Automatic update checks</h4>
+            <p class="docs-fn__what">Checks shortly after launch, then every six hours. On by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Updates → Check automatically.</dd></div>
+              <div><dt>Setting</dt><dd>Check automatically</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-150">
+            <h4 class="docs-fn__name">Download updates automatically</h4>
+            <p class="docs-fn__what">Starts the update download in the background after a check finds a newer version. nvll never runs the installer without you. On by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Updates → Download automatically.</dd></div>
+              <div><dt>Setting</dt><dd>Download automatically</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-151">
+            <h4 class="docs-fn__name">Update bar</h4>
+            <p class="docs-fn__what">A bar under the toolbar announces an update. The main button reads Update, Download update, Downloading… or Install and restart. Release notes opens Settings → Updates. Later and X hide the bar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Use the buttons on the update bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-152">
+            <h4 class="docs-fn__name">Download and install an update</h4>
+            <p class="docs-fn__what">Download update saves the installer and checks it against the signed SHA-256. Install and restart starts the updater, closes nvll and restarts it. The updater runs the new build's self-test and restores the previous version if the start fails. Works only in the installed copy. A copy installed by nvll Launcher shows nvll Launcher handles updates and hides these controls.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Updates → Download update, then Install and restart.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-153">
+            <h4 class="docs-fn__name">Remind me later</h4>
+            <p class="docs-fn__what">Hides the current update notice. A later check can offer the update again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Updates → Remind me later, or the update bar → Later or X.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-154">
+            <h4 class="docs-fn__name">Update endpoint</h4>
+            <p class="docs-fn__what">Advanced field for the update manifest address. Save keeps a new value. The endpoint must use HTTPS, and a manifest must carry a valid nvll signature before nvll downloads anything. The official endpoint is the nvll site releases/stable.json for x64 and releases/stable-arm64.json for ARM64.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Updates → Advanced: update endpoint → Save.</dd></div>
+              <div><dt>Setting</dt><dd>Advanced: update endpoint</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-155">
+            <h4 class="docs-fn__name">Release channel</h4>
+            <p class="docs-fn__what">Settings → Updates shows a Stable chip. The channel value is stable. There is no selector yet for a beta channel.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Updates → Release channel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-156">
+            <h4 class="docs-fn__name">Update manifests by architecture</h4>
+            <p class="docs-fn__what">x64 reads releases/stable.json (currently 1.4.1) and ARM64 reads releases/stable-arm64.json (currently 1.3.0). A manifest for the other architecture is rejected.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-157">
+            <h4 class="docs-fn__name">Release notes for an update</h4>
+            <p class="docs-fn__what">After a check, Settings → Updates lists the release notes from the manifest with a Release date.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Updates → Release notes.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-158">
+            <h4 class="docs-fn__name">About nvll Browser page</h4>
+            <p class="docs-fn__what">Shows the version, Windows architecture, rendering engine, OS, install folder and profile and data path. It shows a note when nvll Launcher installed this copy. Buttons open the nvll website, release notes, the data folder and the logs folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type nvll://about in the address bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-159">
+            <h4 class="docs-fn__name">About page in Settings</h4>
+            <p class="docs-fn__what">Shows version, engine, OS, install folder, data folder and downloads folder. Actions: Open nvll website, Open data folder, Open logs, Set as default browser and Check for updates.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → About nvll Browser.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-160">
+            <h4 class="docs-fn__name">Set as default browser</h4>
+            <p class="docs-fn__what">Opens the Windows default apps screen or the nvll default-apps page so you can choose nvll. Windows asks for confirmation; nvll never changes the default silently. The button is disabled when nvll is not installed, and the status line says so.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → About nvll Browser → Set as default browser.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-161">
+            <h4 class="docs-fn__name">Open data folder and logs</h4>
+            <p class="docs-fn__what">Opens the nvll data folder or the logs folder in Explorer.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → About nvll Browser → Open data folder or Open logs, or the same buttons on nvll://about.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-keyboard-and-mouse">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Keyboard and mouse</h3>
+            <span class="docs-count">11</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-162">
+            <h4 class="docs-fn__name">Window and tab shortcuts</h4>
+            <p class="docs-fn__what">Ctrl+T new tab; Ctrl+N new window; Ctrl+Shift+N new private window; Ctrl+W close tab; Ctrl+Shift+T reopen closed tab; Ctrl+Tab next tab; Ctrl+Shift+Tab previous tab; Ctrl+1 to Ctrl+8 select tab 1 to 8; Ctrl+9 select the last tab; Ctrl+Shift+A search open tabs; Ctrl+Shift+S split view; Alt+F4 close window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press the keys.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-163">
+            <h4 class="docs-fn__name">Page shortcuts</h4>
+            <p class="docs-fn__what">Ctrl+L focus the address bar; Ctrl+F find in page; F3 and Shift+F3 next or previous match; Ctrl+P print; Ctrl+plus, Ctrl+minus and Ctrl+0 zoom; Ctrl+D bookmark; Ctrl+H history; Ctrl+, settings; Ctrl+Shift+B bookmarks panel; Ctrl+J downloads; Alt+Left back; Alt+Right forward; Alt+Home start page; F5 reload; Ctrl+Shift+L notes panel; Ctrl+Shift+Q quiet mode; Esc stops loading, leaves quiet mode, closes find, closes suggestion lists or leaves the address bar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press the keys.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-164">
+            <h4 class="docs-fn__name">Bookmarks manager shortcut label</h4>
+            <p class="docs-fn__what">The Settings → Shortcuts &amp; gestures → Always on table lists Ctrl+Shift+B as Bookmarks manager, but the shortcut opens the Bookmarks panel. Use Menu → Bookmarks → Manage bookmarks or Manage all in the panel for the bookmarks page.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Shift+B opens the bookmarks panel.</dd></div>
+              <div><dt>Note</dt><dd>Label mismatch in the Settings shortcut table: Ctrl+Shift+B opens the bookmarks panel, not the bookmarks manager page.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-165">
+            <h4 class="docs-fn__name">New private tab label</h4>
+            <p class="docs-fn__what">The Settings → Shortcuts &amp; gestures → Always on table lists Ctrl+Shift+N as New private tab, but the shortcut opens a new private window. There is no button to open a private tab inside a normal window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Shift+N opens a new private window.</dd></div>
+              <div><dt>Note</dt><dd>Label mismatch in the Settings shortcut table: Ctrl+Shift+N opens a new private window; there is no private-tab action in a normal window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-166">
+            <h4 class="docs-fn__name">Change a keyboard shortcut</h4>
+            <p class="docs-fn__what">The Settings → Shortcuts &amp; gestures table lists 13 configurable actions: Back, Forward, Reload, Start page, New tab, Close tab, Reopen closed tab, Next tab, Previous tab, Split view, Downloads, Notes panel and Quiet mode. Click the keys button, press the new combination, or press Esc to cancel. Changes work at once.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Shortcuts &amp; gestures → click a keys button.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-167">
+            <h4 class="docs-fn__name">Change a mouse gesture</h4>
+            <p class="docs-fn__what">Click a gesture button, then hold the right mouse button and draw a short path. L is left, R is right, U is up and D is down. Up to four directions. Esc cancels. Gestures work on web pages, not on nvll pages.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Shortcuts &amp; gestures → click a gesture button, then right-drag on a web page.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-168">
+            <h4 class="docs-fn__name">Reset shortcuts and gestures</h4>
+            <p class="docs-fn__what">Reset next to one action puts its key and gesture back to the default. Reset all resets every action.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Shortcuts &amp; gestures → Reset or Reset all.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-169">
+            <h4 class="docs-fn__name">Default mouse gestures</h4>
+            <p class="docs-fn__what">Back L; Forward R; Reload D; Start page has no gesture; New tab U; Close tab LD; Reopen closed tab RD; Next tab UR; Previous tab UL; Split view UD; Downloads DU; Notes panel LR; Quiet mode RL.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Hold the right mouse button on a web page and draw the letters.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-170">
+            <h4 class="docs-fn__name">Tab right-click menu</h4>
+            <p class="docs-fn__what">Duplicate tab, Sleep now, Close tab, Close other tabs, Close tabs to the right, Undo closed tab, Reload, Copy link, Save page…, View source, and Bookmark this page or Remove bookmark (only the one that applies shows). Items are disabled or hidden when they do not apply to that tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-171">
+            <h4 class="docs-fn__name">Page right-click menu</h4>
+            <p class="docs-fn__what">Back, Forward, Reload, Copy link, Save page…, View source and Bookmark this page or Remove bookmark. nvll shows this menu only on the plain page background. Right-clicks in text fields, on links or images keep the WebView2 menu for cut, copy, paste, spell-check and Copy image.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the plain background of a web page.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-172">
+            <h4 class="docs-fn__name">Window and mouse actions</h4>
+            <p class="docs-fn__what">Drag the title band to move the window. Double-click the title band to maximize or restore. Turn the mouse wheel over the tab strip to scroll it. Middle-click a tab to close it. Drag a tab to reorder it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Mouse actions on the window, tab strip and tabs.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-settings-data-and-command-line">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Settings, data and command line</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-173">
+            <h4 class="docs-fn__name">Settings page</h4>
+            <p class="docs-fn__what">One page with sections: Appearance, Search engine, Homepage, Privacy, Security, Downloads, Bookmarks, History, Onion mode, Performance, Updates, Shortcuts &amp; gestures and About nvll Browser. Changes save automatically and show Saving… and Saved in the header. The top bar links to New tab, History and Downloads.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+,, choose Menu → Settings, click the gear on the start page, or type nvll://settings.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-174">
+            <h4 class="docs-fn__name">nvll:// addresses</h4>
+            <p class="docs-fn__what">nvll://newtab, nvll://settings, nvll://bookmarks, nvll://history, nvll://downloads, nvll://passwords, nvll://performance and nvll://about. Add #privacy, #security, #onion, #downloads, #bookmarks, #history, #performance, #updates, #shortcuts or #about to open a Settings section.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type the address in the address bar or follow links on nvll pages.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-175">
+            <h4 class="docs-fn__name">Open nvll with a web address</h4>
+            <p class="docs-fn__what">Opens one or more addresses in tabs. When nvll is already running, an address sent from another app or a second launch goes to the last active window as a new tab. A second launch with no address opens a new window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Pass an address on the command line, or use Open with in Windows.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-176">
+            <h4 class="docs-fn__name">Portable data folder</h4>
+            <p class="docs-fn__what">Set NVLL_DATA_DIR to keep all nvll data in another folder, including vault.dat. A copy with a different data folder runs beside the installed copy and has its own single-instance lock. The vault file works on another PC with the same master password because it does not depend on the Windows account.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set the NVLL_DATA_DIR environment variable before you start nvll-browser.exe.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-177">
+            <h4 class="docs-fn__name">Where nvll keeps data</h4>
+            <p class="docs-fn__what">By default, the local app data folder %LOCALAPPDATA%\nvll holds settings.json, bookmarks.json, history.json, downloads.json, session.json, notes.json, reading-list.json, site-css.json and vault.dat. The WebView2 profile is in browser\default and logs are in logs. Settings → About shows the exact folders on this PC.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → About nvll Browser, or the buttons Open data folder and Open logs.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-command-bar">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Command bar</h3>
+            <span class="docs-count">10</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-browser-178">
+            <h4 class="docs-fn__name">Open the command bar</h4>
+            <p class="docs-fn__what">Opens a keyboard-only bar that finds a tab, bookmark, setting or page and runs it. Focus goes to the search box.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+K, or choose Menu → Tools → Command bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-179">
+            <h4 class="docs-fn__name">Search commands</h4>
+            <p class="docs-fn__what">Filters tabs, bookmarks, Settings sections, nvll pages and recent history pages as you type. The count line shows how many results match.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in the command bar search box after pressing Ctrl+K.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-180">
+            <h4 class="docs-fn__name">Move through results</h4>
+            <p class="docs-fn__what">Moves the selection down or up the result list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Down or Up in the command bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-181">
+            <h4 class="docs-fn__name">Run a result</h4>
+            <p class="docs-fn__what">Runs the selected command: switches to a tab, opens a bookmark or page in a new tab, or opens a Settings section.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Enter in the command bar, or double-click a result.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-182">
+            <h4 class="docs-fn__name">Find a tab</h4>
+            <p class="docs-fn__what">Lists every open tab with its title and address. Running one switches to that tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+K, type part of the tab title or address, then press Enter on a Tab result.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-183">
+            <h4 class="docs-fn__name">Find a bookmark</h4>
+            <p class="docs-fn__what">Lists saved bookmarks with their address. Running one opens the bookmark in a new tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+K, type part of the bookmark title or address, then press Enter on a Bookmark result.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-184">
+            <h4 class="docs-fn__name">Find a setting</h4>
+            <p class="docs-fn__what">Lists Settings sections: Appearance, Search engine, Homepage, Privacy and content blocking, Security and vault, Onion mode, Downloads, Bookmarks settings, History settings, Performance, Updates, Shortcuts and gestures and About nvll Browser. Running one opens nvll://settings with that section anchor.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+K, type the setting name, then press Enter on a Setting result.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-185">
+            <h4 class="docs-fn__name">Find a page</h4>
+            <p class="docs-fn__what">Lists built-in pages (New tab, Bookmarks, History, Downloads, Passwords, Performance, About, Settings) and recent history pages. Running an internal page opens it with OpenInternal; a history page opens in a new tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+K, type a page title or address, then press Enter on a Page result.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-186">
+            <h4 class="docs-fn__name">Open typed address or search</h4>
+            <p class="docs-fn__what">When the typed text is not a listed command, the Open result appears at the end of the list. Running it navigates the active tab with the address bar rules: a URL or domain opens the site, other text searches with the default engine.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+K, type an address or search words, then press Enter on Open.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-browser-187">
+            <h4 class="docs-fn__name">Close the command bar</h4>
+            <p class="docs-fn__what">Closes the bar without running anything. Clicking outside the bar closes it too.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Esc, or press Ctrl+K again.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Browser, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-4-3" data-app="browser" data-version="1.4.3">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.4.3</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-4-2" data-app="browser" data-version="1.4.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.4.2</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look and portable folder.</h3>
+              <p>This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.</p>
+              <ul class="timeline__points">
+                <li>Shared theme and accent</li>
+                <li>Shared settings window</li>
+                <li>Portable folder</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-4-1" data-app="browser" data-version="1.4.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.4.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Quiet tabs, one site at a time.</h3>
+              <p>Idle tabs drop their page after the set time and reload when picked. The shield now applies to one site only.</p>
+              <ul class="timeline__points">
+                <li>Idle tab sleep</li>
+                <li>Per-site shield</li>
+                <li>1 to 240 minutes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-4-0" data-app="browser" data-version="1.4.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.4.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">One key for everything.</h3>
+              <p>Ctrl+K opens a command bar. It finds tabs, bookmarks, history, settings and common actions.</p>
+              <ul class="timeline__points">
+                <li>Ctrl+K command bar</li>
+                <li>Tabs and bookmarks</li>
+                <li>Browser actions</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-3-8" data-app="browser" data-version="1.3.8">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.3.8</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Updates from the site.</h3>
+              <p>Browser updates now come from the GitHub Pages manifest. The update check reads the same site files as the launcher.</p>
+              <ul class="timeline__points">
+                <li>Site manifest</li>
+                <li>Signed updates</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-3-2" data-app="browser" data-version="1.3.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.3.2</span></div>
+              <time datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">A shorter menu.</h3>
+              <p>The three-dot menu has 13 rows. The rest sit in submenus, and settings moved to the Settings page.</p>
+              <ul class="timeline__points">
+                <li>Grouped menu</li>
+                <li>Submenus</li>
+                <li>Settings pages</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-3-1" data-app="browser" data-version="1.3.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.3.1</span></div>
+              <time datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Fits on a shelf.</h3>
+              <p>nvll Browser joins the nvll Launcher shelf. Read aloud sits in one bar, and focus outlines show again.</p>
+              <ul class="timeline__points">
+                <li>Launcher shelf</li>
+                <li>Read aloud</li>
+                <li>Visible focus</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-7" data-app="browser" data-version="1.2.7">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.2.7</span></div>
+              <time datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">More ways to keep a page.</h3>
+              <p>Adds an offline reading list, tab search, weather on the start page, per-site CSS and a shield switch.</p>
+              <ul class="timeline__points">
+                <li>Reading list</li>
+                <li>Tab search</li>
+                <li>Per-site CSS</li>
+                <li>Shield switch</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-0" data-app="browser" data-version="1.2.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.2.0</span></div>
+              <time datetime="2026-12-10">Dec 10, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Privacy got quieter.</h3>
+              <p>Adds filter lists, a local password vault and a Privacy page with filter status.</p>
+              <ul class="timeline__points">
+                <li>Filter lists</li>
+                <li>Saved logins</li>
+                <li>Filter status</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-1-0" data-app="browser" data-version="1.1.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.1.0</span></div>
+              <time datetime="2026-12-09">Dec 9, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Find, zoom, print.</h3>
+              <p>Adds find in page with a match count, page zoom, print and reopen closed tab.</p>
+              <ul class="timeline__points">
+                <li>Find in page</li>
+                <li>Page zoom</li>
+                <li>Print</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="browser" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Browser</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-09">Dec 9, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">The first stable.</h3>
+              <p>Tabs, bookmarks, history, downloads, private tabs and tracker blocking, with signed updates.</p>
+              <ul class="timeline__points">
+                <li>Windows x64</li>
+                <li>Signed updates</li>
+                <li>Local data</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>Settings → Shortcuts &amp; gestures → Always on lists 'New private tab' for Ctrl+Shift+N. The shortcut opens a new private window, and there is no private-tab action inside a normal window. The docs list the real action as New private window.</li>
+            <li>Settings → Shortcuts &amp; gestures → Always on lists Ctrl+Shift+B as 'Bookmarks manager'. The shortcut opens the Bookmarks panel. The docs list the real action and point to Menu → Bookmarks → Manage bookmarks for the Bookmarks page.</li>
+            <li>The Reload tooltip and tab menu show Ctrl+R, but Ctrl+R is not bound in the code. Reload is F5 by default (configurable in Settings → Shortcuts &amp; gestures). The docs state F5 and note the mismatch.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="launcher.html">← nvll Launcher</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="files.html">nvll Files →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="browser.html">nvll Browser</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

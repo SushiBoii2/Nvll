@@ -1,0 +1,663 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local tabbed terminal with split panes, shell profiles, folder launch and scrollback, built on a ConPTY session. Version 1.0.2, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0F0F10">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/terminal.html">
+  <title>nvll Terminal documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Terminal</span></p>
+        <h1 class="docs-title">nvll Terminal</h1>
+        <p class="docs-lede">A local tabbed terminal with split panes, shell profiles, folder launch and scrollback, built on a ConPTY session.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="terminal" data-doc-field="version">1.0.2</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="terminal" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/terminal</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Terminal</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Terminal from the nvll Launcher shelf, or unpack the release ZIP and open nvll-terminal.exe.</li>
+            <li>The window opens with one tab running PowerShell in your user profile folder (or in the last folder you used). The folder path shows in the top bar.</li>
+            <li>The toolbar has New tab, Split, Close pane, Open folder and a Profile list. The status line shows the tab count, pane count, active profile and folder.</li>
+            <li>The last folder and profile are saved in %LOCALAPPDATA%\nvll\terminal\state.json and restored at the next start.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Run a command in a split pane</h3>
+            <ol class="docs-steps">
+            <li>Click Split. The tab now shows two panes side by side, both using the profile of the active tab.</li>
+            <li>Click in the right pane to give it focus. Type a command such as echo hello and press Enter.</li>
+            <li>Drag the divider between the panes to change their widths.</li>
+            <li>Click Close pane to close the right pane and stop its shell. The tab goes back to one pane.</li>
+            <li>Click New tab to start another shell in the same folder with the profile chosen in the Profile list.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Open a folder in a new tab</h4>
+            <ol class="docs-steps">
+              <li>Click Open folder. A native Windows folder picker opens titled “Pick a folder for the terminal”.</li>
+              <li>Pick a folder and click Select Folder. nvll Terminal saves it as the current folder, updates the path in the top bar, and opens a new tab in that folder with the selected profile.</li>
+              <li>Click New tab to open more tabs in the same folder.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Open a folder from nvll Files</h4>
+            <ol class="docs-steps">
+              <li>In nvll Files, right-click a folder and choose Open in nvll Terminal.</li>
+              <li>nvll Files starts nvll Terminal with --folder and the folder path.</li>
+              <li>nvll Terminal replaces its first tab with a tab running the selected profile in that folder, and shows the folder in the top bar.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Use the available shell profiles</h4>
+            <ol class="docs-steps">
+              <li>Open the Profile list in the toolbar. The list shows PowerShell and Command Prompt, plus PowerShell 7 when pwsh.exe is on PATH or in C:\Program Files\PowerShell\7, and Git Bash when bash.exe is in C:\Program Files\Git\bin or %LOCALAPPDATA%\Programs\Git\bin.</li>
+              <li>Pick a profile, then click New tab. The new tab starts that shell in the current folder.</li>
+              <li>Each existing tab keeps the profile it started with. Split uses the active tab's profile, not the profile chosen for the next tab.</li>
+              <li>The chosen profile is saved as LastProfile and restored at the next start.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Scroll back through output and paste text</h4>
+            <ol class="docs-steps">
+              <li>Turn the mouse wheel over the terminal, or press PageUp and PageDown, to scroll through earlier output.</li>
+              <li>Copy text from another app, click in a pane and press Ctrl+Shift+V or Shift+Insert to paste it into the shell.</li>
+              <li>Type a command and press Enter. The terminal passes text, Enter, Backspace, Tab, Esc, arrow keys, Home, End, Delete, Insert, F1 to F12 and Ctrl+A to Ctrl+Z to the shell.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Manage tabs</h4>
+            <ol class="docs-steps">
+              <li>Click New tab or press Ctrl+T to open a tab with the selected profile in the current folder.</li>
+              <li>Click a tab header to switch to it, or press Ctrl+Tab to move to the next tab.</li>
+              <li>Click the × on a tab header, or press Ctrl+W, to close the active tab. Closing the last tab closes the window.</li>
+              <li>The tab header shows the profile name; the active tab has an accent line under it.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">36 functions in 6 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-tabs">Tabs</a></li>
+          <li><a href="#group-split-panes">Split panes</a></li>
+          <li><a href="#group-profiles">Profiles</a></li>
+          <li><a href="#group-folders-and-startup">Folders and startup</a></li>
+          <li><a href="#group-typing-keys-and-scrolling">Typing, keys and scrolling</a></li>
+          <li><a href="#group-window-theme-and-data">Window, theme and data</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-tabs">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Tabs</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-terminal-1">
+            <h4 class="docs-fn__name">New tab button</h4>
+            <p class="docs-fn__what">Opens a new tab in the current folder with the profile selected in the Profile list. The new tab becomes active and the tab count goes up.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click New tab in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-2">
+            <h4 class="docs-fn__name">New tab shortcut</h4>
+            <p class="docs-fn__what">Opens a new tab the same as the New tab button.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+T</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-3">
+            <h4 class="docs-fn__name">Tab strip</h4>
+            <p class="docs-fn__what">Shows one header per tab with the profile name. The active tab has an accent line at the bottom. If there are many tabs, the strip scrolls sideways.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Below the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-4">
+            <h4 class="docs-fn__name">Switch tabs</h4>
+            <p class="docs-fn__what">Shows the selected tab's panes and makes its first pane active.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a tab header, or press Ctrl+Tab to move to the next tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-5">
+            <h4 class="docs-fn__name">Close tab button</h4>
+            <p class="docs-fn__what">Closes that tab and stops its shells. If it was the active tab, the next or previous tab becomes active. If it was the last tab, the window closes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the × on the tab header.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-6">
+            <h4 class="docs-fn__name">Close active tab shortcut</h4>
+            <p class="docs-fn__what">Closes the active tab; closing the last tab closes the window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+W</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-split-panes">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Split panes</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-terminal-7">
+            <h4 class="docs-fn__name">Split</h4>
+            <p class="docs-fn__what">Splits the active tab into two side-by-side panes. A second pane starts in the same folder and profile as the active tab. If the tab is already split, the status line says “This tab is already split.” A tab has at most two panes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Split in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-8">
+            <h4 class="docs-fn__name">Pane divider</h4>
+            <p class="docs-fn__what">Changes the width of the two panes. The two panes share the tab width equally when Split starts.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the 5-pixel divider between the two panes.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-9">
+            <h4 class="docs-fn__name">Close pane</h4>
+            <p class="docs-fn__what">Closes the right pane and stops its shell, leaving one pane and putting focus back in the left pane. If the tab is not split, it does nothing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Close pane in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-10">
+            <h4 class="docs-fn__name">Active pane</h4>
+            <p class="docs-fn__what">The pane with keyboard focus receives typing and paste. Click a pane to make it active; the status line shows pane count for the active tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click in a pane.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-11">
+            <h4 class="docs-fn__name">Terminal resize</h4>
+            <p class="docs-fn__what">When the window or a split pane changes size, the terminal recalculates rows and columns and resizes the shell session.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Resize the window or drag the pane divider.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-profiles">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Profiles</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-terminal-12">
+            <h4 class="docs-fn__name">PowerShell</h4>
+            <p class="docs-fn__what">Runs powershell.exe -NoLogo. Always listed first and always available.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Pick PowerShell in the Profile list, then click New tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-13">
+            <h4 class="docs-fn__name">Command Prompt</h4>
+            <p class="docs-fn__what">Runs cmd.exe. Always listed and always available.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Pick Command Prompt in the Profile list, then click New tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-14">
+            <h4 class="docs-fn__name">PowerShell 7</h4>
+            <p class="docs-fn__what">Runs pwsh.exe -NoLogo. Listed only when pwsh.exe is on PATH or at C:\Program Files\PowerShell\7\pwsh.exe.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Pick PowerShell 7 in the Profile list, then click New tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-15">
+            <h4 class="docs-fn__name">Git Bash</h4>
+            <p class="docs-fn__what">Runs bash.exe --login -i. Listed only when bash.exe is at C:\Program Files\Git\bin\bash.exe or %LOCALAPPDATA%\Programs\Git\bin\bash.exe.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Pick Git Bash in the Profile list, then click New tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-16">
+            <h4 class="docs-fn__name">Profile list</h4>
+            <p class="docs-fn__what">Sets the profile for the next new tab and for tabs opened with Open folder. The choice is saved as LastProfile. The active tab keeps its own profile; Split uses the active tab's profile. The list is built at start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Choose a profile in the Profile list in the toolbar.</dd></div>
+              <div><dt>Setting</dt><dd>state.json LastProfile</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-17">
+            <h4 class="docs-fn__name">Status line</h4>
+            <p class="docs-fn__what">Shows the tab count, the active tab's pane count, the active tab's profile name and the current folder, for example 1 tab · 2 panes · PowerShell · C:\Users\you. The right side reads “Offline · local shell”.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bottom of the window.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-folders-and-startup">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Folders and startup</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-terminal-18">
+            <h4 class="docs-fn__name">Open folder</h4>
+            <p class="docs-fn__what">Opens a native folder picker titled “Pick a folder for the terminal”, saves the chosen folder as the current folder and opens a new tab there with the selected profile.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Open folder in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-19">
+            <h4 class="docs-fn__name">Folder path label</h4>
+            <p class="docs-fn__what">Shows the current folder in the top bar with the full path as a tooltip. New tabs and tabs from the Profile list use this folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Top bar, after the nvll terminal label.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-20">
+            <h4 class="docs-fn__name">Open in nvll Terminal from Files</h4>
+            <p class="docs-fn__what">nvll Files passes a folder to nvll Terminal. nvll Terminal closes its first tab and opens one tab in that folder with the selected profile instead.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>In nvll Files, right-click a folder and choose Open in nvll Terminal.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-21">
+            <h4 class="docs-fn__name">Command-line folder</h4>
+            <p class="docs-fn__what">Starts in the folder given with --folder or as a bare folder path, replacing the first tab's folder the same way as the Files menu.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>nvll-terminal.exe --folder &quot;C:\path\to\folder&quot;, or nvll-terminal.exe &quot;C:\path\to\folder&quot;</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-22">
+            <h4 class="docs-fn__name">Default folder and restore</h4>
+            <p class="docs-fn__what">On first start, uses your user profile folder. Later starts use LastFolder when it still exists, and restore LastProfile.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Close the app and open it again.</dd></div>
+              <div><dt>Setting</dt><dd>state.json LastFolder, LastProfile</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-typing-keys-and-scrolling">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Typing, keys and scrolling</h3>
+            <span class="docs-count">8</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-terminal-23">
+            <h4 class="docs-fn__name">Type in the shell</h4>
+            <p class="docs-fn__what">Sends typed characters to the active pane. The active pane has a text caret and takes focus when clicked.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click in a terminal pane and type.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-24">
+            <h4 class="docs-fn__name">Special keys</h4>
+            <p class="docs-fn__what">Passes Enter, Backspace, Tab, Esc, Up, Down, Left, Right, Home, End, Delete, Insert and F1 to F12 to the shell as terminal key sequences.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press those keys in the active pane.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-25">
+            <h4 class="docs-fn__name">Ctrl key combinations</h4>
+            <p class="docs-fn__what">Ctrl+A to Ctrl+Z send the matching control characters to the shell. Ctrl+V paste is handled separately; Ctrl+Shift+V also pastes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl and a letter in the active pane.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-26">
+            <h4 class="docs-fn__name">Paste</h4>
+            <p class="docs-fn__what">Pastes clipboard text into the active pane.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+Shift+V or Shift+Insert.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-27">
+            <h4 class="docs-fn__name">Mouse wheel scroll</h4>
+            <p class="docs-fn__what">Scrolls the terminal view through earlier output. New shell output jumps the view back to the bottom.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Turn the mouse wheel over a terminal pane.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-28">
+            <h4 class="docs-fn__name">PageUp and PageDown</h4>
+            <p class="docs-fn__what">Scroll the terminal view back and forward through the scrollback buffer.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press PageUp or PageDown in the active pane.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-29">
+            <h4 class="docs-fn__name">Process exit</h4>
+            <p class="docs-fn__what">When the shell process ends, the pane stays open and shows [process exited]. Closing the tab closes the pane.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type exit in the shell, or let the process end.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-30">
+            <h4 class="docs-fn__name">Shell start error</h4>
+            <p class="docs-fn__what">If the shell cannot start, the pane shows “$ nvll Terminal: could not start the terminal.” with the reason, and the error is logged.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic if a profile command fails to start.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-window-theme-and-data">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Window, theme and data</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-terminal-31">
+            <h4 class="docs-fn__name">Window controls</h4>
+            <p class="docs-fn__what">Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 720 by 440.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-32">
+            <h4 class="docs-fn__name">Dark theme</h4>
+            <p class="docs-fn__what">nvll Terminal always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Built in; there is no setting.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-33">
+            <h4 class="docs-fn__name">State file</h4>
+            <p class="docs-fn__what">Keeps LastFolder and LastProfile in JSON.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic on tab changes, folder changes, profile changes and close.</dd></div>
+              <div><dt>Setting</dt><dd>state.json</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-34">
+            <h4 class="docs-fn__name">Data folder</h4>
+            <p class="docs-fn__what">Holds state.json and terminal.log. The default is %LOCALAPPDATA%\nvll\terminal.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_TERMINAL_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-35">
+            <h4 class="docs-fn__name">Change the data folder</h4>
+            <p class="docs-fn__what">Sets another folder for state.json and terminal.log. Set it before you start the app.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set the environment variable NVLL_TERMINAL_DATA_DIR to a folder path, then start nvll Terminal.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_TERMINAL_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-terminal-36">
+            <h4 class="docs-fn__name">Log file</h4>
+            <p class="docs-fn__what">Writes shell starts, stops and errors to terminal.log in the data folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>terminal.log</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Terminal, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-0-2" data-app="terminal" data-version="1.0.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Terminal</span>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-1" data-app="terminal" data-version="1.0.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Terminal</span>
+              <div class="timeline__version"><span>v1.0.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look and portable folder.</h3>
+              <p>This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.</p>
+              <ul class="timeline__points">
+                <li>Shared theme and accent</li>
+                <li>Shared settings window</li>
+                <li>Portable folder</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="terminal" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Terminal</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>A local tabbed terminal with split panes, shell profiles, folder launch and scrollback.</p>
+              <ul class="timeline__points">
+                <li>Tabs</li>
+                <li>Split panes</li>
+                <li>Shell profiles</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>The New tab tooltip says Ctrl+Shift+T and the Split tooltip says Ctrl+Shift+D, but those keys are not wired. The working shortcuts are Ctrl+T for a new tab, Ctrl+W to close the active tab and Ctrl+Tab to switch tabs; use the Split button to split.</li>
+            <li>No text selection or copy, search, tab rename or reorder, more than two panes per tab, or settings window.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="player.html">← nvll Player</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="read.html">nvll Read →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="browser.html">nvll Browser</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

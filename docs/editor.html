@@ -1,0 +1,982 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Code and text editor with a file tree, tabs, find and replace, project-wide search with a diff preview, build, run and test task buttons, syntax highlighting and a PowerShell terminal. Version 1.2.6, 66.4 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0F0F10">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/editor.html">
+  <title>nvll Editor documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Editor</span></p>
+        <h1 class="docs-title">nvll Editor</h1>
+        <p class="docs-lede">Code and text editor with a file tree, tabs, find and replace, project-wide search with a diff preview, build, run and test task buttons, syntax highlighting and a PowerShell terminal.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="editor" data-doc-field="version">1.2.6</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="editor" data-doc-field="size">66.4 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/editor</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Editor</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Editor from nvll Launcher, or unzip the download and run nvll-editor.exe.</li>
+            <li>The editor opens with no file. The toolbar is at the top, the EXPLORER sidebar is on the left and the status bar is at the bottom.</li>
+            <li>Click Open file to pick a file, or Open folder to load a folder into the explorer.</li>
+            <li>The colours follow the Windows light or dark setting. There is no theme switch in the app.</li>
+            <li>On first start the editor adds Open with nvll Editor to Windows for 20 text file types. It does not change your default apps.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Open a folder, edit a file and save it</h3>
+            <ol class="docs-steps">
+            <li>Click Open folder in the toolbar. Pick the folder that holds your files.</li>
+            <li>Click a folder in the EXPLORER pane to open it, then click a file to open it in a tab.</li>
+            <li>Type in the editor to change the file. A dot appears on the tab and a star appears in the window title.</li>
+            <li>Press Ctrl+S, or click Save, to write the file. The dot and star go away.</li>
+            <li>Click the × on the tab to close it, or press Ctrl+W.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Find and replace text</h4>
+            <ol class="docs-steps">
+              <li>Press Ctrl+F, or Ctrl+H to start in the Replace box.</li>
+              <li>Type the word you want in the Find box. Matches are marked in the file and the count shows at the right.</li>
+              <li>Use Next and Previous, or Enter and Shift+Enter in the Find box, to move between matches.</li>
+              <li>Tick Match case for an exact-case search. Type in the Find box again to refresh the results.</li>
+              <li>Type the new text in the second box. Click Replace to change the selected match, or Replace all to change every match.</li>
+              <li>Press Esc or click × to close the find panel.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Jump to a line</h4>
+            <ol class="docs-steps">
+              <li>Press Ctrl+G, or click Go to line in the toolbar.</li>
+              <li>Type the line number and press Enter.</li>
+              <li>The editor selects that line.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Use the command palette</h4>
+            <ol class="docs-steps">
+              <li>Press Ctrl+Shift+P, or click Palette in the toolbar.</li>
+              <li>Type part of a command name or hint to filter the list.</li>
+              <li>Use the Up and Down arrow keys to pick a command.</li>
+              <li>Press Enter, or double-click the command, to run it. Press Esc to close the palette.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Run a command in the terminal</h4>
+            <ol class="docs-steps">
+              <li>Press Ctrl+` (the key left of 1), or click Terminal in the toolbar.</li>
+              <li>PowerShell opens in the folder you have open. Type a command and press Enter.</li>
+              <li>Paste text with Ctrl+Shift+V or Shift+Insert.</li>
+              <li>Click Clear to empty the pane, or Restart for a fresh PowerShell in the same folder.</li>
+              <li>Press Ctrl+` again, or click × in the terminal header, to hide the pane. The shell keeps running.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Change text size or turn on word wrap</h4>
+            <ol class="docs-steps">
+              <li>Click A+ or A- in the toolbar to make the editor text larger or smaller. The range is 9 to 26 pt.</li>
+              <li>Press Alt+Z, or click Wrap, to wrap long lines.</li>
+              <li>While word wrap is on, line numbers and syntax colours are hidden.</li>
+              <li>Both settings are kept for the next start.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-6">
+            <h4 class="docs-task__title">Open a file from Windows Explorer with nvll Editor</h4>
+            <ol class="docs-steps">
+              <li>Right-click a text file in Windows Explorer.</li>
+              <li>Choose Open with nvll Editor. The editor opens with that file in a tab.</li>
+              <li>To remove these entries, run nvll-editor.exe --unregister.</li>
+              <li>To write the entries again, run nvll-editor.exe --register.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-7">
+            <h4 class="docs-task__title">Save build, run and test commands for a project</h4>
+            <ol class="docs-steps">
+              <li>Open a project folder, or any file inside it.</li>
+              <li>Click Tasks in the toolbar.</li>
+              <li>Type a Build command, a Run command and a Test command, then click Save tasks. Commands are saved per project folder in state.json.</li>
+              <li>Click Build, Run or Test. The bottom terminal opens in the project folder and runs that command.</li>
+              <li>If a command is empty, the Tasks dialog opens so you can fill it in.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-8">
+            <h4 class="docs-task__title">Find and replace across the whole project</h4>
+            <ol class="docs-steps">
+              <li>Click Project search in the toolbar, or press Ctrl+Shift+F.</li>
+              <li>Type the text in the first box. The result list shows each file and line, and the preview shows a diff with - old lines and + new lines.</li>
+              <li>Type the new text in the second box. The diff updates. Nothing is written yet.</li>
+              <li>Click Apply replace to write every match in all listed text files at once.</li>
+              <li>Hidden folders, bin, obj, .git and binary or very large files are skipped. If an open file has unsaved edits in a file that will change, save or close it first; Apply replace stops instead of overwriting it.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">66 functions in 10 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-files-and-folders">Files and folders</a></li>
+          <li><a href="#group-tabs">Tabs</a></li>
+          <li><a href="#group-editing">Editing</a></li>
+          <li><a href="#group-find-and-replace">Find and replace</a></li>
+          <li><a href="#group-explorer">Explorer</a></li>
+          <li><a href="#group-terminal">Terminal</a></li>
+          <li><a href="#group-appearance">Appearance</a></li>
+          <li><a href="#group-window-and-status-bar">Window and status bar</a></li>
+          <li><a href="#group-saved-state-and-data">Saved state and data</a></li>
+          <li><a href="#group-open-with-and-command-line">Open with and command line</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-files-and-folders">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Files and folders</h3>
+            <span class="docs-count">10</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-editor-1">
+            <h4 class="docs-fn__name">New file</h4>
+            <p class="docs-fn__what">Opens a blank tab named Untitled-1, Untitled-2 and so on. A new file has no path until you save it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+N, the New file toolbar button, or Palette → New file.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-2">
+            <h4 class="docs-fn__name">Open file</h4>
+            <p class="docs-fn__what">Shows the file picker. You can pick several files at once. If a file is already open, its tab is selected instead of opening a second copy. If no folder is open, the file's folder becomes the explorer root.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+O, the Open file toolbar button, the Open file button in the empty editor, Palette → Open file…, or pass a file path on the command line.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-3">
+            <h4 class="docs-fn__name">Open folder</h4>
+            <p class="docs-fn__what">Shows the folder picker and loads the folder into the EXPLORER sidebar. The folder path shows in the title bar and the terminal starts there.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The Open folder toolbar button, the Open folder button in the empty editor or in an empty explorer, or Palette → Open folder….</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-4">
+            <h4 class="docs-fn__name">Save</h4>
+            <p class="docs-fn__what">Writes the active tab to its file as UTF-8 without a byte order mark. A new untitled tab asks for a file name first. A large-file preview is read only and cannot be saved.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+S, the Save toolbar button, a tab right-click → Save, or Palette → Save.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-5">
+            <h4 class="docs-fn__name">Save as</h4>
+            <p class="docs-fn__what">Asks for a new file name and path, then saves the active tab there. The tab name and syntax highlighting update to the new file. Disabled for a large-file preview.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Shift+S, a tab right-click → Save as…, or Palette → Save as….</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-6">
+            <h4 class="docs-fn__name">Save all</h4>
+            <p class="docs-fn__what">Saves every changed tab that has a file path. If the active tab is a new untitled file, it asks for a path first. Other untitled tabs are not saved.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The Save all toolbar button or Palette → Save all.</dd></div>
+              <div><dt>Note</dt><dd>The toolbar tooltip says Ctrl+Shift+S, but that key opens Save as. Save all has no working keyboard shortcut.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-7">
+            <h4 class="docs-fn__name">Recent files</h4>
+            <p class="docs-fn__what">Shows a menu of up to 10 files that were opened or saved recently and still exist on disk. Pick a file to open it. Clear recent files empties the list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The Recent toolbar button → a file name, or Recent → Clear recent files.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-8">
+            <h4 class="docs-fn__name">Large file preview</h4>
+            <p class="docs-fn__what">Files larger than 1,500,000 bytes open as a read-only preview with only the first 200,000 characters and no syntax highlighting. The tab name ends with (preview).</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic when you open a file larger than 1,500,000 bytes.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-9">
+            <h4 class="docs-fn__name">Unsaved changes prompt</h4>
+            <p class="docs-fn__what">Asks Yes, No or Cancel before a changed tab closes or the window closes. Cancel keeps the tab open. Yes saves first when the file has a path, or asks for one.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic when you close a changed tab or exit the editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-10">
+            <h4 class="docs-fn__name">Text encoding and line endings</h4>
+            <p class="docs-fn__what">The editor reads text files and detects a byte order mark. It saves as UTF-8 without a byte order mark. New lines use Windows line endings. There is no encoding or line-ending selector.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic on open and save.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-tabs">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Tabs</h3>
+            <span class="docs-count">8</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-editor-11">
+            <h4 class="docs-fn__name">Switch tabs</h4>
+            <p class="docs-fn__what">Makes another open tab active.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the tab title, press Ctrl+Tab for the next tab, or press Ctrl+Shift+Tab for the previous tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-12">
+            <h4 class="docs-fn__name">Close tab</h4>
+            <p class="docs-fn__what">Closes the tab. If it has unsaved changes, the editor asks first.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The × on the tab, Ctrl+W, a tab right-click → Close, or Palette → Close tab.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-13">
+            <h4 class="docs-fn__name">Close other tabs</h4>
+            <p class="docs-fn__what">Closes every tab except the one you right-click. Stops if you cancel a save prompt.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>A tab right-click → Close others, or Palette → Close other tabs.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-14">
+            <h4 class="docs-fn__name">Close all tabs</h4>
+            <p class="docs-fn__what">Closes every open tab. Stops if you cancel a save prompt.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>A tab right-click → Close all, or Palette → Close all tabs.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-15">
+            <h4 class="docs-fn__name">Unsaved marker</h4>
+            <p class="docs-fn__what">A dot (•) after the tab name and a star (*) after the name in the window title mark a tab with unsaved edits.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown automatically.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-16">
+            <h4 class="docs-fn__name">Copy path</h4>
+            <p class="docs-fn__what">Copies the tab's full file path to the clipboard. The item is disabled until the file has a path.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>A tab right-click → Copy path, or Palette → Copy path.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-17">
+            <h4 class="docs-fn__name">Reveal in Explorer</h4>
+            <p class="docs-fn__what">Opens Windows Explorer with the file selected. The item is disabled when the file has no path on disk yet.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>A tab right-click → Reveal in Explorer, or Palette → Reveal in Explorer.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-18">
+            <h4 class="docs-fn__name">Tab path tooltip</h4>
+            <p class="docs-fn__what">Shows the full path of a tab, or 'Unsaved file' for a new tab.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Hover the tab title.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-editing">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Editing</h3>
+            <span class="docs-count">8</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-editor-19">
+            <h4 class="docs-fn__name">Undo</h4>
+            <p class="docs-fn__what">Undoes the last text change.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Z or a text right-click → Undo.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-20">
+            <h4 class="docs-fn__name">Redo</h4>
+            <p class="docs-fn__what">Repeats the last undone text change.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Shift+Z or a text right-click → Redo.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-21">
+            <h4 class="docs-fn__name">Cut</h4>
+            <p class="docs-fn__what">Cuts the selected text to the clipboard. Disabled when no text is selected.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+X or a text right-click → Cut.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-22">
+            <h4 class="docs-fn__name">Copy</h4>
+            <p class="docs-fn__what">Copies the selected text to the clipboard. Disabled when no text is selected.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+C or a text right-click → Copy.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-23">
+            <h4 class="docs-fn__name">Paste</h4>
+            <p class="docs-fn__what">Pastes clipboard text at the cursor. Disabled when the clipboard has no text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+V or a text right-click → Paste.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-24">
+            <h4 class="docs-fn__name">Select all</h4>
+            <p class="docs-fn__what">Selects all text in the active tab. Disabled when the tab is empty.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+A or a text right-click → Select all.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-25">
+            <h4 class="docs-fn__name">Auto-indent on Enter</h4>
+            <p class="docs-fn__what">Enter keeps the leading spaces of the current line. It adds four more spaces after a line that ends in {, : or [.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Enter in the editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-26">
+            <h4 class="docs-fn__name">Tab key inserts spaces</h4>
+            <p class="docs-fn__what">The Tab key inserts four spaces at the cursor. If text is selected, the four spaces replace it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Tab in the editor.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-find-and-replace">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Find and replace</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-editor-27">
+            <h4 class="docs-fn__name">Find in file</h4>
+            <p class="docs-fn__what">Opens the find panel under the tabs and marks every match in the active file. The search runs as you type. The count shows the current match and the total, up to 1000 matches.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+F, the Find toolbar button, a text right-click → Find…, or Palette → Find.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-28">
+            <h4 class="docs-fn__name">Next and previous match</h4>
+            <p class="docs-fn__what">Moves to the next or previous match and selects it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The Next and Previous buttons, Enter or Shift+Enter in the Find box, or F3 and Shift+F3.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-29">
+            <h4 class="docs-fn__name">Match case</h4>
+            <p class="docs-fn__what">Makes the search case sensitive.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Tick Match case in the find panel.</dd></div>
+              <div><dt>Setting</dt><dd>Match case</dd></div>
+              <div><dt>Note</dt><dd>The checkbox is read when the search runs. Changing it alone does not refresh the results; type in the Find box or run Find again.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-30">
+            <h4 class="docs-fn__name">Replace current match</h4>
+            <p class="docs-fn__what">Replaces the selected current match with the text in the second box, then moves to the next match.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type the new text in the box under Find, then click Replace.</dd></div>
+              <div><dt>Note</dt><dd>Does nothing if the current match is not the selected text. Disabled for a large-file preview.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-31">
+            <h4 class="docs-fn__name">Replace all</h4>
+            <p class="docs-fn__what">Replaces every match in the active file and reports the count in the status bar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type the new text in the second box and click Replace all.</dd></div>
+              <div><dt>Note</dt><dd>Does nothing on a large-file preview.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-32">
+            <h4 class="docs-fn__name">Close find</h4>
+            <p class="docs-fn__what">Closes the find panel and clears the match marks.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The × button in the find panel, Esc in the Find box, or Esc while the find panel is visible.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-explorer">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Explorer</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-editor-33">
+            <h4 class="docs-fn__name">File tree</h4>
+            <p class="docs-fn__what">Shows the open folder with folders first and then files. Each file has a small extension label. Click a folder to open or close it; click a file to open it in a tab. Folders deeper than 14 levels are not shown.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click an item in the EXPLORER sidebar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-34">
+            <h4 class="docs-fn__name">Current file highlight</h4>
+            <p class="docs-fn__what">Highlights the row of the active file in the tree when the file is visible.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown automatically.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-35">
+            <h4 class="docs-fn__name">Refresh explorer</h4>
+            <p class="docs-fn__what">Reads the open folder from disk again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The refresh icon in the EXPLORER header or Palette → Refresh explorer.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-36">
+            <h4 class="docs-fn__name">Show or hide explorer</h4>
+            <p class="docs-fn__what">Hides or shows the EXPLORER sidebar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Palette → Toggle explorer.</dd></div>
+              <div><dt>Setting</dt><dd>SidebarVisible (saved in state.json)</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-37">
+            <h4 class="docs-fn__name">Resize explorer</h4>
+            <p class="docs-fn__what">Changes the width of the EXPLORER sidebar. The width is kept for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the thin divider between the explorer and the editor.</dd></div>
+              <div><dt>Setting</dt><dd>SidebarWidth (saved in state.json)</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-38">
+            <h4 class="docs-fn__name">Hidden and skipped items</h4>
+            <p class="docs-fn__what">Hidden files and folders do not show in the tree. Folders named .git, .vs, bin, obj, node_modules, packages and .freebuff are skipped.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic when the tree is built.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-39">
+            <h4 class="docs-fn__name">No folder state</h4>
+            <p class="docs-fn__what">When no folder is open, the explorer shows 'No folder open.' and an Open folder button.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown automatically.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-terminal">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Terminal</h3>
+            <span class="docs-count">9</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-editor-40">
+            <h4 class="docs-fn__name">Show or hide terminal</h4>
+            <p class="docs-fn__what">Opens a PowerShell terminal pane below the editor, or hides it. The shell keeps running while the pane is hidden.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+` (the key left of 1), the Terminal toolbar button, Palette → Toggle terminal, or the × button in the terminal header to hide.</dd></div>
+              <div><dt>Setting</dt><dd>TerminalVisible (saved in state.json)</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-41">
+            <h4 class="docs-fn__name">PowerShell shell</h4>
+            <p class="docs-fn__what">Runs Windows PowerShell (powershell.exe -NoLogo) in a real console. It starts in the open folder, else the active file's folder, else your user folder. The terminal header shows the folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Starts automatically the first time you show the terminal.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-42">
+            <h4 class="docs-fn__name">Type in the terminal</h4>
+            <p class="docs-fn__what">Sends your typing to PowerShell. Enter, Backspace, Tab, Esc, the arrow keys, Home, End, Delete, Insert, F1 to F12 and Ctrl+A to Ctrl+Z are sent to the shell.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the terminal, then type.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-43">
+            <h4 class="docs-fn__name">Paste into terminal</h4>
+            <p class="docs-fn__what">Pastes clipboard text into the shell.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Shift+V or Shift+Insert while the terminal has focus.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-44">
+            <h4 class="docs-fn__name">Scroll terminal history</h4>
+            <p class="docs-fn__what">The terminal keeps 2000 lines of history. Scroll with the mouse wheel or PageUp and PageDown.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Mouse wheel or PageUp and PageDown over the terminal.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-45">
+            <h4 class="docs-fn__name">Clear terminal</h4>
+            <p class="docs-fn__what">Clears the terminal screen. The shell keeps running.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The Clear button in the terminal header or Palette → Clear terminal.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-46">
+            <h4 class="docs-fn__name">Restart terminal</h4>
+            <p class="docs-fn__what">Stops the current PowerShell and starts a new one in the same folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The Restart button in the terminal header or Palette → Restart terminal.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-47">
+            <h4 class="docs-fn__name">Resize terminal</h4>
+            <p class="docs-fn__what">Changes the height of the terminal pane. The height is kept for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the divider above the terminal.</dd></div>
+              <div><dt>Setting</dt><dd>TerminalHeight (saved in state.json)</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-48">
+            <h4 class="docs-fn__name">Process exit</h4>
+            <p class="docs-fn__what">When PowerShell exits, the pane shows [process exited] and the status bar shows 'terminal closed'. Restart starts a new shell.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown automatically.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-appearance">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Appearance</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-editor-49">
+            <h4 class="docs-fn__name">Light and dark theme</h4>
+            <p class="docs-fn__what">nvll Editor follows the Windows app light or dark setting and changes when Windows changes. There is no theme switch in the app.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Windows Settings → Personalization → Colors → Choose your app mode.</dd></div>
+              <div><dt>Setting</dt><dd>Windows app theme</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-50">
+            <h4 class="docs-fn__name">Text size</h4>
+            <p class="docs-fn__what">Changes the editor text size from 9 to 26 pt. A+ makes the text larger and A- makes it smaller. The size is kept for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The A+ and A- toolbar buttons.</dd></div>
+              <div><dt>Setting</dt><dd>FontSize (saved in state.json)</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-51">
+            <h4 class="docs-fn__name">Word wrap</h4>
+            <p class="docs-fn__what">Wraps long lines to the width of the editor. While word wrap is on, line numbers and syntax colours are hidden. The setting is kept for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The Wrap toolbar button or Alt+Z.</dd></div>
+              <div><dt>Setting</dt><dd>WordWrap (saved in state.json)</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-52">
+            <h4 class="docs-fn__name">Line numbers and current line</h4>
+            <p class="docs-fn__what">The left gutter shows line numbers and the current line has a highlight. Both are hidden while word wrap is on.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown automatically while word wrap is off.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-53">
+            <h4 class="docs-fn__name">Bracket matching</h4>
+            <p class="docs-fn__what">Highlights the opening and closing bracket around the cursor for (), [] and {}.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Put the cursor on or right after a bracket.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-54">
+            <h4 class="docs-fn__name">Syntax highlighting</h4>
+            <p class="docs-fn__what">Colours keywords, strings, comments, numbers, types, tags, attributes and Markdown headings. The language comes from the file extension or name. Highlighting turns off for text over 1,500,000 characters and in a large-file preview.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic when a file is opened or saved with a new name.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-55">
+            <h4 class="docs-fn__name">Supported languages</h4>
+            <p class="docs-fn__what">Plain text, C#, JavaScript, TypeScript, Python, JSON, HTML, XML, CSS, Markdown, PowerShell, SQL, Shell, C, C++, Java, Go, Rust and YAML. Dockerfile and Makefile are treated as Shell. Examples of extensions: .cs, .js, .ts, .py, .json, .html, .xml, .xaml, .css, .md, .ps1, .sql, .sh, .c, .cpp, .java, .go, .rs and .yml.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Picked automatically from the file name.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-window-and-status-bar">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Window and status bar</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-editor-56">
+            <h4 class="docs-fn__name">Window controls</h4>
+            <p class="docs-fn__what">Minimizes, maximizes or restores, and closes the window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The title-bar buttons at the top right. Double-click the title strip to maximize or restore. Drag the title strip to move the window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-57">
+            <h4 class="docs-fn__name">Status bar</h4>
+            <p class="docs-fn__what">Shows the file path or name, a read-only preview or large-file note, the language, the cursor line and column, the selection length, the terminal state and the app version.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>At the bottom of the window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-58">
+            <h4 class="docs-fn__name">Short messages</h4>
+            <p class="docs-fn__what">Short notes such as 'Saved notes.txt.' or 'Folder opened.' appear in the status bar for about four seconds.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown automatically after an action.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-59">
+            <h4 class="docs-fn__name">Folder label</h4>
+            <p class="docs-fn__what">The title bar shows the path of the open folder, or 'No folder'. Hover it to see the full path.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown automatically.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-saved-state-and-data">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Saved state and data</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-editor-60">
+            <h4 class="docs-fn__name">Restore the last session</h4>
+            <p class="docs-fn__what">On the next start the editor reopens saved file tabs with their cursor positions, the active tab, the last folder, the window size and position, the explorer width and visibility, the terminal height and visibility, word wrap, text size and recent files. Untitled files and large-file previews are not restored.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic on exit and start.</dd></div>
+              <div><dt>Setting</dt><dd>Saved in state.json</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-61">
+            <h4 class="docs-fn__name">Data folder</h4>
+            <p class="docs-fn__what">Settings and the log are stored in %LOCALAPPDATA%\nvll\editor as state.json and editor.log. Set the NVLL_EDITOR_DATA_DIR environment variable to use another folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-62">
+            <h4 class="docs-fn__name">Error messages</h4>
+            <p class="docs-fn__what">A message box shows a short error text. The full details go to editor.log.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown automatically when an error occurs.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-open-with-and-command-line">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Open with and command line</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-editor-63">
+            <h4 class="docs-fn__name">Open with nvll Editor</h4>
+            <p class="docs-fn__what">Adds nvll Editor to the Windows Open with choices for 20 text types (.txt, .md, .markdown, .json, .py, .js, .ts, .cs, .css, .html, .xml, .yml, .yaml, .ini, .log, .nvl, .sh, .bat, .ps1, .csv) and adds 'Open with nvll Editor' to the right-click menu for files. It is per user and does not change any default app.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Done automatically when the editor starts.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-64">
+            <h4 class="docs-fn__name">Register Open with entries</h4>
+            <p class="docs-fn__what">Writes the Open with entries again and exits without opening the window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Run nvll-editor.exe --register.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-65">
+            <h4 class="docs-fn__name">Remove Open with entries</h4>
+            <p class="docs-fn__what">Removes only the entries nvll Editor added and exits. Open with entries from other apps stay.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Run nvll-editor.exe --unregister.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-editor-66">
+            <h4 class="docs-fn__name">Open files from the command line</h4>
+            <p class="docs-fn__what">Opens one or more files in tabs when the editor starts.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Run nvll-editor.exe &lt;file path&gt; [more file paths].</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Editor, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-2-6" data-app="editor" data-version="1.2.6">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Editor</span>
+              <div class="timeline__version"><span>v1.2.6</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-5" data-app="editor" data-version="1.2.5">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Editor</span>
+              <div class="timeline__version"><span>v1.2.5</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look and portable folder.</h3>
+              <p>This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.</p>
+              <ul class="timeline__points">
+                <li>Shared theme and accent</li>
+                <li>Shared settings window</li>
+                <li>Portable folder</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-4" data-app="editor" data-version="1.2.4">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Editor</span>
+              <div class="timeline__version"><span>v1.2.4</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Project tasks and project-wide replace.</h3>
+              <p>Save Build, Run and Test commands per project and click them to run in the bottom terminal. Search all project files, preview the diff, then apply the replacement.</p>
+              <ul class="timeline__points">
+                <li>Build / Run / Test buttons</li>
+                <li>Project search</li>
+                <li>Diff before writing</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-3" data-app="editor" data-version="1.2.3">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Editor</span>
+              <div class="timeline__version"><span>v1.2.3</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Version 1.2.3.</h3>
+              <p>A new Windows x64 build with the shared shelf look and menu fixes.</p>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-2-0" data-app="editor" data-version="1.2.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Editor</span>
+              <div class="timeline__version"><span>v1.2.0</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look.</h3>
+              <p>The editor gets the shared nvll palette, right-click menus and themed dialogs.</p>
+              <ul class="timeline__points">
+                <li>Shared palette</li>
+                <li>Right-click menus</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="editor" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Editor</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>A file tree, tabs, find and replace, syntax highlighting, a command palette and a PowerShell terminal.</p>
+              <ul class="timeline__points">
+                <li>File tree</li>
+                <li>Syntax highlighting</li>
+                <li>Command palette</li>
+                <li>Terminal</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="notes.html">← nvll Notes</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="video.html">nvll Video →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="browser.html">nvll Browser</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

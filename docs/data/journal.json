@@ -1,0 +1,230 @@
+{
+  "id": "journal",
+  "name": "nvll Journal",
+  "shortDescription": "One page per day with a mood pick, quick capture line, notes, search across all days and a calendar. Saved as plain Markdown files.",
+  "version": "1.0.2",
+  "size": "66.3 MB",
+  "sizeBytes": 69498504,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/journal",
+  "order": 15,
+  "guide": {
+    "firstStart": [
+      "Install nvll Journal from the nvll Launcher shelf, or unpack the release ZIP and open nvll-journal.exe.",
+      "The app opens on today's date with a calendar on the left and the day page on the right.",
+      "Each day is one plain Markdown file in %LOCALAPPDATA%\\nvll\\journal named yyyy-MM-dd.md, for example 2026-12-16.md.",
+      "Type in the quick capture box or the notes box. Mood buttons sit above them."
+    ],
+    "basicJob": {
+      "title": "Write today's page with a mood and a quick line",
+      "steps": [
+        "Click a mood button, for example Good. The button turns purple to show it is picked. Click it again to clear the mood.",
+        "Click the Quick capture line box, type a short line and press Enter or click Add. The line appears above the notes box.",
+        "Click in the Notes box and write the day. The page saves by itself shortly after you stop typing.",
+        "Click Save to write the page at once. The status bar shows the date and the file path shows in the bottom right.",
+        "Click a day in the calendar, or Previous day and Next day, to move to another page."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Jump to a day with the calendar",
+        "steps": [
+          "Use the ‹ and › buttons beside the month name to move back or forward one month.",
+          "Click a day number in the calendar. The page for that date loads.",
+          "Days with bold numbers already have a saved journal file.",
+          "Click Today to return to the current date, or use Previous day and Next day to step one day."
+        ]
+      },
+      {
+        "title": "Search across all days",
+        "steps": [
+          "Type a word in the Search journal box at the left.",
+          "Every Markdown journal file is searched without case. The line above the results counts the days matched.",
+          "Click a result to jump to that day's page.",
+          "Clear the search box to empty the results."
+        ]
+      },
+      {
+        "title": "Read or back up a day as Markdown",
+        "steps": [
+          "Open %LOCALAPPDATA%\\nvll\\journal in any text editor or nvll Notes.",
+          "Each day is a file named yyyy-MM-dd.md with a heading, a Mood line, a Quick capture list and a Notes section.",
+          "Edit or copy the file like any plain text file. nvll Journal reads the file when you open that day."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Day page",
+      "items": [
+        {
+          "name": "Day heading",
+          "what": "Shows the selected date in full, for example Wednesday, 16 December 2026.",
+          "how": "Top bar, centre left."
+        },
+        {
+          "name": "Previous day",
+          "what": "Saves the current page if needed and opens the day before.",
+          "how": "Click ‹ in the top bar, or use Previous day."
+        },
+        {
+          "name": "Next day",
+          "what": "Saves the current page if needed and opens the day after.",
+          "how": "Click › in the top bar, or use Next day."
+        },
+        {
+          "name": "Today",
+          "what": "Opens today's page and shows today's month in the calendar.",
+          "how": "Click Today in the top bar."
+        },
+        {
+          "name": "Notes box",
+          "what": "The main text area for the day. Text is saved to the Markdown Notes section after a short pause and on Save.",
+          "how": "Click in the Notes box and type."
+        },
+        {
+          "name": "Save",
+          "what": "Writes the current day to its Markdown file at once. The status bar shows the saved date.",
+          "how": "Click Save in the top bar, or press Ctrl+S."
+        },
+        {
+          "name": "Autosave",
+          "what": "Mood picks, quick lines and notes save by themselves about a second after the change. Changing day or closing the window saves any pending change first.",
+          "how": "Automatic."
+        }
+      ]
+    },
+    {
+      "name": "Mood and quick capture",
+      "items": [
+        {
+          "name": "Mood pick",
+          "what": "Five buttons: Very low, Low, Neutral, Good and Great. The picked mood is highlighted with purple and saved as the Mood line in the Markdown file. Click the picked mood again to clear it.",
+          "how": "Click a Mood button above Quick capture."
+        },
+        {
+          "name": "Quick capture line",
+          "what": "A single line box for a short note. Press Enter or click Add to add the line to the day's Quick capture list and clear the box.",
+          "how": "Click the Quick capture line box, type, then press Enter or click Add."
+        },
+        {
+          "name": "Quick capture list",
+          "what": "Shows the quick lines added to this day as bullets. They are saved as a Markdown list under Quick capture.",
+          "how": "Below the Quick capture box."
+        }
+      ]
+    },
+    {
+      "name": "Calendar",
+      "items": [
+        {
+          "name": "Month label",
+          "what": "Shows the month and year in the calendar, for example December 2026.",
+          "how": "Above the calendar grid."
+        },
+        {
+          "name": "Previous month and Next month",
+          "what": "Moves the calendar one month back or forward without changing the open day.",
+          "how": "Click ‹ or › beside the month label."
+        },
+        {
+          "name": "Day button",
+          "what": "Loads that day's page and moves the calendar month to it if needed. The selected day has a purple background and today's number is purple text. Days with a saved file are bold.",
+          "how": "Click a day number in the calendar."
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "items": [
+        {
+          "name": "Search journal",
+          "what": "Searches the text of every yyyy-MM-dd.md file in the journal folder as you type, without case.",
+          "how": "Type in the Search journal box at the left."
+        },
+        {
+          "name": "Search count",
+          "what": "Shows 1 day matched or N days matched above the results.",
+          "how": "Shown under the Search journal box."
+        },
+        {
+          "name": "Search results",
+          "what": "Lists each matching day as yyyy-MM-dd with a short snippet around the match, newest day first. Click a result to open that day.",
+          "how": "The list under the search box."
+        }
+      ]
+    },
+    {
+      "name": "Files, data and window",
+      "items": [
+        {
+          "name": "Markdown file format",
+          "what": "Each day is yyyy-MM-dd.md in UTF-8: a level-1 heading with the date, a Mood line, a Quick capture section with bullet lines, and a Notes section with the notes text.",
+          "how": "Open %LOCALAPPDATA%\\nvll\\journal\\yyyy-MM-dd.md in any text editor."
+        },
+        {
+          "name": "Load a day",
+          "what": "Reads that day's file when the day opens. Missing files open as an empty page and are only written after you change something or click Save.",
+          "how": "Automatic when you pick a day."
+        },
+        {
+          "name": "Data folder and log",
+          "what": "Journal files and journal.log live in %LOCALAPPDATA%\\nvll\\journal.",
+          "how": "Set NVLL_JOURNAL_DATA_DIR to use another folder for days and the log.",
+          "setting": "NVLL_JOURNAL_DATA_DIR"
+        },
+        {
+          "name": "Window controls and theme",
+          "what": "Drag the title bar to move the window and double-click it to maximize or restore. The window is resizable with a minimum size of 700 by 480. The dark nvll theme is always used.",
+          "how": "Title bar and window buttons."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "There is no delete-day button, no tags, no attachments and no encryption. Day files are plain Markdown in the journal folder.",
+    "Search is plain case-insensitive text matching on each file; it does not rank results or search inside other apps.",
+    "Mood is one choice for the day. The five moods are fixed.",
+    "Quick capture lines cannot be edited or removed in the window; edit the Markdown file to change them."
+  ],
+  "history": [
+    {
+      "date": "2026-12-16",
+      "version": "1.0.2",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Shared shelf look and portable folder.",
+      "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
+      "points": [
+        "Shared theme and accent",
+        "Shared settings window",
+        "Portable folder"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "One page per day with a mood pick, quick capture, notes, search and a calendar. Each day saves as a plain Markdown file.",
+      "points": [
+        "One page per day",
+        "Mood and notes",
+        "Plain Markdown"
+      ]
+    }
+  ]
+}
