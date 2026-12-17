@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-17T15:12:14.547Z",
+  "generated": "2026-12-17T20:41:13.289Z",
   "apps": [
     {
       "id": "launcher",
@@ -11641,15 +11641,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.43.",
-      "version": "0.3.43",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.44.",
+      "version": "0.3.44",
       "size": "9.2 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.43.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.44.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. Close the About window to see the desktop.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -11693,7 +11693,8 @@ window.NVLL_DOCS = {
               "Press F10 to open the start menu. Use Up and Down, then Enter or Space to open the selected row. Esc closes the menu.",
               "Press Alt+Tab to cycle through open windows. Press Alt+F4 to close the focused window.",
               "Press F6 to move focus to the task bar. Left and Right move between the nvll button and the window buttons. Enter or Space presses the button, and Esc leaves the task bar.",
-              "In the start menu, the Display row switches between 150% and 100%."
+              "In the start menu, the Display row switches between 150% and 100%.",
+              "Press Ctrl+Shift+Esc to open Task Manager or bring it to the front."
             ],
             "anchor": "task-3"
           },
@@ -11725,6 +11726,16 @@ window.NVLL_DOCS = {
               "Reboot to finish. If the apply was cut short or the new kernel fails its check, the loader starts the old kernel and shows a plain fallback line at the top of the desktop."
             ],
             "anchor": "task-6"
+          },
+          {
+            "title": "Inspect an app and end it with Task Manager",
+            "steps": [
+              "Press Ctrl+Shift+Esc, or open Task Manager from its desktop icon, Start menu, Launcher or task bar button.",
+              "On Processes, click a column header to sort, click the search box or press / or Ctrl+F and type to filter, and click a row to see its details.",
+              "Click End task or press Delete on the selected app, then confirm with Enter or End task. Every window of that app closes; Esc or Cancel keeps them.",
+              "Open Performance to watch the CPU, heap memory, disk and network curves from real kernel counters, and About for the version, processor, memory totals, uptime and the read list."
+            ],
+            "anchor": "task-7"
           }
         ]
       },
@@ -11739,8 +11750,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.43.iso is a bootable UEFI image, 9,594,880 bytes (9.2 MB), with SHA-256 4f22920edded7b2b40bba1662734ecba732ff7aeddcbade94f2ab7741f4335b0. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.43.iso."
+              "what": "nvll-os-0.3.44.iso is a bootable UEFI image, 9,619,456 bytes (9.2 MB), with SHA-256 9bf2e3853f7adfa7325913c03ea83bfe1ba32308ccff5eb61b70ff189b3a52b8. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.44.iso."
             },
             {
               "name": "Stable update manifest",
@@ -11760,7 +11771,7 @@ window.NVLL_DOCS = {
             {
               "name": "QEMU settings",
               "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.43.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.44.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
             },
             {
               "name": "Install to a disk",
@@ -11879,7 +11890,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.43. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.44. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
               "how": "Settings, About."
             },
             {
@@ -11946,6 +11957,11 @@ window.NVLL_DOCS = {
               "name": "Launcher",
               "what": "Shows a 3-column grid of installed apps with a search box. Click or Enter opens an app; arrow keys move the selection. The search box filters as you type; F5 or Esc clears it. The footer shows how many apps are installed. F2 or the Extensions tab opens the Extensions page. The grid pages when more apps are installed.",
               "how": "Open Launcher from the desktop icon, start menu or task bar button. Press F2 for Extensions."
+            },
+            {
+              "name": "Task Manager",
+              "what": "Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. At 150% the table uses compact columns so the details panel fits.",
+              "how": "Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab."
             }
           ]
         },
@@ -12064,13 +12080,31 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Tested and untested paths",
-              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; older releases were not re-run in this pass.",
+              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44 did not re-run the update path and older releases were not re-run in this pass.",
               "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
+            },
+            {
+              "name": "Task Manager readings",
+              "what": "Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.",
+              "how": "Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out."
             }
           ]
         }
       ],
       "history": [
+        {
+          "date": "2026-12-17",
+          "version": "0.3.44",
+          "title": "Task Manager",
+          "summary": "Adds nvll Task Manager, a built-in app with Processes, Performance and About pages, an overview strip of small live monochrome curves and a status bar. It shows real per-app CPU ticks as recent percent, heap bytes, 512-byte disk read/write counters, network frame bytes and window count; unmeasured values are left out. Sortable columns, search, details and End task with confirmation close every window of an app. A desktop icon, Start menu entry, Launcher cell, task bar button and Ctrl+Shift+Esc open or focus it.",
+          "points": [
+            "Built-in Task Manager window (kind 18): Processes, Performance, About, overview strip, status bar; desktop icon, Start menu, Launcher, task bar and Ctrl+Shift+Esc open or focus",
+            "Real readings only: CPU ticks around app calls shown as percent over a 1 s sample, heap bytes charged through kmalloc, 512-byte disk read/write sectors, network frame bytes and window counts; no estimates or unmeasured values",
+            "Processes table with sortable columns (Process, CPU, Mem, Disk R/W, Net TX/RX, Win), search, details view, and End task confirm that closes every window of that app (proven with two Files windows)",
+            "Performance page with monochrome CPU curve, memory bar, disk and network curves and real peaks; About shows OS version, one 8254-timed processor, usable RAM/heap, uptime and what is read or left out",
+            "QEMU proof on a fresh 0.3.44 disk at 100% and 150%, including compact table layout at 150% and task bar focus; host suite 69 passed including 77_taskmgr"
+          ]
+        },
         {
           "date": "2026-12-17",
           "version": "0.3.43",
@@ -12686,7 +12720,7 @@ window.NVLL_DOCS = {
         "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
         "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
         "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
-        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.36 to 0.3.38; 0.3.37 to 0.3.38, 0.3.38 to 0.3.39 and 0.3.39 to 0.3.40 were not run separately.",
+        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44 did not re-run the update path and older releases were not re-run separately.",
         "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
       ]
     }

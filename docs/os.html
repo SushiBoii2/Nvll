@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.43.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.44.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.43.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.44.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.43</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.44</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.43</span>
-          <h3>nvll OS 0.3.43 — Browser tabs</h3>
+          <span class="micro">Latest stable · v0.3.44</span>
+          <h3>nvll OS 0.3.44 — Task Manager</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>4f22920edded7b2b40bba1662734ecba732ff7aeddcbade94f2ab7741f4335b0</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.43.iso" download>Download ISO (9.2 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.43.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>9bf2e3853f7adfa7325913c03ea83bfe1ba32308ccff5eb61b70ff189b3a52b8</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.44.iso" download>Download ISO (9.2 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.44.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.43.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.44.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. Close the About window to see the desktop.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -182,6 +182,7 @@
               <li>Press Alt+Tab to cycle through open windows. Press Alt+F4 to close the focused window.</li>
               <li>Press F6 to move focus to the task bar. Left and Right move between the nvll button and the window buttons. Enter or Space presses the button, and Esc leaves the task bar.</li>
               <li>In the start menu, the Display row switches between 150% and 100%.</li>
+              <li>Press Ctrl+Shift+Esc to open Task Manager or bring it to the front.</li>
             </ol>
           </article>
           <article class="docs-task" id="task-4">
@@ -210,6 +211,15 @@
               <li>Reboot to finish. If the apply was cut short or the new kernel fails its check, the loader starts the old kernel and shows a plain fallback line at the top of the desktop.</li>
             </ol>
           </article>
+          <article class="docs-task" id="task-7">
+            <h4 class="docs-task__title">Inspect an app and end it with Task Manager</h4>
+            <ol class="docs-steps">
+              <li>Press Ctrl+Shift+Esc, or open Task Manager from its desktop icon, Start menu, Launcher or task bar button.</li>
+              <li>On Processes, click a column header to sort, click the search box or press / or Ctrl+F and type to filter, and click a row to see its details.</li>
+              <li>Click End task or press Delete on the selected app, then confirm with Enter or End task. Every window of that app closes; Esc or Cancel keeps them.</li>
+              <li>Open Performance to watch the CPU, heap memory, disk and network curves from real kernel counters, and About for the version, processor, memory totals, uptime and the read list.</li>
+            </ol>
+          </article>
           </div>
         </div>
       </section>
@@ -220,7 +230,7 @@
             <span class="micro">Reference</span>
             <h2 class="section-title" id="functions-title">Every feature and setting</h2>
           </div>
-          <p class="section-lede">61 topics in 7 groups. Each entry says what it does and how to find it.</p>
+          <p class="section-lede">63 topics in 7 groups. Each entry says what it does and how to find it.</p>
         </div>
 
         <nav class="docs-jump" aria-label="Feature groups">
@@ -252,9 +262,9 @@
           </li>
           <li class="docs-fn" id="fn-os-2">
             <h4 class="docs-fn__name">Download the ISO</h4>
-            <p class="docs-fn__what">nvll-os-0.3.43.iso is a bootable UEFI image, 9,594,880 bytes (9.2 MB), with SHA-256 4f22920edded7b2b40bba1662734ecba732ff7aeddcbade94f2ab7741f4335b0. It is not a Windows installer. Do not double-click it in Windows.</p>
+            <p class="docs-fn__what">nvll-os-0.3.44.iso is a bootable UEFI image, 9,619,456 bytes (9.2 MB), with SHA-256 9bf2e3853f7adfa7325913c03ea83bfe1ba32308ccff5eb61b70ff189b3a52b8. It is not a Windows installer. Do not double-click it in Windows.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.43.iso.</dd></div>
+              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.44.iso.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-3">
@@ -282,7 +292,7 @@
             <h4 class="docs-fn__name">QEMU settings</h4>
             <p class="docs-fn__what">The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.43.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
+              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.44.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-7">
@@ -450,7 +460,7 @@
           </li>
           <li class="docs-fn" id="fn-os-28">
             <h4 class="docs-fn__name">About</h4>
-            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.43. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
+            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.44. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, About.</dd></div>
             </dl>
@@ -467,7 +477,7 @@
         <section class="docs-group" id="group-default-apps">
           <div class="docs-group__head">
             <h3 class="docs-group__name">Default apps</h3>
-            <span class="docs-count">11</span>
+            <span class="docs-count">12</span>
           </div>
           <ul class="docs-fn-list">
           <li class="docs-fn" id="fn-os-30">
@@ -547,6 +557,13 @@
               <div><dt>How</dt><dd>Open Launcher from the desktop icon, start menu or task bar button. Press F2 for Extensions.</dd></div>
             </dl>
           </li>
+          <li class="docs-fn" id="fn-os-41">
+            <h4 class="docs-fn__name">Task Manager</h4>
+            <p class="docs-fn__what">Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. At 150% the table uses compact columns so the details panel fits.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab.</dd></div>
+            </dl>
+          </li>
           </ul>
         </section>
         <section class="docs-group" id="group-extensions">
@@ -555,63 +572,63 @@
             <span class="docs-count">9</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-41">
+          <li class="docs-fn" id="fn-os-42">
             <h4 class="docs-fn__name">How extensions work</h4>
             <p class="docs-fn__what">Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Extensions page lists them all. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Launcher grid. The Launcher grid pages when all six are installed.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Launcher, then press F2 or click Extensions.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-42">
+          <li class="docs-fn" id="fn-os-43">
             <h4 class="docs-fn__name">Install an extension</h4>
             <p class="docs-fn__what">Select an optional app on the Extensions page and choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Launcher cell appear. Tasks opens a to-do list, Journal opens daily entries, and so on.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Launcher, Extensions page, select the extension with Up/Down, then press Enter or click Install.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-43">
+          <li class="docs-fn" id="fn-os-44">
             <h4 class="docs-fn__name">Remove an extension</h4>
             <p class="docs-fn__what">Select an installed extension on the Extensions page and choose Remove. It asks first. Removing closes its window and removes its desktop icon, start menu row and Launcher cell. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Launcher, Extensions page, select the extension, choose Remove and confirm with Enter or click Remove.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-44">
+          <li class="docs-fn" id="fn-os-45">
             <h4 class="docs-fn__name">Tasks</h4>
             <p class="docs-fn__what">A simple to-do list stored in /tasks.txt. A or N adds an item, Space or Enter marks it done, Delete asks before removing it, and F5 reloads. When Tasks is not installed, the file stays safe on disk. Tasks survives reboot.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Tasks from Launcher, Extensions, then open it from the desktop, start menu or Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-45">
+          <li class="docs-fn" id="fn-os-46">
             <h4 class="docs-fn__name">Journal</h4>
             <p class="docs-fn__what">Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Entries over 65536 bytes show the plain line entry too large (max 65536 bytes). Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Journal from Launcher, Extensions, then open it and press Ctrl+N to start today's entry.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-46">
+          <li class="docs-fn" id="fn-os-47">
             <h4 class="docs-fn__name">Today</h4>
             <p class="docs-fn__what">A read-only home dashboard. It shows a greeting based on the local hour, the open task count and the latest journal entry. It reads the same files as Tasks and Journal. If one is not installed its section says so. F5 refreshes the view.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Today from Launcher, Extensions, then open it from the desktop, start menu or Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-47">
+          <li class="docs-fn" id="fn-os-48">
             <h4 class="docs-fn__name">Search</h4>
             <p class="docs-fn__what">A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Search from Launcher, Extensions, then open it, type a word and press Enter.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-48">
+          <li class="docs-fn" id="fn-os-49">
             <h4 class="docs-fn__name">Board</h4>
             <p class="docs-fn__what">A whiteboard drawn with the mouse on a 640x360 canvas. The toolbar holds pen colours (background, white, muted grey and dark purple) and save/load actions. Mouse press, drag and release draw straight segments. Save writes /board.bmp as a real 24-bit BMP; Load reads it back.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Board from Launcher, Extensions, then open it, pick a colour and drag on the canvas.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-49">
+          <li class="docs-fn" id="fn-os-50">
             <h4 class="docs-fn__name">Tables</h4>
             <p class="docs-fn__what">A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. The footer shows a cell view line with the full value of the selected cell and a position counter; Shift+Left and Shift+Right scroll the focused cell in 8-character steps, and Enter/F2 opens a wide edit input across the window. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width; the grid itself does not scroll sideways, but the cell view line and horizontal table scroll of the focused cell show and edit the full value.</p>
             <dl class="docs-fn__meta">
@@ -626,35 +643,35 @@
             <span class="docs-count">5</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-50">
+          <li class="docs-fn" id="fn-os-51">
             <h4 class="docs-fn__name">update check</h4>
             <p class="docs-fn__what">Reads os/stable-os.json over HTTPS and compares the latest version with the running version. It prints the manifest URL, latest version and ISO size, then you have X, latest is Y or up to date. A manifest without a usable 64-hex sha256 is refused with could not read the manifest: the manifest has no 64-hex sha256= line. Connect the network card and run dhcp first if needed.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update check.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-51">
+          <li class="docs-fn" id="fn-os-52">
             <h4 class="docs-fn__name">update download</h4>
             <p class="docs-fn__what">Fetches the latest ISO from the public site into a temporary file on disk, prints progress, computes the SHA-256 of the file on disk and compares it with the manifest. A match prints hash matches the release manifest and saves /nvll-&lt;version&gt;.iso. A mismatch prints update failed: bad hash, deletes the download and leaves the disk unchanged. A bad or missing manifest hash is refused before download.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update download.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-52">
+          <li class="docs-fn" id="fn-os-53">
             <h4 class="docs-fn__name">update apply</h4>
             <p class="docs-fn__what">Hashes the verified image again. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses if no verified image is ready. The update command checks, downloads, verifies and offers to apply in one flow.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update apply, then reboot. The command update runs the whole flow.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-53">
+          <li class="docs-fn" id="fn-os-54">
             <h4 class="docs-fn__name">Backup and fallback</h4>
             <p class="docs-fn__what">The loader is a small stable stub that checks NVLL.KER against NVLL.SHA before starting the kernel. If the kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG or a temp file remains from a cut-short apply, it starts the old kernel and shows last update incomplete: old version is running. The line is printed on firmware console, COM1 and at the top of the desktop. A clean boot deletes the marker. Rerun update check, update download and update apply to finish.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Read the line at the top of the desktop or on the console. Reboot and run the update again after an incomplete apply.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-54">
+          <li class="docs-fn" id="fn-os-55">
             <h4 class="docs-fn__name">Update messages</h4>
             <p class="docs-fn__what">Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; and the loader lines last update failed: old version is running and last update incomplete: old version is running.</p>
             <dl class="docs-fn__meta">
@@ -666,56 +683,63 @@
         <section class="docs-group" id="group-known-limits">
           <div class="docs-group__head">
             <h3 class="docs-group__name">Known limits</h3>
-            <span class="docs-count">7</span>
+            <span class="docs-count">8</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-55">
+          <li class="docs-fn" id="fn-os-56">
             <h4 class="docs-fn__name">Editor and text caps</h4>
             <p class="docs-fn__what">Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-56">
+          <li class="docs-fn" id="fn-os-57">
             <h4 class="docs-fn__name">Browser tab limits</h4>
             <p class="docs-fn__what">A Browser window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap. Each tab has 1 MiB of HTML, 256 KiB of rendered text and 64 links. Closing a tab returns its block to a Browser free list and new tabs reuse it; the kernel heap high-water mark does not shrink. When the cap is reached a new tab shows the plain line no room for another tab and the system keeps running.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-57">
+          <li class="docs-fn" id="fn-os-58">
             <h4 class="docs-fn__name">Keyboard and input limits</h4>
             <p class="docs-fn__what">The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-58">
+          <li class="docs-fn" id="fn-os-59">
             <h4 class="docs-fn__name">Network and TLS limits</h4>
             <p class="docs-fn__what">There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses nine pinned roots and speaks TLS 1.3 (ChaCha20-Poly1305 or AES-128-GCM, x25519 or P-256) and TLS 1.2 (ECDHE secp256r1 with AES-128/256-GCM and SHA-256/384). It does not implement TLS 1.3 AES-256-GCM-SHA384, HelloRetryRequest, CBC or RSA key exchange. Certificate chains stop at 16 certificates and 48 KiB, handshake messages at 49,152 bytes and the transcript at 81,920 bytes. The CRL fetcher buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded; the Browser does not fetch CRLs. It does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use an e1000 adapter. Ordinary public HTTPS sites load; unsupported suites, over-limit chains or untrusted roots are refused by name.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-59">
+          <li class="docs-fn" id="fn-os-60">
             <h4 class="docs-fn__name">Tables and display limits</h4>
             <p class="docs-fn__what">Tables uses equal-width columns and clips long cell text at both 100% and 150%; there is no horizontal table scroll. Display resolution is chosen by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered. There is no display or keyboard layout setting.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Shorten long cell text, or use another app for wide data. Use 150% for larger text.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-60">
+          <li class="docs-fn" id="fn-os-61">
             <h4 class="docs-fn__name">Install and storage limits</h4>
             <p class="docs-fn__what">nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. A memory disk is 8 MiB and loses files at reboot. Install rewrites the whole disk with a fixed layout: an 8 MiB FAT16 EFI system partition and nvlfs in the rest. There is no way to keep an old file system across install; only update apply keeps files. The ATA driver is PIO on the primary master, LBA28 only; no AHCI or SATA. Legacy BIOS does not boot the ISO; it is UEFI only.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use a 64 MiB or larger disk on the IDE primary master for installs and updates.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-61">
+          <li class="docs-fn" id="fn-os-62">
             <h4 class="docs-fn__name">Tested and untested paths</h4>
-            <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; older releases were not re-run in this pass.</p>
+            <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44 did not re-run the update path and older releases were not re-run in this pass.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-63">
+            <h4 class="docs-fn__name">Task Manager readings</h4>
+            <p class="docs-fn__what">Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out.</dd></div>
             </dl>
           </li>
           </ul>
@@ -729,14 +753,32 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.43, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.44, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-44" data-app="os" data-version="0.3.44">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.44</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Task Manager</h3>
+              <p>Adds nvll Task Manager, a built-in app with Processes, Performance and About pages, an overview strip of small live monochrome curves and a status bar. It shows real per-app CPU ticks as recent percent, heap bytes, 512-byte disk read/write counters, network frame bytes and window count; unmeasured values are left out. Sortable columns, search, details and End task with confirmation close every window of an app. A desktop icon, Start menu entry, Launcher cell, task bar button and Ctrl+Shift+Esc open or focus it.</p>
+              <ul class="timeline__points">
+                <li>Built-in Task Manager window (kind 18): Processes, Performance, About, overview strip, status bar; desktop icon, Start menu, Launcher, task bar and Ctrl+Shift+Esc open or focus</li>
+                <li>Real readings only: CPU ticks around app calls shown as percent over a 1 s sample, heap bytes charged through kmalloc, 512-byte disk read/write sectors, network frame bytes and window counts; no estimates or unmeasured values</li>
+                <li>Processes table with sortable columns (Process, CPU, Mem, Disk R/W, Net TX/RX, Win), search, details view, and End task confirm that closes every window of that app (proven with two Files windows)</li>
+                <li>Performance page with monochrome CPU curve, memory bar, disk and network curves and real peaks; About shows OS version, one 8254-timed processor, usable RAM/heap, uptime and what is read or left out</li>
+                <li>QEMU proof on a fresh 0.3.44 disk at 100% and 150%, including compact table layout at 150% and task bar focus; host suite 69 passed including 77_taskmgr</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-43" data-app="os" data-version="0.3.43">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.43</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.43</span></div>
               <time datetime="2026-12-17">Dec 17, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1588,7 +1630,7 @@
             <li>nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.</li>
             <li>The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.</li>
             <li>NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.</li>
-            <li>Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.36 to 0.3.38; 0.3.37 to 0.3.38, 0.3.38 to 0.3.39 and 0.3.39 to 0.3.40 were not run separately.</li>
+            <li>Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44 did not re-run the update path and older releases were not re-run separately.</li>
             <li>No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97.</li>
         </ul>
       </section>
