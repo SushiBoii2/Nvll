@@ -1,0 +1,38 @@
+{
+  "channel": "stable",
+  "version": "0.7.0",
+  "releaseDate": "2026-12-17T19:19:22.2097591+00:00",
+  "minSupportedVersion": "0.1.0",
+  "architecture": "x64",
+  "installer": {
+    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-launcher-0.7.0-x64-setup.exe",
+    "fileName": "nvll-launcher-0.7.0-x64-setup.exe",
+    "size": 73912320,
+    "sha256": "9f984c90e17732c16c28c2fd7990620d4abf5839a5610b3bd6dd2a730c335c17"
+  },
+  "releaseNotes": [
+    {
+      "type": "new",
+      "text": "Full look refresh. Near-black and grey surfaces, one type scale, softer corners, clearer buttons and hover states, tidy empty states and more even spacing across Home, Apps, the built-in browser frame, Settings, Sites, clipboard history, profiles, backups and the tray menu."
+    },
+    {
+      "type": "new",
+      "text": "The launcher, built-in browser and nvll Sites share the refreshed palette and control styles. Dark, Light, Ink and High contrast themes stay readable. Purple is used only for focus, selection and the cursor."
+    },
+    {
+      "type": "fix",
+      "text": "Settings fits the default window height again, and the clipboard and profile panels have cleaner edges and larger touch targets."
+    }
+  ],
+  "releaseNotesUrl": "https://sushiboii2.github.io/Nvll/#release-notes",
+  "signature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "cMKPm\u002BOhwmmuhbYz9N4NmnBAB1kX6fmneolWqnB7FVJV\u002B\u002B3kGcAaQR8vov3DqRPqCKVcHyMfXOQuGQwBUj\u002BJMOm\u002BpOI7aMhGAddKoZrgxle7orM\u002By09NTmYv6teBmdhXn0RTASRUkMsePXh78adfaU10uIDEf\u002BF4rMXDFTDHd5lBG\u002Bj4EFxydLsQRUns3ZJD\u002BEz9NN4bWz6\u002BYtkljjVYnQESEHqOVQMER5qJNLaC41BeYg2NNPsRMYdrn\u002BiKAyO3cg/x24sZGD7utG3vE0yez0QbkJjTV0rjl62nFeysEkgCMdEiQoijT\u002Bz9wT/f8ioGZAmNxHoCHIrKRG2ib8GOrTvAxVyhiFZgz/2KHNiXsumhZ\u002Bbku/sSXnCf\u002BzAy5Gd4Nt\u002BJ72kSEOb1wuC1Pzs2N0OQICIZ4AipdT0jimSbgP6nx29hYrYNI9pzFDamUlK22joGvhWSAXbuQu3a6OYz1BD\u002BRXpKCJb3FNNHDM1CPuW8/bHSgsQmJxGLqdgXjmdV"
+  },
+  "architectureSignature": {
+    "algorithm": "RSA-PSS-SHA256",
+    "keyId": "nvll-release-1",
+    "value": "Xc9MobwY2Klltgp46xhaMXZ4EIf5C9zDKR\u002BXsNjmm/kEbhRCRNz85nSMOjpCsQ64/ZMXlBTfsdnO9rfvXyKenZCiaGhydW0z2w7IAi6qsMPbjeqcUfPI2ePUKStzIKanpmk\u002BtybK7nOjOinJDnwsyoH5cIA9W/Sxglv31tEZMK9N4i4A8YY9Q5aALZeKu2EVBLZ7BxjWSbx0JOnSnNtvBcun0mgYIaSFLc/bpJG7oM7QY4sASDkAkaEJyJJ/R4dj5JfPEO4xljo8bvCwF8u00S9WJERAvV3bwJ74CAnSG7KO8ijKnUVc6gmEGRGfWUTv8HYjHg6j1LWOBD6tg6DHhWgXeXnyT0EX3MDpZGBmrSRrRZPt7oMIWachpg5WqLxFarmiyQVbokcOf7qPllxRHlLo\u002BCn/0p\u002Bo2xU3bH/8f5ggjAx6DrmZqRRrGYuoHhR\u002Buarc8m7EDf7gTOCXqfFvyAN/FaQ2E95E50/Ygx34Xcv4LKrrbZLDoJf70FOjTt8Q"
+  }
+}

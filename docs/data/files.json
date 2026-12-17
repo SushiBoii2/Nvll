@@ -1,0 +1,599 @@
+{
+  "id": "files",
+  "name": "nvll Files",
+  "shortDescription": "Windows file manager with tabs, split panes, search, previews, a disk map and a Recycle Bin.",
+  "version": "1.2.8",
+  "size": "66.4 MB",
+  "sizeBytes": 69589756,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/files",
+  "guide": {
+    "firstStart": [
+      "Open nvll Files from the Start menu or from nvll Launcher.",
+      "The first window opens in your home folder with one tab.",
+      "The sidebar lists Quick access, the drives under This PC, and Favourites.",
+      "Use the address box or the sidebar to go to another folder.",
+      "The preview pane is on by default. Select a file to see its preview.",
+      "Choose Details, Grid or Map in the toolbar to change how the folder looks."
+    ],
+    "basicJob": {
+      "title": "Copy a file to another folder",
+      "steps": [
+        "Open the folder that holds the file.",
+        "Click the file once to select it. Hold Ctrl to select more items.",
+        "Click Copy in the toolbar, or press Ctrl+C.",
+        "Open the target folder. Use another tab, or turn on Split to show two panes.",
+        "Click Paste, or press Ctrl+V.",
+        "If the folder already has an item with that name, nvll Files adds \" (2)\" to the new name."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Find a file in a folder and its subfolders",
+        "steps": [
+          "Open the folder where the search should start.",
+          "Click the search box, or press Ctrl+F.",
+          "Type part of the file name. Results appear as you type.",
+          "The status bar shows the number of results. The search stops at 4000 matches.",
+          "Press Esc in the search box, or click Clear search, to go back to the folder."
+        ]
+      },
+      {
+        "title": "Rename an item",
+        "steps": [
+          "Select one item in the list.",
+          "Press F2, click Rename in the toolbar, or right-click the item and choose Rename.",
+          "Type the new name and press Enter."
+        ]
+      },
+      {
+        "title": "Delete an item",
+        "steps": [
+          "Select the items you want to remove.",
+          "Click Delete in the toolbar, press Delete, or right-click and choose Delete. The items go to the Recycle Bin.",
+          "To delete for good, press Shift+Delete and confirm the warning. Items deleted this way do not go to the Recycle Bin."
+        ]
+      },
+      {
+        "title": "Move a file between two folders",
+        "steps": [
+          "Click Split in the toolbar to show a second pane.",
+          "Open the source folder in one pane and the target folder in the other.",
+          "Select the file in the source pane and press Ctrl+X.",
+          "Click in the target pane and press Ctrl+V.",
+          "You can also drag the file from one pane onto the other pane."
+        ]
+      },
+      {
+        "title": "Pin a folder to the sidebar",
+        "steps": [
+          "Open the folder you want to keep.",
+          "Click Pin current folder at the bottom of the sidebar.",
+          "The folder appears under Favourites. Click it to open it in the active pane.",
+          "To remove it, right-click it under Favourites and choose Unpin from favourites."
+        ]
+      },
+      {
+        "title": "See what takes space in a folder",
+        "steps": [
+          "Open the folder you want to measure.",
+          "Click Map in the toolbar. The map sizes each block by the bytes in the item, including files in subfolders.",
+          "Hover over a block to see its size and full path in the strip under the map.",
+          "Click a folder block to open that folder and see its own map.",
+          "Click Details or Grid in the toolbar to go back to the file list."
+        ]
+      },
+      {
+        "title": "Preview a photo or a text file",
+        "steps": [
+          "If the preview pane is hidden, click Preview in the toolbar.",
+          "Select one file. An image shows in the preview pane. A text file shows its first 800 lines with line numbers.",
+          "To clear the preview, press Esc while the file list has focus."
+        ]
+      },
+      {
+        "title": "Send a file to another nvll app",
+        "steps": [
+          "Open the folder that holds the file and right-click the file once.",
+          "Move the pointer to Send to and pick nvll Editor, nvll Notes or nvll Board.",
+          "nvll Editor opens the file in a tab. nvll Notes copies a .md or .txt file into the vault and opens it. nvll Board puts the file on the board as a file or image card and saves the board.",
+          "The status line at the bottom of nvll Files says where the file was sent. If the app is not installed, it says so instead."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Tabs",
+      "items": [
+        {
+          "name": "New tab",
+          "what": "Opens a new tab in the same folder as the active tab. There is no keyboard shortcut for a new tab.",
+          "how": "Click + at the right end of the tab strip."
+        },
+        {
+          "name": "Switch tabs",
+          "what": "Makes another tab active and shows its folder.",
+          "how": "Click the tab."
+        },
+        {
+          "name": "Close a tab",
+          "what": "Closes the tab. If it is the only tab in the pane, the pane goes back to your home folder.",
+          "how": "Click the x on the tab, middle-click the tab, or right-click the tab and choose Close tab."
+        },
+        {
+          "name": "Close other tabs",
+          "what": "Closes every other tab in the same pane and keeps the chosen tab open.",
+          "how": "Right-click the tab and choose Close other tabs."
+        }
+      ]
+    },
+    {
+      "name": "Navigation",
+      "items": [
+        {
+          "name": "Back",
+          "what": "Goes to the previous folder in this tab's history.",
+          "how": "Back arrow in the pane bar, or Alt+Left."
+        },
+        {
+          "name": "Forward",
+          "what": "Goes to the next folder in this tab's history.",
+          "how": "Forward arrow in the pane bar, or Alt+Right."
+        },
+        {
+          "name": "Up",
+          "what": "Goes to the parent folder. Disabled at a drive root.",
+          "how": "Up arrow in the pane bar, or Alt+Up."
+        },
+        {
+          "name": "Go to a path",
+          "what": "Opens the folder you type in the address box. Environment variables and quotes are accepted. Esc puts the current path back.",
+          "how": "Click the address box or press Ctrl+L, type the path, then press Enter or click Go to this path."
+        },
+        {
+          "name": "Refresh the folder",
+          "what": "Reads the current folder again. If a search is active, it runs the search again.",
+          "how": "F5, or right-click empty space and choose Refresh."
+        },
+        {
+          "name": "Current folder label",
+          "what": "Shows the name of the current folder in the title band. Hover over it to see the full path.",
+          "how": "Automatic in the title band."
+        }
+      ]
+    },
+    {
+      "name": "Sidebar and favourites",
+      "items": [
+        {
+          "name": "Quick access",
+          "what": "Opens Desktop, Documents, Downloads, Pictures, Music or Videos in the active pane. Downloads points to the Downloads folder in your user profile.",
+          "how": "Click a link under Quick access in the sidebar. The folder opens in the active pane."
+        },
+        {
+          "name": "This PC drives",
+          "what": "Lists each ready drive with its volume label and drive letter.",
+          "how": "Click a drive under This PC in the sidebar to open its root folder."
+        },
+        {
+          "name": "Pin a folder",
+          "what": "Adds the current folder to Favourites in the sidebar. The list is saved for the next start.",
+          "how": "Click Pin current folder at the bottom of the sidebar."
+        },
+        {
+          "name": "Open a pinned folder",
+          "what": "Opens a folder from Favourites in the active pane.",
+          "how": "Click the folder under Favourites in the sidebar."
+        },
+        {
+          "name": "Unpin a folder",
+          "what": "Removes a folder from Favourites.",
+          "how": "Right-click the folder under Favourites and choose Unpin from favourites."
+        },
+        {
+          "name": "Resize the sidebar",
+          "what": "Changes the width of the sidebar. The width returns to the default on the next start.",
+          "how": "Drag the divider between the sidebar and the file panes."
+        }
+      ]
+    },
+    {
+      "name": "Files and folders",
+      "items": [
+        {
+          "name": "Open an item",
+          "what": "A folder opens in the same tab. A file opens with its Windows default app. A supported text file opens in nvll Editor when the Text files button is on.",
+          "how": "Double-click the item, select it and press Enter, or right-click it and choose Open."
+        },
+        {
+          "name": "Open in a new tab",
+          "what": "Opens the selected folder in a new tab, or the folder that holds the selected file.",
+          "how": "Right-click an item and choose Open in a new tab."
+        },
+        {
+          "name": "Open with nvll Editor",
+          "what": "Opens the selected text file in nvll Editor. This menu item is enabled only for supported text file types and works even when the Text files button is off.",
+          "how": "Right-click a text file and choose Open with nvll Editor."
+        },
+        {
+          "name": "Open with",
+          "what": "Shows the Windows Open with dialog for the selected file.",
+          "how": "Right-click a file and choose Open with…"
+        },
+        {
+          "name": "Reveal in Explorer",
+          "what": "Opens File Explorer with the selected item selected.",
+          "how": "Right-click an item and choose Reveal in Explorer."
+        },
+        {
+          "name": "Copy path",
+          "what": "Copies the full path of the selected item to the clipboard. The status bar says \"Path copied.\"",
+          "how": "Right-click an item and choose Copy path."
+        },
+        {
+          "name": "New folder",
+          "what": "Asks for a name and creates a folder in the current folder. If the name already exists, nvll Files adds a number such as \" (2)\".",
+          "how": "New folder in the toolbar, Ctrl+Shift+N, right-click empty space and choose New folder, or the New folder button shown in an empty folder."
+        },
+        {
+          "name": "Rename",
+          "what": "Asks for a new name and renames the selected item. Select one item only. A name with characters Windows does not allow, or a name already in use, shows an error.",
+          "how": "Select one item, then click Rename in the toolbar, press F2, or right-click the item and choose Rename."
+        },
+        {
+          "name": "Copy",
+          "what": "Puts the selected items on the clipboard for a copy.",
+          "how": "Copy in the toolbar, Ctrl+C, or right-click an item and choose Copy."
+        },
+        {
+          "name": "Cut",
+          "what": "Puts the selected items on the clipboard for a move.",
+          "how": "Cut in the toolbar, Ctrl+X, or right-click an item and choose Cut."
+        },
+        {
+          "name": "Paste",
+          "what": "Copies or moves the clipboard items into the current folder. It works with items copied or cut in nvll Files, and with files copied in File Explorer. Name clashes get a number such as \" (2)\". A cut into the same folder is refused.",
+          "how": "Paste in the toolbar, Ctrl+V, or right-click and choose Paste (on an item or on empty space)."
+        },
+        {
+          "name": "Delete to the Recycle Bin",
+          "what": "Sends the selected items to the Recycle Bin. nvll Files only deletes items that sit directly in the folder you are looking at.",
+          "how": "Delete in the toolbar, the Delete key, or right-click an item and choose Delete."
+        },
+        {
+          "name": "Delete permanently",
+          "what": "Deletes the selected items for good after a confirmation dialog. Items deleted this way do not go to the Recycle Bin.",
+          "how": "Select the items and press Shift+Delete, then choose Yes in the warning."
+        },
+        {
+          "name": "Select all",
+          "what": "Selects every item in the current list or search results.",
+          "how": "Ctrl+A."
+        },
+        {
+          "name": "Drag and drop",
+          "what": "Drag selected items out of the window, or drop files onto the list. A drop on a folder row puts the items in that folder. A drop inside nvll Files moves the items. A drop from File Explorer copies the items. Hold Shift while you start a drag to make an external drop a move.",
+          "how": "Drag with the mouse. Drop on a folder row, the other pane, or another app."
+        },
+        {
+          "name": "Properties",
+          "what": "Shows a read-only dialog with Name, Path, Type, Size, Created, Date changed and Attributes (Read-only, Hidden, System, Archive, Folder or Normal). A folder size reads \"Calculated on demand\" until you run Calculate folder sizes.",
+          "how": "Right-click an item and choose Properties. Press Esc, Enter or Close to close the dialog."
+        },
+        {
+          "name": "Empty folder panel",
+          "what": "Shows a short hint and a New folder button when the folder has no items.",
+          "how": "Automatic when a folder is empty. Click New folder to create one there."
+        }
+      ]
+    },
+    {
+      "name": "Views, sorting and sizes",
+      "items": [
+        {
+          "name": "Details view",
+          "what": "Shows items as rows with Name, Size, Type and Date changed columns. This is the default view and it is saved for the next start.",
+          "how": "Details in the toolbar, or right-click empty space and choose View then Details."
+        },
+        {
+          "name": "Grid view",
+          "what": "Shows items as large icons in a grid. The choice is saved for the next start.",
+          "how": "Grid in the toolbar, or right-click empty space and choose View then Grid."
+        },
+        {
+          "name": "Sort by column",
+          "what": "Sorts the list by Name, Size, Type or Date changed. Click the same column again to reverse the order. An arrow on the header shows the current column and direction. Folders stay at the top. Name sorting is natural (item 2 comes before item 10). The sort is saved for each folder.",
+          "how": "Click a column header in Details view."
+        },
+        {
+          "name": "Sort from the folder menu",
+          "what": "Sorts by Name, Date changed, Size or Type. Choosing the current sort column again reverses the order.",
+          "how": "Right-click empty space and choose Sort by, then a column."
+        },
+        {
+          "name": "Calculate folder sizes",
+          "what": "Adds up the size of each folder shown in the active pane and writes it in the Size column.",
+          "how": "Sizes in the toolbar, or click Hidden in the toolbar and choose Calculate folder sizes."
+        },
+        {
+          "name": "Disk map view",
+          "what": "Shows the active pane's current folder as a treemap. Each block is one item, sized by total bytes. A folder block includes all files in its subfolders. Folders with no files still get a small block. The choice is saved for the next start.",
+          "how": "Map in the toolbar, or right-click empty space and choose View then Map."
+        },
+        {
+          "name": "Disk map sizes and limits",
+          "what": "Counts file bytes in subfolders, skips inaccessible folders and reparse points, and stops early on very large trees. Very large folders show the largest 160 blocks and say when the scan stopped early.",
+          "how": "Open the folder and click Map."
+        },
+        {
+          "name": "Hover a disk map block",
+          "what": "Shows the item name, whether it is a folder or a file, its size and its full path in the strip below the map. The block tooltip repeats the size and path.",
+          "how": "Move the pointer over a block."
+        },
+        {
+          "name": "Open a folder from the disk map",
+          "what": "Opens the folder in the active pane and builds a new map for it. Clicking a file block selects the file and shows its preview.",
+          "how": "Click a folder block."
+        },
+        {
+          "name": "Empty folder on the disk map",
+          "what": "Shows a plain message instead of blocks when the current folder has no visible items.",
+          "how": "Open an empty folder and choose Map."
+        }
+      ]
+    },
+    {
+      "name": "Search",
+      "items": [
+        {
+          "name": "Search this folder and below",
+          "what": "Searches the current folder and all its subfolders by name as you type. Results replace the file list and update as matches are found. The search stops at 4000 matches. Hidden and system items are included only when those options are on.",
+          "how": "Click the search box or press Ctrl+F, type part of a name, then press Enter to start at once."
+        },
+        {
+          "name": "Clear search",
+          "what": "Leaves the search results and shows the current folder again.",
+          "how": "Empty the search box, press Esc in the search box, or click Clear search on the No matches panel."
+        },
+        {
+          "name": "Move to search results",
+          "what": "Passes keyboard focus from the search box to the results list so the arrow keys work.",
+          "how": "Press Down in the search box."
+        }
+      ]
+    },
+    {
+      "name": "Preview pane",
+      "items": [
+        {
+          "name": "Show or hide the preview pane",
+          "what": "Turns the preview pane on or off. The pane is on by default and the choice is saved for the next start.",
+          "how": "Preview in the toolbar."
+        },
+        {
+          "name": "Preview an image",
+          "what": "Shows a scaled preview of png, jpg, jpeg, gif, bmp, tif, tiff and ico files. The title line shows the type, size and date changed.",
+          "how": "Show the preview pane and select one image file."
+        },
+        {
+          "name": "Preview a text file",
+          "what": "Shows the first 800 lines with line numbers in a scrollable pane. Lines longer than 600 characters are cut. Files with a text extension, or files with no extension up to 256 KB, are tried as text.",
+          "how": "Show the preview pane and select one text file."
+        },
+        {
+          "name": "Preview a folder or other file type",
+          "what": "A folder shows its type, date changed and the note \"Folder. Select a file to preview it.\" Other file types show \"No preview for this file type. Open it to view it.\"",
+          "how": "Show the preview pane and select the folder or file."
+        },
+        {
+          "name": "Clear the preview",
+          "what": "Resets the preview pane to \"Nothing selected\".",
+          "how": "Press Esc while the file list has focus."
+        },
+        {
+          "name": "Resize the preview pane",
+          "what": "Changes the width of the preview pane.",
+          "how": "Drag the divider between the file panes and the preview pane."
+        }
+      ]
+    },
+    {
+      "name": "Split view",
+      "items": [
+        {
+          "name": "Split",
+          "what": "Shows a second file pane beside the first. Each pane has its own tabs, history, address box and search box. Choose Split again to hide the second pane. The state is saved for the next start.",
+          "how": "Split in the toolbar."
+        },
+        {
+          "name": "Switch the active pane",
+          "what": "Toolbar actions and keyboard shortcuts act on the active pane. The active pane also controls the title label, the drive free space and the preview.",
+          "how": "Click in a pane or focus it from the keyboard."
+        }
+      ]
+    },
+    {
+      "name": "Hidden and system files",
+      "items": [
+        {
+          "name": "Show hidden files",
+          "what": "Shows hidden files and folders: items with the Windows hidden attribute and names that start with a dot. Turning it on also shows system items. The choice is saved for the next start.",
+          "how": "Click Hidden in the toolbar and tick Show hidden files.",
+          "setting": "Show hidden files"
+        },
+        {
+          "name": "Show system files",
+          "what": "Shows items with the Windows System attribute. The choice is saved for the next start.",
+          "how": "Click Hidden in the toolbar and tick Show system files.",
+          "setting": "Show system files"
+        }
+      ]
+    },
+    {
+      "name": "Text files and nvll Editor",
+      "items": [
+        {
+          "name": "Text files button",
+          "what": "Sets what happens when you open a supported text file. When on (default), the file opens in nvll Editor. When off, it opens with the Windows default app. The button is bright when on and dim when off. If nvll Editor is not installed, the status bar says so and the file does not open. The choice is saved for the next start.",
+          "how": "Click Text files in the toolbar. Hover over it to read the current state. Supported files: .txt, .md, .markdown, .json, .py, .js, .ts, .cs, .css, .html, .htm, .xml, .yml, .yaml, .ini, .log, .nvl, .sh, .bat, .ps1 and .csv.",
+          "setting": "Text files button"
+        }
+      ]
+    },
+    {
+      "name": "Window, theme and saved state",
+      "items": [
+        {
+          "name": "Minimize, maximize and close",
+          "what": "The window buttons in the top right corner minimize, maximize or restore, and close the app. Closing saves the current state.",
+          "how": "Click the window buttons in the top right corner."
+        },
+        {
+          "name": "Move the window",
+          "what": "Drag the title band to move the window. Double-click the title band to maximize or restore it.",
+          "how": "Drag or double-click the title band."
+        },
+        {
+          "name": "Theme",
+          "what": "nvll Files follows the Windows app light or dark setting. It changes when Windows changes, and there is no theme option inside the app.",
+          "how": "Automatic from the Windows personalisation setting."
+        },
+        {
+          "name": "Remember window and layout",
+          "what": "Saves the window size, position and maximized state, plus each pane's tabs, active tab, back and forward history, view mode, preview visibility, split state, pinned folders and per-folder sort orders. Saved every 5 seconds and on exit.",
+          "how": "Automatic."
+        },
+        {
+          "name": "Status bar",
+          "what": "Shows the current path or action message on the left. On the right it shows the free and total space of the current drive, and the build version with \"Part of the nvll ecosystem\". In release 1.2.3 the version text reads v1.2.1.",
+          "how": "Automatic at the bottom of the window."
+        }
+      ]
+    },
+    {
+      "name": "Data and folders",
+      "items": [
+        {
+          "name": "NVLL_FILES_DATA_DIR",
+          "what": "Sets the folder where nvll Files keeps its state file and log, instead of %LOCALAPPDATA%\\nvll\\files.",
+          "how": "Set the environment variable before you start the app."
+        },
+        {
+          "name": "Data files",
+          "what": "Keeps state.json (settings, layout, tabs and pinned folders) and files.log (diagnostic log) in %LOCALAPPDATA%\\nvll\\files.",
+          "how": "Automatic. Open the folder in nvll Files to inspect the files."
+        }
+      ]
+    },
+    {
+      "name": "Send to and command line",
+      "items": [
+        {
+          "name": "Send to submenu",
+          "what": "A submenu in the file right-click menu with nvll Editor, nvll Notes and nvll Board. It is enabled for files and dimmed for folders.",
+          "how": "Right-click a file and point at Send to."
+        },
+        {
+          "name": "Send to nvll Editor",
+          "what": "Starts the installed nvll Editor with the file path so the file opens in a tab.",
+          "how": "Right-click a file, Send to, nvll Editor."
+        },
+        {
+          "name": "Send to nvll Notes",
+          "what": "Starts nvll Notes with the file path. A .md or .txt file is copied into the Notes vault and opened; other file types show a message.",
+          "how": "Right-click a file, Send to, nvll Notes."
+        },
+        {
+          "name": "Send to nvll Board",
+          "what": "Starts nvll Board with --send-file. Board adds the file as a file card, or as an image card for image types, and saves the board.",
+          "how": "Right-click a file, Send to, nvll Board."
+        },
+        {
+          "name": "Open folder or select file from a link",
+          "what": "Accepts --folder PATH to open a folder, or --select PATH to open the folder and select the file. nvll Search and the Video frame grab use these.",
+          "how": "Start nvll-files.exe with --folder or --select and a path."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.2.8",
+      "title": "Shared folder icon, tiny tab icons and window memory.",
+      "summary": "nvll Files shows the shared folder glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.",
+      "points": [
+        "Shared Folder icon and tab glyph",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.7",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "Normal Delete in nvll Files now moves files to one shared trash with restore in nvll Today. This build also records open events, follows the shared theme and writes local crash notes.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.6",
+      "title": "Send a file to another nvll app.",
+      "summary": "Right-click a file in nvll Files and use Send to for nvll Editor, nvll Notes or nvll Board. nvll Files can also open with --folder or --select from other apps.",
+      "points": [
+        "Send to menu",
+        "Editor, Notes, Board",
+        "--folder and --select"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.5",
+      "title": "See where the space goes.",
+      "summary": "The new disk map shows the current folder as blocks sized by bytes. Hover for the path, and click a folder to open it.",
+      "points": [
+        "Disk map",
+        "Size and path on hover",
+        "Click to open"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.4",
+      "title": "Version 1.2.4.",
+      "summary": "A new Windows x64 build with the shared shelf look and faster loading."
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.2.0",
+      "title": "Shared shelf look.",
+      "summary": "Files gets the shared nvll palette, right-click menus and themed dialogs.",
+      "points": [
+        "Shared palette",
+        "Right-click menus"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "Tabs, split panes, search, previews and the Recycle Bin in a quiet file manager.",
+      "points": [
+        "Tabs",
+        "Split panes",
+        "Search",
+        "Recycle Bin"
+      ]
+    }
+  ]
+}

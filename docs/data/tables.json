@@ -1,0 +1,312 @@
+{
+  "id": "tables",
+  "name": "nvll Tables",
+  "shortDescription": "A CSV and TSV table editor with sort, filter, find, editable cells, rows and columns, and simple formulas. Saves back to the same file after an overwrite warning.",
+  "version": "1.0.3",
+  "size": "66.3 MB",
+  "sizeBytes": 69525055,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/tables",
+  "order": 12,
+  "guide": {
+    "firstStart": [
+      "Install nvll Tables from the nvll Launcher shelf, or unpack the release ZIP and open nvll-tables.exe.",
+      "Click Open to pick a .csv or .tsv file. You can also start the app with a file path: nvll-tables.exe C:\\data\\prices.csv.",
+      "The grid shows column letters across the top and row numbers down the left. The bottom bar shows the row and column counts.",
+      "Cell edits stay in the window until you click Save. Save shows an Overwrite warning before it replaces the file."
+    ],
+    "basicJob": {
+      "title": "Open a CSV, edit a cell, add a formula and save",
+      "steps": [
+        "Click Open and pick a CSV or TSV file.",
+        "Click a cell and type a new value. Press Enter to move down one row, or click another cell. Formula cells show their result and show the formula when you click into them.",
+        "Click a cell and type =A1+B2 to add two cells, or =SUM(A1:A5) to total a range.",
+        "Click Add row or Add column to extend the table. Select a cell and click Delete row or Delete column to remove it.",
+        "Click Save. Read the Overwrite warning and click Overwrite to replace the original file."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Sort the rows by one column",
+        "steps": [
+          "Click the column letter button at the top of the column, for example B. The first click sorts A–Z (small to large).",
+          "Click the same column letter again to reverse the sort. The header shows ▲ or ▼.",
+          "You can also select any cell in the column and click Sort A–Z or Sort Z–A in the toolbar.",
+          "Numbers sort as numbers and text sorts without case. Sorting changes the display order and the saved file order when you save."
+        ]
+      },
+      {
+        "title": "Filter rows",
+        "steps": [
+          "Type text in the Filter rows box above the grid.",
+          "Only rows with that text in any visible column stay on screen. The status bar shows how many rows are shown.",
+          "Clear the Filter rows box to show every row again."
+        ]
+      },
+      {
+        "title": "Find text in the table",
+        "steps": [
+          "Type the text in the Find text box.",
+          "Click Find next, or press Enter in the Find box.",
+          "nvll Tables selects the next matching cell and scrolls it into view. Click Find next again to move to the next match."
+        ]
+      },
+      {
+        "title": "Use a formula",
+        "steps": [
+          "Click a cell and type a formula that starts with =, for example =A1+B2.",
+          "Use cell addresses with a column letter and row number, such as C4. Ranges use a colon: A1:A10.",
+          "Available functions are SUM, AVG, MIN, MAX and COUNT. For example =SUM(B2:B8) or =AVG(C2:C5).",
+          "Press Enter or click another cell. The cell shows the result. Click the cell again to see and edit the formula."
+        ]
+      },
+      {
+        "title": "Add or remove a row or column",
+        "steps": [
+          "Click Add row to add an empty row at the bottom. Click Add column to add an empty column at the right.",
+          "Click the × at the right of a column header to delete that column, or the × in a row header to delete that row.",
+          "You can also select a cell and click Delete row or Delete column in the toolbar."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "File",
+      "items": [
+        {
+          "name": "Open a CSV or TSV file",
+          "what": "Opens a file picker for .csv and .tsv files and loads the table into the grid. The file name shows in the title bar and status bar.",
+          "how": "Click Open in the toolbar, or press Ctrl+O."
+        },
+        {
+          "name": "Open a file from the command line",
+          "what": "Opens the app and loads the file path passed on the command line.",
+          "how": "Run nvll-tables.exe with a .csv or .tsv file path."
+        },
+        {
+          "name": "Save to the same file",
+          "what": "Writes the table back to the open file in the same format: comma for .csv, tab for .tsv. Quoted fields are kept.",
+          "how": "Click Save in the toolbar, or press Ctrl+S."
+        },
+        {
+          "name": "Overwrite warning",
+          "what": "Before Save replaces an existing file, a dialog asks Overwrite or Cancel. Cancel leaves the file unchanged.",
+          "how": "Click Save on an open file, then choose Overwrite or Cancel."
+        },
+        {
+          "name": "Save a new table",
+          "what": "When no file is open yet, Save asks for a name and format (.csv or .tsv). The file is then written and later saves use the same path.",
+          "how": "Click Save with no file open."
+        },
+        {
+          "name": "Delimiter detection",
+          "what": "A .tsv file uses tabs. A .csv file uses commas. Other files use whichever of tab or comma appears more in the first line.",
+          "how": "Open the file; the delimiter is picked automatically."
+        }
+      ]
+    },
+    {
+      "name": "Rows and columns",
+      "items": [
+        {
+          "name": "Add row",
+          "what": "Adds one empty row at the bottom of the table.",
+          "how": "Click Add row in the toolbar."
+        },
+        {
+          "name": "Add column",
+          "what": "Adds one empty column at the right of the table with the next column letter.",
+          "how": "Click Add column in the toolbar."
+        },
+        {
+          "name": "Delete row",
+          "what": "Removes the row of the selected cell. When only one row is left, its cells are cleared instead.",
+          "how": "Select a cell and click Delete row, or click × in the row header."
+        },
+        {
+          "name": "Delete column",
+          "what": "Removes the column of the selected cell. When only one column is left, its cells are cleared instead.",
+          "how": "Select a cell and click Delete column, or click × in the column header."
+        },
+        {
+          "name": "Edit a cell",
+          "what": "A cell takes text, numbers or a formula. The change updates the table and any formula that uses the cell. Enter moves down one row; Esc restores the value before the edit.",
+          "how": "Click a cell and type. Press Enter to move down."
+        },
+        {
+          "name": "Cell address label",
+          "what": "Shows the address of the selected cell, for example B4.",
+          "how": "Click any cell and read the bottom-right corner."
+        }
+      ]
+    },
+    {
+      "name": "Sort, filter and find",
+      "items": [
+        {
+          "name": "Sort by a column",
+          "what": "Sorts the visible rows by that column. Clicking the same column again reverses the order. Numbers compare as numbers, text compares without case.",
+          "how": "Click the column letter button at the top of the grid."
+        },
+        {
+          "name": "Sort A–Z",
+          "what": "Sorts by the selected column, or by the last sorted column, small to large.",
+          "how": "Click Sort A–Z in the toolbar."
+        },
+        {
+          "name": "Sort Z–A",
+          "what": "Sorts by the selected column, or by the last sorted column, large to small.",
+          "how": "Click Sort Z–A in the toolbar."
+        },
+        {
+          "name": "Filter rows",
+          "what": "Shows only rows where any column contains the typed text. The status bar counts the rows shown.",
+          "how": "Type in the Filter rows box above the grid."
+        },
+        {
+          "name": "Clear the filter",
+          "what": "Shows every row again.",
+          "how": "Clear the Filter rows box."
+        },
+        {
+          "name": "Find text",
+          "what": "Finds the next cell that contains the typed text and selects it. Matching wraps around to the top when it reaches the end.",
+          "how": "Type in the Find text box and click Find next, or press Enter in the box."
+        },
+        {
+          "name": "Focus the find box",
+          "what": "Moves focus to the Find text box and selects its text.",
+          "how": "Press Ctrl+F."
+        }
+      ]
+    },
+    {
+      "name": "Formulas",
+      "items": [
+        {
+          "name": "Cell references and arithmetic",
+          "what": "A formula starts with = and can use cell addresses such as A1 or C12 with +, −, *, / and parentheses. The cell shows the result and shows the formula while it has focus.",
+          "how": "Type a formula in a cell, for example =A1+B2 or =(A1+A2)/2."
+        },
+        {
+          "name": "SUM",
+          "what": "Adds the numbers in a range or list of cells. Text and blank cells in a range are skipped.",
+          "how": "Type =SUM(A1:A10) or =SUM(A1,B1,C1)."
+        },
+        {
+          "name": "AVG",
+          "what": "Averages the numbers in a range or list of cells. A range with no numbers shows #DIV/0!.",
+          "how": "Type =AVG(A1:A10)."
+        },
+        {
+          "name": "MIN",
+          "what": "Returns the smallest number in a range or list. An empty range returns 0.",
+          "how": "Type =MIN(A1:A10)."
+        },
+        {
+          "name": "MAX",
+          "what": "Returns the largest number in a range or list. An empty range returns 0.",
+          "how": "Type =MAX(A1:A10)."
+        },
+        {
+          "name": "COUNT",
+          "what": "Counts the numeric cells in a range or the values in a list.",
+          "how": "Type =COUNT(A1:A10)."
+        },
+        {
+          "name": "Formula errors",
+          "what": "A circular reference shows #CYCLE!, a missing or bad reference shows #REF!, division by zero shows #DIV/0!, an unknown function shows #NAME? and bad syntax shows #ERROR.",
+          "how": "Shown in the cell in place of the result."
+        }
+      ]
+    },
+    {
+      "name": "Data and window",
+      "items": [
+        {
+          "name": "CSV and TSV files",
+          "what": "Files are read and written as UTF-8 text. Fields with commas, tabs, quotes or new lines are quoted, and quotes inside a field are doubled.",
+          "how": "Open or Save a .csv or .tsv file."
+        },
+        {
+          "name": "Formulas are saved",
+          "what": "Save keeps the formulas in the file as typed, for example =A1+B2. Opening the file again shows the computed results again.",
+          "how": "Automatic on Save."
+        },
+        {
+          "name": "Data folder and log",
+          "what": "nvll Tables writes tables.log to %LOCALAPPDATA%\\nvll\\tables. Table files stay where you opened them.",
+          "how": "Set NVLL_TABLES_DATA_DIR to use another data folder for the log.",
+          "setting": "NVLL_TABLES_DATA_DIR"
+        },
+        {
+          "name": "Window controls and shortcuts",
+          "what": "Drag the title bar to move the window and double-click it to maximize or restore. Ctrl+O opens, Ctrl+S saves and Ctrl+F finds. The window is resizable with a minimum size of 760 by 480.",
+          "how": "Title bar and keyboard shortcuts."
+        },
+        {
+          "name": "Dark theme",
+          "what": "nvll Tables always uses the dark nvll theme with purple for focus, selection and the caret.",
+          "how": "Built in; there is no setting."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "There is no undo history, no multiple sheets, no charts and no pivot tables.",
+    "Only the five formulas SUM, AVG, MIN, MAX and COUNT are available. There are no other functions.",
+    "There is no warning when you close with unsaved changes; Save is manual.",
+    "Very large files are drawn as one control per cell, so files with many thousands of rows will be slow to open."
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.0.3",
+      "title": "Shared icon, window memory and theme support.",
+      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+      "points": [
+        "Shared monochrome app icon",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.2",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Shared shelf look and portable folder.",
+      "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
+      "points": [
+        "Shared theme and accent",
+        "Shared settings window",
+        "Portable folder"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "A CSV and TSV editor with sort, filter, find, editable cells, rows and columns, and simple formulas.",
+      "points": [
+        "CSV and TSV",
+        "Sort and filter",
+        "Simple formulas"
+      ]
+    }
+  ]
+}

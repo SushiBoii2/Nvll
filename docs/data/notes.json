@@ -1,0 +1,771 @@
+{
+  "id": "notes",
+  "name": "nvll Notes",
+  "shortDescription": "Markdown notes as plain .md files, with live preview, folders, tags, pinning, search, quick capture, history, a note-link graph, vault ZIP export and password-locked notes.",
+  "version": "1.2.8",
+  "size": "66.4 MB",
+  "sizeBytes": 69585346,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/notes",
+  "guide": {
+    "firstStart": [
+      "Install nvll Notes from the nvll Launcher shelf, or unpack the release ZIP and open nvll-notes.exe.",
+      "The window opens with a Welcome note. The left sidebar lists pinned notes, notes, folders and tags.",
+      "Your notes are plain .md files in %LOCALAPPDATA%\\nvll\\notes.",
+      "The Markdown preview is on the right. Press Ctrl+E to hide or show it."
+    ],
+    "basicJob": {
+      "title": "Write and save your first note",
+      "steps": [
+        "Press Ctrl+N, or click New note.",
+        "Type a name and press Enter. nvll Notes makes a .md file with a # heading and opens it.",
+        "Click in the text area and type your note in Markdown.",
+        "Look at the preview on the right. It shows the formatted note as you type.",
+        "Stop typing and wait one moment. The header shows Saving..., then Saved with the time.",
+        "Press Ctrl+S to save at once at any time."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Find a note",
+        "steps": [
+          "Press Ctrl+F, or click the Search notes box in the sidebar.",
+          "Type a word from the title or the text. Results show as you type.",
+          "Double-click a result, or press Down and then Enter, to open the note.",
+          "Press Esc to clear the search and go back to the full list."
+        ]
+      },
+      {
+        "title": "Put notes in folders and add tags",
+        "steps": [
+          "Click Folder, or press Ctrl+Shift+N, to make a folder. Type a name and press Enter.",
+          "Click a folder row in the sidebar. New notes go in that folder. The footer shows the folder name.",
+          "To move a note, drag it onto a folder row, or right-click the note and choose Move to folder.",
+          "Type #tag in the note text. The tag appears under TAGS in the sidebar.",
+          "Click a tag under TAGS to show every note with that tag."
+        ]
+      },
+      {
+        "title": "Take a quick note from another app",
+        "steps": [
+          "Press Ctrl+Alt+N in any app while nvll Notes is open.",
+          "Type the text in the Quick capture window.",
+          "Press Ctrl+Enter, or click Save.",
+          "nvll Notes saves the note in the Inbox folder, opens it, and lists it in the sidebar."
+        ]
+      },
+      {
+        "title": "Restore an older version of a note",
+        "steps": [
+          "Open the note.",
+          "Click History. A menu lists the saved older copies by date and time.",
+          "Pick a time. The older text replaces the current text.",
+          "The current text is kept as a version first, so you can pick it again in History."
+        ]
+      },
+      {
+        "title": "Delete a note or folder and undo it",
+        "steps": [
+          "Select the note and click Delete, or right-click a folder and choose Delete folder....",
+          "Click Delete in the confirmation dialog.",
+          "Click Undo in the bar at the bottom within 12 seconds to put the note or folder back.",
+          "After 12 seconds, or after you close the app, the deleted item is removed."
+        ]
+      },
+      {
+        "title": "Import and export notes",
+        "steps": [
+          "Click Import and pick one or more .md or .txt files. They are copied into the current folder as .md files.",
+          "Click Export to save the open note as a .md or .txt file where you pick.",
+          "Right-click a folder and choose Export notes in this folder... to save every note in that folder as a .md file in the folder you pick."
+        ]
+      },
+      {
+        "title": "See how notes link to each other",
+        "steps": [
+          "Open a note and add a Markdown link to another note, for example [Planning](Planning.md) or [Ideas](sub/Ideas.md). The target is a normal .md file in your notes folder.",
+          "Click Graph in the toolbar, or press Ctrl+G. The graph shows every note as a node and each note link as a line.",
+          "Drag a node to move it. Drag empty space to pan. Use the mouse wheel, or Zoom in and Zoom out, to change the size.",
+          "Click a node to open that note in the editor. Click Close, or press Esc, to return to the note.",
+          "Links to web pages, anchors and missing notes do not make lines, and links inside code blocks are ignored."
+        ]
+      },
+      {
+        "title": "Export the whole vault as one ZIP",
+        "steps": [
+          "Click Export vault in the toolbar.",
+          "Pick a file name for the .zip file and click Save.",
+          "Open the ZIP. Every note is a .md file with the same folder paths as in the vault.",
+          "The .app folder is left out, so settings, the vault password file and version history stay out of the export."
+        ]
+      },
+      {
+        "title": "Lock a note with the vault password",
+        "steps": [
+          "Open the note and click Lock in the toolbar.",
+          "The first lock asks you to make a vault password of at least 6 characters. Later locks ask for the same password.",
+          "The sidebar shows a lock mark and the note header says locked. A locked note stays marked locked after you open it and after a restart.",
+          "When you open a locked note, enter the vault password. A wrong password keeps the note closed and keeps the dialog open.",
+          "To remove a lock, open the note, click Remove lock and enter the vault password.",
+          "The password is stored only as a PBKDF2-SHA256 hash in .app/vault.json. There is no password reset: if you forget it, delete .app/vault.json to clear the lock."
+        ]
+      },
+      {
+        "title": "Open a note sent from Files or nvll Search",
+        "steps": [
+          "In nvll Files, right-click a .md or .txt file and pick Send to, then nvll Notes. In nvll Search, find a note and press Enter.",
+          "If the note is already in the Notes vault, nvll Notes opens it. A note outside the vault is copied into the vault first and then opened.",
+          "The status line says that the file was imported or opened from Send to."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Sidebar and notes list",
+      "items": [
+        {
+          "name": "Open a note",
+          "what": "Loads the note into the editor and the preview. The open note has the accent background in the sidebar.",
+          "how": "Click a note title in the sidebar."
+        },
+        {
+          "name": "Pinned list",
+          "what": "Shows pinned notes at the top of the sidebar under PINNED.",
+          "how": "Sidebar, PINNED section.",
+          "setting": "state.json Pinned"
+        },
+        {
+          "name": "Notes list",
+          "what": "Shows notes that are not in a folder under NOTES. Notes in folders sit below each folder row.",
+          "how": "Sidebar, NOTES section."
+        },
+        {
+          "name": "Folder rows",
+          "what": "Lists each folder in the notes folder. A folder row with subfolders is indented.",
+          "how": "Sidebar, folder rows below the notes."
+        },
+        {
+          "name": "Choose the folder for new notes",
+          "what": "Sets the folder that receives new notes and imported files. The footer shows New notes in that folder. It does not filter the list.",
+          "how": "Click a folder row, or right-click the folder and choose Open."
+        },
+        {
+          "name": "Tag list",
+          "what": "Lists every tag found in the notes, in lowercase, under TAGS.",
+          "how": "Sidebar, TAGS section. Type #tag in a note to add one."
+        },
+        {
+          "name": "Resize the sidebar",
+          "what": "Changes the sidebar width. The app saves the width.",
+          "how": "Drag the divider between the sidebar and the editor. Minimum width is 180 px.",
+          "setting": "state.json SidebarWidth"
+        },
+        {
+          "name": "Empty state",
+          "what": "Shows No note open with a New note button when no note is open.",
+          "how": "Start with an empty notes folder, or open no note."
+        },
+        {
+          "name": "Welcome note",
+          "what": "Makes a Welcome.md file when the notes folder has no .md files.",
+          "how": "Start nvll Notes for the first time with an empty notes folder."
+        },
+        {
+          "name": "Startup note",
+          "what": "Opens the note you had open last, or the first note by title.",
+          "how": "Start nvll Notes.",
+          "setting": "state.json LastNote"
+        }
+      ]
+    },
+    {
+      "name": "Create, rename and arrange notes",
+      "items": [
+        {
+          "name": "New note",
+          "what": "Asks for a name, makes <name>.md with a # heading, and opens it in the current folder. A duplicate name gets a number suffix.",
+          "how": "Click New note, press Ctrl+N, click New note in the empty state, or right-click a note or folder and choose New note in this folder."
+        },
+        {
+          "name": "New folder",
+          "what": "Asks for a name and makes a folder inside the current folder. New notes then go in the new folder.",
+          "how": "Click Folder, press Ctrl+Shift+N, or right-click a note or folder and choose New folder here or New folder inside."
+        },
+        {
+          "name": "Rename note",
+          "what": "Changes the file name on disk and the first # heading. Pinned entries and version history follow the note.",
+          "how": "Click Rename, press F2 when focus is not in a text box, or right-click the note and choose Rename...."
+        },
+        {
+          "name": "Pin or unpin a note",
+          "what": "Puts the note at the top under PINNED, or takes it out of that list. nvll Notes saves the list.",
+          "how": "Click Pin, press Ctrl+P, or right-click the note and choose Pin to the top or Unpin.",
+          "setting": "state.json Pinned"
+        },
+        {
+          "name": "Duplicate note",
+          "what": "Copies the note beside itself with copy in the file name and heading, and opens the copy.",
+          "how": "Right-click the note and choose Duplicate."
+        },
+        {
+          "name": "Move note to a folder",
+          "what": "Moves the note file into another folder. Pinned entries and the open note follow it.",
+          "how": "Right-click the note and choose Move to folder, then pick a folder. Choose Notes (no folder) to move it out of a folder. Choose New folder... to make a new folder in the notes root and move the note there."
+        },
+        {
+          "name": "Drag a note to a folder",
+          "what": "Moves the note into the folder you drop it on.",
+          "how": "Drag a note row from the sidebar and drop it on a folder row."
+        },
+        {
+          "name": "Note title",
+          "what": "The title is the first non-empty line when that line starts with # . If not, the title is the file name.",
+          "how": "Type a # Title line at the top of the note."
+        },
+        {
+          "name": "Auto-save",
+          "what": "Saves the note about 0.65 seconds after you stop typing. The header shows Saving... and then Saved with the time. It also saves when the window loses focus, when you open another note, and when you close the window.",
+          "how": "Type in the editor."
+        },
+        {
+          "name": "Save now",
+          "what": "Saves the open note at once and shows Saved with the time.",
+          "how": "Press Ctrl+S."
+        },
+        {
+          "name": "Text editor",
+          "what": "Plain text editing with word wrap. Enter makes a new line and Tab inserts a tab. Spell check is off.",
+          "how": "Click in the text area and type or paste text."
+        },
+        {
+          "name": "Undo and redo in the editor",
+          "what": "Steps back or forward in the editor text.",
+          "how": "Press Ctrl+Z for undo and Ctrl+Shift+Z for redo while the editor has focus."
+        }
+      ]
+    },
+    {
+      "name": "Markdown preview",
+      "items": [
+        {
+          "name": "Show or hide the preview",
+          "what": "Shows or hides the Markdown preview pane on the right. nvll Notes saves the choice.",
+          "how": "Click Preview, or press Ctrl+E.",
+          "setting": "state.json PreviewVisible"
+        },
+        {
+          "name": "Live preview",
+          "what": "Renders the note text as Markdown about 0.22 seconds after a change.",
+          "how": "Keep the preview on and type in the editor."
+        },
+        {
+          "name": "Headings and paragraphs",
+          "what": "Renders # to ###### headings and plain paragraphs.",
+          "how": "Start a line with # and a space. Use 1 to 6 # marks for the heading level."
+        },
+        {
+          "name": "Bullets and numbered lists",
+          "what": "Renders a bullet for lines that start with -, * or +, and a numbered item for lines that start with a number and a dot.",
+          "how": "Start a line with - , * , + , or 1. in the editor."
+        },
+        {
+          "name": "Quotes",
+          "what": "Renders a quoted paragraph with a line on the left.",
+          "how": "Start a line with > and a space."
+        },
+        {
+          "name": "Code blocks",
+          "what": "Renders text between two lines of three backticks in a monospace box.",
+          "how": "Put ``` on a line before and after the code."
+        },
+        {
+          "name": "Inline formatting",
+          "what": "Renders **bold**, *italic*, `inline code`, ~~strikethrough~~, and [text](url) links.",
+          "how": "Use those Markdown markers in the editor."
+        },
+        {
+          "name": "Horizontal rule",
+          "what": "Draws a dividing line.",
+          "how": "Put ---, *** or ___ on its own line."
+        },
+        {
+          "name": "Open a link from the preview",
+          "what": "Opens http and https links in the default browser. Other link targets do nothing.",
+          "how": "Click a link in the preview pane."
+        },
+        {
+          "name": "Preview length limit",
+          "what": "The preview renders at most 300 lines or 40,000 characters. A banner says the preview is shortened. The editor still shows the full note.",
+          "how": "Open a long note with the preview on."
+        },
+        {
+          "name": "Resize the preview",
+          "what": "Changes the width of the editor pane and the preview pane.",
+          "how": "Drag the divider between the editor and the preview."
+        }
+      ]
+    },
+    {
+      "name": "Search and tags",
+      "items": [
+        {
+          "name": "Search as you type",
+          "what": "Matches the note title and the full note text. Results show a title and a short snippet. Up to 200 notes show.",
+          "how": "Type in the Search notes box in the sidebar."
+        },
+        {
+          "name": "Search by tag",
+          "what": "Shows only notes that contain the tag when the search starts with #.",
+          "how": "Type #tag in the Search notes box, or click a tag under TAGS."
+        },
+        {
+          "name": "Open a search result",
+          "what": "Opens the note and clears the search box.",
+          "how": "Double-click a result, or select it and press Enter."
+        },
+        {
+          "name": "Go from the search box to the results",
+          "what": "Moves focus to the first result.",
+          "how": "Press Down in the search box while results show."
+        },
+        {
+          "name": "Clear search",
+          "what": "Empties the search box and shows the notes list again.",
+          "how": "Press Esc in the search box or in the results list, or click Clear search when no notes match."
+        },
+        {
+          "name": "Tags in note text",
+          "what": "Finds #tags in the note text. A tag starts with a letter and has 2 to 32 letters, digits, underscores or hyphens. Tags inside code blocks and in # heading lines are ignored. Tags are not links.",
+          "how": "Type #tag in a note. The tag shows under TAGS in lowercase."
+        }
+      ]
+    },
+    {
+      "name": "Folder actions",
+      "items": [
+        {
+          "name": "Open folder",
+          "what": "Sets the folder for new notes and imports.",
+          "how": "Right-click a folder row and choose Open, or click the folder row."
+        },
+        {
+          "name": "New note in this folder",
+          "what": "Asks for a name and makes a note inside that folder.",
+          "how": "Right-click a folder or note and choose New note in this folder."
+        },
+        {
+          "name": "New folder inside",
+          "what": "Makes a subfolder inside the folder you right-clicked.",
+          "how": "Right-click a folder and choose New folder inside. Right-click a note and choose New folder here to use the note folder."
+        },
+        {
+          "name": "Rename folder",
+          "what": "Asks for a new name and renames the folder on disk. Pinned entries, the new-note folder and the open note follow it.",
+          "how": "Right-click the folder and choose Rename folder...."
+        },
+        {
+          "name": "Delete folder",
+          "what": "Asks for confirmation and shows how many notes are in the folder. Deletes the folder and its notes. The Undo bar shows for 12 seconds.",
+          "how": "Right-click the folder and choose Delete folder...."
+        },
+        {
+          "name": "Export notes in a folder",
+          "what": "Asks for a destination folder and saves every note in the folder and its subfolders there as .md files. A name that already exists gets a number suffix. An empty folder shows a message.",
+          "how": "Right-click the folder and choose Export notes in this folder...."
+        },
+        {
+          "name": "Copy folder path",
+          "what": "Copies the full folder path to the clipboard.",
+          "how": "Right-click the folder and choose Copy folder path."
+        },
+        {
+          "name": "Show folder in Explorer",
+          "what": "Opens Windows Explorer at the folder.",
+          "how": "Right-click the folder and choose Show folder in Explorer."
+        }
+      ]
+    },
+    {
+      "name": "Note context menu",
+      "items": [
+        {
+          "name": "Open note from the menu",
+          "what": "Opens the note without changing the sidebar selection.",
+          "how": "Right-click the note and choose Open."
+        },
+        {
+          "name": "Rename note from the menu",
+          "what": "Renames a note that you right-clicked, even when it is not open.",
+          "how": "Right-click the note and choose Rename...."
+        },
+        {
+          "name": "Export note from the menu",
+          "what": "Saves a copy of that note as .md or .txt where you pick.",
+          "how": "Right-click the note and choose Export...."
+        },
+        {
+          "name": "Copy note path",
+          "what": "Copies the full file path of the note to the clipboard.",
+          "how": "Right-click the note and choose Copy path."
+        },
+        {
+          "name": "Show note in Explorer",
+          "what": "Opens Windows Explorer with the note file selected.",
+          "how": "Right-click the note and choose Show in Explorer."
+        },
+        {
+          "name": "Note details",
+          "what": "Shows a window with title, folder, file path, size in bytes, changed date, word count and tags.",
+          "how": "Right-click the note and choose Details...."
+        }
+      ]
+    },
+    {
+      "name": "Delete and undo",
+      "items": [
+        {
+          "name": "Delete note",
+          "what": "Asks for confirmation and deletes the note. nvll Notes keeps it in a temporary undo folder for 12 seconds so Undo can put it back. If you do not undo, the note is removed when the undo bar ends or at the next start. The tooltip says Move note to the Recycle Bin, but the note does not go to the Windows Recycle Bin.",
+          "how": "Click Delete on an open note, or right-click a note and choose Delete...."
+        },
+        {
+          "name": "Delete folder and its notes",
+          "what": "Asks for confirmation and deletes the folder and all notes in it. The same 12-second Undo applies.",
+          "how": "Right-click a folder and choose Delete folder...."
+        },
+        {
+          "name": "Undo a delete",
+          "what": "Puts the last deleted note or folder back where it was. If a file with that name exists now, the restored item gets a number suffix. Only the most recent delete can be undone.",
+          "how": "Click Undo in the bar at the bottom of the window within 12 seconds."
+        },
+        {
+          "name": "Delete confirmation dialog",
+          "what": "A themed dialog with the item name and Delete and Cancel buttons.",
+          "how": "Click Delete or choose Delete.... Enter confirms and Esc cancels."
+        }
+      ]
+    },
+    {
+      "name": "Import, export and history",
+      "items": [
+        {
+          "name": "Import notes",
+          "what": "Copies the .md and .txt files you pick into the current folder as .md files. Other file types are skipped. The app opens the most recently changed note.",
+          "how": "Click Import and pick one or more files."
+        },
+        {
+          "name": "Export the open note",
+          "what": "Saves a copy of the open note as .md or .txt where you pick.",
+          "how": "Click Export and pick a file name and type."
+        },
+        {
+          "name": "Version history",
+          "what": "Keeps up to 20 older saved copies of each note. The History menu lists up to 10 copies by date and time. Pick a time to restore that text. The current text is saved as a version first. History follows the note when you rename it.",
+          "how": "Open the note and click History, then pick a time. If the note has no older copy, the menu says No older versions yet."
+        }
+      ]
+    },
+    {
+      "name": "Quick capture",
+      "items": [
+        {
+          "name": "Open Quick capture",
+          "what": "Opens a small window to write a note without leaving the app you are in. The Ctrl+Alt+N hotkey works while nvll Notes is open. If another app uses that hotkey, the status bar says so; the Quick capture button still works.",
+          "how": "Press Ctrl+Alt+N from any app, or click Quick capture."
+        },
+        {
+          "name": "Save a quick note",
+          "what": "Saves the text as a note in the Inbox folder with the title Quick and the date and time. The note opens in the main window and shows in the sidebar.",
+          "how": "Type in Quick capture, then click Save or press Ctrl+Enter."
+        },
+        {
+          "name": "Empty quick note",
+          "what": "Closes the Quick capture window without making a note when the text is empty or only spaces.",
+          "how": "Click Save or press Ctrl+Enter with an empty box."
+        },
+        {
+          "name": "Close Quick capture",
+          "what": "Closes the window and throws away the typed text.",
+          "how": "Press Esc, click Cancel, or click the close button."
+        },
+        {
+          "name": "Move the Quick capture window",
+          "what": "Moves the small window on the screen.",
+          "how": "Drag its header."
+        }
+      ]
+    },
+    {
+      "name": "Note graph",
+      "items": [
+        {
+          "name": "Open the graph view",
+          "what": "Shows a graph of all notes in the notes folder. Each note is a node; each local note link is a grey line. The graph opens in place of the editor and preview.",
+          "how": "Click Graph in the toolbar, or press Ctrl+G.",
+          "setting": "state.json (no graph positions are saved)"
+        },
+        {
+          "name": "Note links in the graph",
+          "what": "Edges come only from the existing Markdown link syntax [text](target). A local target must end in .md and resolve to an existing note in the notes folder. Relative paths resolve from the source note folder first, then from the notes root. A leading slash is root-relative, and URL-encoded paths such as My%20Note.md work. http, https, mailto, #anchor links, non-.md targets and missing notes are ignored. Links inside code blocks and inline code are ignored. Self-links and repeated links between the same pair make one line or none.",
+          "how": "Write a normal Markdown link in a note, for example [Planning](Planning.md), [Ideas](sub/Ideas.md) or [Team](/Team.md), save the note, then open Graph."
+        },
+        {
+          "name": "Drag a graph node",
+          "what": "Moves one note node on the graph plane. Dragging a node does not open the note. The position stays until the graph is closed or reopened.",
+          "how": "Drag a node with the left mouse button."
+        },
+        {
+          "name": "Zoom and pan the graph",
+          "what": "Changes the size and position of the graph plane. Zoom is kept between 25% and 250%. The graph status shows the current zoom percentage.",
+          "how": "Use the mouse wheel over the graph, click Zoom in or Zoom out, drag empty space with the left mouse button to pan, or click Fit to bring every node back into view."
+        },
+        {
+          "name": "Open a note from the graph",
+          "what": "Opens the clicked node note in the editor and closes the graph. The note title, preview and sidebar selection update as usual.",
+          "how": "Click a node. Press Esc or click Close to leave the graph without opening another note."
+        },
+        {
+          "name": "Graph selection and colours",
+          "what": "The open note starts selected with a dark purple outline and purple lines to its linked notes. Nodes are near-black and grey; purple marks only selection or focus.",
+          "how": "Click a node or open the graph while a note is open."
+        },
+        {
+          "name": "Graph status and controls",
+          "what": "The graph header shows the number of notes, the number of links and the zoom percentage. Zoom in, Zoom out, Fit and Close controls sit beside it.",
+          "how": "Look at the graph header, or use the toolbar buttons above the graph."
+        },
+        {
+          "name": "Close the graph view",
+          "what": "Returns to the open note in the editor. If no note is open, the empty state appears.",
+          "how": "Click Close, press Esc or Ctrl+G."
+        }
+      ]
+    },
+    {
+      "name": "Window and appearance",
+      "items": [
+        {
+          "name": "Window controls",
+          "what": "Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 960 by 600.",
+          "how": "Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right."
+        },
+        {
+          "name": "Follow the Windows theme",
+          "what": "nvll Notes follows the Windows app theme and switches between the dark and light nvll colours when Windows changes. There is no theme button in the app.",
+          "how": "Change Choose your app mode in Windows Settings, Personalization, Colors.",
+          "setting": "Windows app mode"
+        },
+        {
+          "name": "Remember window and session",
+          "what": "Saves the window position, size and maximized state, the last open note, the last folder for new notes, the preview state, the sidebar width and the pinned list. Restores them at the next start.",
+          "how": "Use the app normally and close it.",
+          "setting": "state.json Window, LastNote, LastFolder, PreviewVisible, SidebarWidth, Pinned"
+        },
+        {
+          "name": "Title bar note label",
+          "what": "Shows the title of the open note in the title bar. The window title also includes the note title.",
+          "how": "Open a note."
+        },
+        {
+          "name": "Status bar",
+          "what": "Shows the word count for the open note, the folder for new notes, status messages such as Renamed or Saved, and the app version line.",
+          "how": "Bottom of the window."
+        }
+      ]
+    },
+    {
+      "name": "Files and data",
+      "items": [
+        {
+          "name": "Notes folder",
+          "what": "Notes are plain UTF-8 .md files in %LOCALAPPDATA%\\nvll\\notes. Folders in the sidebar are subfolders on disk. The .app folder inside holds state.json, history and notes.log and is not listed as notes.",
+          "how": "Open the notes folder in Explorer from any note or folder context menu.",
+          "setting": "NVLL_NOTES_DATA_DIR"
+        },
+        {
+          "name": "Change the data folder",
+          "what": "Sets another folder as the notes folder. Use it before you start the app.",
+          "how": "Set the environment variable NVLL_NOTES_DATA_DIR to a folder path, then start nvll Notes.",
+          "setting": "NVLL_NOTES_DATA_DIR"
+        },
+        {
+          "name": "Safe file writes",
+          "what": "Each save writes a temporary file and then replaces the note file. A failed save shows Not saved in the header and the reason in a tooltip.",
+          "how": "Automatic on every save."
+        },
+        {
+          "name": "Version history folder",
+          "what": "Older copies live in %LOCALAPPDATA%\\nvll\\notes\\.app\\history. Each note has its own subfolder and keeps up to 20 copies.",
+          "how": "Automatic on every save that changes the text."
+        },
+        {
+          "name": "Log file",
+          "what": "Writes errors and status messages to %LOCALAPPDATA%\\nvll\\notes\\.app\\notes.log.",
+          "how": "Automatic."
+        }
+      ]
+    },
+    {
+      "name": "Keyboard shortcuts",
+      "items": [
+        {
+          "name": "New note",
+          "what": "Makes a note in the current folder.",
+          "how": "Ctrl+N"
+        },
+        {
+          "name": "New folder",
+          "what": "Makes a folder inside the current folder.",
+          "how": "Ctrl+Shift+N"
+        },
+        {
+          "name": "Rename the open note",
+          "what": "Asks for a new note name.",
+          "how": "F2, when focus is not in a text box"
+        },
+        {
+          "name": "Pin or unpin the open note",
+          "what": "Toggles the pinned state of the open note.",
+          "how": "Ctrl+P"
+        },
+        {
+          "name": "Save now",
+          "what": "Saves the open note at once.",
+          "how": "Ctrl+S"
+        },
+        {
+          "name": "Focus the search box",
+          "what": "Moves focus to the search box and selects its text.",
+          "how": "Ctrl+F"
+        },
+        {
+          "name": "Show or hide the preview",
+          "what": "Toggles the Markdown preview pane.",
+          "how": "Ctrl+E"
+        },
+        {
+          "name": "Undo in the editor",
+          "what": "Steps back one change in the editor text.",
+          "how": "Ctrl+Z while the editor has focus"
+        },
+        {
+          "name": "Redo in the editor",
+          "what": "Steps forward one change in the editor text.",
+          "how": "Ctrl+Shift+Z while the editor has focus"
+        },
+        {
+          "name": "Open Quick capture from any app",
+          "what": "Opens the Quick capture window.",
+          "how": "Ctrl+Alt+N"
+        },
+        {
+          "name": "Save a quick note",
+          "what": "Saves the text in Quick capture.",
+          "how": "Ctrl+Enter in Quick capture"
+        },
+        {
+          "name": "Clear search or close a small window",
+          "what": "Clears the search, cancels a prompt or confirmation, or closes Quick capture, details or history.",
+          "how": "Esc"
+        },
+        {
+          "name": "Open the selected search result",
+          "what": "Opens the note in the search results.",
+          "how": "Enter in the search results list, or Down in the search box and then Enter"
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "Move note to the Recycle Bin: the Delete button tooltip says this, but the app does not use the Windows Recycle Bin. NoteStore.Delete with SHFileOperation exists in the code and is never called; Delete moves the note to a temporary holding folder for a 12-second Undo instead."
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.2.8",
+      "title": "Shared icon, window memory and theme support.",
+      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+      "points": [
+        "Shared monochrome app icon",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.7",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "Deleted notes and folders move to one shared trash with restore. This build also records open, save and restore events, runs local hooks, and writes local crash notes.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.6",
+      "title": "Open a note sent from Files.",
+      "summary": "nvll Notes accepts a .md or .txt file from the command line or from the Files Send to menu. A note already in the vault opens; another file is imported and then opened.",
+      "points": [
+        "Send to from Files",
+        "Import and open",
+        "Open from nvll Search"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.5",
+      "title": "Export the vault and lock a note.",
+      "summary": "One button saves the whole vault as a ZIP of Markdown files with folders kept. Notes can be locked with a vault password and ask for it before opening.",
+      "points": [
+        "Export vault ZIP",
+        "Password-locked notes",
+        "Stays locked after restart"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.4",
+      "title": "See how notes link.",
+      "summary": "Graph view shows notes as nodes and their existing Markdown links as lines. Drag, zoom and click a note to open it.",
+      "points": [
+        "Graph view",
+        "Existing links",
+        "Drag, zoom, open"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.3",
+      "title": "Version 1.2.3.",
+      "summary": "A new Windows x64 build with shared shelf fixes and themed dialogs."
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.2.0",
+      "title": "Shared shelf look.",
+      "summary": "Notes gets the shared nvll palette, right-click menus and themed dialogs.",
+      "points": [
+        "Shared palette",
+        "Right-click menus"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "Plain Markdown notes with live preview, folders, tags, pinning, search, quick capture and history.",
+      "points": [
+        "Plain Markdown",
+        "Live preview",
+        "Folders and tags"
+      ]
+    }
+  ]
+}

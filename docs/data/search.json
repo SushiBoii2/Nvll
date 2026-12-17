@@ -1,0 +1,174 @@
+{
+  "id": "search",
+  "name": "nvll Search",
+  "shortDescription": "One search box across the shelf. Finds a file, a note, a bookmark, an open tab and a setting, and opens the result. Opens from the launcher or with Ctrl+Alt+F.",
+  "version": "1.0.2",
+  "size": "66.3 MB",
+  "sizeBytes": 69521262,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/search",
+  "order": 12,
+  "guide": {
+    "firstStart": [
+      "Install nvll Search from the nvll Launcher shelf, or unpack the release ZIP and open nvll-search.exe.",
+      "The window opens with the search box ready. Type a word to search files, notes, bookmarks, open tabs and settings.",
+      "Open nvll Search again from the nvll Launcher tile or press Ctrl+Alt+F in any app. The last window comes to the front with the text selected.",
+      "The footer shows the shortcut and the result count. Click Settings to open the one nvll Settings window."
+    ],
+    "basicJob": {
+      "title": "Find one file, one note, one bookmark, a tab and a setting",
+      "steps": [
+        "Type part of a file name in the Files folders. A File result appears; press Enter or double-click it to open the folder and select the file in nvll Files.",
+        "Type part of a note title or its text. A Note result appears; press Enter to open it in nvll Notes.",
+        "Type part of a bookmark title or address. A Bookmark result appears; press Enter to open the address in nvll Browser.",
+        "Type part of the title of a tab that was open in nvll Browser. A Tab result appears; press Enter to open it in nvll Browser.",
+        "Type theme, accent, channel or shortcut. A Setting result appears; press Enter to open nvll Settings."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Find a file and open it in nvll Files",
+        "steps": [
+          "Type part of the file or folder name. Files come from the current and pinned folders in nvll Files, open tabs, Desktop, Documents and Downloads (two folder levels deep).",
+          "Pick a File or Folder result and press Enter. nvll Files opens the folder and selects the file, or opens the folder."
+        ]
+      },
+      {
+        "title": "Find a note",
+        "steps": [
+          "Type part of a note title or its first lines. Notes are read from %LOCALAPPDATA%\\nvll\\notes, or from the Notes data folder in portable mode.",
+          "Press Enter to open the note in nvll Notes."
+        ]
+      },
+      {
+        "title": "Find a bookmark or an open tab",
+        "steps": [
+          "Type part of a bookmark title or address, or part of a tab title or address.",
+          "Press Enter. nvll Browser opens with the address."
+        ]
+      },
+      {
+        "title": "Find a setting",
+        "steps": [
+          "Type theme, accent, update channel, shortcut or portable.",
+          "Setting results show the current value. Press Enter to open nvll Settings."
+        ]
+      },
+      {
+        "title": "Use the keyboard",
+        "steps": [
+          "Press Ctrl+Alt+F to bring nvll Search forward from any app.",
+          "Type a query. Press Down to move into the results, Enter to open the first or selected result, Esc to close the window."
+        ]
+      },
+      {
+        "title": "Search a portable shelf",
+        "steps": [
+          "Start nvll Search from a folder that has nvll-portable.flag at its top, or set NVLL_PORTABLE_ROOT to that folder.",
+          "Search reads the files, notes and browser data inside that folder, not the normal user profile folders."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Search and results",
+      "items": [
+        {
+          "name": "Search box",
+          "what": "One text box. Results update about 160 ms after typing stops. Terms are split on spaces and all terms must match.",
+          "how": "Type in the box at the top of the window."
+        },
+        {
+          "name": "File and Folder results",
+          "what": "Finds files and folders from nvll Files last folder, pinned folders, open tabs, Desktop, Documents and Downloads, up to two folder levels. Up to 700 entries are indexed.",
+          "how": "Type part of a name."
+        },
+        {
+          "name": "Note results",
+          "what": "Finds .md notes in the Notes folder. The title comes from the first # heading or the file name, and the sub line shows the first text.",
+          "how": "Type part of a note title or text."
+        },
+        {
+          "name": "Bookmark and Tab results",
+          "what": "Reads bookmarks.json and session.json from the browser data folder. Bookmark folders are skipped.",
+          "how": "Type part of a bookmark or open tab title or address."
+        },
+        {
+          "name": "Setting results",
+          "what": "Shows Theme, Accent, Update channel, Search shortcut, Settings shortcut and Portable mode with the current value.",
+          "how": "Type a setting name such as theme or accent."
+        },
+        {
+          "name": "Open results",
+          "what": "Double-click or press Enter on a result. Files open in nvll Files, notes in nvll Notes, bookmarks and tabs in nvll Browser, and settings in nvll Settings.",
+          "how": "Press Enter or double-click."
+        }
+      ]
+    },
+    {
+      "name": "Shortcut and window",
+      "items": [
+        {
+          "name": "Global search shortcut",
+          "what": "Registers Ctrl+Alt+F at startup. The shortcut is read from the Search shortcut setting in shelf.json. Pressing it shows the window and selects the search text.",
+          "how": "Press Ctrl+Alt+F from any app."
+        },
+        {
+          "name": "Settings button",
+          "what": "Opens nvll Settings, the one window for theme, accent, update channel and shortcuts.",
+          "how": "Click Settings beside the search box."
+        },
+        {
+          "name": "Command line query",
+          "what": "Accepts --query TEXT to open with a search already typed.",
+          "how": "Run nvll-search.exe --query theme."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "Search does not read file contents; it matches file and folder names.",
+    "The file scan covers two folder levels and stops after 700 entries.",
+    "Notes locked with the vault password are listed by their title only."
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.0.2",
+      "title": "Shared icon, window memory and theme support.",
+      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+      "points": [
+        "Shared monochrome app icon",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "One search across the shelf.",
+      "summary": "nvll Search is a new shelf app with one box for files, notes, bookmarks, open tabs and settings.",
+      "points": [
+        "Files, notes, bookmarks, tabs, settings",
+        "Ctrl+Alt+F shortcut",
+        "Opens from the launcher"
+      ]
+    }
+  ]
+}

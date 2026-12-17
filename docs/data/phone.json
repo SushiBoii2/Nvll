@@ -1,0 +1,253 @@
+{
+  "id": "phone",
+  "name": "nvll Phone",
+  "order": 18,
+  "shortDescription": "Phone link over Bluetooth Classic RFCOMM or local Wi-Fi. A clear What to share list sends only ticked settings and app data, refuses the rest with plain reasons, shows connection state and a transfer log, and keeps the local web shelf and QR handoff.",
+  "version": "1.1.0",
+  "size": "66.3 MB",
+  "sizeBytes": 69553864,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/phone",
+  "guide": {
+    "firstStart": [
+      "Install nvll Phone from the nvll Launcher shelf, or unpack the release ZIP and open nvll-phone.exe.",
+      "Pair your phone with the PC in Windows Bluetooth settings, then open nvll Phone. It starts a Bluetooth RFCOMM link and shows the paired phones from Windows.",
+      "Open the nvll Computer app on the phone, allow Bluetooth and Nearby devices, choose the paired PC, and tick what to share on both sides.",
+      "Or use the Wi-Fi fallback: scan the QR code, open the local address in the phone browser, and pick Files, Notes, Browser or Transfer.",
+      "Everything stays on A6 and the local link. There is no account and no cloud."
+    ],
+    "basicJob": {
+      "title": "Share chosen settings and app data with the phone",
+      "steps": [
+        "Pair the phone in Windows Bluetooth settings. Open nvll Phone on A6. The Bluetooth link shows Waiting for the phone.",
+        "Open the nvll app on the phone and choose nvll Computer. Allow Bluetooth and Nearby devices, then choose the paired PC.",
+        "Read What to share. Settings covers theme, shortcuts and shelf layout. Each app data row has its own tick box for nvll Notes, Tasks, Journal, Sites, Tables and Read.",
+        "Tick only the items you want on both sides, then choose Send and receive selected on A6.",
+        "Read the transfer log for what was sent, received or refused. Unticked items are refused as not selected, unnecessary app data as not needed for this app, and unknown data as unsupported data."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Send a file from A6 to the phone",
+        "steps": [
+          "Click Add file to share on A6 and pick a file.",
+          "Click File QR or choose the file on the phone Files page.",
+          "The phone downloads the file."
+        ]
+      },
+      {
+        "title": "Send a file from the phone to A6",
+        "steps": [
+          "Open Files or Transfer in the phone browser.",
+          "Choose a file and tap Send to A6.",
+          "The file appears under RECEIVED ON A6 in nvll Phone."
+        ]
+      },
+      {
+        "title": "Hand off a link with a QR code",
+        "steps": [
+          "Type a title and link on A6 and click Save link.",
+          "Click Link QR.",
+          "Scan the QR code on the phone; the phone browser opens the shared link."
+        ]
+      },
+      {
+        "title": "Use the Wi-Fi QR fallback",
+        "steps": [
+          "Use this when the phone cannot pair over Bluetooth. The local web shelf starts with nvll Phone on a free port.",
+          "Scan the QR code with the phone camera, or type the address in the phone browser.",
+          "Pick Files, Notes, Browser or Transfer. The local web shelf works the same as before."
+        ]
+      },
+      {
+        "title": "Refuse or stop a share",
+        "steps": [
+          "Before a transfer, leave the tick box off for any item you do not want. The transfer list on A6 is fixed when you choose Send and receive selected.",
+          "Any item that is not in the ticked list is refused with the reason not selected.",
+          "App data that is not needed for phone share, such as Browser, Video or Terminal, is refused with not needed for this app.",
+          "Unknown or malformed data is refused with unsupported data. The transfer log shows every refusal."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Bluetooth link and chosen data share",
+      "items": [
+        {
+          "name": "Bluetooth RFCOMM link",
+          "what": "nvll Phone listens on Windows Bluetooth sockets with a Classic RFCOMM serial service. It shows the connection state and the connected phone name. The nvll Computer app on Android connects with the same service UUID.",
+          "how": "Start nvll Phone. Pair the phone in Windows Bluetooth settings, then open nvll Computer on the phone and choose the paired PC."
+        },
+        {
+          "name": "Paired phones",
+          "what": "Lists the paired Bluetooth devices from Windows. Open Bluetooth settings opens the Windows pairing page. Refresh paired phones reads the list again.",
+          "how": "Read Paired phones in the Bluetooth link card, or choose Refresh paired phones."
+        },
+        {
+          "name": "What to share",
+          "what": "One clear list before any transfer. Settings covers theme, shortcuts and shelf layout. Each app data row is its own tick box: nvll Notes, nvll Tasks, nvll Journal, nvll Sites, nvll Tables and nvll Read. Each row shows its file count and size.",
+          "how": "Tick the rows in What to share on A6 and on the phone, then choose Send and receive selected."
+        },
+        {
+          "name": "Refusal reasons",
+          "what": "Only ticked data is sent or accepted. Unticked compatible data is refused as not selected. App data that is not needed for phone share, such as Browser, Video, Terminal, logs or caches, is refused as not needed for this app. Unknown or malformed data is refused as unsupported data.",
+          "how": "Send or request an item that is not ticked and read the transfer log."
+        },
+        {
+          "name": "Transfer log",
+          "what": "A short on-screen log lists what was sent, what was received and what was refused with its plain reason. It also records phone receipts and the end of the transfer. Lines are saved to transfer-log.txt in the phone data folder.",
+          "how": "Read Transfer log under the Bluetooth link card after a transfer."
+        },
+        {
+          "name": "Settings and app data format",
+          "what": "Settings sends shelf.json, theme.txt when present, launcher settings and the saved launcher layout. App data sends small text and data files from each app data folder. Logs, caches, trash and files over the size limit are left out.",
+          "how": "Tick Settings or an app row, transfer, then check the app data folder of the other device."
+        },
+        {
+          "name": "Wi-Fi QR fallback",
+          "what": "The local web shelf on a free port, with a QR code and Files, Notes, Browser and Transfer, stays available for phones that cannot pair over Bluetooth. The web page uses the nvll black, grey and purple palette.",
+          "how": "Scan the QR code or type the address from the Wi-Fi fallback card into the phone browser."
+        },
+        {
+          "name": "Android app",
+          "what": "nvll for Android is a small native app with a shelf for nvll Computer, nvll Notes and nvll Files. nvll Computer asks for the normal Bluetooth permissions, asks to turn Bluetooth on, lists paired devices and connects to the PC. It shows what came in and what was refused. This is a work in progress and has no public download.",
+          "how": "Build from apps/phone/android, or use the local debug APK kept outside the public site."
+        }
+      ]
+    },
+    {
+      "name": "Phone shelf in the browser",
+      "items": [
+        {
+          "name": "Files",
+          "what": "Lists files shared from A6 for download and has a form to send a file from the phone to A6.",
+          "how": "Open the address from the QR code, then tap Files."
+        },
+        {
+          "name": "Notes",
+          "what": "Reads .md notes in the phone data notes folder and adds notes from the phone.",
+          "how": "Tap Notes, then pick a note or type a title and text and save."
+        },
+        {
+          "name": "Browser",
+          "what": "Shows links shared from A6 and adds a link from the phone. Tapping a link opens it in the phone browser.",
+          "how": "Tap Browser, then open a link or fill the link form."
+        },
+        {
+          "name": "Transfer",
+          "what": "One page to send a file or link to A6 and see files received from the phone.",
+          "how": "Tap Transfer, choose a file, or type a link, then send."
+        }
+      ]
+    },
+    {
+      "name": "Code handoff on A6",
+      "items": [
+        {
+          "name": "Local address and QR",
+          "what": "Shows the local-network address with a random path token and a QR code made offline by nvll Phone.",
+          "how": "Click Home QR or copy the address into the phone browser."
+        },
+        {
+          "name": "File QR and Link QR",
+          "what": "File QR encodes a short item link that downloads a shared file; Link QR encodes a short go link that redirects to a saved link.",
+          "how": "Share a file or save a link, then click File QR or Link QR and scan it on the phone."
+        },
+        {
+          "name": "No account, local only",
+          "what": "The tiny HTTP server listens only for the random token path. Data stays in the phone data folder on A6; no cloud or account is used.",
+          "how": "Use it on the same Wi-Fi or local network as A6."
+        }
+      ]
+    },
+    {
+      "name": "Local data",
+      "items": [
+        {
+          "name": "Phone data folder",
+          "what": "share holds files for the phone, inbox holds files from the phone, notes holds .md notes and links.json holds shared links.",
+          "how": "Open the nvll phone data folder under %LOCALAPPDATA%\\nvll\\phone or the portable data\\phone folder."
+        },
+        {
+          "name": "Plugin events and crash notes",
+          "what": "nvll Phone writes local events for plugin hooks on open, close, share, upload, note and link, and saves a short crash note on failure.",
+          "how": "Add a script in the plugins folder or open nvll Today."
+        },
+        {
+          "name": "Transfer log file",
+          "what": "transfer-log.txt in the phone data folder keeps the lines shown in the on-screen transfer log.",
+          "how": "Open %LOCALAPPDATA%\\\\nvll\\\\profiles\\\\<profile-id>\\\\data\\\\phone\\\\transfer-log.txt, or the profile phone data folder in a portable copy."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "A public Android or iOS download. Android is a local debug build in progress; iOS is in progress. The site shows a Work in progress notice and no download link.",
+    "Cloud sync, remote access outside the local network and accounts.",
+    "Full editing of shelf files on the phone; Files downloads and uploads whole files."
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.1.0",
+      "title": "Bluetooth phone link and chosen data share.",
+      "summary": "nvll Phone pairs over Bluetooth Classic RFCOMM or the existing Wi-Fi QR fallback. A What to share list sends only ticked settings and app data, refuses the rest with a plain reason, and shows connection state and a transfer log.",
+      "points": [
+        "Bluetooth Classic RFCOMM link with Windows Bluetooth sockets",
+        "Paired phone list and connection state",
+        "What to share with Settings and six app data tick boxes",
+        "Refusals: not selected, not needed for this app, unsupported data",
+        "Transfer log of sent, received and refused items",
+        "Wi-Fi QR local web shelf kept working",
+        "Local Android app with nvll Computer, nvll Notes and nvll Files"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "version": "1.0.3",
+      "title": "Shared icon, window memory and theme support.",
+      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+      "points": [
+        "Shared monochrome app icon",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.2",
+      "title": "Uses the local network address with a gateway.",
+      "summary": "The phone address prefers the active network adapter with a gateway, so the QR code points at the Wi-Fi or LAN address of A6.",
+      "points": [
+        "LAN address with gateway",
+        "Phone browser shelf",
+        "QR code handoff"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Phone window opens cleanly.",
+      "summary": "Uses the shared shelf button style so the phone companion window opens on the installed copy.",
+      "points": [
+        "Shared shelf button style",
+        "Files and notes both ways",
+        "QR code handoff"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "Phone companion and code handoff.",
+      "summary": "A local phone shelf in the browser with Files, Notes, Browser and Transfer, plus an offline QR code on A6 for a shared file or link.",
+      "points": [
+        "Local phone browser shelf",
+        "Files and notes both ways",
+        "QR code handoff",
+        "No account or cloud"
+      ]
+    }
+  ]
+}

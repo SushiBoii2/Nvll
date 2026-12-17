@@ -1,0 +1,359 @@
+{
+  "id": "read",
+  "name": "nvll Read",
+  "shortDescription": "A local PDF and EPUB reader with page navigation, zoom, contents, bookmarks and highlights saved to nvll Notes.",
+  "version": "1.0.3",
+  "size": "66.3 MB",
+  "sizeBytes": 69540442,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/read",
+  "order": 10,
+  "guide": {
+    "firstStart": [
+      "Install nvll Read from the nvll Launcher shelf, or unpack the release ZIP and open nvll-read.exe.",
+      "The window opens empty with “Open a PDF or EPUB file” and an Open file button. The status line reads “Offline reader”.",
+      "Click Open, press Ctrl+O, or click Open file in the empty state to pick a .pdf or .epub file.",
+      "PDF pages are drawn by the Windows PDF engine. EPUB books are read from the file on this PC. Bookmarks are stored in %LOCALAPPDATA%\\nvll\\read\\bookmarks.json."
+    ],
+    "basicJob": {
+      "title": "Highlight a PDF page into nvll Notes",
+      "steps": [
+        "Click Open and pick a PDF. Enter the page to highlight with Next page, Previous page, the arrow keys or the CONTENTS list.",
+        "Click Highlight. The “Save highlight to Notes” dialog opens with “Highlight on page N” in the text box, where N is the current page.",
+        "Type or paste the passage in the box. Click Save to Notes or press Enter; click Cancel or press Esc to close without saving.",
+        "nvll Read adds the highlight to %LOCALAPPDATA%\\nvll\\notes\\Reading highlights - <book name>.md and writes “Saved highlight to Notes: Reading highlights - <book name>.md” in the status line.",
+        "Open nvll Notes to read the highlight. It has a link back to the book file at #page=N."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Open a PDF or EPUB",
+        "steps": [
+          "Click Open, press Ctrl+O, or click Open file in the empty state.",
+          "The native file picker shows Books (*.pdf;*.epub), PDF (*.pdf) and EPUB (*.epub) filters.",
+          "Pick a file. The title bar shows the file name; the bottom-right shows the full path; the status line shows the book title and page count.",
+          "You can also start nvll-read.exe with a file path, and with --page N to start at a page or chapter. If you pass --page before the file, it still applies.",
+          "If the file cannot be opened, the status line shows “Could not open the file.” and the reason, and the empty state stays visible."
+        ]
+      },
+      {
+        "title": "Move through pages and zoom",
+        "steps": [
+          "Click Previous page or Next page in the toolbar to move one page or chapter at a time. The page label shows your position, for example 3 / 12.",
+          "Press Left or Right to move back or forward when focus is not inside the EPUB text pane.",
+          "Click Zoom out or Zoom in, or press Ctrl+Minus or Ctrl+Plus, to change zoom by 25%. The range is 50% to 300%; zoom resets to 100% when you open another book.",
+          "For an EPUB, scroll the text pane with the mouse wheel or scroll bar to read within the chapter."
+        ]
+      },
+      {
+        "title": "Jump with Contents",
+        "steps": [
+          "Look at the CONTENTS list on the left. For a PDF it shows the file's outline entries when one can be read; otherwise it lists Page 1, Page 2 and so on.",
+          "For an EPUB it shows the book's navigation entries, then the NCX entries, or chapter titles when neither is present.",
+          "Click an entry to jump to that page, chapter or section. The current entry stays selected as you move."
+        ]
+      },
+      {
+        "title": "Add, visit and remove bookmarks",
+        "steps": [
+          "Go to the page you want and click Bookmark. The page is added under BOOKMARKS; the status line shows “Bookmarked page N.”",
+          "Click a bookmark in the list to jump to its page. Bookmarks are sorted by page.",
+          "To remove a bookmark, go to that page and click Remove. The status line shows “Bookmark removed.”",
+          "Bookmarks are saved for each file path in bookmarks.json and stay after you close the app."
+        ]
+      },
+      {
+        "title": "Highlight text in an EPUB",
+        "steps": [
+          "Open an EPUB and drag the mouse over the passage in the reading pane to select it.",
+          "Click Highlight. The selected text is used at once, without a dialog window.",
+          "If nothing is selected, the status line says “Select text in the book first, then click Highlight.”",
+          "nvll Read adds the highlight to Reading highlights - <book name>.md in nvll Notes, with the page number and a link back to the file."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Open and read",
+      "items": [
+        {
+          "name": "Open file",
+          "what": "Opens a native picker for .pdf and .epub files. Picking a file loads it and resets zoom to 100%. The picker starts in the current book's folder when one is open.",
+          "how": "Click Open in the toolbar, or press Ctrl+O."
+        },
+        {
+          "name": "Open from empty state",
+          "what": "Opens the same file picker when no book is open.",
+          "how": "Click Open file in the middle of the empty window."
+        },
+        {
+          "name": "Unsupported file message",
+          "what": "Shows “Choose a PDF or EPUB file.” in the status line and keeps the current view.",
+          "how": "Pick a file that is not .pdf or .epub."
+        },
+        {
+          "name": "Command-line file and page",
+          "what": "Opens the file at start. --page N starts at page or chapter N for a PDF or EPUB; the value is clamped to the book length.",
+          "how": "nvll-read.exe \"C:\\path\\book.pdf\" --page 3, or nvll-read.exe --page 3 \"C:\\path\\book.epub\""
+        },
+        {
+          "name": "Previous page",
+          "what": "Moves to the previous PDF page, or the previous EPUB chapter. At the first page it does nothing.",
+          "how": "Click Previous page in the toolbar, or press Left when focus is not inside the EPUB reading pane."
+        },
+        {
+          "name": "Next page",
+          "what": "Moves to the next PDF page, or the next EPUB chapter. At the last page it does nothing.",
+          "how": "Click Next page in the toolbar, or press Right when focus is not inside the EPUB reading pane."
+        },
+        {
+          "name": "Page label",
+          "what": "Shows the current page and total pages, for example 4 / 24. For EPUB it counts chapters; it shows — / — before a book loads.",
+          "how": "Toolbar, between the Previous and Next buttons."
+        },
+        {
+          "name": "PDF page view",
+          "what": "Shows the current PDF page as an image, centered in a scrolling pane. Pages scroll with the scroll bars when the page is wider or taller than the window.",
+          "how": "Open a PDF."
+        },
+        {
+          "name": "EPUB reading pane",
+          "what": "Shows one EPUB chapter as selectable text with headings, paragraphs, lists, quotes, code, images and horizontal rules. Links are shown in muted colour and are not clickable. Select text with the mouse to copy or highlight.",
+          "how": "Open an EPUB."
+        },
+        {
+          "name": "Title and file path",
+          "what": "The title bar shows the file name. The bottom-right status shows the full file path, with the path as a tooltip, trimmed with an ellipsis if it is long.",
+          "how": "Open a book."
+        },
+        {
+          "name": "Status line",
+          "what": "Shows messages such as “Opening file…”, “Page 3 of 12 · book.pdf”, chapter title and page count, bookmark and highlight messages, or errors.",
+          "how": "Bottom left of the window."
+        }
+      ]
+    },
+    {
+      "name": "Zoom",
+      "items": [
+        {
+          "name": "Zoom in",
+          "what": "Increases zoom by 25% up to 300%. For a PDF the page is drawn again at the new size; for an EPUB the text zoom changes at once.",
+          "how": "Click Zoom in in the toolbar, or press Ctrl+Plus (Ctrl and + or the = key)."
+        },
+        {
+          "name": "Zoom out",
+          "what": "Decreases zoom by 25% down to 50%. For a PDF the page is drawn again at the new size; for an EPUB the text zoom changes at once.",
+          "how": "Click Zoom out in the toolbar, or press Ctrl+Minus (Ctrl and -)."
+        },
+        {
+          "name": "Zoom label",
+          "what": "Shows the current zoom from 50% to 300%, starting at 100% each time a book opens.",
+          "how": "Toolbar, between Zoom out and Zoom in."
+        }
+      ]
+    },
+    {
+      "name": "Contents list",
+      "items": [
+        {
+          "name": "PDF outline",
+          "what": "Lists the outline entries read from the PDF, with each title jumping to its page. When no outline can be read, the list falls back to Page 1, Page 2 and so on for every page.",
+          "how": "CONTENTS list on the left. Click an entry to jump."
+        },
+        {
+          "name": "EPUB contents",
+          "what": "Lists the EPUB 3 navigation entries, or the EPUB 2 NCX entries, or chapter titles when neither is present. Entries that point to a section jump to that section and scroll it into view; entries without an anchor go to the top of the chapter.",
+          "how": "CONTENTS list on the left. Click an entry to jump."
+        },
+        {
+          "name": "Current contents selection",
+          "what": "Marks the contents entry for the PDF page or EPUB chapter you are reading.",
+          "how": "Move pages or chapters; the list follows."
+        }
+      ]
+    },
+    {
+      "name": "Bookmarks",
+      "items": [
+        {
+          "name": "Add bookmark",
+          "what": "Adds the current page or EPUB chapter to the book's bookmark list with the current date and time. A page can be bookmarked once; a second try shows “Page N is already bookmarked.” The list is saved at once and sorted by page.",
+          "how": "Go to the page and click Bookmark in the toolbar."
+        },
+        {
+          "name": "Remove bookmark",
+          "what": "Removes the bookmark on the current page. If there is none, the status line shows “No bookmark on page N.”",
+          "how": "Go to the bookmarked page and click Remove in the toolbar."
+        },
+        {
+          "name": "Bookmarks list",
+          "what": "Shows “Page N” for PDF bookmarks and “Page N · <chapter title>” for EPUB bookmarks. Clicking a row jumps to that page or chapter.",
+          "how": "BOOKMARKS list on the left, below CONTENTS."
+        },
+        {
+          "name": "Bookmark storage",
+          "what": "Stores bookmarks per book in bookmarks.json, keyed by the book's full path and matched without regard to letter case. The data folder is %LOCALAPPDATA%\\nvll\\read.",
+          "how": "Automatic.",
+          "setting": "bookmarks.json"
+        }
+      ]
+    },
+    {
+      "name": "Highlights to nvll Notes",
+      "items": [
+        {
+          "name": "Highlight in a PDF",
+          "what": "Opens the “Save highlight to Notes” dialog with “Highlight on page N” pre-filled in the Highlight text box and a hint that the quote saves into nvll Notes with a link back to the page. Edit or replace the text, then save. The PDF page is an image, so there is no text selection on the page itself.",
+          "how": "Go to the page and click Highlight in the toolbar."
+        },
+        {
+          "name": "Highlight in an EPUB",
+          "what": "Saves the text currently selected in the EPUB reading pane at once, without a dialog. If no text is selected, the status line shows “Select text in the book first, then click Highlight.”",
+          "how": "Select text with the mouse in the EPUB pane, then click Highlight in the toolbar."
+        },
+        {
+          "name": "Save or cancel a PDF highlight",
+          "what": "Save to Notes (or Enter) writes the highlight and closes the dialog. Cancel (or Esc) closes the dialog without writing.",
+          "how": "Save to Notes or Cancel in the highlight dialog; Enter or Esc."
+        },
+        {
+          "name": "Highlight note file",
+          "what": "Writes Markdown to %LOCALAPPDATA%\\nvll\\notes\\Reading highlights - <book file name without extension>.md. The first highlight creates the file with a heading and the book path. Each highlight adds a heading like “## Page N · 2026-12-16 14:05”, the quote as a Markdown block quote, and a link like [Open book.pdf at page N](file:///...#page=N).",
+          "how": "Automatic when a highlight is saved.",
+          "setting": "Reading highlights - <book>.md"
+        },
+        {
+          "name": "Highlight length and empty quote",
+          "what": "A quote is trimmed; a long quote is cut at 4000 characters with an ellipsis. If the PDF highlight box is empty, the quote text becomes “Page N”.",
+          "how": "Automatic when saving."
+        },
+        {
+          "name": "Save confirmation and errors",
+          "what": "On success the status line shows “Saved highlight to Notes: Reading highlights - <book>.md”. On failure it shows “Could not save the highlight.” and the reason, and logs the error.",
+          "how": "Automatic after Save to Notes or Highlight."
+        },
+        {
+          "name": "Notes folder location",
+          "what": "Highlights go to the shared nvll Notes folder, %LOCALAPPDATA%\\nvll\\notes. Set NVLL_NOTES_DATA_DIR to use another Notes folder; nvll Read and nvll Notes must use the same folder to see the same notes.",
+          "how": "Automatic; use the environment variable before starting the app.",
+          "setting": "NVLL_NOTES_DATA_DIR"
+        }
+      ]
+    },
+    {
+      "name": "EPUB support details",
+      "items": [
+        {
+          "name": "EPUB structure",
+          "what": "Reads the EPUB package (container.xml, OPF, spine) locally from the .epub ZIP file. Chapters are listed by chapter in spine order; the contents list uses EPUB 3 nav entries when present, then EPUB 2 NCX, then chapter titles. Book title comes from the OPF title, or the file name if missing.",
+          "how": "Open a .epub file."
+        },
+        {
+          "name": "Images and formatting",
+          "what": "Renders headings, paragraphs, bold, italic, code, block quotes, ordered and unordered lists, preformatted text, images inside the EPUB (up to 640 by 800 pixels) and horizontal rules. Tables are read as their text content; CSS layout is not applied.",
+          "how": "Open an EPUB chapter."
+        },
+        {
+          "name": "EPUB errors",
+          "what": "An invalid EPUB, a missing container.xml, missing package file, DRM-protected book or damaged archive shows “Could not open the file.” with the reason in the status line. If one chapter fails to parse, its raw text is shown in muted colour and the error is logged.",
+          "how": "Open a bad or protected EPUB."
+        }
+      ]
+    },
+    {
+      "name": "Window, shortcuts and data",
+      "items": [
+        {
+          "name": "Window controls",
+          "what": "Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 780 by 520.",
+          "how": "Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right."
+        },
+        {
+          "name": "Dark theme",
+          "what": "nvll Read always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.",
+          "how": "Built in; there is no setting."
+        },
+        {
+          "name": "Keyboard shortcuts",
+          "what": "Ctrl+O opens a book. Ctrl+Plus zooms in and Ctrl+Minus zooms out by 25%. Left and Right move to the previous or next page or chapter when focus is not in the EPUB reading pane.",
+          "how": "Ctrl+O, Ctrl+Plus, Ctrl+Minus, Left, Right"
+        },
+        {
+          "name": "Data folder",
+          "what": "Holds bookmarks.json and read.log. The default is %LOCALAPPDATA%\\nvll\\read.",
+          "how": "Automatic.",
+          "setting": "NVLL_READ_DATA_DIR"
+        },
+        {
+          "name": "Change the data folder",
+          "what": "Sets another folder for bookmarks.json and read.log. Set it before you start the app.",
+          "how": "Set the environment variable NVLL_READ_DATA_DIR to a folder path, then start nvll Read.",
+          "setting": "NVLL_READ_DATA_DIR"
+        },
+        {
+          "name": "Log file",
+          "what": "Writes opened files, contents jumps, outline or EPUB parse errors and highlight saves to read.log in the data folder.",
+          "how": "Automatic.",
+          "setting": "read.log"
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "A PDF page is shown as an image. You cannot select text on the page; Highlight opens a text dialog for you to type or paste the quote.",
+    "Links in an EPUB are shown as text and are not clickable.",
+    "No search inside a book, no editing, no text-to-speech, no EPUB CSS layout, and no reopening of the last book at start. The app does not open itself from a PDF or EPUB file association unless you pass the file on the command line."
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.0.3",
+      "title": "Shared icon, window memory and theme support.",
+      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+      "points": [
+        "Shared monochrome app icon",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.2",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Shared shelf look and portable folder.",
+      "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
+      "points": [
+        "Shared theme and accent",
+        "Shared settings window",
+        "Portable folder"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "A local PDF and EPUB reader with page navigation, zoom, contents, bookmarks and highlights saved to nvll Notes.",
+      "points": [
+        "PDF and EPUB",
+        "Contents",
+        "Notes highlights"
+      ]
+    }
+  ]
+}

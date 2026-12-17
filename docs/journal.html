@@ -1,0 +1,542 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One page per day with a mood pick, quick capture line, notes, search across all days and a calendar. Saved as plain Markdown files. Version 1.0.3, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/journal.html">
+  <title>nvll Journal documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Journal</span></p>
+        <div class="docs-hero__titlerow">
+          <span class="docs-hero__icon"><span class="app-icon app-icon--xl" style="--icon: url('../assets/app-icons/nvll-journal.svg')" aria-hidden="true"></span></span>
+          <h1 class="docs-title">nvll Journal</h1>
+        </div>
+        <p class="docs-lede">One page per day with a mood pick, quick capture line, notes, search across all days and a calendar. Saved as plain Markdown files.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="journal" data-doc-field="version">1.0.3</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="journal" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/journal</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Journal</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Journal from the nvll Launcher shelf, or unpack the release ZIP and open nvll-journal.exe.</li>
+            <li>The app opens on today's date with a calendar on the left and the day page on the right.</li>
+            <li>Each day is one plain Markdown file in %LOCALAPPDATA%\nvll\journal named yyyy-MM-dd.md, for example 2026-12-16.md.</li>
+            <li>Type in the quick capture box or the notes box. Mood buttons sit above them.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Write today's page with a mood and a quick line</h3>
+            <ol class="docs-steps">
+            <li>Click a mood button, for example Good. The button turns purple to show it is picked. Click it again to clear the mood.</li>
+            <li>Click the Quick capture line box, type a short line and press Enter or click Add. The line appears above the notes box.</li>
+            <li>Click in the Notes box and write the day. The page saves by itself shortly after you stop typing.</li>
+            <li>Click Save to write the page at once. The status bar shows the date and the file path shows in the bottom right.</li>
+            <li>Click a day in the calendar, or Previous day and Next day, to move to another page.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Jump to a day with the calendar</h4>
+            <ol class="docs-steps">
+              <li>Use the ‹ and › buttons beside the month name to move back or forward one month.</li>
+              <li>Click a day number in the calendar. The page for that date loads.</li>
+              <li>Days with bold numbers already have a saved journal file.</li>
+              <li>Click Today to return to the current date, or use Previous day and Next day to step one day.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Search across all days</h4>
+            <ol class="docs-steps">
+              <li>Type a word in the Search journal box at the left.</li>
+              <li>Every Markdown journal file is searched without case. The line above the results counts the days matched.</li>
+              <li>Click a result to jump to that day's page.</li>
+              <li>Clear the search box to empty the results.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Read or back up a day as Markdown</h4>
+            <ol class="docs-steps">
+              <li>Open %LOCALAPPDATA%\nvll\journal in any text editor or nvll Notes.</li>
+              <li>Each day is a file named yyyy-MM-dd.md with a heading, a Mood line, a Quick capture list and a Notes section.</li>
+              <li>Edit or copy the file like any plain text file. nvll Journal reads the file when you open that day.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">20 functions in 5 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-day-page">Day page</a></li>
+          <li><a href="#group-mood-and-quick-capture">Mood and quick capture</a></li>
+          <li><a href="#group-calendar">Calendar</a></li>
+          <li><a href="#group-search">Search</a></li>
+          <li><a href="#group-files-data-and-window">Files, data and window</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-day-page">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Day page</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-journal-1">
+            <h4 class="docs-fn__name">Day heading</h4>
+            <p class="docs-fn__what">Shows the selected date in full, for example Wednesday, 16 December 2026.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Top bar, centre left.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-2">
+            <h4 class="docs-fn__name">Previous day</h4>
+            <p class="docs-fn__what">Saves the current page if needed and opens the day before.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click ‹ in the top bar, or use Previous day.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-3">
+            <h4 class="docs-fn__name">Next day</h4>
+            <p class="docs-fn__what">Saves the current page if needed and opens the day after.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click › in the top bar, or use Next day.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-4">
+            <h4 class="docs-fn__name">Today</h4>
+            <p class="docs-fn__what">Opens today's page and shows today's month in the calendar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Today in the top bar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-5">
+            <h4 class="docs-fn__name">Notes box</h4>
+            <p class="docs-fn__what">The main text area for the day. Text is saved to the Markdown Notes section after a short pause and on Save.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click in the Notes box and type.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-6">
+            <h4 class="docs-fn__name">Save</h4>
+            <p class="docs-fn__what">Writes the current day to its Markdown file at once. The status bar shows the saved date.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Save in the top bar, or press Ctrl+S.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-7">
+            <h4 class="docs-fn__name">Autosave</h4>
+            <p class="docs-fn__what">Mood picks, quick lines and notes save by themselves about a second after the change. Changing day or closing the window saves any pending change first.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-mood-and-quick-capture">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Mood and quick capture</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-journal-8">
+            <h4 class="docs-fn__name">Mood pick</h4>
+            <p class="docs-fn__what">Five buttons: Very low, Low, Neutral, Good and Great. The picked mood is highlighted with purple and saved as the Mood line in the Markdown file. Click the picked mood again to clear it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a Mood button above Quick capture.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-9">
+            <h4 class="docs-fn__name">Quick capture line</h4>
+            <p class="docs-fn__what">A single line box for a short note. Press Enter or click Add to add the line to the day's Quick capture list and clear the box.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the Quick capture line box, type, then press Enter or click Add.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-10">
+            <h4 class="docs-fn__name">Quick capture list</h4>
+            <p class="docs-fn__what">Shows the quick lines added to this day as bullets. They are saved as a Markdown list under Quick capture.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Below the Quick capture box.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-calendar">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Calendar</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-journal-11">
+            <h4 class="docs-fn__name">Month label</h4>
+            <p class="docs-fn__what">Shows the month and year in the calendar, for example December 2026.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Above the calendar grid.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-12">
+            <h4 class="docs-fn__name">Previous month and Next month</h4>
+            <p class="docs-fn__what">Moves the calendar one month back or forward without changing the open day.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click ‹ or › beside the month label.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-13">
+            <h4 class="docs-fn__name">Day button</h4>
+            <p class="docs-fn__what">Loads that day's page and moves the calendar month to it if needed. The selected day has a purple background and today's number is purple text. Days with a saved file are bold.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a day number in the calendar.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-search">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Search</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-journal-14">
+            <h4 class="docs-fn__name">Search journal</h4>
+            <p class="docs-fn__what">Searches the text of every yyyy-MM-dd.md file in the journal folder as you type, without case.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in the Search journal box at the left.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-15">
+            <h4 class="docs-fn__name">Search count</h4>
+            <p class="docs-fn__what">Shows 1 day matched or N days matched above the results.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown under the Search journal box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-16">
+            <h4 class="docs-fn__name">Search results</h4>
+            <p class="docs-fn__what">Lists each matching day as yyyy-MM-dd with a short snippet around the match, newest day first. Click a result to open that day.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>The list under the search box.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-files-data-and-window">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Files, data and window</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-journal-17">
+            <h4 class="docs-fn__name">Markdown file format</h4>
+            <p class="docs-fn__what">Each day is yyyy-MM-dd.md in UTF-8: a level-1 heading with the date, a Mood line, a Quick capture section with bullet lines, and a Notes section with the notes text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open %LOCALAPPDATA%\nvll\journal\yyyy-MM-dd.md in any text editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-18">
+            <h4 class="docs-fn__name">Load a day</h4>
+            <p class="docs-fn__what">Reads that day's file when the day opens. Missing files open as an empty page and are only written after you change something or click Save.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic when you pick a day.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-19">
+            <h4 class="docs-fn__name">Data folder and log</h4>
+            <p class="docs-fn__what">Journal files and journal.log live in %LOCALAPPDATA%\nvll\journal.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set NVLL_JOURNAL_DATA_DIR to use another folder for days and the log.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_JOURNAL_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-journal-20">
+            <h4 class="docs-fn__name">Window controls and theme</h4>
+            <p class="docs-fn__what">Drag the title bar to move the window and double-click it to maximize or restore. The window is resizable with a minimum size of 700 by 480. The dark nvll theme is always used.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Title bar and window buttons.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Journal, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-0-3" data-app="journal" data-version="1.0.3">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Journal</span>
+              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
+              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
+              <ul class="timeline__points">
+                <li>Shared monochrome app icon</li>
+                <li>Window size, position and monitor memory</li>
+                <li>Follows built-in themes and accent hue</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-2" data-app="journal" data-version="1.0.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Journal</span>
+              <div class="timeline__version"><span>v1.0.2</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-1" data-app="journal" data-version="1.0.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Journal</span>
+              <div class="timeline__version"><span>v1.0.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look and portable folder.</h3>
+              <p>This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.</p>
+              <ul class="timeline__points">
+                <li>Shared theme and accent</li>
+                <li>Shared settings window</li>
+                <li>Portable folder</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="journal" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Journal</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>One page per day with a mood pick, quick capture, notes, search and a calendar. Each day saves as a plain Markdown file.</p>
+              <ul class="timeline__points">
+                <li>One page per day</li>
+                <li>Mood and notes</li>
+                <li>Plain Markdown</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>There is no delete-day button, no tags, no attachments and no encryption. Day files are plain Markdown in the journal folder.</li>
+            <li>Search is plain case-insensitive text matching on each file; it does not rank results or search inside other apps.</li>
+            <li>Mood is one choice for the day. The five moods are fixed.</li>
+            <li>Quick capture lines cannot be edited or removed in the window; edit the Markdown file to change them.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="today.html">← nvll Today</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="phone.html">nvll Phone →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+            <li><a href="sites.html">nvll Sites</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

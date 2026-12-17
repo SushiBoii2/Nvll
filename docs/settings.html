@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="One settings window for the whole shelf. Choose a built-in theme and accent hue with live preview, Continue where you left off, autostart rules, update channel and shortcuts. Every nvll app reads the same shelf.json. Version 1.1.0, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/settings.html">
+  <title>nvll Settings documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Settings</span></p>
+        <div class="docs-hero__titlerow">
+          <span class="docs-hero__icon"><span class="app-icon app-icon--xl" style="--icon: url('../assets/app-icons/nvll-settings.svg')" aria-hidden="true"></span></span>
+          <h1 class="docs-title">nvll Settings</h1>
+        </div>
+        <p class="docs-lede">One settings window for the whole shelf. Choose a built-in theme and accent hue with live preview, Continue where you left off, autostart rules, update channel and shortcuts. Every nvll app reads the same shelf.json.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="settings" data-doc-field="version">1.1.0</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="settings" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/settings</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Settings</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Settings from the nvll Launcher shelf, or unpack the release ZIP and open nvll-settings.exe.</li>
+            <li>The window shows Theme, Accent, Update channel, Shortcuts and Portable mode in one place.</li>
+            <li>Pick the options you want and click Save settings. Theme and accent update immediately, and every nvll app reads the same shelf.json the next time it starts.</li>
+            <li>The shortcuts open Search and Settings from any app. The portable panel says whether this copy is running from a portable folder.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Set one look for the shelf</h3>
+            <ol class="docs-steps">
+            <li>Click Light, Dark or High contrast under Theme, or keep System to follow Windows.</li>
+            <li>Click Violet, Blue, Green, Amber or Purple under Accent. The selected option shows a dot and the accent colour.</li>
+            <li>Click Stable or Beta under Update channel.</li>
+            <li>Check the shortcut boxes: Ctrl+Alt+F opens Search and Ctrl+Alt+Comma opens Settings. Change them if needed, then click Save settings.</li>
+            <li>The status line says Saved with the chosen theme, accent and channel. The file is %LOCALAPPDATA%\nvll\shelf.json, or &lt;portable root&gt;\data\shelf.json in portable mode.</li>
+            <li>For autostart, type app ids separated by commas in Start with launcher, set Sleep after minutes, then click Save settings.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Change the theme and accent</h4>
+            <ol class="docs-steps">
+              <li>Open nvll Settings and click a Theme option and an Accent option.</li>
+              <li>Click Save settings. The window repaints at once and the status line confirms the choice.</li>
+              <li>Start or restart any nvll app: it reads the same theme and accent from shelf.json.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Choose the update channel</h4>
+            <ol class="docs-steps">
+              <li>Click Stable or Beta under Update channel.</li>
+              <li>Click Save settings. The channel is stored in shelf.json for the shelf tools and apps.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Change the shortcuts</h4>
+            <ol class="docs-steps">
+              <li>Edit Open Search or Open Settings. Use Ctrl or Alt plus one key, for example Ctrl+Alt+F or Ctrl+Alt+Comma.</li>
+              <li>Make the two shortcuts different and click Save settings. Search and Settings register the saved shortcut when they start.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Check portable mode</h4>
+            <ol class="docs-steps">
+              <li>Look at the Portable mode panel. Off means data lives in %LOCALAPPDATA%\nvll. On shows the folder that holds the shelf.</li>
+              <li>To turn it on, copy the apps and data into one folder, add an empty nvll-portable.flag file at its top, and start the apps from that folder. Or set NVLL_PORTABLE_ROOT to the folder.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Turn Continue where you left off on or off</h4>
+            <ol class="docs-steps">
+              <li>Open nvll Settings and find Continue where you left off.</li>
+              <li>Tick it to make nvll Launcher offer to reopen last time's apps and Browser tabs on start. Untick it to start clean on Home.</li>
+              <li>Click Save settings. You can also change the same option in the launcher Settings card.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">12 functions in 2 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-appearance-and-updates">Appearance and updates</a></li>
+          <li><a href="#group-shortcuts-and-portable-mode">Shortcuts and portable mode</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-appearance-and-updates">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Appearance and updates</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-settings-1">
+            <h4 class="docs-fn__name">Theme</h4>
+            <p class="docs-fn__what">System follows Windows. Light and Dark force that look. Ink dark is near-black, Slate dark is blue-grey and Paper light is warm off-white. High contrast uses black, white and yellow. Every theme keeps text and panels readable.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a Theme button, look at the live preview, then click Save settings.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-settings-2">
+            <h4 class="docs-fn__name">Accent</h4>
+            <p class="docs-fn__what">Violet, Blue, Green, Amber or Purple, or a custom hue from the slider. This sets the single accent colour used for focus, selection and the cursor, with NvAccentText kept readable in each theme.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click an Accent button or move the Hue slider, then click Save settings.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-settings-3">
+            <h4 class="docs-fn__name">Update channel</h4>
+            <p class="docs-fn__what">Stable or Beta. Stored in shelf.json.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Stable or Beta and click Save settings.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-settings-4">
+            <h4 class="docs-fn__name">User theme file</h4>
+            <p class="docs-fn__what">One text file at &lt;shelf data&gt;	heme.txt holds a user theme. Lines such as theme=contrast and accent=purple override shelf.json.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Create theme.txt in the shelf data folder, write theme= and accent= lines, then start any nvll app.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-settings-5">
+            <h4 class="docs-fn__name">Accent hue and live preview</h4>
+            <p class="docs-fn__what">The Hue slider picks a custom accent colour from 0 to 359 degrees. The preview card updates at once with panels, a primary button, an accent swatch, accent text and a progress bar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Move the Accent hue slider. The preview and all open nvll windows update before you save.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-settings-6">
+            <h4 class="docs-fn__name">Reset to nvll default</h4>
+            <p class="docs-fn__what">Restores the nvll look: near-black and grey panels with the dark purple #4A2B6B accent and #A585CB accent text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Reset to nvll default, then click Save settings.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-settings-7">
+            <h4 class="docs-fn__name">Continue where you left off</h4>
+            <p class="docs-fn__what">On by default. When on, nvll Launcher offers to reopen the apps and Browser tabs from last time on start. Off starts on Home with no offer.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Tick or untick Continue where you left off, then click Save settings.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-shortcuts-and-portable-mode">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Shortcuts and portable mode</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-settings-8">
+            <h4 class="docs-fn__name">Search shortcut</h4>
+            <p class="docs-fn__what">Default Ctrl+Alt+F. nvll Search registers this global shortcut at startup.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Edit Open Search and click Save settings.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-settings-9">
+            <h4 class="docs-fn__name">Settings shortcut</h4>
+            <p class="docs-fn__what">Default Ctrl+Alt+Comma. nvll Settings registers this global shortcut at startup.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Edit Open Settings and click Save settings.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-settings-10">
+            <h4 class="docs-fn__name">Shortcut check</h4>
+            <p class="docs-fn__what">A shortcut needs Ctrl or Alt and one key. The two shortcuts must be different. A bad value shows a plain message and is not saved.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type an invalid shortcut and click Save settings.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-settings-11">
+            <h4 class="docs-fn__name">Portable mode status</h4>
+            <p class="docs-fn__what">Shows On and the shelf folder when running from a folder with nvll-portable.flag or NVLL_PORTABLE_ROOT. Shows Off and the normal data path otherwise.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Read the Portable mode panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-settings-12">
+            <h4 class="docs-fn__name">Autostart rules</h4>
+            <p class="docs-fn__what">Choose which installed apps start with nvll Launcher and after how many idle minutes they sleep. Use app ids separated by commas and 0 to keep apps awake.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type app ids in Start with launcher, set Sleep after minutes, then click Save settings.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Settings, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-1-0" data-app="settings" data-version="1.1.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Settings</span>
+              <div class="timeline__version"><span>v1.1.0</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Built-in themes and accent hue editor.</h3>
+              <p>nvll Settings adds Ink dark, Slate dark and Paper light themes, a hue slider for the single accent colour, a live preview card, and a reset to the nvll default near-black, grey and purple pair. It also lets you turn Continue where you left off on or off.</p>
+              <ul class="timeline__points">
+                <li>Ink dark, Slate dark and Paper light</li>
+                <li>Accent hue picker with live preview</li>
+                <li>Reset to nvll default</li>
+                <li>Continue where you left off switch</li>
+                <li>High contrast stays readable</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-2" data-app="settings" data-version="1.0.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Settings</span>
+              <div class="timeline__version"><span>v1.0.2</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Autostart rules.</h3>
+              <p>Choose which apps start with the launcher and after how many idle minutes they sleep. The values live in shelf.json and apply to the launcher.</p>
+              <ul class="timeline__points">
+                <li>Autostart app list</li>
+                <li>Idle sleep minutes</li>
+                <li>Saved in shelf.json</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-1" data-app="settings" data-version="1.0.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Settings</span>
+              <div class="timeline__version"><span>v1.0.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>Settings adds High contrast and Purple, shows the one-file user theme at theme.txt, and records open and save events for hooks and nvll Today.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="settings" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Settings</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">One settings window, one look.</h3>
+              <p>nvll Settings is a new shelf app with theme, accent, update channel, shortcuts and portable mode status in one window.</p>
+              <ul class="timeline__points">
+                <li>Theme and accent</li>
+                <li>Update channel</li>
+                <li>Shortcuts</li>
+                <li>Portable status</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>No accounts and no cloud sync.</li>
+            <li>The update channel value is stored for the shelf; it does not download updates by itself.</li>
+            <li>nvll Settings does not move an installed shelf to a USB stick for you; copy the folder and add the flag file.</li>
+            <li>Local plugin hooks and user themes never use the network.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="compress.html">← nvll Compress</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="home.html">nvll Home →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+            <li><a href="sites.html">nvll Sites</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

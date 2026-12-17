@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="nvll Launcher is the shelf and the browser in one window. The browser is built in, and you pick the apps you want from the shelf. No accounts, no telemetry.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="nvll">
+  <meta property="og:title" content="nvll Launcher — The shelf and the browser">
+  <meta property="og:description" content="The browser is built into nvll Launcher. Pick apps from the shelf, including nvll Sites. No accounts, no telemetry.">
+  <meta property="og:url" content="https://sushiboii2.github.io/Nvll/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="nvll Launcher — The shelf and the browser">
+  <meta name="twitter:description" content="The browser is built into nvll Launcher. Pick apps from the shelf.">
+  <title>nvll Launcher — The shelf and the browser</title>
+  <script>
+    function redirectOldUpdatesLink() {
+      try {
+        if (location.hash === "#updates" || location.hash === "#updates-title" || location.hash === "#timeline") {
+          location.replace("updates.html#updates");
+        }
+      } catch (error) {}
+    }
+    redirectOldUpdatesLink();
+    window.addEventListener("hashchange", redirectOldUpdatesLink);
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/nvll.css">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "nvll Launcher",
+      "operatingSystem": "Windows 10, Windows 11",
+      "applicationCategory": "UtilitiesApplication",
+      "softwareVersion": "0.7.0",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "downloadUrl": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-launcher-0.7.0-x64-setup.exe"
+    }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="#top" aria-label="nvll, back to top">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="7" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">launcher</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#download">Launcher</a>
+        <a href="#os">nvll OS</a>
+        <a href="#apps">Apps</a>
+        <a href="docs/index.html">Documentation</a>
+        <a href="#features">Features</a>
+        <a href="updates.html">Updates</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="shell">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">
+              <span class="eyebrow__pill"><span class="channel__dot" aria-hidden="true"></span>Windows x64</span>
+              <span>Launcher <span data-launcher-version>0.7.0</span></span>
+              <span class="eyebrow__dot" aria-hidden="true"></span>
+              <span>Browser built in</span>
+            </p>
+
+            <h1 class="hero-title" id="hero-title">
+              <span class="hero-title__name">nvll</span>
+              <span class="hero-title__suffix">launcher</span>
+            </h1>
+
+            <p class="hero-lede">The shelf and the browser, together.</p>
+            <p class="hero-support">nvll Launcher has the browser built in. Open it and the web is ready. Add only the apps you want from the shelf. No account. No tracking. No bundles.</p>
+
+            <div class="hero-actions">
+              <a class="btn btn--primary btn--xl" data-launcher-download href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-launcher-0.7.0-x64-setup.exe" download="nvll-launcher-0.7.0-x64-setup.exe">
+                <span>Download nvll Launcher</span>
+                <svg class="download-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                  <path d="M12 4v14M6 12l6 6 6-6"/>
+                </svg>
+              </a>
+              <a class="btn" href="#apps">See the apps</a>
+              <a class="link-btn hero-link" href="docs/launcher.html">Read the guide</a>
+            </div>
+
+            <dl class="meta">
+              <div class="meta__item">
+                <dt>Version</dt>
+                <dd data-launcher-version>0.7.0</dd>
+              </div>
+              <div class="meta__item">
+                <dt>Installer</dt>
+                <dd data-launcher-size>70.5 MB</dd>
+              </div>
+              <div class="meta__item">
+                <dt>Released</dt>
+                <dd><time data-launcher-date data-date-style="short" datetime="2026-12-17">Dec 17, 2026</time></dd>
+              </div>
+              <div class="meta__item">
+                <dt>Platform</dt>
+                <dd>Windows x64</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="shot" aria-hidden="true">
+            <div class="window">
+              <div class="window__tabs">
+                <div class="window__tab window__tab--active"><span>nvll</span><span class="window__x">×</span></div>
+                <div class="window__tab"><span>Release notes</span><span class="window__x">×</span></div>
+                <span class="window__plus">+</span>
+              </div>
+              <div class="window__bar">
+                <span class="window__nav">
+                  <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10.5 3.5 6 8l4.5 4.5"/></svg>
+                  <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5.5 3.5 10 8l-4.5 4.5"/></svg>
+                  <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M13 8a5 5 0 1 1-1.6-3.7"/><path d="M13 2.8V5h-2.2"/></svg>
+                </span>
+                <span class="window__addr">
+                  <svg width="8" height="9" viewBox="0 0 12 14" fill="none" stroke="currentColor" stroke-width="1.2"><rect x="1.5" y="6" width="9" height="6.5" rx="1.5"/><path d="M3.5 6V4.2a2.5 2.5 0 0 1 5 0V6"/></svg>
+                  nvll://newtab
+                </span>
+                <span class="window__star">
+                  <svg width="11" height="11" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.2"><path d="m8 2 1.8 3.9 4.2.5-3.1 2.9.8 4.2L8 11.5 4.3 13.5l.8-4.2L2 6.4l4.2-.5L8 2Z"/></svg>
+                </span>
+              </div>
+              <div class="window__page">
+                <div class="window__clock">09:41</div>
+                <div class="window__caption">new tab</div>
+                <div class="window__search">
+                  <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.3"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3 3"/></svg>
+                  Search or enter address
+                </div>
+                <div class="window__apps">
+                  <div class="window__app"><span class="app-icon" style="--icon: url('app-icons/nvll-notes.svg')"></span><span>Notes</span></div>
+                  <div class="window__app"><span class="app-icon" style="--icon: url('app-icons/nvll-files.svg')"></span><span>Files</span></div>
+                  <div class="window__app"><span class="app-icon" style="--icon: url('app-icons/nvll-editor.svg')"></span><span>Editor</span></div>
+                  <div class="window__app"><span class="app-icon" style="--icon: url('app-icons/nvll-sites.svg')"></span><span>Sites</span></div>
+                </div>
+                <div class="window__rows">
+                  <div class="window__row"><i></i>Release notes — nvll Launcher</div>
+                  <div class="window__row"><i></i>Installation — nvll Launcher</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--download" id="download" aria-labelledby="download-title">
+      <div class="shell">
+        <div class="download-card">
+          <div class="download-card__head">
+            <span class="micro">Download</span>
+            <span class="status-pill">Latest stable</span>
+          </div>
+          <div class="download-card__grid">
+            <div class="download-card__copy">
+              <h2 class="download-card__title" id="download-title">nvll Launcher for Windows</h2>
+              <p class="download-card__lede">The shelf and the browser in one window. The browser is built in and ready at first start. Pick the apps you want from the shelf, and keep their updates and removal in one place.</p>
+
+              <a class="btn btn--primary btn--xl download-card__button" data-launcher-download href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-launcher-0.7.0-x64-setup.exe" download="nvll-launcher-0.7.0-x64-setup.exe">
+                <span>Download launcher</span>
+                <span class="download-card__meta"><span data-launcher-size>70.5 MB</span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg></span>
+              </a>
+
+              <p class="fine download__note" data-launcher-status role="status">Direct download from nvll. The launcher installs empty. The SHA-256 of this file is published below.</p>
+              <p class="fine download-card__doc"><a class="link-btn" href="docs/launcher.html">Read the nvll Launcher guide</a></p>
+            </div>
+
+            <dl class="download-specs">
+              <div>
+                <dt>Version</dt>
+                <dd data-launcher-version>0.7.0</dd>
+              </div>
+              <div>
+                <dt>Channel</dt>
+                <dd>stable</dd>
+              </div>
+              <div>
+                <dt>Platform</dt>
+                <dd>Windows x64</dd>
+              </div>
+              <div>
+                <dt>Size</dt>
+                <dd data-launcher-size>70.5 MB</dd>
+              </div>
+              <div>
+                <dt>Released</dt>
+                <dd><time data-launcher-date data-date-style="short" datetime="2026-12-17">Dec 17, 2026</time></dd>
+              </div>
+              <div>
+                <dt>File</dt>
+                <dd data-launcher-filename>nvll-launcher-0.7.0-x64-setup.exe</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="hash hash--wide">
+            <span class="hash__label">SHA-256</span>
+            <code class="hash__value is-muted" data-launcher-sha256>Published with every release</code>
+            <button class="hash__copy" type="button" data-launcher-copy disabled aria-label="Copy launcher SHA-256 checksum" title="Copy checksum">
+              <svg class="icon-copy" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="1.5"/>
+                <path d="M5 15V5a2 2 0 0 1 2-2h8"/>
+              </svg>
+              <svg class="icon-check" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+                <path d="m5 12 4.5 4.5L19 7"/>
+              </svg>
+            </button>
+          </div>
+
+          <p class="fine download-card__foot">Per-user install with no administrator prompt. No account, no bundles, no third-party mirrors. Updates read a signed manifest and check the SHA-256 before they run.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="apps" aria-labelledby="apps-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="micro">Apps</span>
+            <h2 class="section-title" id="apps-title">Pick an app.</h2>
+          </div>
+          <p class="section-lede">nvll Launcher is the shelf and the browser. These are the apps that go on it. Nothing is installed until you choose Get in the launcher.</p>
+        </div>
+
+        <div class="builtin-note" id="apps-browser">
+          <span class="app-icon app-icon--xl" style="--icon: url('app-icons/nvll-browser.svg')" aria-hidden="true"></span>
+          <div class="builtin-note__text">
+            <h3>nvll Browser is built into nvll Launcher</h3>
+            <p>The launcher starts with the browser ready. Tabs, workspaces, split view, downloads, vault, shortcuts, quiet mode, history, bookmarks, private windows and session restore are all in the launcher window. There is no separate browser to install.</p>
+          </div>
+          <a class="link-btn builtin-note__link" href="docs/launcher.html">Launcher guide</a>
+        </div>
+
+        <ul class="apps-grid">
+          <li class="app-card">
+            <a class="app-card__main" href="#download">
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-launcher.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Launcher</span><span class="app-card__meta">Windows x64 · <span data-launcher-version>0.7.0</span></span></span>
+            </a>
+            <a class="app-card__docs" href="docs/launcher.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-phone-1.1.0-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-phone.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Phone</span><span class="app-card__meta">Windows x64 · 1.1.0</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/phone.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-sites-1.1.0-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-sites.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Sites</span><span class="app-card__meta">Windows x64 · 1.1.0</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/sites.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-files-1.2.8-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-files.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Files</span><span class="app-card__meta">Windows x64 · 1.2.8</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/files.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-notes-1.2.8-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-notes.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Notes</span><span class="app-card__meta">Windows x64 · 1.2.8</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/notes.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-tasks-1.0.3-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-tasks.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Tasks</span><span class="app-card__meta">Windows x64 · 1.0.3</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/tasks.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-journal-1.0.3-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-journal.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Journal</span><span class="app-card__meta">Windows x64 · 1.0.3</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/journal.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-read-1.0.3-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-read.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Read</span><span class="app-card__meta">Windows x64 · 1.0.3</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/read.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-board-1.1.3-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-board.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Board</span><span class="app-card__meta">Windows x64 · 1.1.3</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/board.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-tables-1.0.3-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-tables.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Tables</span><span class="app-card__meta">Windows x64 · 1.0.3</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/tables.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-editor-1.2.7-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-editor.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Editor</span><span class="app-card__meta">Windows x64 · 1.2.7</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/editor.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-terminal-1.0.3-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-terminal.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Terminal</span><span class="app-card__meta">Windows x64 · 1.0.3</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/terminal.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-video-1.4.4-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-video.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Video</span><span class="app-card__meta">Windows x64 · 1.4.4</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/video.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-player-1.0.3-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-player.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Player</span><span class="app-card__meta">Windows x64 · 1.0.3</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/player.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-compress-1.0.3-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-compress.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Compress</span><span class="app-card__meta">Windows x64 · 1.0.3</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/compress.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-home-1.0.3-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-home.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Home</span><span class="app-card__meta">Windows x64 · 1.0.3</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/home.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-today-1.0.1-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-today.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Today</span><span class="app-card__meta">Windows x64 · 1.0.1</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/today.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-settings-1.1.0-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-settings.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Settings</span><span class="app-card__meta">Windows x64 · 1.1.0</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/settings.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-search-1.0.2-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-search.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Search</span><span class="app-card__meta">Windows x64 · 1.0.2</span></span>
+            </a>
+            <a class="app-card__docs" href="docs/search.html">Docs</a>
+          </li>
+          <li class="app-card">
+            <a class="app-card__main" href="https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-media-tools-1.0.0-x64.zip" download>
+              <span class="app-card__icon"><span class="app-icon app-icon--lg" style="--icon: url('app-icons/nvll-media-tools.svg')"></span></span>
+              <span class="app-card__text"><span class="app-card__name">nvll Media Tools</span><span class="app-card__meta">Shared pack · 1.0.0</span></span>
+            </a>
+          </li>
+        </ul>
+
+        <div class="wip" id="mobile">
+          <span class="micro">Mobile apps — Work in progress</span>
+          <ul class="wip-list">
+            <li class="wip__item">
+              <span class="wip__name">Android</span>
+              <span class="wip__tag">Work in progress</span>
+              <span class="wip__note">nvll for Android is in progress. There is no public download yet. The nvll Computer app is a local debug build for testing with nvll Phone.</span>
+            </li>
+            <li class="wip__item">
+              <span class="wip__name">iOS</span>
+              <span class="wip__tag">Work in progress</span>
+              <span class="wip__note">nvll for iOS is in progress. There is no public download yet.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="os" aria-labelledby="os-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="micro">Also from nvll</span>
+            <h2 class="section-title" id="os-title">An operating system.</h2>
+          </div>
+          <p class="section-lede">nvll OS is the second nvll product. It boots a machine itself. It is not an app and not a Windows installer, so you run it in a virtual machine or from a USB stick.</p>
+        </div>
+
+        <div class="download-card download-card--os" id="os-download">
+          <div class="download-card__head">
+            <span class="micro">nvll OS 0.3.10</span>
+            <span class="status-pill">Updates channel</span>
+          </div>
+          <div class="download-card__grid">
+            <div class="download-card__copy">
+              <h3 class="download-card__title">nvll OS 0.3.10 — updates</h3>
+              <p class="download-card__lede">A small operating system that boots a machine, written in its own language. It updates itself from this page.</p>
+              <a class="btn btn--primary btn--xl download-card__button" href="https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.10.iso" download="nvll-os-0.3.10.iso">
+                <span>Download ISO</span>
+                <span class="download-card__meta">5.8 MB<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg></span>
+              </a>
+              <p class="os-warn"><strong>This is a bootable image, not an installer.</strong> Windows will not run it if you double-click it. Boot it in a virtual machine (VirtualBox or QEMU) or from a USB stick.</p>
+              <div class="hash hash--wide">
+                <span class="hash__label">SHA-256</span>
+                <code class="hash__value">2d609f84be9b189521dae00e2df5be89c6508d28e2d4d3cd4627936934c56eae</code>
+              </div>
+            </div>
+            <dl class="download-specs">
+              <div><dt>Version</dt><dd>0.3.10 — updates</dd></div>
+              <div><dt>Image</dt><dd>nvll-os-0.3.10.iso</dd></div>
+              <div><dt>Size</dt><dd>6,105,088 bytes</dd></div>
+              <div><dt>Boots on</dt><dd>UEFI, x86-64</dd></div>
+              <div><dt>Channel</dt><dd>updates</dd></div>
+              <div><dt>Licence</dt><dd>MIT</dd></div>
+            </dl>
+          </div>
+          <p class="fine download-card__foot">It has its own UEFI loader, kernel, desktop, file system, network stack and updater. Almost all of it is written in .nvl, the system's own language. It installs to a disk and updates itself: it reads <code>os/stable-os.json</code> on this site over HTTPS, downloads the image and checks its SHA-256 before it writes it. The source is closed. <a class="link-btn" href="https://sushiboii2.github.io/Nvll/os/release-0.3.10.md" rel="noopener">Release notes</a> <a class="link-btn" href="https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.9.iso" rel="noopener">Previous image (0.3.9)</a></p>
+        </div>
+
+        <div class="boot">
+          <div class="boot__item">
+            <span class="step__num">01</span>
+            <h3>VirtualBox</h3>
+            <p>Make a new VM. Type: <b>Other / Unknown (64-bit)</b>. Memory: 256 MB or more. Tick <b>Enable EFI</b>. Put <code>nvll-os-0.3.10.iso</code> in the optical drive. Start it. No hard disk is needed; add one if you want to run install.</p>
+            <p class="fine">nvll OS is proven to boot in QEMU. These VirtualBox steps are written down but not tested yet.</p>
+          </div>
+          <div class="boot__item">
+            <span class="step__num">02</span>
+            <h3>QEMU</h3>
+            <p>Run this line from the folder that holds the ISO. It uses the OVMF firmware and needs no hard disk.</p>
+            <pre class="cmd">qemu-system-x86_64 -machine q35 -m 256 -nic none -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,unit=1,file=OVMF_VARS.fd -cdrom nvll-os-0.3.10.iso</pre>
+            <p class="fine">Make <code>OVMF_VARS.fd</code> a writable copy first: <code>cp /usr/share/OVMF/OVMF_VARS_4M.fd OVMF_VARS.fd</code></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="release-notes" aria-labelledby="notes-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="micro">Release notes</span>
+            <h2 class="section-title" id="notes-title">What changed.</h2>
+          </div>
+          <p class="section-lede">The same notes the built-in browser shows for its update. There is no separate change log to keep in step. <a href="updates.html">See every app update.</a></p>
+        </div>
+
+        <div class="notes-head">
+          <span class="notes-version">nvll Browser v<span data-version>1.4.1</span> <span class="notes-channel">stable</span></span>
+          <time class="notes-date" data-date datetime="2026-12-16">December 16, 2026</time>
+        </div>
+
+        <ul class="notes-list" data-release-notes>
+          <li class="note">
+            <span class="chip">New</span>
+            <p>A tab left idle for the set time now drops its page when it sleeps and reloads when you pick it. Settings, Performance, Sleep a tab after accepts any whole number from 1 to 240 minutes; the default stays 10 minutes and the on/off switch is unchanged.</p>
+          </li>
+          <li class="note">
+            <span class="chip">Improved</span>
+            <p>Setting Sleep a tab after to 1 minute lets you see idle tab sleep without changing any other option.</p>
+          </li>
+          <li class="note">
+            <span class="chip">Fixed</span>
+            <p>The per-site shield switch now applies only to pages on that site. Pausing one site no longer lets its trackers load on other sites.</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="micro">Features</span>
+            <h2 class="section-title" id="features-title">Fewer moving parts.</h2>
+          </div>
+          <p class="section-lede">A small set of deliberate capabilities. Nothing here runs in the background unless it is needed.</p>
+        </div>
+
+        <ol class="feature-grid">
+          <li class="feature">
+            <span class="feature__num">01</span>
+            <h3>Lightweight by construction</h3>
+            <p>A .NET host around the WebView2 runtime Windows already maintains. No second copy of Chromium, no helper services.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__num">02</span>
+            <h3>Tabs that go quiet</h3>
+            <p>Inactive tabs are suspended after a set time and release their page. Click a sleeping tab to wake it.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__num">03</span>
+            <h3>Real content blocking</h3>
+            <p>EasyList, EasyPrivacy and AdGuard DNS stop ads and trackers before they load. The shield shows the count and can pause blocking for one site.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__num">04</span>
+            <h3>Private tabs</h3>
+            <p>A temporary profile with no history entry. Its data is removed when the browser closes.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__num">05</span>
+            <h3>Local data only</h3>
+            <p>Bookmarks, history, downloads and settings are plain files in your user folder. Saved logins are AES-GCM encrypted in vault.dat and unlocked with your master password. No account, no sync.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__num">06</span>
+            <h3>Verified updates</h3>
+            <p>The browser reads a signed update manifest, checks the installer's SHA-256, and installs only when you choose.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__num">07</span>
+            <h3>Monochrome by design</h3>
+            <p>Black, white and grey. Thin rules, generous space, and purple only for focus, selection and the cursor.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__num">08</span>
+            <h3>Saved logins</h3>
+            <p>A local vault, unlocked with your master password, fills a login only on the exact site origin. It does not depend on your Windows account. Review, reveal or remove entries in Settings. Private windows never fill or save one.</p>
+          </li>
+          <li class="feature">
+            <span class="feature__num">09</span>
+            <h3>Built for the keyboard</h3>
+            <p><code>Ctrl+T</code>, <code>Ctrl+L</code>, <code>Ctrl+F</code>, <code>Ctrl+P</code>, <code>Ctrl+J</code> and <code>Ctrl+,</code> cover the daily actions. Zoom with <code>Ctrl++</code> and <code>Ctrl+-</code>.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section" id="privacy" aria-labelledby="privacy-title">
+      <div class="shell privacy">
+        <div>
+          <span class="micro">Privacy</span>
+          <h2 class="privacy__title" id="privacy-title">Nothing leaves your machine.</h2>
+          <p class="privacy__note">No accounts. No telemetry. No advertising identifiers.</p>
+        </div>
+        <div class="privacy__body">
+          <p>nvll Browser does not include analytics, crash-reporting SDKs, advertising identifiers or background sync. Pages are rendered by Microsoft Edge WebView2, so ordinary web requests happen, but nvll adds no collection of its own. Bookmarks, history and settings are plain files on your disk. Saved logins are AES-GCM encrypted in vault.dat and unlocked with your master password, so the vault does not depend on your Windows account. DPAPI is used once only to read an older logins.dat file when you create the vault; it does not protect vault.dat or its key.</p>
+
+          <dl class="ledger">
+            <div>
+              <dt>Browsing data</dt>
+              <dd><code>%LOCALAPPDATA%\nvll</code> — settings, bookmarks, history, downloads.</dd>
+            </div>
+            <div>
+              <dt>Installed app</dt>
+              <dd><code>%LOCALAPPDATA%\Programs\nvll Launcher</code></dd>
+            </div>
+            <div>
+              <dt>Accounts</dt>
+              <dd>None. There is no sign-in.</dd>
+            </div>
+            <div>
+              <dt>Telemetry</dt>
+              <dd>None collected by nvll.</dd>
+            </div>
+            <div>
+              <dt>Update checks</dt>
+              <dd>Version and channel, every six hours. Update files are checked against a signed manifest and SHA-256.</dd>
+            </div>
+            <div>
+              <dt>Tracking protection</dt>
+              <dd>On by default. Known tracking hosts are blocked at request time.</dd>
+            </div>
+            <div>
+              <dt>Private tabs</dt>
+              <dd>A temporary profile, deleted when the browser closes.</dd>
+            </div>
+          </dl>
+
+          <p class="fine privacy__foot">Clear history, cookies, cache and site permissions at any time in Settings → Privacy.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="requirements" aria-labelledby="requirements-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="micro">Requirements</span>
+            <h2 class="section-title" id="requirements-title">What it needs.</h2>
+          </div>
+          <p class="section-lede">A modern Windows install and the WebView2 runtime are all it needs. The installer reports whether the runtime is present before it copies any files.</p>
+        </div>
+
+        <div class="reqs">
+          <dl class="req-list">
+            <div class="req">
+              <dt>Windows</dt>
+              <dd>Windows 10 version 1903 or later, or Windows 11</dd>
+            </div>
+            <div class="req">
+              <dt>Architecture</dt>
+              <dd>x64 <span>Native build for 64-bit Windows. Windows on ARM runs the x64 build through emulation.</span></dd>
+            </div>
+            <div class="req">
+              <dt>Rendering</dt>
+              <dd>Microsoft Edge WebView2 Runtime <span>Included with Windows 11; the installer reports whether it is present.</span></dd>
+            </div>
+            <div class="req">
+              <dt>Disk</dt>
+              <dd>300 MB free <span>The app and its payload share one folder.</span></dd>
+            </div>
+            <div class="req">
+              <dt>Memory</dt>
+              <dd>4 GB or more</dd>
+            </div>
+            <div class="req">
+              <dt>Display</dt>
+              <dd>1024 × 640 or larger recommended</dd>
+            </div>
+          </dl>
+
+          <aside class="callout" aria-labelledby="unsigned-title">
+            <span class="micro">Unsigned build</span>
+            <h3 id="unsigned-title">SmartScreen may warn.</h3>
+            <p>This release is not code-signed yet. Windows can show a warning the first time you run the installer. Compare the file with the SHA-256 published above before you continue. The launcher checks the same kind of manifest when it installs an update.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="install" aria-labelledby="install-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="micro">Installation</span>
+            <h2 class="section-title" id="install-title">Four steps.</h2>
+          </div>
+          <p class="section-lede">No account. No administrator prompt. The installer writes to your user folder and your user registry.</p>
+        </div>
+
+        <ol class="steps">
+          <li class="step">
+            <span class="step__num">01</span>
+            <h3>Download the launcher</h3>
+            <p>Use the download card above. The file is a per-user installer for Windows x64.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">02</span>
+            <h3>Verify the checksum</h3>
+            <p>Compare the file with the SHA-256 in the download card, or copy the hash and check it with your own tool.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">03</span>
+            <h3>Run the setup</h3>
+            <p>Keep the default per-user location. If SmartScreen appears, continue only after the checksum matches.</p>
+          </li>
+          <li class="step">
+            <span class="step__num">04</span>
+            <h3>Open the launcher</h3>
+            <p>The browser is built in and ready at first start. Choose Apps to add shelf apps whenever you are ready.</p>
+          </li>
+        </ol>
+
+        <div class="update-note">
+          <strong>Updates</strong>
+          <p>Settings → Updates checks for new versions and shows the release notes. The launcher verifies the signed manifest and the installer's SHA-256 before it runs anything, and it asks before installing. Tabs, bookmarks and sessions survive an update.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="shell">
+        <div class="section-head">
+          <div>
+            <span class="micro">Questions</span>
+            <h2 class="section-title" id="faq-title">Before you install.</h2>
+          </div>
+          <p class="section-lede">Short answers about the warning Windows may show, administrator rights, stored data and removal.</p>
+        </div>
+
+        <div class="faq">
+          <details>
+            <summary>Windows says the publisher is unknown. Is that expected?</summary>
+            <div class="faq__body">
+              <p>Yes. This release is not code-signed yet, so SmartScreen can warn the first time you run the installer. Compare the file's SHA-256 with the value published on this page before you continue. The launcher applies the same checks to every update.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Do I need administrator rights?</summary>
+            <div class="faq__body">
+              <p>No. nvll installs for the current user in <code>%LOCALAPPDATA%\Programs\nvll Launcher</code>. It does not write to Program Files, and it does not install a background service.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Where does nvll keep my data?</summary>
+            <div class="faq__body">
+              <p>Settings, bookmarks, history, apps and download records are plain files in <code>%LOCALAPPDATA%\nvll</code>. Local profiles keep their own data under <code>%LOCALAPPDATA%\nvll\profiles</code>. Private tabs use a temporary profile that is removed when the browser closes. There is no account and no sync.</p>
+            </div>
+          </details>
+          <details>
+            <summary>What if WebView2 is missing?</summary>
+            <div class="faq__body">
+              <p>The installer checks for the Microsoft Edge WebView2 Runtime before it copies files. Windows 11 and most Windows 10 computers already have it. If it is missing, install the <a href="https://go.microsoft.com/fwlink/p/?LinkId=2124703" rel="noopener">WebView2 Runtime from Microsoft</a>, then run the nvll installer again.</p>
+            </div>
+          </details>
+          <details>
+            <summary>How do I remove nvll Launcher?</summary>
+            <div class="faq__body">
+              <p>Open Windows Settings → Apps → Installed apps, find nvll Launcher and choose Uninstall. You can also run the uninstaller from the install folder. It removes the app, its Start Menu shortcut and its registry entry. Your bookmarks, notes and history stay in <code>%LOCALAPPDATA%\nvll</code> so a later install can use them.</p>
+            </div>
+          </details>
+          <details>
+            <summary>Does nvll support ARM64 Windows?</summary>
+            <div class="faq__body">
+              <p>This download is the native x64 build. Windows on ARM runs it through emulation. The apps on the shelf are x64 builds and use the same shared media pack where needed.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>The shelf and the browser. Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Launcher</h3>
+          <ul>
+            <li><a href="#download">Download</a></li>
+            <li><a href="#apps">Built-in browser</a></li>
+            <li><a href="#release-notes">Release notes</a></li>
+            <li><a href="updates.html">All updates</a></li>
+            <li><a href="#requirements">Requirements</a></li>
+            <li><a href="#install">Installation</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Resources</h3>
+          <ul>
+            <li><a href="docs/index.html">Documentation</a></li>
+            <li><a href="releases/stable.json">Update manifest</a></li>
+            <li><button class="link-btn" type="button" data-verify-open>Verify a download</button></li>
+            <li><a href="#privacy">Privacy</a></li>
+            <li><a href="#faq">Questions and removal</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Launcher <span data-launcher-version>0.7.0</span></span></li>
+            <li><span class="fine">Browser <span data-version>1.4.1</span></span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <dialog class="verify-dialog" id="verify-dialog" aria-labelledby="verify-title" aria-describedby="verify-desc">
+    <div class="dialog__inner">
+      <div class="dialog__head">
+        <div>
+          <span class="micro">Integrity check</span>
+          <h2 class="dialog__title" id="verify-title">Verify download</h2>
+        </div>
+        <button class="icon-btn dialog__close" type="button" data-verify-close aria-label="Close verification dialog">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg>
+        </button>
+      </div>
+
+      <p class="dialog__desc" id="verify-desc">nvll reads the installer from this site and computes its SHA-256 in your browser. The file is read in chunks, is not saved, and is never run.</p>
+
+      <dl class="verify-spec">
+        <div>
+          <dt>File</dt>
+          <dd data-verify-file>nvll-browser-1.4.1-x64-setup.exe</dd>
+        </div>
+        <div>
+          <dt>Expected</dt>
+          <dd data-verify-expected>Unavailable</dd>
+        </div>
+        <div>
+          <dt>Computed</dt>
+          <dd data-verify-computed>—</dd>
+        </div>
+      </dl>
+
+      <div class="progress">
+        <div class="progress__track" role="progressbar" aria-label="Installer download progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" data-verify-track>
+          <div class="progress__bar" data-verify-bar></div>
+        </div>
+        <div class="progress__meta">
+          <span data-verify-state>Waiting</span>
+          <span data-verify-bytes>0 B</span>
+        </div>
+      </div>
+
+      <p class="verify-status" data-verify-status role="status" aria-live="polite">Preparing the check…</p>
+
+      <div class="dialog__actions">
+        <button class="btn btn--ghost btn--sm" type="button" data-verify-cancel hidden>Cancel</button>
+        <button class="btn btn--sm" type="button" data-verify-close>Close</button>
+      </div>
+    </div>
+  </dialog>
+
+  <p class="sr-only" role="status" aria-live="polite" data-live></p>
+
+  <script src="assets/sha256.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>

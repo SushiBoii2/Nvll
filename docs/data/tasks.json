@@ -1,0 +1,373 @@
+{
+  "id": "tasks",
+  "name": "nvll Tasks",
+  "shortDescription": "A plain-text task list with typed due dates, sectioned into Today, Upcoming and None, saved to tasks.txt.",
+  "version": "1.0.3",
+  "size": "66.3 MB",
+  "sizeBytes": 69519444,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/tasks",
+  "order": 7,
+  "guide": {
+    "firstStart": [
+      "Install nvll Tasks from the nvll Launcher shelf, or unpack the release ZIP and open nvll-tasks.exe.",
+      "The window opens with a New task box at the top and an empty list below. The bottom-left status line reads Plain text file · 0 tasks.",
+      "Tasks are stored as plain text in %LOCALAPPDATA%\\nvll\\tasks\\tasks.txt. The full path is shown at the bottom right of the window.",
+      "The task box has focus at start. Type a task and press Enter, or click Add."
+    ],
+    "basicJob": {
+      "title": "Add a task with a due date",
+      "steps": [
+        "Click the New task box and type “Pay rent tomorrow”. Press Enter, or click Add.",
+        "nvll Tasks takes “tomorrow” out of the task text and uses it as the due date. The row shows “Pay rent” in the UPCOMING section with the label Tomorrow.",
+        "Click the checkbox at the left of the row. The row becomes strikethrough, the checkbox stays ticked, and the status line counts it as done.",
+        "Click Edit, or double-click the row, to change the text or due date. Click Save or press Enter to keep the change; click Cancel or press Esc to close without changing it.",
+        "To remove a task, click Delete on its row. The task is removed and tasks.txt is saved at once."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Reschedule or edit a task",
+        "steps": [
+          "Click Edit on the task row, or double-click the row.",
+          "The Edit task window opens with Task and Due date boxes. The task text is selected.",
+          "Change the text, the due date, or both. The Due date box accepts typed dates such as tomorrow, next friday or 2026-12-20.",
+          "Click Save or press Enter. Click Cancel or press Esc to leave the task unchanged.",
+          "If the task text itself contains a date, that date sets the due date and the Due date box is ignored."
+        ]
+      },
+      {
+        "title": "Tick or untick a task",
+        "steps": [
+          "Click the checkbox at the left of the row.",
+          "The task is saved at once. When ticked, the text gets a strikethrough and the status line updates the open and done counts.",
+          "Click the checkbox again to mark it open."
+        ]
+      },
+      {
+        "title": "See what is due today and what is overdue",
+        "steps": [
+          "Look at the TODAY section. It holds tasks with a due date of today or earlier, and tasks with no date are under NONE.",
+          "An open task with a due date earlier than today shows its due label in the warning colour, with the exact date in the tooltip.",
+          "Tasks with a future date are in UPCOMING, sorted by date, then open before done, then text.",
+          "Each section header shows its item count, for example TODAY · 2."
+        ]
+      },
+      {
+        "title": "Use tasks.txt in another app or back it up",
+        "steps": [
+          "Open %LOCALAPPDATA%\\nvll\\tasks\\tasks.txt in any text editor. Each line is one task.",
+          "An open task starts with [ ] and a finished task starts with [x], followed by the task text.",
+          "A due date is written at the end as due:YYYY-MM-DD, for example [ ] Pay rent due:2026-12-17.",
+          "Back up or copy the file to keep your tasks. The app reads tasks.txt when it starts; changes made outside the app show after you close and open nvll Tasks again."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Add tasks",
+      "items": [
+        {
+          "name": "New task box",
+          "what": "Takes the text for a new task. A hint shows “Add a task… try “Pay rent tomorrow”” while the box is empty.",
+          "how": "Click the New task box at the top of the window, or press Ctrl+N to focus it and select its text."
+        },
+        {
+          "name": "Add a task",
+          "what": "Adds the text as an open task, clears the box, saves tasks.txt and puts the cursor back in the task box. Empty text is ignored.",
+          "how": "Type a task in the New task box and click Add."
+        },
+        {
+          "name": "Add a task with Enter",
+          "what": "Adds the task the same as the Add button.",
+          "how": "Press Enter in the New task box."
+        },
+        {
+          "name": "Add a task with a typed date",
+          "what": "Pulls a date out of the task text, uses it as the due date, and keeps the rest as the task title. The date can sit anywhere in the text after a space, and you can put “on” before it.",
+          "how": "Type the date in the task, for example “Pay rent tomorrow” or “Dentist next friday”, then press Enter or click Add."
+        },
+        {
+          "name": "Focus the task box",
+          "what": "Moves focus to the New task box and selects any text in it.",
+          "how": "Press Ctrl+N anywhere in the window."
+        }
+      ]
+    },
+    {
+      "name": "Task list and sections",
+      "items": [
+        {
+          "name": "TODAY section",
+          "what": "Shows tasks due today or earlier, including overdue tasks. Rows are sorted by due date, then open before done, then text.",
+          "how": "Task list, TODAY section. Its header shows the count."
+        },
+        {
+          "name": "UPCOMING section",
+          "what": "Shows tasks due after today, sorted by due date, then open before done, then text.",
+          "how": "Task list, UPCOMING section. Its header shows the count."
+        },
+        {
+          "name": "NONE section",
+          "what": "Shows tasks with no due date, in the order they were added. Its header shows the count.",
+          "how": "Task list, NONE section."
+        },
+        {
+          "name": "Empty section message",
+          "what": "Shows “Nothing here.” in an empty TODAY or UPCOMING section, and “No tasks without a date.” in an empty NONE section.",
+          "how": "Open the app when a section has no tasks."
+        },
+        {
+          "name": "Empty list",
+          "what": "Shows “No tasks yet.” and a short hint when tasks.txt has no tasks. The status line shows Plain text file · 0 tasks.",
+          "how": "Start with no tasks, or delete every task."
+        },
+        {
+          "name": "Task row",
+          "what": "Shows a checkbox, the task text, the due label, an Edit button and a Delete button. Hovering highlights the row; a done task has strikethrough text in muted colour.",
+          "how": "Each task in the list shows as one row."
+        },
+        {
+          "name": "Due label",
+          "what": "Shows Today, Tomorrow, Yesterday, a short date such as Dec 20 for dates in the same year, or yyyy-mm-dd for other years. The tooltip shows the exact yyyy-mm-dd date. An open task in the past shows the label in the warning colour.",
+          "how": "Task row, between the task text and the Edit button."
+        },
+        {
+          "name": "Status line",
+          "what": "Shows the plain-text note, the number of open tasks and the number of done tasks, for example Plain text file · 2 open · 1 done. It also shows save errors or other messages.",
+          "how": "Bottom left of the window."
+        },
+        {
+          "name": "File path label",
+          "what": "Shows the full path to tasks.txt and shows it as a tooltip when hovered.",
+          "how": "Bottom right of the window."
+        }
+      ]
+    },
+    {
+      "name": "Edit, tick and delete tasks",
+      "items": [
+        {
+          "name": "Edit a task",
+          "what": "Opens the Edit task window with Task and Due date boxes.",
+          "how": "Click Edit on the task row, or double-click the task row."
+        },
+        {
+          "name": "Task text box",
+          "what": "Holds the task title. A date typed here is pulled out as the due date when you save. A blank title shows “Enter a task.” and keeps the dialog open.",
+          "how": "Edit task window, Task box."
+        },
+        {
+          "name": "Due date box",
+          "what": "Holds the due date. It accepts typed dates such as tomorrow, next friday or 2026-12-20. Leave it empty for no due date. A date in the Task text box wins over this box.",
+          "how": "Edit task window, Due date box."
+        },
+        {
+          "name": "Save an edit",
+          "what": "Updates the task text and due date, saves tasks.txt and redraws the list.",
+          "how": "Click Save or press Enter in the Edit task window."
+        },
+        {
+          "name": "Cancel an edit",
+          "what": "Closes the Edit task window without changing the task.",
+          "how": "Click Cancel or press Esc in the Edit task window."
+        },
+        {
+          "name": "Tick off a task",
+          "what": "Marks the task done, draws a strikethrough, saves tasks.txt and redraws the list. Done tasks stay in their section.",
+          "how": "Click the checkbox at the left of the task row."
+        },
+        {
+          "name": "Untick a task",
+          "what": "Marks a done task open again, removes the strikethrough, saves and redraws.",
+          "how": "Click the ticked checkbox at the left of the task row."
+        },
+        {
+          "name": "Delete a task",
+          "what": "Removes the task from the list and saves tasks.txt at once. There is no confirmation dialog and no undo.",
+          "how": "Click Delete on the task row."
+        }
+      ]
+    },
+    {
+      "name": "Typed dates",
+      "items": [
+        {
+          "name": "Today, tomorrow and yesterday",
+          "what": "Sets the due date to today, the next day or the previous day.",
+          "how": "Type today, tomorrow or yesterday in the task, for example “Call Alex tomorrow”."
+        },
+        {
+          "name": "Weekday names",
+          "what": "Sets the next matching weekday. A bare weekday skips today when today is that weekday. “next” also moves to the same weekday next week; “this” keeps today when today is that weekday.",
+          "how": "Type monday to sunday, optionally with this or next, for example “Gym next monday”."
+        },
+        {
+          "name": "In N days or weeks",
+          "what": "Adds N days or N weeks to today.",
+          "how": "Type in 3 days or in 2 weeks, for example “Review in 2 weeks”."
+        },
+        {
+          "name": "Next week",
+          "what": "Sets the due date to 7 days from today.",
+          "how": "Type next week in the task."
+        },
+        {
+          "name": "ISO date",
+          "what": "Sets a date from year, month and day.",
+          "how": "Type a date like 2026-12-20 in the task or in the Due date box."
+        },
+        {
+          "name": "Slash date",
+          "what": "Reads month/day with an optional year, for example 12/20 or 12/20/2026. A two-digit year gets 2000 added. With no year, a date already past rolls to next year.",
+          "how": "Type the date with slashes in the task or in the Due date box."
+        },
+        {
+          "name": "Month name and day",
+          "what": "Reads a month name and day, with optional ordinal endings and an optional year, for example Dec 20, December 20th or Dec 20, 2027. With no year, a date already past rolls to next year.",
+          "how": "Type the date in the task or in the Due date box."
+        },
+        {
+          "name": "Day and month name",
+          "what": "Reads a day and month name, with optional ordinal endings and an optional year, for example 20 Dec or 20th December 2027. With no year, a date already past rolls to next year.",
+          "how": "Type the date in the task or in the Due date box."
+        },
+        {
+          "name": "Optional “on”",
+          "what": "Lets you write “on” before the date without “on” becoming part of the task title.",
+          "how": "Type a date such as “Call Alex on friday”."
+        },
+        {
+          "name": "Date removed from task text",
+          "what": "One date is taken out of the task text and becomes the due date. Extra spaces and leading separators are cleaned up. If no date matches, the whole input stays as the task text and the task has no due date.",
+          "how": "Add a date to the task text and press Enter."
+        }
+      ]
+    },
+    {
+      "name": "Plain text file and data",
+      "items": [
+        {
+          "name": "tasks.txt format",
+          "what": "One task per line in UTF-8 text. An open task starts with [ ] and a finished task starts with [x] (or [X]). A due date is written at the end as due:YYYY-MM-DD. For example: [ ] Pay rent due:2026-12-17 or [x] Call Alex.",
+          "how": "Open %LOCALAPPDATA%\\nvll\\tasks\\tasks.txt in any text editor.",
+          "setting": "tasks.txt"
+        },
+        {
+          "name": "Load tasks",
+          "what": "Reads tasks.txt at start. Lines that do not match the checkbox format or have empty text are skipped. The app does not watch tasks.txt for changes while it is open.",
+          "how": "Start nvll Tasks. To pick up outside edits, close and open the app again."
+        },
+        {
+          "name": "Save tasks",
+          "what": "Every add, edit, tick change and delete writes tasks.txt at once. It writes tasks.txt.tmp first and then replaces tasks.txt. A failed save shows “Could not save:” plus the reason in the status line.",
+          "how": "Automatic after each change."
+        },
+        {
+          "name": "Data folder",
+          "what": "Holds tasks.txt and tasks.log. The default is %LOCALAPPDATA%\\nvll\\tasks.",
+          "how": "Click the file path label tooltip to read the path, or open the folder in Explorer.",
+          "setting": "NVLL_TASKS_DATA_DIR"
+        },
+        {
+          "name": "Change the data folder",
+          "what": "Sets another folder for tasks.txt and tasks.log. Set it before you start the app.",
+          "how": "Set the environment variable NVLL_TASKS_DATA_DIR to a folder path, then start nvll Tasks.",
+          "setting": "NVLL_TASKS_DATA_DIR"
+        },
+        {
+          "name": "Log file",
+          "what": "Writes errors and status messages to tasks.log in the data folder.",
+          "how": "Automatic.",
+          "setting": "tasks.log"
+        }
+      ]
+    },
+    {
+      "name": "Window, theme and shortcuts",
+      "items": [
+        {
+          "name": "Window controls",
+          "what": "Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 520 by 420.",
+          "how": "Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right."
+        },
+        {
+          "name": "Dark theme",
+          "what": "nvll Tasks always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.",
+          "how": "Built in; there is no setting."
+        },
+        {
+          "name": "Focus task box shortcut",
+          "what": "Puts the cursor in the New task box and selects its text.",
+          "how": "Ctrl+N"
+        },
+        {
+          "name": "Add task shortcut",
+          "what": "Adds the task in the New task box.",
+          "how": "Enter in the New task box"
+        },
+        {
+          "name": "Save or cancel an edit",
+          "what": "Save keeps the task change; Cancel closes the Edit task window without changing the task.",
+          "how": "Enter to save, Esc to cancel in the Edit task window"
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "No reminders, notifications, repeating tasks, search, filters or task priority. Due date labels are the only grouping.",
+    "There is no undo for Delete and no confirmation dialog.",
+    "The app does not watch tasks.txt for changes while it is open; outside edits appear after a restart."
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.0.3",
+      "title": "Shared icon, window memory and theme support.",
+      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+      "points": [
+        "Shared monochrome app icon",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.2",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Shared shelf look and portable folder.",
+      "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
+      "points": [
+        "Shared theme and accent",
+        "Shared settings window",
+        "Portable folder"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "A plain-text task list with due dates, grouped into Today, Upcoming and None. It saves to tasks.txt.",
+      "points": [
+        "Plain text",
+        "Due dates",
+        "Today and Upcoming"
+      ]
+    }
+  ]
+}

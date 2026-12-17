@@ -1,0 +1,303 @@
+{
+  "id": "player",
+  "name": "nvll Player",
+  "shortDescription": "A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking.",
+  "version": "1.0.3",
+  "size": "66.3 MB",
+  "sizeBytes": 69517201,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/player",
+  "order": 8,
+  "guide": {
+    "firstStart": [
+      "Install nvll Player from the nvll Launcher shelf, or unpack the release ZIP and open nvll-player.exe.",
+      "The window opens with an empty playlist (“No folder picked”) and a black viewing area that says “Pick a folder with audio or video”. The status line reads “Offline · local files only”.",
+      "Click Open folder and pick a folder. nvll Player lists the supported audio and video files in the top level of that folder, sorted by name.",
+      "The last folder, last file, volume and saved positions are kept in %LOCALAPPDATA%\\nvll\\player\\state.json. On the next start, the last folder is loaded again."
+    ],
+    "basicJob": {
+      "title": "Play a file from a folder and move to the next one",
+      "steps": [
+        "Click Open folder and choose a folder with audio or video files. The playlist shows the files and the file count; the first file is selected and ready.",
+        "Click Play in the middle, or press Space. The status line shows “Playing” with the file name, and the position and duration show above the volume slider.",
+        "Click Next or Previous to change file. A file picked with Next or Previous starts playing at once. You can also click any file in the playlist.",
+        "Press Left or Right to jump back or forward 5 seconds, or drag the Seek slider to any point.",
+        "Press Space again to pause. nvll Player saves the position for that file and resumes there next time you open it."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Use the real Open folder picker",
+        "steps": [
+          "Click Open folder. A native Windows folder picker opens with the title “Pick a media folder”.",
+          "Pick a folder and click Select Folder. nvll Player lists its supported media files at the top level only; subfolders are not scanned.",
+          "If the folder has no supported files, the status line says “No playable files in that folder.” and the viewing area keeps a message.",
+          "The folder path shows in the top bar and the file count shows above the playlist."
+        ]
+      },
+      {
+        "title": "Move with Previous and Next",
+        "steps": [
+          "Click Previous or Next under the viewing area. Each press selects the file before or after the current file in the playlist.",
+          "The new file starts playing at once if the playlist has a neighbour. At the first or last file, the button stays on that file and does nothing.",
+          "You can also click any row in the playlist. That file starts playing at once.",
+          "Saved positions belong to each file path, so going back to a file resumes its own saved position."
+        ]
+      },
+      {
+        "title": "Seek with the keyboard or slider",
+        "steps": [
+          "Press Left to jump back 5 seconds or Right to jump forward 5 seconds. nvll Player keeps the position between the start and the end of the file.",
+          "Drag the Seek slider to a point in the file. The time label shows current time and total duration, such as 1:05 / 4:20.",
+          "Seeking needs a loaded file with a known duration."
+        ]
+      },
+      {
+        "title": "Change volume and keep it",
+        "steps": [
+          "Drag the volume slider at the bottom right. It goes from 0 to 100; the default is 80.",
+          "nvll Player saves the volume in state.json and restores it at the next start.",
+          "To save the position of the current file, pause it or close the window. While a file plays, the position is also saved every 5 seconds."
+        ]
+      },
+      {
+        "title": "Open a file or folder from a shortcut or another app",
+        "steps": [
+          "Start nvll-player.exe with --folder \"C:\\path\\to\\folder\" to open that folder and select its first file.",
+          "Start nvll-player.exe with --file \"C:\\path\\to\\file.mp4\" (or pass the file path as the argument) to load the file's folder with that file selected.",
+          "The command line opens the folder and file in the same window. The last folder is saved for the next start."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Folder and playlist",
+      "items": [
+        {
+          "name": "Open folder",
+          "what": "Opens the native Windows folder picker titled “Pick a media folder” and loads the supported audio and video files from the top level of the chosen folder, sorted by name. Subfolders are not scanned. The first file is selected; a file is loaded but not played until you press Play.",
+          "how": "Click Open folder in the top bar."
+        },
+        {
+          "name": "Folder path label",
+          "what": "Shows the current folder path in the top bar, with the full path as a tooltip. It shows “No folder picked” before a folder is loaded.",
+          "how": "Top bar, next to Open folder."
+        },
+        {
+          "name": "Playlist count",
+          "what": "Shows the number of supported files in the folder, for example “4 files”.",
+          "how": "Top of the playlist, right of PLAYLIST."
+        },
+        {
+          "name": "Playlist",
+          "what": "Lists each supported media file by name. Hovering shows the full path. Clicking a file loads it and starts playback at once.",
+          "how": "Click a row in the playlist on the left."
+        },
+        {
+          "name": "Supported file types",
+          "what": "Audio: .mp3, .wav, .wma, .m4a, .aac, .flac, .ogg, .opus. Video: .mp4, .m4v, .mov, .wmv, .avi, .mkv, .webm. The app lists files by extension; actual playback depends on the codecs installed on Windows.",
+          "how": "Put supported files in the folder and click Open folder."
+        },
+        {
+          "name": "Empty folder message",
+          "what": "Shows “This folder has no audio or video files.” in the viewing area and “No playable files in that folder.” in the status line.",
+          "how": "Open a folder that has no supported files."
+        },
+        {
+          "name": "Audio placeholder",
+          "what": "For audio files, the viewing area shows the file name and “Audio file” instead of video.",
+          "how": "Select an audio file."
+        },
+        {
+          "name": "Last folder restored",
+          "what": "Loads the last folder and selects its last file at the next start. It does not start playing by itself.",
+          "how": "Close the app and open it again.",
+          "setting": "state.json LastFolder, LastFile"
+        },
+        {
+          "name": "Command-line folder or file",
+          "what": "Opens a folder with --folder or a file with --file (or a bare file path). Passing a file loads its folder with that file selected.",
+          "how": "nvll-player.exe --folder <folder>, or nvll-player.exe --file <file>, or nvll-player.exe <file>"
+        }
+      ]
+    },
+    {
+      "name": "Playback controls",
+      "items": [
+        {
+          "name": "Play or pause button",
+          "what": "Starts or pauses the selected file. The button label and icon switch between Play and Pause, and the status line shows the playing file or the paused state.",
+          "how": "Click Play / Pause under the viewing area, or press Space."
+        },
+        {
+          "name": "Play or pause shortcut",
+          "what": "Toggles playback of the selected file.",
+          "how": "Space"
+        },
+        {
+          "name": "Previous file",
+          "what": "Loads and plays the file before the current file in the playlist. At the first file it does nothing.",
+          "how": "Click the Previous button (left of Play), or select a playlist row."
+        },
+        {
+          "name": "Next file",
+          "what": "Loads and plays the file after the current file in the playlist. At the last file it does nothing.",
+          "how": "Click the Next button (right of Play), or select a playlist row."
+        },
+        {
+          "name": "Seek slider",
+          "what": "Moves the playback position through the file. The time label shows the current position and duration, such as 0:42 / 3:15. It shows 0:00 / 0:00 before a file loads.",
+          "how": "Drag the Seek slider below the playback buttons."
+        },
+        {
+          "name": "Seek back 5 seconds",
+          "what": "Moves the playback position back 5 seconds, not before the start.",
+          "how": "Press Left when no modifier is held."
+        },
+        {
+          "name": "Seek forward 5 seconds",
+          "what": "Moves the playback position forward 5 seconds, not past the end.",
+          "how": "Press Right when no modifier is held."
+        },
+        {
+          "name": "End of file",
+          "what": "Stops at the end, resets the saved position for that file to 0, and sets the status line to “Finished.” It does not move to the next file by itself.",
+          "how": "Let a file play to the end."
+        },
+        {
+          "name": "Playback error",
+          "what": "Stops playback and shows “Could not play this file.” with the reason in the status line. The error is also written to player.log.",
+          "how": "Open a file that Windows cannot decode."
+        }
+      ]
+    },
+    {
+      "name": "Position, resume and volume",
+      "items": [
+        {
+          "name": "Resume a file",
+          "what": "When a file opens, nvll Player seeks to its saved position if the saved point is more than 0.5 seconds in and at least 1 second before the end. The status line shows “Resumed at” and the time. Otherwise the file starts at 0:00.",
+          "how": "Play or pause a file, then reopen it from the playlist or the same folder."
+        },
+        {
+          "name": "Save the current position",
+          "what": "Saves the position of the current file when you pause, switch files, or close the window. While a file plays, it also saves every 5 seconds.",
+          "how": "Automatic while playing, when pausing, when switching files and when closing.",
+          "setting": "state.json Positions"
+        },
+        {
+          "name": "Volume slider",
+          "what": "Sets playback volume from 0 to 100. The value is applied at once, saved in state.json and restored at the next start.",
+          "how": "Drag the Volume slider at the bottom right.",
+          "setting": "state.json Volume"
+        },
+        {
+          "name": "Status line",
+          "what": "Shows messages such as Ready · video, Playing <file>, Resumed at 1:23, Finished., or an error. The right side shows the state: Loading, Playing or Paused.",
+          "how": "Bottom of the window."
+        }
+      ]
+    },
+    {
+      "name": "Data and shortcuts",
+      "items": [
+        {
+          "name": "State file",
+          "what": "Keeps LastFolder, LastFile, Volume and the Positions map from file path to seconds in JSON.",
+          "how": "Automatic.",
+          "setting": "state.json"
+        },
+        {
+          "name": "Data folder",
+          "what": "Holds state.json and player.log. The default is %LOCALAPPDATA%\\nvll\\player.",
+          "how": "Automatic.",
+          "setting": "NVLL_PLAYER_DATA_DIR"
+        },
+        {
+          "name": "Change the data folder",
+          "what": "Sets another folder for state.json and player.log. Set it before you start the app.",
+          "how": "Set the environment variable NVLL_PLAYER_DATA_DIR to a folder path, then start nvll Player.",
+          "setting": "NVLL_PLAYER_DATA_DIR"
+        },
+        {
+          "name": "Log file",
+          "what": "Writes loaded files, media errors and state errors to player.log in the data folder.",
+          "how": "Automatic.",
+          "setting": "player.log"
+        },
+        {
+          "name": "Window controls",
+          "what": "Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 720 by 480.",
+          "how": "Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right."
+        },
+        {
+          "name": "Dark theme",
+          "what": "nvll Player always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.",
+          "how": "Built in; there is no setting."
+        },
+        {
+          "name": "Keyboard shortcuts",
+          "what": "Space toggles play and pause. Left and Right seek back and forward 5 seconds when no modifier key is held.",
+          "how": "Space, Left, Right"
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "End of file stops on “Finished.”; playback does not advance to the next file automatically.",
+    "No playlist editing, shuffle, repeat, playback speed, subtitles, drag and drop or media library. Files are read only from the top level of the picked folder.",
+    "Codec support depends on Windows Media Foundation. A listed file type may not play if the needed codec is not installed."
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.0.3",
+      "title": "Now playing on the launcher Home card.",
+      "summary": "nvll Player publishes its current file and play state to the shared Home widget and accepts Play, Pause, Previous and Next commands from the launcher. It reopens at its last size, position and monitor and uses the shared play-triangle icon.",
+      "points": [
+        "Now playing card and controls",
+        "Shared Play triangle icon",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.2",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Shared shelf look and portable folder.",
+      "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
+      "points": [
+        "Shared theme and accent",
+        "Shared settings window",
+        "Portable folder"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking.",
+      "points": [
+        "Folder playlist",
+        "Resume",
+        "Keyboard seeking"
+      ]
+    }
+  ]
+}

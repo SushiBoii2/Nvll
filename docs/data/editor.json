@@ -1,0 +1,581 @@
+{
+  "id": "editor",
+  "name": "nvll Editor",
+  "shortDescription": "Code and text editor with a file tree, tabs, find and replace, project-wide search with a diff preview, build, run and test task buttons, syntax highlighting and a PowerShell terminal.",
+  "version": "1.2.7",
+  "size": "66.4 MB",
+  "sizeBytes": 69598581,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/editor",
+  "guide": {
+    "firstStart": [
+      "Install nvll Editor from nvll Launcher, or unzip the download and run nvll-editor.exe.",
+      "The editor opens with no file. The toolbar is at the top, the EXPLORER sidebar is on the left and the status bar is at the bottom.",
+      "Click Open file to pick a file, or Open folder to load a folder into the explorer.",
+      "The colours follow the Windows light or dark setting. There is no theme switch in the app.",
+      "On first start the editor adds Open with nvll Editor to Windows for 20 text file types. It does not change your default apps."
+    ],
+    "basicJob": {
+      "title": "Open a folder, edit a file and save it",
+      "steps": [
+        "Click Open folder in the toolbar. Pick the folder that holds your files.",
+        "Click a folder in the EXPLORER pane to open it, then click a file to open it in a tab.",
+        "Type in the editor to change the file. A dot appears on the tab and a star appears in the window title.",
+        "Press Ctrl+S, or click Save, to write the file. The dot and star go away.",
+        "Click the × on the tab to close it, or press Ctrl+W."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Find and replace text",
+        "steps": [
+          "Press Ctrl+F, or Ctrl+H to start in the Replace box.",
+          "Type the word you want in the Find box. Matches are marked in the file and the count shows at the right.",
+          "Use Next and Previous, or Enter and Shift+Enter in the Find box, to move between matches.",
+          "Tick Match case for an exact-case search. Type in the Find box again to refresh the results.",
+          "Type the new text in the second box. Click Replace to change the selected match, or Replace all to change every match.",
+          "Press Esc or click × to close the find panel."
+        ]
+      },
+      {
+        "title": "Jump to a line",
+        "steps": [
+          "Press Ctrl+G, or click Go to line in the toolbar.",
+          "Type the line number and press Enter.",
+          "The editor selects that line."
+        ]
+      },
+      {
+        "title": "Use the command palette",
+        "steps": [
+          "Press Ctrl+Shift+P, or click Palette in the toolbar.",
+          "Type part of a command name or hint to filter the list.",
+          "Use the Up and Down arrow keys to pick a command.",
+          "Press Enter, or double-click the command, to run it. Press Esc to close the palette."
+        ]
+      },
+      {
+        "title": "Run a command in the terminal",
+        "steps": [
+          "Press Ctrl+` (the key left of 1), or click Terminal in the toolbar.",
+          "PowerShell opens in the folder you have open. Type a command and press Enter.",
+          "Paste text with Ctrl+Shift+V or Shift+Insert.",
+          "Click Clear to empty the pane, or Restart for a fresh PowerShell in the same folder.",
+          "Press Ctrl+` again, or click × in the terminal header, to hide the pane. The shell keeps running."
+        ]
+      },
+      {
+        "title": "Change text size or turn on word wrap",
+        "steps": [
+          "Click A+ or A- in the toolbar to make the editor text larger or smaller. The range is 9 to 26 pt.",
+          "Press Alt+Z, or click Wrap, to wrap long lines.",
+          "While word wrap is on, line numbers and syntax colours are hidden.",
+          "Both settings are kept for the next start."
+        ]
+      },
+      {
+        "title": "Open a file from Windows Explorer with nvll Editor",
+        "steps": [
+          "Right-click a text file in Windows Explorer.",
+          "Choose Open with nvll Editor. The editor opens with that file in a tab.",
+          "To remove these entries, run nvll-editor.exe --unregister.",
+          "To write the entries again, run nvll-editor.exe --register."
+        ]
+      },
+      {
+        "title": "Save build, run and test commands for a project",
+        "steps": [
+          "Open a project folder, or any file inside it.",
+          "Click Tasks in the toolbar.",
+          "Type a Build command, a Run command and a Test command, then click Save tasks. Commands are saved per project folder in state.json.",
+          "Click Build, Run or Test. The bottom terminal opens in the project folder and runs that command.",
+          "If a command is empty, the Tasks dialog opens so you can fill it in."
+        ]
+      },
+      {
+        "title": "Find and replace across the whole project",
+        "steps": [
+          "Click Project search in the toolbar, or press Ctrl+Shift+F.",
+          "Type the text in the first box. The result list shows each file and line, and the preview shows a diff with - old lines and + new lines.",
+          "Type the new text in the second box. The diff updates. Nothing is written yet.",
+          "Click Apply replace to write every match in all listed text files at once.",
+          "Hidden folders, bin, obj, .git and binary or very large files are skipped. If an open file has unsaved edits in a file that will change, save or close it first; Apply replace stops instead of overwriting it."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Files and folders",
+      "items": [
+        {
+          "name": "New file",
+          "what": "Opens a blank tab named Untitled-1, Untitled-2 and so on. A new file has no path until you save it.",
+          "how": "Ctrl+N, the New file toolbar button, or Palette → New file."
+        },
+        {
+          "name": "Open file",
+          "what": "Shows the file picker. You can pick several files at once. If a file is already open, its tab is selected instead of opening a second copy. If no folder is open, the file's folder becomes the explorer root.",
+          "how": "Ctrl+O, the Open file toolbar button, the Open file button in the empty editor, Palette → Open file…, or pass a file path on the command line."
+        },
+        {
+          "name": "Open folder",
+          "what": "Shows the folder picker and loads the folder into the EXPLORER sidebar. The folder path shows in the title bar and the terminal starts there.",
+          "how": "The Open folder toolbar button, the Open folder button in the empty editor or in an empty explorer, or Palette → Open folder…."
+        },
+        {
+          "name": "Save",
+          "what": "Writes the active tab to its file as UTF-8 without a byte order mark. A new untitled tab asks for a file name first. A large-file preview is read only and cannot be saved.",
+          "how": "Ctrl+S, the Save toolbar button, a tab right-click → Save, or Palette → Save."
+        },
+        {
+          "name": "Save as",
+          "what": "Asks for a new file name and path, then saves the active tab there. The tab name and syntax highlighting update to the new file. Disabled for a large-file preview.",
+          "how": "Ctrl+Shift+S, a tab right-click → Save as…, or Palette → Save as…."
+        },
+        {
+          "name": "Save all",
+          "what": "Saves every changed tab that has a file path. If the active tab is a new untitled file, it asks for a path first. Other untitled tabs are not saved.",
+          "how": "The Save all toolbar button or Palette → Save all.",
+          "note": "The toolbar tooltip says Ctrl+Shift+S, but that key opens Save as. Save all has no working keyboard shortcut."
+        },
+        {
+          "name": "Recent files",
+          "what": "Shows a menu of up to 10 files that were opened or saved recently and still exist on disk. Pick a file to open it. Clear recent files empties the list.",
+          "how": "The Recent toolbar button → a file name, or Recent → Clear recent files."
+        },
+        {
+          "name": "Large file preview",
+          "what": "Files larger than 1,500,000 bytes open as a read-only preview with only the first 200,000 characters and no syntax highlighting. The tab name ends with (preview).",
+          "how": "Automatic when you open a file larger than 1,500,000 bytes."
+        },
+        {
+          "name": "Unsaved changes prompt",
+          "what": "Asks Yes, No or Cancel before a changed tab closes or the window closes. Cancel keeps the tab open. Yes saves first when the file has a path, or asks for one.",
+          "how": "Automatic when you close a changed tab or exit the editor."
+        },
+        {
+          "name": "Text encoding and line endings",
+          "what": "The editor reads text files and detects a byte order mark. It saves as UTF-8 without a byte order mark. New lines use Windows line endings. There is no encoding or line-ending selector.",
+          "how": "Automatic on open and save."
+        }
+      ]
+    },
+    {
+      "name": "Tabs",
+      "items": [
+        {
+          "name": "Switch tabs",
+          "what": "Makes another open tab active.",
+          "how": "Click the tab title, press Ctrl+Tab for the next tab, or press Ctrl+Shift+Tab for the previous tab."
+        },
+        {
+          "name": "Close tab",
+          "what": "Closes the tab. If it has unsaved changes, the editor asks first.",
+          "how": "The × on the tab, Ctrl+W, a tab right-click → Close, or Palette → Close tab."
+        },
+        {
+          "name": "Close other tabs",
+          "what": "Closes every tab except the one you right-click. Stops if you cancel a save prompt.",
+          "how": "A tab right-click → Close others, or Palette → Close other tabs."
+        },
+        {
+          "name": "Close all tabs",
+          "what": "Closes every open tab. Stops if you cancel a save prompt.",
+          "how": "A tab right-click → Close all, or Palette → Close all tabs."
+        },
+        {
+          "name": "Unsaved marker",
+          "what": "A dot (•) after the tab name and a star (*) after the name in the window title mark a tab with unsaved edits.",
+          "how": "Shown automatically."
+        },
+        {
+          "name": "Copy path",
+          "what": "Copies the tab's full file path to the clipboard. The item is disabled until the file has a path.",
+          "how": "A tab right-click → Copy path, or Palette → Copy path."
+        },
+        {
+          "name": "Reveal in Explorer",
+          "what": "Opens Windows Explorer with the file selected. The item is disabled when the file has no path on disk yet.",
+          "how": "A tab right-click → Reveal in Explorer, or Palette → Reveal in Explorer."
+        },
+        {
+          "name": "Tab path tooltip",
+          "what": "Shows the full path of a tab, or 'Unsaved file' for a new tab.",
+          "how": "Hover the tab title."
+        }
+      ]
+    },
+    {
+      "name": "Editing",
+      "items": [
+        {
+          "name": "Undo",
+          "what": "Undoes the last text change.",
+          "how": "Ctrl+Z or a text right-click → Undo."
+        },
+        {
+          "name": "Redo",
+          "what": "Repeats the last undone text change.",
+          "how": "Ctrl+Shift+Z or a text right-click → Redo."
+        },
+        {
+          "name": "Cut",
+          "what": "Cuts the selected text to the clipboard. Disabled when no text is selected.",
+          "how": "Ctrl+X or a text right-click → Cut."
+        },
+        {
+          "name": "Copy",
+          "what": "Copies the selected text to the clipboard. Disabled when no text is selected.",
+          "how": "Ctrl+C or a text right-click → Copy."
+        },
+        {
+          "name": "Paste",
+          "what": "Pastes clipboard text at the cursor. Disabled when the clipboard has no text.",
+          "how": "Ctrl+V or a text right-click → Paste."
+        },
+        {
+          "name": "Select all",
+          "what": "Selects all text in the active tab. Disabled when the tab is empty.",
+          "how": "Ctrl+A or a text right-click → Select all."
+        },
+        {
+          "name": "Auto-indent on Enter",
+          "what": "Enter keeps the leading spaces of the current line. It adds four more spaces after a line that ends in {, : or [.",
+          "how": "Press Enter in the editor."
+        },
+        {
+          "name": "Tab key inserts spaces",
+          "what": "The Tab key inserts four spaces at the cursor. If text is selected, the four spaces replace it.",
+          "how": "Press Tab in the editor."
+        }
+      ]
+    },
+    {
+      "name": "Find and replace",
+      "items": [
+        {
+          "name": "Find in file",
+          "what": "Opens the find panel under the tabs and marks every match in the active file. The search runs as you type. The count shows the current match and the total, up to 1000 matches.",
+          "how": "Ctrl+F, the Find toolbar button, a text right-click → Find…, or Palette → Find."
+        },
+        {
+          "name": "Next and previous match",
+          "what": "Moves to the next or previous match and selects it.",
+          "how": "The Next and Previous buttons, Enter or Shift+Enter in the Find box, or F3 and Shift+F3."
+        },
+        {
+          "name": "Match case",
+          "what": "Makes the search case sensitive.",
+          "how": "Tick Match case in the find panel.",
+          "setting": "Match case",
+          "note": "The checkbox is read when the search runs. Changing it alone does not refresh the results; type in the Find box or run Find again."
+        },
+        {
+          "name": "Replace current match",
+          "what": "Replaces the selected current match with the text in the second box, then moves to the next match.",
+          "how": "Type the new text in the box under Find, then click Replace.",
+          "note": "Does nothing if the current match is not the selected text. Disabled for a large-file preview."
+        },
+        {
+          "name": "Replace all",
+          "what": "Replaces every match in the active file and reports the count in the status bar.",
+          "how": "Type the new text in the second box and click Replace all.",
+          "note": "Does nothing on a large-file preview."
+        },
+        {
+          "name": "Close find",
+          "what": "Closes the find panel and clears the match marks.",
+          "how": "The × button in the find panel, Esc in the Find box, or Esc while the find panel is visible."
+        }
+      ]
+    },
+    {
+      "name": "Explorer",
+      "items": [
+        {
+          "name": "File tree",
+          "what": "Shows the open folder with folders first and then files. Each file has a small extension label. Click a folder to open or close it; click a file to open it in a tab. Folders deeper than 14 levels are not shown.",
+          "how": "Click an item in the EXPLORER sidebar."
+        },
+        {
+          "name": "Current file highlight",
+          "what": "Highlights the row of the active file in the tree when the file is visible.",
+          "how": "Shown automatically."
+        },
+        {
+          "name": "Refresh explorer",
+          "what": "Reads the open folder from disk again.",
+          "how": "The refresh icon in the EXPLORER header or Palette → Refresh explorer."
+        },
+        {
+          "name": "Show or hide explorer",
+          "what": "Hides or shows the EXPLORER sidebar.",
+          "how": "Palette → Toggle explorer.",
+          "setting": "SidebarVisible (saved in state.json)"
+        },
+        {
+          "name": "Resize explorer",
+          "what": "Changes the width of the EXPLORER sidebar. The width is kept for the next start.",
+          "how": "Drag the thin divider between the explorer and the editor.",
+          "setting": "SidebarWidth (saved in state.json)"
+        },
+        {
+          "name": "Hidden and skipped items",
+          "what": "Hidden files and folders do not show in the tree. Folders named .git, .vs, bin, obj, node_modules, packages and .freebuff are skipped.",
+          "how": "Automatic when the tree is built."
+        },
+        {
+          "name": "No folder state",
+          "what": "When no folder is open, the explorer shows 'No folder open.' and an Open folder button.",
+          "how": "Shown automatically."
+        }
+      ]
+    },
+    {
+      "name": "Terminal",
+      "items": [
+        {
+          "name": "Show or hide terminal",
+          "what": "Opens a PowerShell terminal pane below the editor, or hides it. The shell keeps running while the pane is hidden.",
+          "how": "Ctrl+` (the key left of 1), the Terminal toolbar button, Palette → Toggle terminal, or the × button in the terminal header to hide.",
+          "setting": "TerminalVisible (saved in state.json)"
+        },
+        {
+          "name": "PowerShell shell",
+          "what": "Runs Windows PowerShell (powershell.exe -NoLogo) in a real console. It starts in the open folder, else the active file's folder, else your user folder. The terminal header shows the folder.",
+          "how": "Starts automatically the first time you show the terminal."
+        },
+        {
+          "name": "Type in the terminal",
+          "what": "Sends your typing to PowerShell. Enter, Backspace, Tab, Esc, the arrow keys, Home, End, Delete, Insert, F1 to F12 and Ctrl+A to Ctrl+Z are sent to the shell.",
+          "how": "Click the terminal, then type."
+        },
+        {
+          "name": "Paste into terminal",
+          "what": "Pastes clipboard text into the shell.",
+          "how": "Ctrl+Shift+V or Shift+Insert while the terminal has focus."
+        },
+        {
+          "name": "Scroll terminal history",
+          "what": "The terminal keeps 2000 lines of history. Scroll with the mouse wheel or PageUp and PageDown.",
+          "how": "Mouse wheel or PageUp and PageDown over the terminal."
+        },
+        {
+          "name": "Clear terminal",
+          "what": "Clears the terminal screen. The shell keeps running.",
+          "how": "The Clear button in the terminal header or Palette → Clear terminal."
+        },
+        {
+          "name": "Restart terminal",
+          "what": "Stops the current PowerShell and starts a new one in the same folder.",
+          "how": "The Restart button in the terminal header or Palette → Restart terminal."
+        },
+        {
+          "name": "Resize terminal",
+          "what": "Changes the height of the terminal pane. The height is kept for the next start.",
+          "how": "Drag the divider above the terminal.",
+          "setting": "TerminalHeight (saved in state.json)"
+        },
+        {
+          "name": "Process exit",
+          "what": "When PowerShell exits, the pane shows [process exited] and the status bar shows 'terminal closed'. Restart starts a new shell.",
+          "how": "Shown automatically."
+        }
+      ]
+    },
+    {
+      "name": "Appearance",
+      "items": [
+        {
+          "name": "Light and dark theme",
+          "what": "nvll Editor follows the Windows app light or dark setting and changes when Windows changes. There is no theme switch in the app.",
+          "how": "Windows Settings → Personalization → Colors → Choose your app mode.",
+          "setting": "Windows app theme"
+        },
+        {
+          "name": "Text size",
+          "what": "Changes the editor text size from 9 to 26 pt. A+ makes the text larger and A- makes it smaller. The size is kept for the next start.",
+          "how": "The A+ and A- toolbar buttons.",
+          "setting": "FontSize (saved in state.json)"
+        },
+        {
+          "name": "Word wrap",
+          "what": "Wraps long lines to the width of the editor. While word wrap is on, line numbers and syntax colours are hidden. The setting is kept for the next start.",
+          "how": "The Wrap toolbar button or Alt+Z.",
+          "setting": "WordWrap (saved in state.json)"
+        },
+        {
+          "name": "Line numbers and current line",
+          "what": "The left gutter shows line numbers and the current line has a highlight. Both are hidden while word wrap is on.",
+          "how": "Shown automatically while word wrap is off."
+        },
+        {
+          "name": "Bracket matching",
+          "what": "Highlights the opening and closing bracket around the cursor for (), [] and {}.",
+          "how": "Put the cursor on or right after a bracket."
+        },
+        {
+          "name": "Syntax highlighting",
+          "what": "Colours keywords, strings, comments, numbers, types, tags, attributes and Markdown headings. The language comes from the file extension or name. Highlighting turns off for text over 1,500,000 characters and in a large-file preview.",
+          "how": "Automatic when a file is opened or saved with a new name."
+        },
+        {
+          "name": "Supported languages",
+          "what": "Plain text, C#, JavaScript, TypeScript, Python, JSON, HTML, XML, CSS, Markdown, PowerShell, SQL, Shell, C, C++, Java, Go, Rust and YAML. Dockerfile and Makefile are treated as Shell. Examples of extensions: .cs, .js, .ts, .py, .json, .html, .xml, .xaml, .css, .md, .ps1, .sql, .sh, .c, .cpp, .java, .go, .rs and .yml.",
+          "how": "Picked automatically from the file name."
+        }
+      ]
+    },
+    {
+      "name": "Window and status bar",
+      "items": [
+        {
+          "name": "Window controls",
+          "what": "Minimizes, maximizes or restores, and closes the window.",
+          "how": "The title-bar buttons at the top right. Double-click the title strip to maximize or restore. Drag the title strip to move the window."
+        },
+        {
+          "name": "Status bar",
+          "what": "Shows the file path or name, a read-only preview or large-file note, the language, the cursor line and column, the selection length, the terminal state and the app version.",
+          "how": "At the bottom of the window."
+        },
+        {
+          "name": "Short messages",
+          "what": "Short notes such as 'Saved notes.txt.' or 'Folder opened.' appear in the status bar for about four seconds.",
+          "how": "Shown automatically after an action."
+        },
+        {
+          "name": "Folder label",
+          "what": "The title bar shows the path of the open folder, or 'No folder'. Hover it to see the full path.",
+          "how": "Shown automatically."
+        }
+      ]
+    },
+    {
+      "name": "Saved state and data",
+      "items": [
+        {
+          "name": "Restore the last session",
+          "what": "On the next start the editor reopens saved file tabs with their cursor positions, the active tab, the last folder, the window size and position, the explorer width and visibility, the terminal height and visibility, word wrap, text size and recent files. Untitled files and large-file previews are not restored.",
+          "how": "Automatic on exit and start.",
+          "setting": "Saved in state.json"
+        },
+        {
+          "name": "Data folder",
+          "what": "Settings and the log are stored in %LOCALAPPDATA%\\nvll\\editor as state.json and editor.log. Set the NVLL_EDITOR_DATA_DIR environment variable to use another folder.",
+          "how": "Automatic."
+        },
+        {
+          "name": "Error messages",
+          "what": "A message box shows a short error text. The full details go to editor.log.",
+          "how": "Shown automatically when an error occurs."
+        }
+      ]
+    },
+    {
+      "name": "Open with and command line",
+      "items": [
+        {
+          "name": "Open with nvll Editor",
+          "what": "Adds nvll Editor to the Windows Open with choices for 20 text types (.txt, .md, .markdown, .json, .py, .js, .ts, .cs, .css, .html, .xml, .yml, .yaml, .ini, .log, .nvl, .sh, .bat, .ps1, .csv) and adds 'Open with nvll Editor' to the right-click menu for files. It is per user and does not change any default app.",
+          "how": "Done automatically when the editor starts."
+        },
+        {
+          "name": "Register Open with entries",
+          "what": "Writes the Open with entries again and exits without opening the window.",
+          "how": "Run nvll-editor.exe --register."
+        },
+        {
+          "name": "Remove Open with entries",
+          "what": "Removes only the entries nvll Editor added and exits. Open with entries from other apps stay.",
+          "how": "Run nvll-editor.exe --unregister."
+        },
+        {
+          "name": "Open files from the command line",
+          "what": "Opens one or more files in tabs when the editor starts.",
+          "how": "Run nvll-editor.exe <file path> [more file paths]."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.2.7",
+      "title": "Shared pencil icon, tiny tab icons and window memory.",
+      "summary": "nvll Editor shows the shared pencil glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.",
+      "points": [
+        "Shared Pencil icon and tab glyph",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.6",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.5",
+      "title": "Shared shelf look and portable folder.",
+      "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
+      "points": [
+        "Shared theme and accent",
+        "Shared settings window",
+        "Portable folder"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.4",
+      "title": "Project tasks and project-wide replace.",
+      "summary": "Save Build, Run and Test commands per project and click them to run in the bottom terminal. Search all project files, preview the diff, then apply the replacement.",
+      "points": [
+        "Build / Run / Test buttons",
+        "Project search",
+        "Diff before writing"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.2.3",
+      "title": "Version 1.2.3.",
+      "summary": "A new Windows x64 build with the shared shelf look and menu fixes."
+    },
+    {
+      "date": "2026-12-12",
+      "version": "1.2.0",
+      "title": "Shared shelf look.",
+      "summary": "The editor gets the shared nvll palette, right-click menus and themed dialogs.",
+      "points": [
+        "Shared palette",
+        "Right-click menus"
+      ]
+    },
+    {
+      "date": "2026-12-11",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "A file tree, tabs, find and replace, syntax highlighting, a command palette and a PowerShell terminal.",
+      "points": [
+        "File tree",
+        "Syntax highlighting",
+        "Command palette",
+        "Terminal"
+      ]
+    }
+  ]
+}

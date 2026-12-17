@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://sushiboii2.github.io/Nvll/sitemap.xml

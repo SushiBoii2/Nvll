@@ -1,0 +1,424 @@
+{
+  "id": "board",
+  "name": "nvll Board",
+  "shortDescription": "A local visual board of notes, files, images and web links with connections, pan and zoom, a dot-grid Map view and saved positions as a JSON file.",
+  "version": "1.1.3",
+  "size": "66.3 MB",
+  "sizeBytes": 69531730,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/board",
+  "order": 11,
+  "guide": {
+    "firstStart": [
+      "Install nvll Board from the nvll Launcher shelf, or unpack the release ZIP and open nvll-board.exe.",
+      "The window opens with an empty “Untitled board” and the hint “Drop notes, files, images and web links here”. The status line shows 0 items · 0 connections · 100%.",
+      "Cards are added with the Note, File, Image and Link buttons, or by dropping files, images, web links or plain text onto the board.",
+      "The board is saved as a .nvllboard.json file when you click Save or press Ctrl+S. After that, changes save automatically about 0.5 seconds after you stop, and the last board opens again at the next start from %LOCALAPPDATA%\\nvll\\board\\state.json.",
+      "Click Map in the toolbar to turn on the grey dot-grid plane and fit all cards into view. Click Map again to return to the flat board; card positions stay the same."
+    ],
+    "basicJob": {
+      "title": "Make a small board with a note, a link and a connection",
+      "steps": [
+        "Click Note. A note card appears with “New note / Double-click to edit”. Double-click the card, type your text and click Save.",
+        "Click Link. In the Web link dialog type a title and an address such as example.com, then click Save. nvll Board adds https:// when no scheme is typed, and puts the card on the board.",
+        "Click Connect. Click the note card and then the link card. A line joins them and Connect mode ends.",
+        "Drag either card to move it. Its connection line follows; hold the mouse on the card and drag.",
+        "Click Save. On an untitled board this opens a Save dialog with the default name board.nvllboard.json. Pick a folder and click Save; the title bar shows the file name without the unsaved mark."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Add a note and edit it",
+        "steps": [
+          "Click Note in the toolbar. A new note card appears in the next free slot around the centre of the view.",
+          "Double-click the note card, or drop plain text from another app onto the board to make a note already filled in.",
+          "In the Note window, type the text and click Save or press Enter. Click Cancel or press Esc to leave the text as it was.",
+          "The card shows the first lines of the text; drag it to move it."
+        ]
+      },
+      {
+        "title": "Add files and images, including drag from Windows Explorer",
+        "steps": [
+          "Click File or Image and pick a file in the native dialog. A File or Image card appears with the file name and path.",
+          "Or open Windows Explorer, drag one or more files onto the board and release. Dropped files and images appear centered on the pointer in board coordinates, taking zoom and pan into account; each further card in the same drop cascades 24 pixels down and right. Image types (.png, .jpg, .jpeg, .gif, .bmp, .webp, .tif, .tiff) become image cards with a preview when the image can be read; other files become file cards.",
+          "Image cards show the preview. Both File and Image cards show a card title and the path under it.",
+          "Double-click a File or Image card to open the file in its Windows default app. If the file has moved or been deleted, the status line shows a message.",
+          "Dropping a web address (http:// or https://) makes a link card; dropping other text makes a note card at the drop point."
+        ]
+      },
+      {
+        "title": "Add and edit a web link",
+        "steps": [
+          "Click Link to open the Web link dialog.",
+          "Type an optional Title and an Address such as example.com or https://example.com, then click Save. An address without a scheme gets https:// added.",
+          "If the Title is blank, the card title uses the site host name. A blank address shows “Enter a web address.” in the dialog.",
+          "Double-click a link card to edit its title and address. The link text is shown in the accent colour. Clicking the card selects it and drags it; to open the page, select and copy the address from the dialog."
+        ]
+      },
+      {
+        "title": "Move, connect and delete cards",
+        "steps": [
+          "Click a card to select it. The selected card gets an accent border. Drag the card to move it; connected lines follow and the new position is saved, at any zoom or pan and in Map view.",
+          "Click Connect. The button changes to Cancel and the status line says “Connect: pick the first item”. Click the first card, then a different second card. A line joins them and Connect ends.",
+          "If the two cards are already connected, the status line says “Those items are already connected.” Clicking the same card twice says “Pick a different item to connect.”",
+          "To cancel Connect mode, click Connect again, click empty canvas, or press Esc.",
+          "Select a card and click Delete, or press the Delete key when not typing in a box, to remove the card and all its connections."
+        ]
+      },
+      {
+        "title": "Pan, zoom and reset the view",
+        "steps": [
+          "Drag empty canvas with the left button to pan, or drag with the right or middle button anywhere on the board. A left-drag on empty canvas also clears the selection.",
+          "Turn the mouse wheel over the board to zoom around the pointer, or click Zoom out and Zoom in for 10% steps around the centre. Zoom runs from 25% to 250%.",
+          "Click Reset view (the 100% button) to return zoom to 100% and pan to 0, 0. Cards keep their positions.",
+          "The status line shows the item count, connection count and zoom, for example 3 items · 1 connection · 100%.",
+          "Click Map to switch on Map view: a grey dot grid appears behind the cards and the view fits all cards with padding. Pan, zoom and drag cards as usual; click Map again to hide the grid without moving any card."
+        ]
+      },
+      {
+        "title": "Use Map view and drop cards anywhere",
+        "steps": [
+          "Click Map in the toolbar. The Map button shows the purple selected accent, a subtle grey dot grid appears on the near-black plane, and the view fits every card with 70 units of padding. On an empty board it returns to 100% at pan 0, 0.",
+          "Drag a card, drag empty canvas to pan, and turn the wheel to zoom. The dot grid moves and scales with the board; cards still select, drag, connect and double-click to edit or open.",
+          "Drop a file, image, web address or plain text on the plane. The first card appears centered on the drop point in board coordinates, respecting zoom and pan; further cards in the same drop cascade 24 pixels down and right.",
+          "Click Map again. The dot grid hides, the flat near-black backdrop returns and card positions do not change. The MapView flag is saved in the board file with Zoom, PanX and PanY."
+        ]
+      },
+      {
+        "title": "Save, reopen and start from another app",
+        "steps": [
+          "Click Save or press Ctrl+S. An untitled board opens a Save dialog with the default name board.nvllboard.json; a board that already has a file saves at once.",
+          "The title bar shows “Untitled board” or the file name, with “· unsaved” while there are changes not yet written. Once the board has a file, changes save automatically about 0.5 seconds after you stop.",
+          "Click Open or press Ctrl+O to pick a .nvllboard.json or .json board. Clicking New or pressing Ctrl+N makes a blank untitled board without asking about changes.",
+          "Start nvll-board.exe with a file path, or --file <path>, to open or create that board file. Otherwise the last board opens at start, or a blank board if there is none."
+        ]
+      },
+      {
+        "title": "Send a file from nvll Files to the board",
+        "steps": [
+          "Right-click a file in nvll Files and pick Send to, then nvll Board.",
+          "nvll Board opens the last saved board, or a new board when there is none, and adds the file as a card. Image types become Image cards with a preview; other files become File cards.",
+          "The board saves to %LOCALAPPDATA%\\nvll\\board\\board.nvllboard.json when it had no file yet, or to its current board file. The status line says Sent <name> to Board."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Add cards",
+      "items": [
+        {
+          "name": "Note button",
+          "what": "Adds a note card with “New note” and “Double-click to edit” in the next free slot around the centre of the view. The card is selected and the board becomes unsaved.",
+          "how": "Click Note in the toolbar."
+        },
+        {
+          "name": "File button",
+          "what": "Opens a native file picker titled “Add a file” with the All files filter and adds the picked file as a File card showing the file name and path. The file is linked by its path, not copied.",
+          "how": "Click File in the toolbar."
+        },
+        {
+          "name": "Image button",
+          "what": "Opens a native file picker titled “Add an image” with an image filter and adds the picked file as an Image card with a preview when the image can be loaded. The image is linked by its path, not copied.",
+          "how": "Click Image in the toolbar."
+        },
+        {
+          "name": "Link button",
+          "what": "Opens the Web link dialog with Title and Address boxes and adds a link card when you save. An address with no scheme gets https:// added; a blank title uses the host name.",
+          "how": "Click Link in the toolbar, fill in Title and Address, and click Save."
+        },
+        {
+          "name": "Link dialog validation and cancel",
+          "what": "Shows “Enter a web address.” when Address is blank and keeps the dialog open. Cancel or Esc closes without adding or changing a card.",
+          "how": "In the Web link dialog, click Save with an empty Address, or click Cancel / press Esc."
+        },
+        {
+          "name": "Drop files and images from Explorer",
+          "what": "Accepts files dropped from Windows Explorer or another app. Each dropped image extension becomes an Image card; every other file becomes a File card. The first dropped card is centered on the pointer in board coordinates, taking zoom and pan into account; each further card in the same drop cascades 24 pixels down and right.",
+          "how": "Drag one or more files from Windows Explorer and release them on the board."
+        },
+        {
+          "name": "Drop web link text",
+          "what": "Dropped or dragged text that starts with http:// or https:// becomes a link card centered on the drop point, with the host name as title.",
+          "how": "Drag selected URL text from a browser or another app and drop it on the board."
+        },
+        {
+          "name": "Drop plain text",
+          "what": "Dropped text that is not a web address becomes a note card with that text, placed at the drop point.",
+          "how": "Drag selected plain text from another app and drop it on the board."
+        },
+        {
+          "name": "Card slot placement",
+          "what": "Cards added with the Note, File, Image and Link buttons go into a six-slot grid around the centre of the current view; each further set of six shifts 24 pixels down and right. Pan and zoom decide where those slots land. Dropped cards use the pointer position instead.",
+          "how": "Automatic when adding cards."
+        },
+        {
+          "name": "Note window",
+          "what": "Opens when you double-click a note card. Edit the note in the Note text box, then click Save or press Enter. Click Cancel or press Esc to close without changing the note.",
+          "how": "Double-click a note card."
+        },
+        {
+          "name": "Open a file or image card",
+          "what": "Opens the linked file or image in its Windows default app if the file still exists. If the file is missing, the status line shows “Could not open the file.” or does nothing.",
+          "how": "Double-click a File or Image card."
+        }
+      ]
+    },
+    {
+      "name": "Edit, select and connect",
+      "items": [
+        {
+          "name": "Select a card",
+          "what": "Marks a card as selected with an accent border. A left-click on empty canvas clears the selection.",
+          "how": "Click a card."
+        },
+        {
+          "name": "Drag a card",
+          "what": "Moves the card in the board coordinates, taking zoom into account, and updates its connection lines as it moves. It works at any pan and zoom and in Map view. The new position is saved when you release the mouse; a click without moving selects the card only.",
+          "how": "Hold the left mouse button on a card and drag."
+        },
+        {
+          "name": "Edit a link card",
+          "what": "Opens the Web link dialog filled with the card's title and address. Save updates the card, the status line and the board; Cancel or Esc closes without changes.",
+          "how": "Double-click a link card."
+        },
+        {
+          "name": "Connect two cards",
+          "what": "Starts Connect mode. Click the first card, then a different second card, to draw a line between their edges. Connect mode then ends. The same pair cannot be connected twice; the status line says “Those items are already connected.”",
+          "how": "Click Connect, then click two cards."
+        },
+        {
+          "name": "Cancel Connect",
+          "what": "Leaves Connect mode without adding a line. Connect returns to its normal label.",
+          "how": "Click Connect again while in Connect mode, click empty canvas, or press Esc."
+        },
+        {
+          "name": "Delete a card",
+          "what": "Removes the selected card from the board and removes every connection attached to it. Updates the item and connection counts and marks the board unsaved.",
+          "how": "Select the card and click Delete, or press the Delete key when focus is not in a text box."
+        },
+        {
+          "name": "Clear selection",
+          "what": "Removes the selection border and leaves connect mode first if it is active.",
+          "how": "Press Esc, or click empty canvas."
+        }
+      ]
+    },
+    {
+      "name": "View: pan and zoom",
+      "items": [
+        {
+          "name": "Pan with empty canvas",
+          "what": "Drags the whole board view and clears the selection.",
+          "how": "Hold the left mouse button on empty canvas and drag."
+        },
+        {
+          "name": "Pan with right or middle drag",
+          "what": "Drags the whole board view from anywhere on the board, including over cards.",
+          "how": "Hold the right or middle mouse button and drag."
+        },
+        {
+          "name": "Zoom with the mouse wheel",
+          "what": "Zooms in or out around the pointer position, from 25% to 250% in 10% steps. The status line and Zoom label update.",
+          "how": "Turn the mouse wheel over the board."
+        },
+        {
+          "name": "Zoom out button",
+          "what": "Zooms out by 10% around the centre of the viewport, down to 25%.",
+          "how": "Click the Zoom out button in the toolbar."
+        },
+        {
+          "name": "Zoom in button",
+          "what": "Zooms in by 10% around the centre of the viewport, up to 250%.",
+          "how": "Click the Zoom in button in the toolbar."
+        },
+        {
+          "name": "Reset view",
+          "what": "Sets zoom to 100% and pan to 0, 0. Cards do not move. Marks the board unsaved.",
+          "how": "Click the Reset view button labelled 100% in the toolbar."
+        },
+        {
+          "name": "Empty board hint",
+          "what": "Shows “Drop notes, files, images and web links here” with a short tip while the board has no cards. It hides when the first card is added.",
+          "how": "Automatic on an empty board."
+        },
+        {
+          "name": "Map view button",
+          "what": "Turns Map view on or off. When on, the button shows the purple selected accent, the grey dot-grid plane appears behind the cards and the view fits all cards. When off, the grid hides and the flat near-black backdrop returns without moving any card. The choice is saved as MapView in the board file.",
+          "how": "Click Map in the toolbar (AutomationId MapViewButton)."
+        },
+        {
+          "name": "Dot-grid map plane",
+          "what": "A subtle grey dot grid on the near-black viewport behind the cards. It pans and zooms with the board, and a small MAP VIEW badge sits at the top left. Cards keep working as cards: select, drag, connect, edit and open.",
+          "how": "Turn on Map view."
+        },
+        {
+          "name": "Fit all cards",
+          "what": "When Map view is turned on and the board has cards, sets zoom between 25% and 250% and pans the plane so every card fits with 70 units of padding around the group. An empty board returns to zoom 100% and pan 0, 0.",
+          "how": "Turn on Map view."
+        },
+        {
+          "name": "Flat backdrop",
+          "what": "When Map view is off, the viewport shows the plain near-black background with no dot grid or badge. Zoom, pan and card positions are unchanged.",
+          "how": "Turn Map view off."
+        }
+      ]
+    },
+    {
+      "name": "Board files",
+      "items": [
+        {
+          "name": "New board",
+          "what": "Clears the view to a blank untitled board with zoom 100% and pan 0, 0. It does not ask to save the current board. The status line says “New board.”",
+          "how": "Click New or press Ctrl+N."
+        },
+        {
+          "name": "Open board",
+          "what": "Opens a native picker titled “Open board” with filters for nvll Board (*.nvllboard.json) and JSON (*.json). Loads the cards, connections and view from the file. On error, the status line shows “Could not open the board.” with the reason.",
+          "how": "Click Open or press Ctrl+O."
+        },
+        {
+          "name": "Save board",
+          "what": "Saves to the current file and shows “Saved <file name>”. If the board has no file yet, opens a Save dialog titled “Save board” with the default name board.nvllboard.json; adds the .nvllboard.json extension when none is typed.",
+          "how": "Click Save or press Ctrl+S."
+        },
+        {
+          "name": "Auto-save",
+          "what": "Once the board has a file, any change starts a 500 ms timer and saves quietly when it ends. Closing the window also saves the board if it has a file. An untitled board never auto-saves.",
+          "how": "Automatic after you have saved the board once."
+        },
+        {
+          "name": "Unsaved marker",
+          "what": "The title strip shows the file name or “Untitled board”, with “· unsaved” while changes are waiting to save.",
+          "how": "Top bar, after nvll board."
+        },
+        {
+          "name": "Last board restore",
+          "what": "Keeps the full path of the last saved or opened board in state.json and opens it at the next start when the file still exists. Otherwise a blank untitled board opens.",
+          "how": "Close the app and open it again.",
+          "setting": "state.json LastBoard"
+        },
+        {
+          "name": "Command-line board",
+          "what": "Opens the file given with --file or as a bare path. If the file does not exist, creates it as a new empty board file.",
+          "how": "nvll-board.exe --file \"C:\\path\\plan.nvllboard.json\", or nvll-board.exe \"C:\\path\\plan.nvllboard.json\""
+        },
+        {
+          "name": "Board file format",
+          "what": "JSON with Schema (1), Items (each with Id, Kind, X, Y, Width, Height and Text, Title or Target), Edges (Id, FromId, ToId), Zoom, PanX, PanY and MapView (true when Map view is on). File and image cards store absolute paths to the files and do not embed the file contents, so moving the source files breaks those cards.",
+          "how": "Open a saved .nvllboard.json in a text editor.",
+          "setting": ".nvllboard.json"
+        }
+      ]
+    },
+    {
+      "name": "Window, shortcuts and data",
+      "items": [
+        {
+          "name": "Window controls",
+          "what": "Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 800 by 520.",
+          "how": "Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right."
+        },
+        {
+          "name": "Dark theme",
+          "what": "nvll Board always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.",
+          "how": "Built in; there is no setting."
+        },
+        {
+          "name": "Shortcuts",
+          "what": "Ctrl+N makes a new board, Ctrl+O opens a board, Ctrl+S saves the board, Delete deletes the selected card, and Esc cancels Connect mode or clears the selection.",
+          "how": "Ctrl+N, Ctrl+O, Ctrl+S, Delete, Esc"
+        },
+        {
+          "name": "Status line",
+          "what": "Shows item count, connection count and zoom, plus Connect prompts and messages such as Saved or errors. The right side reads “Offline · saved as a file”.",
+          "how": "Bottom of the window."
+        },
+        {
+          "name": "Data folder",
+          "what": "Holds state.json and board.log. The default is %LOCALAPPDATA%\\nvll\\board.",
+          "how": "Automatic.",
+          "setting": "NVLL_BOARD_DATA_DIR"
+        },
+        {
+          "name": "Change the data folder",
+          "what": "Sets another folder for state.json and board.log. Set it before you start the app.",
+          "how": "Set the environment variable NVLL_BOARD_DATA_DIR to a folder path, then start nvll Board.",
+          "setting": "NVLL_BOARD_DATA_DIR"
+        },
+        {
+          "name": "Log file",
+          "what": "Writes open, save and open-file errors to board.log in the data folder.",
+          "how": "Automatic.",
+          "setting": "board.log"
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "No undo or redo, card resizing handles, multi-select, text formatting or export to an image.",
+    "Clicking a link card does not open the web address; double-click edits the link in the Web link dialog.",
+    "File and image cards link to absolute paths and do not embed the file contents."
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.1.3",
+      "title": "Shared icon, window memory and theme support.",
+      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+      "points": [
+        "Shared monochrome app icon",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.1.2",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.1.1",
+      "title": "Files on the board from nvll Files.",
+      "summary": "Send to nvll Board in nvll Files adds the file to the current board as a file card or image card and saves the board.",
+      "points": [
+        "Send to Board",
+        "File and image cards",
+        "Auto-save"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.1.0",
+      "title": "Map view.",
+      "summary": "Map view adds a grey dot grid and fits all cards on screen. Dropped files, images and links land under the pointer.",
+      "points": [
+        "Map view",
+        "Dot grid",
+        "Drop at pointer"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "First release on the shelf.",
+      "summary": "Notes, files, images and links sit on a local canvas. Drag cards, connect them with lines, pan, zoom and save the board.",
+      "points": [
+        "Local canvas",
+        "Connections",
+        "Saved boards"
+      ]
+    }
+  ]
+}

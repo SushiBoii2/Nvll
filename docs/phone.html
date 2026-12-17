@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Phone link over Bluetooth Classic RFCOMM or local Wi-Fi. A clear What to share list sends only ticked settings and app data, refuses the rest with plain reasons, shows connection state and a transfer log, and keeps the local web shelf and QR handoff. Version 1.1.0, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/phone.html">
+  <title>nvll Phone documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Phone</span></p>
+        <div class="docs-hero__titlerow">
+          <span class="docs-hero__icon"><span class="app-icon app-icon--xl" style="--icon: url('../assets/app-icons/nvll-phone.svg')" aria-hidden="true"></span></span>
+          <h1 class="docs-title">nvll Phone</h1>
+        </div>
+        <p class="docs-lede">Phone link over Bluetooth Classic RFCOMM or local Wi-Fi. A clear What to share list sends only ticked settings and app data, refuses the rest with plain reasons, shows connection state and a transfer log, and keeps the local web shelf and QR handoff.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="phone" data-doc-field="version">1.1.0</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="phone" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/phone</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Phone</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Phone from the nvll Launcher shelf, or unpack the release ZIP and open nvll-phone.exe.</li>
+            <li>Pair your phone with the PC in Windows Bluetooth settings, then open nvll Phone. It starts a Bluetooth RFCOMM link and shows the paired phones from Windows.</li>
+            <li>Open the nvll Computer app on the phone, allow Bluetooth and Nearby devices, choose the paired PC, and tick what to share on both sides.</li>
+            <li>Or use the Wi-Fi fallback: scan the QR code, open the local address in the phone browser, and pick Files, Notes, Browser or Transfer.</li>
+            <li>Everything stays on A6 and the local link. There is no account and no cloud.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Share chosen settings and app data with the phone</h3>
+            <ol class="docs-steps">
+            <li>Pair the phone in Windows Bluetooth settings. Open nvll Phone on A6. The Bluetooth link shows Waiting for the phone.</li>
+            <li>Open the nvll app on the phone and choose nvll Computer. Allow Bluetooth and Nearby devices, then choose the paired PC.</li>
+            <li>Read What to share. Settings covers theme, shortcuts and shelf layout. Each app data row has its own tick box for nvll Notes, Tasks, Journal, Sites, Tables and Read.</li>
+            <li>Tick only the items you want on both sides, then choose Send and receive selected on A6.</li>
+            <li>Read the transfer log for what was sent, received or refused. Unticked items are refused as not selected, unnecessary app data as not needed for this app, and unknown data as unsupported data.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Send a file from A6 to the phone</h4>
+            <ol class="docs-steps">
+              <li>Click Add file to share on A6 and pick a file.</li>
+              <li>Click File QR or choose the file on the phone Files page.</li>
+              <li>The phone downloads the file.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Send a file from the phone to A6</h4>
+            <ol class="docs-steps">
+              <li>Open Files or Transfer in the phone browser.</li>
+              <li>Choose a file and tap Send to A6.</li>
+              <li>The file appears under RECEIVED ON A6 in nvll Phone.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Hand off a link with a QR code</h4>
+            <ol class="docs-steps">
+              <li>Type a title and link on A6 and click Save link.</li>
+              <li>Click Link QR.</li>
+              <li>Scan the QR code on the phone; the phone browser opens the shared link.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Use the Wi-Fi QR fallback</h4>
+            <ol class="docs-steps">
+              <li>Use this when the phone cannot pair over Bluetooth. The local web shelf starts with nvll Phone on a free port.</li>
+              <li>Scan the QR code with the phone camera, or type the address in the phone browser.</li>
+              <li>Pick Files, Notes, Browser or Transfer. The local web shelf works the same as before.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Refuse or stop a share</h4>
+            <ol class="docs-steps">
+              <li>Before a transfer, leave the tick box off for any item you do not want. The transfer list on A6 is fixed when you choose Send and receive selected.</li>
+              <li>Any item that is not in the ticked list is refused with the reason not selected.</li>
+              <li>App data that is not needed for phone share, such as Browser, Video or Terminal, is refused with not needed for this app.</li>
+              <li>Unknown or malformed data is refused with unsupported data. The transfer log shows every refusal.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">18 functions in 4 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-bluetooth-link-and-chosen-data-share">Bluetooth link and chosen data share</a></li>
+          <li><a href="#group-phone-shelf-in-the-browser">Phone shelf in the browser</a></li>
+          <li><a href="#group-code-handoff-on-a6">Code handoff on A6</a></li>
+          <li><a href="#group-local-data">Local data</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-bluetooth-link-and-chosen-data-share">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Bluetooth link and chosen data share</h3>
+            <span class="docs-count">8</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-phone-1">
+            <h4 class="docs-fn__name">Bluetooth RFCOMM link</h4>
+            <p class="docs-fn__what">nvll Phone listens on Windows Bluetooth sockets with a Classic RFCOMM serial service. It shows the connection state and the connected phone name. The nvll Computer app on Android connects with the same service UUID.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start nvll Phone. Pair the phone in Windows Bluetooth settings, then open nvll Computer on the phone and choose the paired PC.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-2">
+            <h4 class="docs-fn__name">Paired phones</h4>
+            <p class="docs-fn__what">Lists the paired Bluetooth devices from Windows. Open Bluetooth settings opens the Windows pairing page. Refresh paired phones reads the list again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Read Paired phones in the Bluetooth link card, or choose Refresh paired phones.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-3">
+            <h4 class="docs-fn__name">What to share</h4>
+            <p class="docs-fn__what">One clear list before any transfer. Settings covers theme, shortcuts and shelf layout. Each app data row is its own tick box: nvll Notes, nvll Tasks, nvll Journal, nvll Sites, nvll Tables and nvll Read. Each row shows its file count and size.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Tick the rows in What to share on A6 and on the phone, then choose Send and receive selected.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-4">
+            <h4 class="docs-fn__name">Refusal reasons</h4>
+            <p class="docs-fn__what">Only ticked data is sent or accepted. Unticked compatible data is refused as not selected. App data that is not needed for phone share, such as Browser, Video, Terminal, logs or caches, is refused as not needed for this app. Unknown or malformed data is refused as unsupported data.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Send or request an item that is not ticked and read the transfer log.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-5">
+            <h4 class="docs-fn__name">Transfer log</h4>
+            <p class="docs-fn__what">A short on-screen log lists what was sent, what was received and what was refused with its plain reason. It also records phone receipts and the end of the transfer. Lines are saved to transfer-log.txt in the phone data folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Read Transfer log under the Bluetooth link card after a transfer.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-6">
+            <h4 class="docs-fn__name">Settings and app data format</h4>
+            <p class="docs-fn__what">Settings sends shelf.json, theme.txt when present, launcher settings and the saved launcher layout. App data sends small text and data files from each app data folder. Logs, caches, trash and files over the size limit are left out.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Tick Settings or an app row, transfer, then check the app data folder of the other device.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-7">
+            <h4 class="docs-fn__name">Wi-Fi QR fallback</h4>
+            <p class="docs-fn__what">The local web shelf on a free port, with a QR code and Files, Notes, Browser and Transfer, stays available for phones that cannot pair over Bluetooth. The web page uses the nvll black, grey and purple palette.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Scan the QR code or type the address from the Wi-Fi fallback card into the phone browser.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-8">
+            <h4 class="docs-fn__name">Android app</h4>
+            <p class="docs-fn__what">nvll for Android is a small native app with a shelf for nvll Computer, nvll Notes and nvll Files. nvll Computer asks for the normal Bluetooth permissions, asks to turn Bluetooth on, lists paired devices and connects to the PC. It shows what came in and what was refused. This is a work in progress and has no public download.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Build from apps/phone/android, or use the local debug APK kept outside the public site.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-phone-shelf-in-the-browser">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Phone shelf in the browser</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-phone-9">
+            <h4 class="docs-fn__name">Files</h4>
+            <p class="docs-fn__what">Lists files shared from A6 for download and has a form to send a file from the phone to A6.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open the address from the QR code, then tap Files.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-10">
+            <h4 class="docs-fn__name">Notes</h4>
+            <p class="docs-fn__what">Reads .md notes in the phone data notes folder and adds notes from the phone.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Tap Notes, then pick a note or type a title and text and save.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-11">
+            <h4 class="docs-fn__name">Browser</h4>
+            <p class="docs-fn__what">Shows links shared from A6 and adds a link from the phone. Tapping a link opens it in the phone browser.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Tap Browser, then open a link or fill the link form.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-12">
+            <h4 class="docs-fn__name">Transfer</h4>
+            <p class="docs-fn__what">One page to send a file or link to A6 and see files received from the phone.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Tap Transfer, choose a file, or type a link, then send.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-code-handoff-on-a6">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Code handoff on A6</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-phone-13">
+            <h4 class="docs-fn__name">Local address and QR</h4>
+            <p class="docs-fn__what">Shows the local-network address with a random path token and a QR code made offline by nvll Phone.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Home QR or copy the address into the phone browser.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-14">
+            <h4 class="docs-fn__name">File QR and Link QR</h4>
+            <p class="docs-fn__what">File QR encodes a short item link that downloads a shared file; Link QR encodes a short go link that redirects to a saved link.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Share a file or save a link, then click File QR or Link QR and scan it on the phone.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-15">
+            <h4 class="docs-fn__name">No account, local only</h4>
+            <p class="docs-fn__what">The tiny HTTP server listens only for the random token path. Data stays in the phone data folder on A6; no cloud or account is used.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Use it on the same Wi-Fi or local network as A6.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-local-data">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Local data</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-phone-16">
+            <h4 class="docs-fn__name">Phone data folder</h4>
+            <p class="docs-fn__what">share holds files for the phone, inbox holds files from the phone, notes holds .md notes and links.json holds shared links.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open the nvll phone data folder under %LOCALAPPDATA%\nvll\phone or the portable data\phone folder.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-17">
+            <h4 class="docs-fn__name">Plugin events and crash notes</h4>
+            <p class="docs-fn__what">nvll Phone writes local events for plugin hooks on open, close, share, upload, note and link, and saves a short crash note on failure.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Add a script in the plugins folder or open nvll Today.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-phone-18">
+            <h4 class="docs-fn__name">Transfer log file</h4>
+            <p class="docs-fn__what">transfer-log.txt in the phone data folder keeps the lines shown in the on-screen transfer log.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open %LOCALAPPDATA%\\nvll\\profiles\\&lt;profile-id&gt;\\data\\phone\\transfer-log.txt, or the profile phone data folder in a portable copy.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Phone, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-1-0" data-app="phone" data-version="1.1.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Phone</span>
+              <div class="timeline__version"><span>v1.1.0</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Bluetooth phone link and chosen data share.</h3>
+              <p>nvll Phone pairs over Bluetooth Classic RFCOMM or the existing Wi-Fi QR fallback. A What to share list sends only ticked settings and app data, refuses the rest with a plain reason, and shows connection state and a transfer log.</p>
+              <ul class="timeline__points">
+                <li>Bluetooth Classic RFCOMM link with Windows Bluetooth sockets</li>
+                <li>Paired phone list and connection state</li>
+                <li>What to share with Settings and six app data tick boxes</li>
+                <li>Refusals: not selected, not needed for this app, unsupported data</li>
+                <li>Transfer log of sent, received and refused items</li>
+                <li>Wi-Fi QR local web shelf kept working</li>
+                <li>Local Android app with nvll Computer, nvll Notes and nvll Files</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-3" data-app="phone" data-version="1.0.3">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Phone</span>
+              <div class="timeline__version"><span>v1.0.3</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
+              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
+              <ul class="timeline__points">
+                <li>Shared monochrome app icon</li>
+                <li>Window size, position and monitor memory</li>
+                <li>Follows built-in themes and accent hue</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-2" data-app="phone" data-version="1.0.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Phone</span>
+              <div class="timeline__version"><span>v1.0.2</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Uses the local network address with a gateway.</h3>
+              <p>The phone address prefers the active network adapter with a gateway, so the QR code points at the Wi-Fi or LAN address of A6.</p>
+              <ul class="timeline__points">
+                <li>LAN address with gateway</li>
+                <li>Phone browser shelf</li>
+                <li>QR code handoff</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-1" data-app="phone" data-version="1.0.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Phone</span>
+              <div class="timeline__version"><span>v1.0.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Phone window opens cleanly.</h3>
+              <p>Uses the shared shelf button style so the phone companion window opens on the installed copy.</p>
+              <ul class="timeline__points">
+                <li>Shared shelf button style</li>
+                <li>Files and notes both ways</li>
+                <li>QR code handoff</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="phone" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Phone</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Phone companion and code handoff.</h3>
+              <p>A local phone shelf in the browser with Files, Notes, Browser and Transfer, plus an offline QR code on A6 for a shared file or link.</p>
+              <ul class="timeline__points">
+                <li>Local phone browser shelf</li>
+                <li>Files and notes both ways</li>
+                <li>QR code handoff</li>
+                <li>No account or cloud</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>A public Android or iOS download. Android is a local debug build in progress; iOS is in progress. The site shows a Work in progress notice and no download link.</li>
+            <li>Cloud sync, remote access outside the local network and accounts.</li>
+            <li>Full editing of shelf files on the phone; Files downloads and uploads whole files.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="journal.html">← nvll Journal</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="sites.html">nvll Sites →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+            <li><a href="sites.html">nvll Sites</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

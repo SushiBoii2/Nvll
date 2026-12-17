@@ -1,0 +1,126 @@
+{
+  "id": "sites",
+  "name": "nvll Sites",
+  "order": 19,
+  "shortDescription": "A shelf of saved sites. Add a name, URL and optional glyph or letter, then open a tile in the launcher built-in browser in a clean frame. Keep offline saves the title, text and links for use with no network.",
+  "version": "1.1.0",
+  "size": "66.3 MB",
+  "sizeBytes": 69527763,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/sites",
+  "guide": {
+    "firstStart": [
+      "Install nvll Sites from the nvll Launcher shelf, or unpack the release ZIP and open nvll-sites.exe.",
+      "Choose Add a site and type a name, a URL and an optional glyph or letter.",
+      "Choose Save. The site appears as a tile on the Sites shelf.",
+      "Click a tile to open the site in the launcher built-in browser in a clean frame with no browser bars.",
+      "Choose Back to Sites in the top bar to return to the Sites shelf.",
+      "Choose Keep offline on a tile to keep a local copy of its title, text and links. With no network the tile opens with an Offline copy badge."
+    ],
+    "basicJob": {
+      "title": "Save a site and open it in its own clean frame",
+      "steps": [
+        "Open nvll Sites from the launcher shelf.",
+        "Choose Add a site.",
+        "Type the site name, the full URL and a short glyph or letter.",
+        "Choose Save. The tile appears on the Sites shelf.",
+        "Click the tile. The launcher opens the site in the built-in browser with no browser bars.",
+        "Choose Back to Sites to return to the shelf."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Change or remove a saved site",
+        "steps": [
+          "Open nvll Sites.",
+          "Click the tile menu on the site tile.",
+          "Choose Edit or Remove."
+        ]
+      },
+      {
+        "title": "Find the sites file",
+        "steps": [
+          "nvll Sites stores every saved site in one simple file named sites.json in the nvll data folder."
+        ]
+      },
+      {
+        "title": "Keep a saved site offline",
+        "steps": [
+          "Open nvll Sites.",
+          "Choose Keep offline on the saved site tile. nvll saves the title, text and links locally and the tile shows Offline copy.",
+          "With no network, click the tile. The site opens in the launcher browser with an Offline copy badge.",
+          "Choose Remove offline on the tile to delete the local copy, or use Settings → Offline shelf."
+        ]
+      },
+      {
+        "title": "Find the saved sites file",
+        "steps": [
+          "nvll Sites stores every saved site in one simple file named sites.json in the current profile data folder.",
+          "For the Default profile the file is %LOCALAPPDATA%\\nvll\\profiles\\default\\data\\sites\\sites.json.",
+          "Each profile has its own sites list. Switch profile in the launcher to use it."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Sites shelf",
+      "items": [
+        {
+          "name": "Saved site tiles",
+          "what": "Each saved site shows as a tile with its glyph or letter, name and address. A tile with a kept copy also shows Offline copy.",
+          "how": "Open nvll Sites."
+        },
+        {
+          "name": "Add a site",
+          "what": "Takes a name, a URL and an optional small glyph or letter.",
+          "how": "Choose Add a site, fill the boxes and choose Save."
+        },
+        {
+          "name": "Open in a clean frame",
+          "what": "Clicking a tile opens the site in the launcher built-in browser with no browser bars. A small bar shows the site name, an Offline copy badge when the copy is used, and Back to Sites.",
+          "how": "Click a site tile, then choose Back to Sites to return."
+        },
+        {
+          "name": "Keep offline",
+          "what": "Saves the site page title, text and links locally for use with no network. Distant images, scripts and logins are not saved. With no network the tile opens in the launcher browser with an Offline copy badge. When online, the tile opens live. Choose Remove offline to delete the kept copy.",
+          "how": "Click Keep offline on the site tile. Click Remove offline to delete the copy."
+        },
+        {
+          "name": "One simple file",
+          "what": "Sites are stored in sites.json in the current profile data folder. Offline copies are stored in the browser offline folder of the same profile.",
+          "how": "Open %LOCALAPPDATA%\\nvll\\profiles\\default\\data\\sites\\sites.json for the Default profile."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.1.0",
+      "title": "Keep saved sites offline.",
+      "summary": "Each saved site tile has a Keep offline button. It saves the page title, text and links locally, shows an Offline copy mark on the tile and opens with an Offline copy badge when the PC has no network.",
+      "points": [
+        "Keep offline and Remove offline buttons on each site tile",
+        "Offline copy mark on kept tiles",
+        "Offline copy badge in the clean frame with no network",
+        "Live open when online",
+        "Offline list with size and Remove in launcher Settings"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "version": "1.0.0",
+      "title": "The first Sites shelf.",
+      "summary": "nvll Sites saves a list of sites as tiles and opens each one in the launcher built-in browser in a clean frame.",
+      "points": [
+        "Saved site tiles",
+        "Add a site with name, URL and glyph",
+        "Clean frame with Back to Sites",
+        "One sites.json file"
+      ]
+    }
+  ]
+}

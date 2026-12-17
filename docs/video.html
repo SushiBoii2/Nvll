@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A timeline video editor for Windows with video, audio and text tracks, masks, keyframes, an audio waveform under the timeline and H.264 MP4 export. Version 1.4.4, 66.4 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/video.html">
+  <title>nvll Video documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Video</span></p>
+        <div class="docs-hero__titlerow">
+          <span class="docs-hero__icon"><span class="app-icon app-icon--xl" style="--icon: url('../assets/app-icons/nvll-video.svg')" aria-hidden="true"></span></span>
+          <h1 class="docs-title">nvll Video</h1>
+        </div>
+        <p class="docs-lede">A timeline video editor for Windows with video, audio and text tracks, masks, keyframes, an audio waveform under the timeline and H.264 MP4 export.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="video" data-doc-field="version">1.4.4</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="video" data-doc-field="size">66.4 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/video</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Video</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Open nvll Video. A blank project named Untitled opens.</li>
+            <li>If a banner says FFmpeg is missing, choose Get media tools. The app needs the media tools pack to read media and export video.</li>
+            <li>Choose Import and pick a video, audio file or image. Each file is added to the media bin and to the timeline.</li>
+            <li>Press Space to play the preview.</li>
+            <li>Choose Save project to give the project a name. The project file ends in .nvll-video.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Cut a clip and export an MP4</h3>
+            <ol class="docs-steps">
+            <li>Choose Import and pick a video file. The clip lands on the V1 track.</li>
+            <li>Click the clip on the timeline to select it.</li>
+            <li>Click the timeline at the point where you want to cut. The playhead moves there.</li>
+            <li>Click Split, or press S. The clip is cut into two clips.</li>
+            <li>Click the part you do not want and press Delete.</li>
+            <li>Click Export. In the Export video window pick the resolution, frame rate and quality, then click Export.</li>
+            <li>Wait for the status line to say the export is finished. The MP4 file is at the path in the FILE box.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Add a title over the video</h4>
+            <ol class="docs-steps">
+              <li>Move the playhead to the time where the text must start.</li>
+              <li>Click + Text in the TRACKS area. The app adds a text clip to the active video track, or makes a new video track if needed.</li>
+              <li>Type the text in the TEXT box in the CLIP panel.</li>
+              <li>Set Size and Colour.</li>
+              <li>In TEXT ANIMATION pick an In style and an Out style, then click Apply animation.</li>
+              <li>Drag the ends of the text clip on the timeline to change how long it shows.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Put a picture or video over the main track</h4>
+            <ol class="docs-steps">
+              <li>Click + Video to add an overlay track such as V2.</li>
+              <li>Drag a file from the media bin onto V2 at the time you want, or drag a file from Explorer onto V2.</li>
+              <li>Click the clip on V2 to select it.</li>
+              <li>In the OVERLAY area change X, Y, Scale, Angle and Opacity.</li>
+              <li>Drag the clip sideways on the timeline to move it in time.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Fade music in and out</h4>
+            <ol class="docs-steps">
+              <li>Import an audio file. It goes on the A1 track.</li>
+              <li>Click the audio clip to select it.</li>
+              <li>In the AUDIO FADES area set In and Out, or drag the round fade handles at the top of the clip on the timeline.</li>
+              <li>Set Volume if the music is too loud or too quiet.</li>
+              <li>Press Space to hear the result in the preview.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Add a crossfade between two clips</h4>
+            <ol class="docs-steps">
+              <li>Put two clips next to each other on V1 or A1.</li>
+              <li>Click the second clip to select it.</li>
+              <li>In TRANSITION IN pick Crossfade or Dissolve.</li>
+              <li>Set the duration with the slider below the list.</li>
+              <li>Press Space to check the overlap in the preview.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Export only part of the timeline</h4>
+            <ol class="docs-steps">
+              <li>Move the playhead to the start of the part you want, then click Set in.</li>
+              <li>Move the playhead to the end of the part you want, then click Set out.</li>
+              <li>Click Export. The Export video window shows the export range.</li>
+              <li>Click Export. Only the range between IN and OUT is written.</li>
+              <li>Click Clear on the timeline header to export the full timeline again.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-6">
+            <h4 class="docs-task__title">Recover an autosaved project</h4>
+            <ol class="docs-steps">
+              <li>Start nvll Video. If an autosave is newer than the saved project, the app asks Open the autosave?</li>
+              <li>Choose Yes to open it.</li>
+              <li>Choose Save project to keep it under a file name.</li>
+              <li>You can also click Recent and choose Open autosave… at any time.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-7">
+            <h4 class="docs-task__title">See the audio waveform under the timeline</h4>
+            <ol class="docs-steps">
+              <li>Add an audio clip, or a video clip that has sound, to the timeline.</li>
+              <li>Wait for the status next to Zoom to say Waveform ready.</li>
+              <li>The WAVE strip under the tracks shows the mixed peak waveform of all sound at the same time scale as the clips. Muted tracks are left out; solo tracks show only themselves.</li>
+              <li>Click the waveform strip to move the playhead to a sound, then press S or click Split to cut on the beat.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-8">
+            <h4 class="docs-task__title">Save the current frame as a PNG</h4>
+            <ol class="docs-steps">
+              <li>Put the playhead over a video or image clip. Wait for the preview frame to show.</li>
+              <li>Press G. nvll Video encodes the current preview frame as a PNG named frame-YYYYMMDD-HHmmss.png.</li>
+              <li>The file goes in the Files grabs folder: %LOCALAPPDATA%\nvll\files\Grabs, or &lt;portable root&gt;\data\files\Grabs in portable mode. nvll Files opens that folder with the new frame selected.</li>
+              <li>The status line says Saved frame to Files: &lt;file name&gt;. If no frame is ready, it says there is no frame to grab.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-9">
+            <h4 class="docs-task__title">Read the waveform strip</h4>
+            <ol class="docs-steps">
+              <li>The WAVE strip under the timeline shows a thin outlined envelope with a centre line. A steady tone shows as a narrow band, not a filled block.</li>
+              <li>Quiet gaps break the outline, and louder parts of the sound make the outline taller.</li>
+              <li>Click or drag on the strip to move the playhead, then split with S.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">127 functions in 13 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-project">Project</a></li>
+          <li><a href="#group-media-bin-and-import">Media bin and import</a></li>
+          <li><a href="#group-tracks">Tracks</a></li>
+          <li><a href="#group-timeline-editing">Timeline editing</a></li>
+          <li><a href="#group-preview-and-transport">Preview and transport</a></li>
+          <li><a href="#group-clip-settings-overlay-text-audio-transitions">Clip settings: overlay, text, audio, transitions</a></li>
+          <li><a href="#group-masks">Masks</a></li>
+          <li><a href="#group-keyframes">Keyframes</a></li>
+          <li><a href="#group-export">Export</a></li>
+          <li><a href="#group-media-tools-pack-ffmpeg">Media tools pack (FFmpeg)</a></li>
+          <li><a href="#group-keyboard-shortcuts">Keyboard shortcuts</a></li>
+          <li><a href="#group-command-line">Command line</a></li>
+          <li><a href="#group-files-and-data">Files and data</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-project">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Project</h3>
+            <span class="docs-count">10</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-1">
+            <h4 class="docs-fn__name">Open project</h4>
+            <p class="docs-fn__what">Opens a saved .nvll-video or .json project. Asks to save changes first if the current project has unsaved edits. Warns when a media file in the project is missing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Open project in the toolbar, or press Ctrl+O. Pick the file.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-2">
+            <h4 class="docs-fn__name">Save project</h4>
+            <p class="docs-fn__what">Saves the project as a .nvll-video JSON file. The first save asks for a name and folder. Later saves write to the same file. A dot after the name in the title strip means there are unsaved edits.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Save project in the toolbar, or press Ctrl+S.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-3">
+            <h4 class="docs-fn__name">Save prompt on close</h4>
+            <p class="docs-fn__what">When the project has unsaved edits and you close the window, a dialog asks Save changes to this project? Yes saves, No closes without saving, Cancel stays open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the close button, or close the window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-4">
+            <h4 class="docs-fn__name">Recent projects</h4>
+            <p class="docs-fn__what">Shows up to 10 recent project files. A missing file is marked (missing) and cannot be opened. Also offers Open autosave… when an autosave file exists.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Recent in the toolbar, then click a project name.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-5">
+            <h4 class="docs-fn__name">Undo</h4>
+            <p class="docs-fn__what">Goes back one edit. The app keeps the last 60 edits. Undo covers clip edits, inspector sliders, track changes and keyframes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Undo in the toolbar, or press Ctrl+Z.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-6">
+            <h4 class="docs-fn__name">Redo</h4>
+            <p class="docs-fn__what">Repeats an edit that was undone.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Redo in the toolbar, press Ctrl+Y, or press Ctrl+Shift+Z.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-7">
+            <h4 class="docs-fn__name">Autosave</h4>
+            <p class="docs-fn__what">Saves the open project to autosave.nvll-video every 20 seconds while there are unsaved edits. The status bar shows Autosaved HH:mm.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Runs by itself while the project has edits.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-8">
+            <h4 class="docs-fn__name">Autosave recovery</h4>
+            <p class="docs-fn__what">At start, if an autosave is newer than the saved project, the app asks Open the autosave? Open autosave… in the Recent menu does the same.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>At start answer Yes to Open the autosave?, or click Recent, then Open autosave….</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-9">
+            <h4 class="docs-fn__name">Window controls and placement</h4>
+            <p class="docs-fn__what">Drag the title strip to move the window. The minimize, maximize and close buttons are at the top right. Window position, size and maximized state are remembered for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the top strip. Click the buttons at the top right.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-10">
+            <h4 class="docs-fn__name">Theme follows Windows</h4>
+            <p class="docs-fn__what">The app uses its light or dark theme from the Windows app theme setting and changes when Windows changes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Change Settings &gt; Personalization &gt; Colors &gt; Choose your app mode in Windows.</dd></div>
+              <div><dt>Setting</dt><dd>Windows app mode</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-media-bin-and-import">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Media bin and import</h3>
+            <span class="docs-count">11</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-11">
+            <h4 class="docs-fn__name">Import media</h4>
+            <p class="docs-fn__what">Opens a file dialog for several files at once. Each file is read with ffprobe, added to the media bin and placed on the timeline: video and images go to the active video track (V1 if no overlay track is active) and audio goes to A1. A new project takes the name of the first imported file.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Import in the toolbar, press Ctrl+I, or click Import media in the empty media bin.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-12">
+            <h4 class="docs-fn__name">Import files…</h4>
+            <p class="docs-fn__what">The same import action, shown under the media list when the bin has items.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Import files… under the media list.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-13">
+            <h4 class="docs-fn__name">Drop files on the window</h4>
+            <p class="docs-fn__what">Files dropped on the window are imported the same way as the Import button. They go on the active track (V1 or A1 when no overlay or extra audio track is active).</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag files from Explorer onto the nvll Video window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-14">
+            <h4 class="docs-fn__name">Drop media on a track</h4>
+            <p class="docs-fn__what">Drops media from the media bin or from Explorer on a track at the drop time. Video and images dropped on an overlay video track start at that time. V1 adds them to the end. Audio dropped on A1 is added to the end. Audio dropped on V1 goes to A1; video dropped on A1 goes to V1. A lock on the track blocks the drop.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag a file from the media bin or Explorer onto a timeline track.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-15">
+            <h4 class="docs-fn__name">Double-click media item</h4>
+            <p class="docs-fn__what">Adds the media to the timeline. Video and images go to the active overlay track at the playhead if one is active, otherwise to the end of V1. Audio always goes to the end of A1; when an overlay track is active, the active track switches back to V1 and the status line says audio goes on A1.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Double-click an item in the media bin.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-16">
+            <h4 class="docs-fn__name">Add at playhead (media menu)</h4>
+            <p class="docs-fn__what">Adds the media at the playhead. Video goes to the active overlay track if one is active, otherwise to the end of V1. Audio goes to the active extra audio track at the playhead, or makes a new audio track at the playhead. If 8 extra audio tracks already exist it goes to the end of A1 and says so.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click an item in the media bin, then choose Add at playhead.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-17">
+            <h4 class="docs-fn__name">Add to end (media menu)</h4>
+            <p class="docs-fn__what">Adds the media to the end of its sequential track: V1 for video and images, A1 for audio.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click an item in the media bin, then choose Add to end.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-18">
+            <h4 class="docs-fn__name">Reveal in Explorer</h4>
+            <p class="docs-fn__what">Opens File Explorer at the media file and selects it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click an item in the media bin, then choose Reveal in Explorer.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-19">
+            <h4 class="docs-fn__name">Remove from project</h4>
+            <p class="docs-fn__what">Removes the media from the bin and removes every clip made from it. It asks first when the media is on the timeline. The file on disk is not deleted.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click an item in the media bin, then choose Remove from project.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-20">
+            <h4 class="docs-fn__name">Media properties</h4>
+            <p class="docs-fn__what">Shows the file name, kind, full path, length, size or audio presence, and how many clips use it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click an item in the media bin, then choose Properties….</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-21">
+            <h4 class="docs-fn__name">Supported media types</h4>
+            <p class="docs-fn__what">The import dialog accepts video MP4, MOV, MKV, WebM, AVI and M4V; audio MP3, WAV, M4A, AAC, FLAC and OGG; images PNG, JPG, JPEG, BMP, GIF and WEBP. The All files filter allows other files, and ffprobe decides what they are. Images get a 5 second clip by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Import and look at the file type list.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-tracks">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Tracks</h3>
+            <span class="docs-count">11</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-22">
+            <h4 class="docs-fn__name">Track layout</h4>
+            <p class="docs-fn__what">The timeline shows video tracks above audio tracks. V1 is the main video track and A1 the main audio track. Extra video tracks are named V2, V3 and so on; extra audio tracks are named A2, A3 and so on. V1 and A1 play clips one after another from the start. Overlay and extra audio tracks place each clip at its own start time.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a clip header or a track header to pick the active track. The TRACKS area shows Active track: V1 (or the current name).</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-23">
+            <h4 class="docs-fn__name">+ Video</h4>
+            <p class="docs-fn__what">Adds an overlay video track above V1. The limit is 8 overlay video tracks. The new track becomes the active track.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click + Video under TRACKS, or right-click a track header and choose Add video track.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-24">
+            <h4 class="docs-fn__name">+ Audio</h4>
+            <p class="docs-fn__what">Adds an extra audio track below A1. The limit is 8 extra audio tracks. The new track becomes active.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click + Audio under TRACKS, or right-click a track header and choose Add audio track.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-25">
+            <h4 class="docs-fn__name">+ Text</h4>
+            <p class="docs-fn__what">Adds a text clip at the playhead to the active video track, or makes a new overlay track when none is active. The new clip starts with the text Your text, lasts 4 seconds, has size 72 and colour #EDEDEF. The TEXT box gets focus with the text selected.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click + Text under TRACKS.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-26">
+            <h4 class="docs-fn__name">Remove track</h4>
+            <p class="docs-fn__what">Removes the active overlay or extra audio track and its clips. V1 and A1 stay; the app says so when they are active.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Remove under TRACKS.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-27">
+            <h4 class="docs-fn__name">Move track up / down</h4>
+            <p class="docs-fn__what">Moves the active overlay or extra audio track up or down in its group. Tracks without a custom name are renumbered in the new order.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Up or Down under TRACKS.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-28">
+            <h4 class="docs-fn__name">Rename track</h4>
+            <p class="docs-fn__what">Gives an overlay or extra audio track a custom name. A custom name is kept when tracks move.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the track header, then choose Rename track….</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-29">
+            <h4 class="docs-fn__name">Delete track</h4>
+            <p class="docs-fn__what">Deletes an overlay or extra audio track after a confirmation that names the track and warns about its clips.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the track header, then choose Delete track.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-30">
+            <h4 class="docs-fn__name">Mute / unmute track</h4>
+            <p class="docs-fn__what">Turns the sound of a track off or on. The picture of a video track stays. The MUTE box on the track header shows MUTED when sound is off; the right-click menu also has Mute / Unmute.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the MUTE box on the track header, or right-click the track header and choose Mute or Unmute.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-31">
+            <h4 class="docs-fn__name">Solo track</h4>
+            <p class="docs-fn__what">Makes other tracks silent while it is on. When a video track is soloed, only soloed video tracks show their picture. SOLO shows on the track header when it is on.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the track header, then choose Solo. Choose Solo off to end it.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-32">
+            <h4 class="docs-fn__name">Lock track</h4>
+            <p class="docs-fn__what">Stops clips on the track from being selected, moved, trimmed or dropped on. Clicking the track says it is locked. LOCKED shows on the track header when it is on.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the track header, then choose Lock track. Choose Unlock track to end it.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-timeline-editing">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Timeline editing</h3>
+            <span class="docs-count">27</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-33">
+            <h4 class="docs-fn__name">Select a clip</h4>
+            <p class="docs-fn__what">Selects a clip and shows its controls in the CLIP panel. The clip's track becomes the active track.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the clip on the timeline. Press Escape to select nothing.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-34">
+            <h4 class="docs-fn__name">Move the playhead</h4>
+            <p class="docs-fn__what">Moves the playhead to a time. You can click the ruler or empty timeline space, drag across the ruler or empty space, or drag the playhead marker. The preview frame follows the playhead.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click or drag on the timeline ruler or empty track space.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-35">
+            <h4 class="docs-fn__name">Move a clip in time</h4>
+            <p class="docs-fn__what">Moves a clip on an overlay or extra audio track left or right. It snaps to the playhead, the start and clip edges.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the body of the clip sideways on its track.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-36">
+            <h4 class="docs-fn__name">Reorder sequential clips</h4>
+            <p class="docs-fn__what">Changes the order of clips on V1 or A1. Clips play in the new order from the start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the body of a V1 or A1 clip sideways and drop it at a new place.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-37">
+            <h4 class="docs-fn__name">Trim a clip by dragging</h4>
+            <p class="docs-fn__what">Makes a clip shorter or longer by dragging its left or right edge. A video clip cannot be made longer than its source. A text clip or image can be made longer. Snapping applies.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the left or right edge of a clip on the timeline.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-38">
+            <h4 class="docs-fn__name">Trim start to playhead</h4>
+            <p class="docs-fn__what">Removes the part of the selected clip before the playhead. The playhead must be inside the clip.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a clip, put the playhead inside it, then click Trim start in the CLIP panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-39">
+            <h4 class="docs-fn__name">Trim end to playhead</h4>
+            <p class="docs-fn__what">Removes the part of the selected clip after the playhead. The playhead must be inside the clip.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a clip, put the playhead inside it, then click Trim end in the CLIP panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-40">
+            <h4 class="docs-fn__name">Split at playhead</h4>
+            <p class="docs-fn__what">Cuts a clip into two clips at the playhead. It works on the selected clip, or on the V1 clip under the playhead when nothing is selected. The playhead must be inside the clip.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Split in the toolbar, press S, or right-click the clip and choose Cut at playhead.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-41">
+            <h4 class="docs-fn__name">Split here</h4>
+            <p class="docs-fn__what">Cuts a clip at the time you right-clicked, even when the playhead is elsewhere.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the clip at the wanted time, then choose Split here.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-42">
+            <h4 class="docs-fn__name">Delete clip</h4>
+            <p class="docs-fn__what">Deletes the selected clip from the timeline. The media stays in the bin.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Delete in the toolbar, press Delete, or right-click the clip and choose Delete.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-43">
+            <h4 class="docs-fn__name">Duplicate clip</h4>
+            <p class="docs-fn__what">Makes a copy of the selected clip. On V1 or A1 the copy is placed right after the original. On an overlay or extra audio track the copy starts at the end of the original. Copies keep text, colour, volume, opacity, scale, angle, position and fades.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Duplicate in the toolbar or CLIP panel, press Ctrl+D, or right-click the clip and choose Duplicate.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-44">
+            <h4 class="docs-fn__name">Copy clip</h4>
+            <p class="docs-fn__what">Copies the selected clip to an internal clipboard for Paste at playhead. Only one clip is held at a time.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the clip, then choose Copy.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-45">
+            <h4 class="docs-fn__name">Paste at playhead</h4>
+            <p class="docs-fn__what">Pastes the copied clip. On an overlay or extra audio track it starts at the playhead. On V1 or A1 it is inserted after the right-clicked clip or at the end. Audio clips paste on audio lists and video or text clips on video lists. Paste at playhead in the empty timeline menu uses the active track.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the clip or empty track space, then choose Paste at playhead.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-46">
+            <h4 class="docs-fn__name">Rename clip</h4>
+            <p class="docs-fn__what">Gives the clip a label shown on the timeline and in the CLIP panel.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the clip, then choose Rename…. Type a name and click OK.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-47">
+            <h4 class="docs-fn__name">Set speed</h4>
+            <p class="docs-fn__what">Sets the playback speed of a clip to 0.5x, 0.75x, 1x, 1.25x, 1.5x or 2x. The clip length on the timeline changes to match the source.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the clip, choose Set speed, then pick a speed.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-48">
+            <h4 class="docs-fn__name">Detach audio</h4>
+            <p class="docs-fn__what">Moves the sound of a selected video clip to an extra audio track at the same start time. The picture clip keeps its place and its sound is muted. The app makes a new audio track when needed; the limit is 8 extra audio tracks.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click a video clip that has sound, then choose Detach audio.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-49">
+            <h4 class="docs-fn__name">Restore audio</h4>
+            <p class="docs-fn__what">Removes the detached sound clip from its audio track and turns the video clip's own sound back on.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the muted video clip, then choose Restore audio.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-50">
+            <h4 class="docs-fn__name">Copy clip properties</h4>
+            <p class="docs-fn__what">Shows the clip name, kind, source, in and out times, timeline position, duration, speed, sound state and fades, plus text or transform values.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click the clip, then choose Properties….</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-51">
+            <h4 class="docs-fn__name">Move clip left / right by button</h4>
+            <p class="docs-fn__what">Moves an overlay clip 0.5 seconds earlier or later. On V1 or A1 it swaps the selected clip with its neighbour.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a clip, then click Move left or Move right in the CLIP panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-52">
+            <h4 class="docs-fn__name">Timeline zoom slider</h4>
+            <p class="docs-fn__what">Changes the timeline scale from 18 to 400 pixels per second. The zoom level is remembered for the next start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the Zoom slider at the right of the TIMELINE header.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-53">
+            <h4 class="docs-fn__name">Zoom with the mouse wheel</h4>
+            <p class="docs-fn__what">Zooms the timeline in or out around the mouse pointer.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Hold Ctrl and turn the mouse wheel over the timeline.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-54">
+            <h4 class="docs-fn__name">Zoom to fit</h4>
+            <p class="docs-fn__what">Fits the whole timeline in the visible width.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Right-click empty timeline space, then choose Zoom to fit.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-55">
+            <h4 class="docs-fn__name">Scroll the timeline</h4>
+            <p class="docs-fn__what">Scrolls a long or tall timeline. Scroll bars appear when needed.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Use the scroll bars of the timeline area, or zoom out with the Zoom slider or Ctrl+wheel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-56">
+            <h4 class="docs-fn__name">Set in point</h4>
+            <p class="docs-fn__what">Marks the start of the export range at the playhead. The area outside the range is dimmed and marked IN on the ruler.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Set in in the TIMELINE header.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-57">
+            <h4 class="docs-fn__name">Set out point</h4>
+            <p class="docs-fn__what">Marks the end of the export range at the playhead. The playhead must be after the in point. OUT shows on the ruler.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Set out in the TIMELINE header.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-58">
+            <h4 class="docs-fn__name">Clear in and out points</h4>
+            <p class="docs-fn__what">Removes the in and out points so the full timeline is exported again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Clear in the TIMELINE header.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-59">
+            <h4 class="docs-fn__name">Snapping</h4>
+            <p class="docs-fn__what">When you move, trim or drop a clip, its edges snap to the playhead, the timeline start and nearby clip edges.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Runs by itself while you drag or trim clips and drop media.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-preview-and-transport">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Preview and transport</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-60">
+            <h4 class="docs-fn__name">Play / pause</h4>
+            <p class="docs-fn__what">Plays or pauses the preview with sound. When the project has changed, the app first builds the low-resolution preview proxy; playback starts when it is ready. Playback starts from the beginning when the playhead is at the end.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the play button under the preview, or press Space.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-61">
+            <h4 class="docs-fn__name">Seek slider</h4>
+            <p class="docs-fn__what">Moves the playhead to any point in the timeline and shows that frame.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click or drag the slider next to the time readout under the preview.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-62">
+            <h4 class="docs-fn__name">Previous / next frame</h4>
+            <p class="docs-fn__what">Moves the playhead one frame back or forward at the export frame rate.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click ◀ frame or frame ▶ in the TIMELINE header, or press the Left or Right arrow key.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-63">
+            <h4 class="docs-fn__name">Time readout</h4>
+            <p class="docs-fn__what">Shows the current playhead time and the full timeline length as minutes, seconds and milliseconds.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown beside the play button under the preview.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-64">
+            <h4 class="docs-fn__name">Paused frame preview</h4>
+            <p class="docs-fn__what">Shows the frame at the playhead. A single clip on V1 without overlays or transitions is read directly with ffmpeg. Overlays and transitions use the composite preview, the same graph as export. A still image is shown as is.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Move the playhead, or pause playback.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-65">
+            <h4 class="docs-fn__name">Proxy preview quality</h4>
+            <p class="docs-fn__what">Playback uses a low-resolution proxy built with ffmpeg: 640x360 at 30 fps normally, or 480x270 at 24 fps for a heavy timeline (more than 18 video clips or longer than 5 minutes). The badge at the top right of the preview and the PREVIEW area show the size. Export always uses full quality.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown in the preview and the PREVIEW area of the inspector.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-66">
+            <h4 class="docs-fn__name">Preview without picture</h4>
+            <p class="docs-fn__what">When the project has no video clip, the preview says There is no picture. Export will use black video.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown in the preview area.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-clip-settings-overlay-text-audio-transitions">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Clip settings: overlay, text, audio, transitions</h3>
+            <span class="docs-count">16</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-67">
+            <h4 class="docs-fn__name">Overlay position X and Y</h4>
+            <p class="docs-fn__what">Moves an overlay clip sideways (X) or up and down (Y) as a percentage of the frame. The range is -100 to 100, default 0 (centred).</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a clip on an overlay track, then use X and Y in the OVERLAY area of the CLIP panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-68">
+            <h4 class="docs-fn__name">Overlay scale</h4>
+            <p class="docs-fn__what">Scales an overlay clip from 10% to 200%, default 100%.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select an overlay clip, then use Scale in the OVERLAY area.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-69">
+            <h4 class="docs-fn__name">Overlay angle</h4>
+            <p class="docs-fn__what">Rotates an overlay clip from -180 to 180 degrees, default 0.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select an overlay clip, then use Angle in the OVERLAY area.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-70">
+            <h4 class="docs-fn__name">Overlay opacity</h4>
+            <p class="docs-fn__what">Sets overlay transparency from 0% (invisible) to 100% (solid), default 100%.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select an overlay clip, then use Opacity in the OVERLAY area.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-71">
+            <h4 class="docs-fn__name">Text content</h4>
+            <p class="docs-fn__what">Edits the words of a text clip. Line breaks are allowed.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a text clip, then type in the TEXT box in the CLIP panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-72">
+            <h4 class="docs-fn__name">Text size</h4>
+            <p class="docs-fn__what">Sets the text size from 12 to 200 pixels. A new text clip starts at 72 pixels.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a text clip, then drag the Size slider.</dd></div>
+              <div><dt>Setting</dt><dd>Size</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-73">
+            <h4 class="docs-fn__name">Text colour</h4>
+            <p class="docs-fn__what">Sets the text colour from seven palette colours: #EDEDEF, #0F0F10, #9A9C9F, #4A2B6B, #5C3A84, #8A6D3B and #7A3B3B. New text starts as #EDEDEF.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a text clip, then pick a colour in the Colour list.</dd></div>
+              <div><dt>Setting</dt><dd>Colour</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-74">
+            <h4 class="docs-fn__name">Text animation In and Out</h4>
+            <p class="docs-fn__what">Picks an entrance and exit style for a text clip: None, Fade, Slide from left, Slide from right, Slide from bottom, Slide from top, Pop, Typewriter, Word by word or Letter by letter. The styles are written as normal keys or, for Typewriter, Word by word and Letter by letter, as a text reveal.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a text clip, pick In and Out under TEXT ANIMATION, then click Apply animation.</dd></div>
+              <div><dt>Setting</dt><dd>Text animation In / Out</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-75">
+            <h4 class="docs-fn__name">Text animation time</h4>
+            <p class="docs-fn__what">Sets how long the text animation takes, from 0.2 to 3 seconds. The default is 0.6 seconds.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a text clip, then drag Time under TEXT ANIMATION.</dd></div>
+              <div><dt>Setting</dt><dd>Time</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-76">
+            <h4 class="docs-fn__name">Text animation offset</h4>
+            <p class="docs-fn__what">Delays the animation from the start (In) or from the end (Out) of the clip, from 0 up to the clip length.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a text clip, then drag Offset under TEXT ANIMATION.</dd></div>
+              <div><dt>Setting</dt><dd>Offset</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-77">
+            <h4 class="docs-fn__name">Apply text animation</h4>
+            <p class="docs-fn__what">Writes the chosen In and Out styles, time and offset to the text clip. Changing the In or Out list alone does not change the clip until you click this button; time and offset apply at once.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Apply animation under TEXT ANIMATION.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-78">
+            <h4 class="docs-fn__name">Transition type</h4>
+            <p class="docs-fn__what">Adds a transition to a clip on V1 or A1: None, Crossfade, Dissolve, Fade from black or Fade to black. Crossfade and Dissolve overlap the previous clip; the other two fade this clip at its start or end. Overlay clips use the OVERLAY controls instead and do not show this area.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a V1 or A1 clip, then pick a type in TRANSITION IN.</dd></div>
+              <div><dt>Setting</dt><dd>Transition in</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-79">
+            <h4 class="docs-fn__name">Transition duration</h4>
+            <p class="docs-fn__what">Sets the transition length from 0.1 to 3 seconds, limited by the clip length. The default is 0.5 seconds.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a V1 or A1 clip, then drag the slider under TRANSITION IN.</dd></div>
+              <div><dt>Setting</dt><dd>Transition duration</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-80">
+            <h4 class="docs-fn__name">Audio fade in</h4>
+            <p class="docs-fn__what">Fades the start of a clip on A1 or an extra audio track in from silence, up to 5 seconds or half the clip length.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select the audio clip, then drag In under AUDIO FADES, or drag the round fade handle at the top left of the clip on the timeline.</dd></div>
+              <div><dt>Setting</dt><dd>Fade in</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-81">
+            <h4 class="docs-fn__name">Audio fade out</h4>
+            <p class="docs-fn__what">Fades the end of a clip on A1 or an extra audio track out to silence, up to 5 seconds or half the clip length.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select the audio clip, then drag Out under AUDIO FADES, or drag the round fade handle at the top right of the clip on the timeline.</dd></div>
+              <div><dt>Setting</dt><dd>Fade out</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-82">
+            <h4 class="docs-fn__name">Clip volume</h4>
+            <p class="docs-fn__what">Sets the sound level of a clip on A1 or an extra audio track from 0% to 200%. New clips start at 100%.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select the audio clip, then drag Volume under AUDIO FADES.</dd></div>
+              <div><dt>Setting</dt><dd>Volume</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-masks">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Masks</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-83">
+            <h4 class="docs-fn__name">Mask shape</h4>
+            <p class="docs-fn__what">Puts a mask on a clip on an overlay video track: None, Rectangle, Ellipse or Pen. The mask limits where the clip shows. The Pen shape uses a fixed four-point diamond. The mask is centred by default and covers 60% of the frame width and height.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select an overlay clip, then pick a shape in the MASK area of the CLIP panel.</dd></div>
+              <div><dt>Setting</dt><dd>Mask shape</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-84">
+            <h4 class="docs-fn__name">Mask feather</h4>
+            <p class="docs-fn__what">Softens the mask edge from 0 to 80. A higher value gives a wider soft edge.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select an overlay clip with a mask, then drag Feather.</dd></div>
+              <div><dt>Setting</dt><dd>Feather</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-85">
+            <h4 class="docs-fn__name">Invert mask</h4>
+            <p class="docs-fn__what">Shows the clip outside the mask shape instead of inside it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select an overlay clip with a mask, then tick Invert.</dd></div>
+              <div><dt>Setting</dt><dd>Invert</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-86">
+            <h4 class="docs-fn__name">Mask size and position</h4>
+            <p class="docs-fn__what">The mask size and position follow the mask keys in the KEYFRAMES panel: Mask X (%), Mask Y (%), Mask width and Mask height. These keys appear only after a mask shape is chosen.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select an overlay clip with a mask, then use the KEYFRAMES panel and pick a Mask property.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-keyframes">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Keyframes</h3>
+            <span class="docs-count">9</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-87">
+            <h4 class="docs-fn__name">Keyframe property list</h4>
+            <p class="docs-fn__what">Chooses the property to keyframe on the selected clip on an overlay or extra audio track. Choices are Position X (%), Position Y (%), Scale, Rotation (deg), Opacity and, on audio clips, Volume. A text clip also has Text size and Text colour. A clip with a mask also has Mask X (%), Mask Y (%), Mask width and Mask height. The list opens on a property that already has keys when one exists.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a clip on an overlay or extra audio track, then pick a property in the KEYFRAMES panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-88">
+            <h4 class="docs-fn__name">Add key at playhead</h4>
+            <p class="docs-fn__what">Adds a key on the chosen property at the clip time of the playhead, with the value the property has at that moment. If a key already exists there, its value is updated to the current value.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Move the playhead to the wanted time inside the clip, then click Add key.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-89">
+            <h4 class="docs-fn__name">Delete key</h4>
+            <p class="docs-fn__what">Deletes the selected key, or the key nearest the playhead when no key is selected.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a key in the key list, then click Delete key.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-90">
+            <h4 class="docs-fn__name">Key list</h4>
+            <p class="docs-fn__what">Lists the keys on the chosen property with time, value and ease. Click a key to select it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a row in the list under Add key and Delete key.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-91">
+            <h4 class="docs-fn__name">Key ease</h4>
+            <p class="docs-fn__what">Sets the curve shape from one key to the next: Linear, Ease in, Ease out, Ease in-out or Bezier. New keys start as Ease in-out.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a key, then pick a value in the Ease list.</dd></div>
+              <div><dt>Setting</dt><dd>Ease</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-92">
+            <h4 class="docs-fn__name">Curve editor</h4>
+            <p class="docs-fn__what">Draws the property curve for the clip and marks each key with a dot and the playhead with a line. The curve matches what export writes. Click near a key dot to select it; click elsewhere in the graph to move the playhead to that clip time.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Use the graph in the KEYFRAMES panel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-93">
+            <h4 class="docs-fn__name">Bezier handles</h4>
+            <p class="docs-fn__what">When a key is selected and has a next key, two round handles show the curve between them. Drag a handle to change the curve; the key switches to the Bezier ease.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a key, then drag a round handle in the curve editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-94">
+            <h4 class="docs-fn__name">Previous / next key</h4>
+            <p class="docs-fn__what">Moves the playhead to the previous or next key on the chosen property.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click ◀ or ▶ under the curve editor.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-95">
+            <h4 class="docs-fn__name">Value at playhead</h4>
+            <p class="docs-fn__what">Shows the value of the chosen property at the current clip time.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown beside the ◀ and ▶ buttons.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-export">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Export</h3>
+            <span class="docs-count">11</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-96">
+            <h4 class="docs-fn__name">Open Export video window</h4>
+            <p class="docs-fn__what">Opens the export window for the timeline or the in to out range. It is disabled while the timeline is empty. It warns when media is missing or FFmpeg is missing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Export in the toolbar, click Export video… in the CLIP panel, or press Ctrl+E.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-97">
+            <h4 class="docs-fn__name">Export file path</h4>
+            <p class="docs-fn__what">Sets the output file. The default is the project folder (or the Videos folder when the project is not saved) with the name &lt;project name&gt;-export.mp4. If the name has no .mp4 ending, the app adds it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in the FILE box in the Export video window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-98">
+            <h4 class="docs-fn__name">Browse export path</h4>
+            <p class="docs-fn__what">Opens a save dialog to pick the MP4 file name and folder, starting in the current folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Browse in the Export video window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-99">
+            <h4 class="docs-fn__name">Resolution</h4>
+            <p class="docs-fn__what">Sets the output size: 1280 x 720 HD, 1920 x 1080 Full HD, 2560 x 1440 QHD or 3840 x 2160 4K UHD. The default comes from the project's last export setting (1920 x 1080 for a new project).</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Pick a value in the RESOLUTION list.</dd></div>
+              <div><dt>Setting</dt><dd>Resolution</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-100">
+            <h4 class="docs-fn__name">Frame rate</h4>
+            <p class="docs-fn__what">Sets the output frame rate to 24, 25, 30, 50 or 60 frames per second. The default is 30.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Pick a value in the FRAME RATE list.</dd></div>
+              <div><dt>Setting</dt><dd>Frame rate</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-101">
+            <h4 class="docs-fn__name">Quality</h4>
+            <p class="docs-fn__what">Sets the export quality from 1 to 10: Draft (1-2), Light (3-4), Standard (5-6), High (7-8) or Maximum (9-10). The default is 6 (Standard). The window shows the matching bitrate estimate.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the QUALITY slider.</dd></div>
+              <div><dt>Setting</dt><dd>Quality</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-102">
+            <h4 class="docs-fn__name">Hardware encoding</h4>
+            <p class="docs-fn__what">When ticked, the app tries the hardware H.264 encoders that FFmpeg reports (h264_nvenc, h264_qsv, h264_amf) and then uses software libx264 if none works. When not ticked, it uses software libx264 directly.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Tick or untick Use hardware encoding when available in the Export video window.</dd></div>
+              <div><dt>Setting</dt><dd>Use hardware encoding when available</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-103">
+            <h4 class="docs-fn__name">Export summary</h4>
+            <p class="docs-fn__what">Shows the format, size, frame rate, quality and bitrate estimate, plus the export range and the number of video and audio clips. Also shows the FFmpeg version from the media tools pack.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown in the Export video window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-104">
+            <h4 class="docs-fn__name">Start export</h4>
+            <p class="docs-fn__what">Writes the MP4 with FFmpeg. The video is H.264 (yuv420p, faststart) and the audio is AAC at 192 kbps, 48 kHz, stereo. The app writes a temporary file and moves it into place on success. When the project is saved, the export settings are saved with it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Export in the Export video window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-105">
+            <h4 class="docs-fn__name">Export progress and cancel</h4>
+            <p class="docs-fn__what">Shows a progress bar, percent and status while FFmpeg runs. Cancel export stops the job and deletes the partial file. Closing the window during an export also cancels it. Esc closes the window when no export is running.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Cancel export, or close the window, or wait for the export to finish.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-106">
+            <h4 class="docs-fn__name">Export range</h4>
+            <p class="docs-fn__what">When in and out points are set on the timeline, only that range is exported. With no points, the full timeline is exported. Audio-only timelines export black video with sound.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set in and out points in the TIMELINE header, then start an export.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-media-tools-pack-ffmpeg">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Media tools pack (FFmpeg)</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-107">
+            <h4 class="docs-fn__name">FFmpeg status</h4>
+            <p class="docs-fn__what">The status bar says ffmpeg ready or ffmpeg missing. When it is missing, a banner across the window says FFmpeg is missing and that the shared media tools pack is needed to import and export. Import, drop and export are then blocked with a message.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown in the banner and at the bottom right of the window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-108">
+            <h4 class="docs-fn__name">Get media tools</h4>
+            <p class="docs-fn__what">Downloads the shared nvll Media Tools pack from the nvll site catalogue, checks its byte size and SHA-256, and unpacks it to %LOCALAPPDATA%\nvll\packs\nvll-media-tools\&lt;version&gt;\Tools\ffmpeg. The banner shows download progress and says when the pack is installed. The launcher can install the same pack with nvll Video.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Get media tools in the FFmpeg missing banner.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-109">
+            <h4 class="docs-fn__name">Where the app looks for FFmpeg</h4>
+            <p class="docs-fn__what">The app looks first in a tools\ffmpeg folder beside the program, then in the shared packs folder. It needs both ffmpeg.exe and ffprobe.exe.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic at startup. The banner hides when the tools are found.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-keyboard-shortcuts">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Keyboard shortcuts</h3>
+            <span class="docs-count">13</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-110">
+            <h4 class="docs-fn__name">Play or pause</h4>
+            <p class="docs-fn__what">Starts or pauses preview playback. Does not run while the cursor is in a text box.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Space</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-111">
+            <h4 class="docs-fn__name">Split at playhead</h4>
+            <p class="docs-fn__what">Splits the selected clip, or the V1 clip under the playhead, at the playhead.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>S</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-112">
+            <h4 class="docs-fn__name">Delete clip</h4>
+            <p class="docs-fn__what">Deletes the selected clip. Does not run while the cursor is in a text box.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Delete</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-113">
+            <h4 class="docs-fn__name">Duplicate clip</h4>
+            <p class="docs-fn__what">Duplicates the selected clip.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+D</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-114">
+            <h4 class="docs-fn__name">Undo</h4>
+            <p class="docs-fn__what">Goes back one edit.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Z</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-115">
+            <h4 class="docs-fn__name">Redo</h4>
+            <p class="docs-fn__what">Repeats an undone edit.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+Shift+Z or Ctrl+Y</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-116">
+            <h4 class="docs-fn__name">Save project</h4>
+            <p class="docs-fn__what">Saves the project. Works even while the cursor is in a text box.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+S</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-117">
+            <h4 class="docs-fn__name">Open project</h4>
+            <p class="docs-fn__what">Opens the project file dialog.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+O</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-118">
+            <h4 class="docs-fn__name">Import media</h4>
+            <p class="docs-fn__what">Opens the import file dialog.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+I</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-119">
+            <h4 class="docs-fn__name">Open export</h4>
+            <p class="docs-fn__what">Opens the Export video window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+E</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-120">
+            <h4 class="docs-fn__name">Step one frame back or forward</h4>
+            <p class="docs-fn__what">Moves the playhead one frame. Does not run with Ctrl or Shift held.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Left arrow or Right arrow</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-121">
+            <h4 class="docs-fn__name">Clear selection</h4>
+            <p class="docs-fn__what">Selects nothing on the timeline.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Escape</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-122">
+            <h4 class="docs-fn__name">Zoom timeline</h4>
+            <p class="docs-fn__what">Zooms in or out around the pointer.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl and mouse wheel over the timeline</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-command-line">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Command line</h3>
+            <span class="docs-count">2</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-123">
+            <h4 class="docs-fn__name">--project &lt;file&gt;</h4>
+            <p class="docs-fn__what">Opens a project on start when the file exists.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>nvll-video.exe --project &quot;C:\path\project.nvll-video&quot;</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-124">
+            <h4 class="docs-fn__name">--media &lt;files...&gt;</h4>
+            <p class="docs-fn__what">Imports one or more media files on start.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>nvll-video.exe --media &quot;C:\path\clip.mp4&quot;</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-files-and-data">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Files and data</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-video-125">
+            <h4 class="docs-fn__name">Data folder</h4>
+            <p class="docs-fn__what">Keeps state.json (window, recent projects, zoom), autosave.nvll-video, the cache folder (preview proxies, mask and text images) and video.log in %LOCALAPPDATA%\nvll\video.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown at the path C:\Users\&lt;name&gt;\AppData\Local\nvll\video.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-126">
+            <h4 class="docs-fn__name">Data and pack folder overrides</h4>
+            <p class="docs-fn__what">The environment variables NVLL_VIDEO_DATA_DIR and NVLL_PACKS_DIR change the data folder and the shared packs folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set the variable before you start the app.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-video-127">
+            <h4 class="docs-fn__name">Project info</h4>
+            <p class="docs-fn__what">The PROJECT area shows the number of media items, clips and tracks, the timeline length and the project file path, or Not saved yet.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown at the bottom of the CLIP panel.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Video, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-4-4" data-app="video" data-version="1.4.4">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Video</span>
+              <div class="timeline__version"><span>v1.4.4</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Project play state on the launcher Home card.</h3>
+              <p>nvll Video publishes its open project and play state to the Home now playing card and responds to Play and Pause from the launcher. It reopens at its last size, position and monitor and uses the shared film icon.</p>
+              <ul class="timeline__points">
+                <li>Now playing card and play or pause</li>
+                <li>Shared Film icon</li>
+                <li>Window size, position and monitor memory</li>
+                <li>Follows built-in themes and accent hue</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-4-3" data-app="video" data-version="1.4.3">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Video</span>
+              <div class="timeline__version"><span>v1.4.3</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-4-2" data-app="video" data-version="1.4.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Video</span>
+              <div class="timeline__version"><span>v1.4.2</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Grab a frame and a lighter waveform.</h3>
+              <p>Press G to save the current frame as a PNG in the Files grabs folder and open it in nvll Files. The waveform strip now draws a thin outline instead of a solid block.</p>
+              <ul class="timeline__points">
+                <li>G grabs a PNG frame</li>
+                <li>Opens in Files</li>
+                <li>Thin waveform outline</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-4-1" data-app="video" data-version="1.4.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Video</span>
+              <div class="timeline__version"><span>v1.4.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Waveform under the timeline.</h3>
+              <p>A waveform strip under all tracks shows the mixed sound for audio clips and video clips with audio, so cuts can land on the sound.</p>
+              <ul class="timeline__points">
+                <li>Bottom waveform strip</li>
+                <li>Audio and video sound</li>
+                <li>Click to scrub</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-4-0" data-app="video" data-version="1.4.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Video</span>
+              <div class="timeline__version"><span>v1.4.0</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Masks and curves.</h3>
+              <p>Masks follow their keyframes, an Invert option is added, and a curve editor shapes keyframes.</p>
+              <ul class="timeline__points">
+                <li>Keyed masks</li>
+                <li>Invert</li>
+                <li>Curve editor</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-3-0" data-app="video" data-version="1.3.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Video</span>
+              <div class="timeline__version"><span>v1.3.0</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">A real video timeline.</h3>
+              <p>Multi-track timeline with video, audio and text tracks, clip editing and H.264 MP4 export.</p>
+              <ul class="timeline__points">
+                <li>Multi-track timeline</li>
+                <li>Text tracks</li>
+                <li>MP4 export</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-1-0" data-app="video" data-version="1.1.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Video</span>
+              <div class="timeline__version"><span>v1.1.0</span></div>
+              <time datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Overlays and undo.</h3>
+              <p>Adds overlay tracks, transitions and undo. Trim and reorder controls land in the same build.</p>
+              <ul class="timeline__points">
+                <li>Overlays</li>
+                <li>Transitions</li>
+                <li>Undo</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="video" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Video</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>A local video editor for Windows with imports, a timeline and export.</p>
+              <ul class="timeline__points">
+                <li>Local editor</li>
+                <li>Timeline</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>The right-click menus show key hints Ctrl+C (Copy), Ctrl+V (Paste at playhead), F2 (Rename) and Home (Go to start), and the empty timeline menu shows Ctrl+0 (Zoom to fit). Those keys are not handled by the window keyboard code, so they do not work yet. The menu items themselves work with the mouse.</li>
+            <li>The KEYFRAMES panel has no control to type or drag a keyframe value. Add key copies the value at the playhead. You can change easing and drag Bezier handles, and text animation presets write their own values.</li>
+            <li>The Pen mask shape always uses a fixed four-point diamond. There is no control to edit the points.</li>
+            <li>Clips on extra audio tracks (A2 and up) show the OVERLAY and MASK areas in the inspector, but those controls do not change audio. Mask keys are also offered there.</li>
+            <li>V1 video sound has no volume or fade controls in the inspector; the sound plays at 100%. Volume and fade controls appear on A1 and extra audio track clips.</li>
+            <li>The media bin hint says double-click adds a clip at the playhead, but on V1 and A1 it adds the clip to the end of the track. Only an active overlay video track places it at the playhead.</li>
+            <li>Dropping audio on an extra audio track (A2 and up) sends it to A1 instead. Audio dropped on an overlay video track stays on that video track and is not mixed as sound. Video dropped on an extra audio track stays on that audio track and has no picture. Drag audio from the bin and use Add at playhead to place sound on A2 and up.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="editor.html">← nvll Editor</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="tasks.html">nvll Tasks →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+            <li><a href="sites.html">nvll Sites</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

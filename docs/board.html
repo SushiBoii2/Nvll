@@ -1,0 +1,778 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A local visual board of notes, files, images and web links with connections, pan and zoom, a dot-grid Map view and saved positions as a JSON file. Version 1.1.3, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/board.html">
+  <title>nvll Board documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Board</span></p>
+        <div class="docs-hero__titlerow">
+          <span class="docs-hero__icon"><span class="app-icon app-icon--xl" style="--icon: url('../assets/app-icons/nvll-board.svg')" aria-hidden="true"></span></span>
+          <h1 class="docs-title">nvll Board</h1>
+        </div>
+        <p class="docs-lede">A local visual board of notes, files, images and web links with connections, pan and zoom, a dot-grid Map view and saved positions as a JSON file.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="board" data-doc-field="version">1.1.3</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="board" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/board</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Board</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Board from the nvll Launcher shelf, or unpack the release ZIP and open nvll-board.exe.</li>
+            <li>The window opens with an empty “Untitled board” and the hint “Drop notes, files, images and web links here”. The status line shows 0 items · 0 connections · 100%.</li>
+            <li>Cards are added with the Note, File, Image and Link buttons, or by dropping files, images, web links or plain text onto the board.</li>
+            <li>The board is saved as a .nvllboard.json file when you click Save or press Ctrl+S. After that, changes save automatically about 0.5 seconds after you stop, and the last board opens again at the next start from %LOCALAPPDATA%\nvll\board\state.json.</li>
+            <li>Click Map in the toolbar to turn on the grey dot-grid plane and fit all cards into view. Click Map again to return to the flat board; card positions stay the same.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Make a small board with a note, a link and a connection</h3>
+            <ol class="docs-steps">
+            <li>Click Note. A note card appears with “New note / Double-click to edit”. Double-click the card, type your text and click Save.</li>
+            <li>Click Link. In the Web link dialog type a title and an address such as example.com, then click Save. nvll Board adds https:// when no scheme is typed, and puts the card on the board.</li>
+            <li>Click Connect. Click the note card and then the link card. A line joins them and Connect mode ends.</li>
+            <li>Drag either card to move it. Its connection line follows; hold the mouse on the card and drag.</li>
+            <li>Click Save. On an untitled board this opens a Save dialog with the default name board.nvllboard.json. Pick a folder and click Save; the title bar shows the file name without the unsaved mark.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Add a note and edit it</h4>
+            <ol class="docs-steps">
+              <li>Click Note in the toolbar. A new note card appears in the next free slot around the centre of the view.</li>
+              <li>Double-click the note card, or drop plain text from another app onto the board to make a note already filled in.</li>
+              <li>In the Note window, type the text and click Save or press Enter. Click Cancel or press Esc to leave the text as it was.</li>
+              <li>The card shows the first lines of the text; drag it to move it.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Add files and images, including drag from Windows Explorer</h4>
+            <ol class="docs-steps">
+              <li>Click File or Image and pick a file in the native dialog. A File or Image card appears with the file name and path.</li>
+              <li>Or open Windows Explorer, drag one or more files onto the board and release. Dropped files and images appear centered on the pointer in board coordinates, taking zoom and pan into account; each further card in the same drop cascades 24 pixels down and right. Image types (.png, .jpg, .jpeg, .gif, .bmp, .webp, .tif, .tiff) become image cards with a preview when the image can be read; other files become file cards.</li>
+              <li>Image cards show the preview. Both File and Image cards show a card title and the path under it.</li>
+              <li>Double-click a File or Image card to open the file in its Windows default app. If the file has moved or been deleted, the status line shows a message.</li>
+              <li>Dropping a web address (http:// or https://) makes a link card; dropping other text makes a note card at the drop point.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Add and edit a web link</h4>
+            <ol class="docs-steps">
+              <li>Click Link to open the Web link dialog.</li>
+              <li>Type an optional Title and an Address such as example.com or https://example.com, then click Save. An address without a scheme gets https:// added.</li>
+              <li>If the Title is blank, the card title uses the site host name. A blank address shows “Enter a web address.” in the dialog.</li>
+              <li>Double-click a link card to edit its title and address. The link text is shown in the accent colour. Clicking the card selects it and drags it; to open the page, select and copy the address from the dialog.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Move, connect and delete cards</h4>
+            <ol class="docs-steps">
+              <li>Click a card to select it. The selected card gets an accent border. Drag the card to move it; connected lines follow and the new position is saved, at any zoom or pan and in Map view.</li>
+              <li>Click Connect. The button changes to Cancel and the status line says “Connect: pick the first item”. Click the first card, then a different second card. A line joins them and Connect ends.</li>
+              <li>If the two cards are already connected, the status line says “Those items are already connected.” Clicking the same card twice says “Pick a different item to connect.”</li>
+              <li>To cancel Connect mode, click Connect again, click empty canvas, or press Esc.</li>
+              <li>Select a card and click Delete, or press the Delete key when not typing in a box, to remove the card and all its connections.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Pan, zoom and reset the view</h4>
+            <ol class="docs-steps">
+              <li>Drag empty canvas with the left button to pan, or drag with the right or middle button anywhere on the board. A left-drag on empty canvas also clears the selection.</li>
+              <li>Turn the mouse wheel over the board to zoom around the pointer, or click Zoom out and Zoom in for 10% steps around the centre. Zoom runs from 25% to 250%.</li>
+              <li>Click Reset view (the 100% button) to return zoom to 100% and pan to 0, 0. Cards keep their positions.</li>
+              <li>The status line shows the item count, connection count and zoom, for example 3 items · 1 connection · 100%.</li>
+              <li>Click Map to switch on Map view: a grey dot grid appears behind the cards and the view fits all cards with padding. Pan, zoom and drag cards as usual; click Map again to hide the grid without moving any card.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-6">
+            <h4 class="docs-task__title">Use Map view and drop cards anywhere</h4>
+            <ol class="docs-steps">
+              <li>Click Map in the toolbar. The Map button shows the purple selected accent, a subtle grey dot grid appears on the near-black plane, and the view fits every card with 70 units of padding. On an empty board it returns to 100% at pan 0, 0.</li>
+              <li>Drag a card, drag empty canvas to pan, and turn the wheel to zoom. The dot grid moves and scales with the board; cards still select, drag, connect and double-click to edit or open.</li>
+              <li>Drop a file, image, web address or plain text on the plane. The first card appears centered on the drop point in board coordinates, respecting zoom and pan; further cards in the same drop cascade 24 pixels down and right.</li>
+              <li>Click Map again. The dot grid hides, the flat near-black backdrop returns and card positions do not change. The MapView flag is saved in the board file with Zoom, PanX and PanY.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-7">
+            <h4 class="docs-task__title">Save, reopen and start from another app</h4>
+            <ol class="docs-steps">
+              <li>Click Save or press Ctrl+S. An untitled board opens a Save dialog with the default name board.nvllboard.json; a board that already has a file saves at once.</li>
+              <li>The title bar shows “Untitled board” or the file name, with “· unsaved” while there are changes not yet written. Once the board has a file, changes save automatically about 0.5 seconds after you stop.</li>
+              <li>Click Open or press Ctrl+O to pick a .nvllboard.json or .json board. Clicking New or pressing Ctrl+N makes a blank untitled board without asking about changes.</li>
+              <li>Start nvll-board.exe with a file path, or --file &lt;path&gt;, to open or create that board file. Otherwise the last board opens at start, or a blank board if there is none.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-8">
+            <h4 class="docs-task__title">Send a file from nvll Files to the board</h4>
+            <ol class="docs-steps">
+              <li>Right-click a file in nvll Files and pick Send to, then nvll Board.</li>
+              <li>nvll Board opens the last saved board, or a new board when there is none, and adds the file as a card. Image types become Image cards with a preview; other files become File cards.</li>
+              <li>The board saves to %LOCALAPPDATA%\nvll\board\board.nvllboard.json when it had no file yet, or to its current board file. The status line says Sent &lt;name&gt; to Board.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">44 functions in 5 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-add-cards">Add cards</a></li>
+          <li><a href="#group-edit-select-and-connect">Edit, select and connect</a></li>
+          <li><a href="#group-view-pan-and-zoom">View: pan and zoom</a></li>
+          <li><a href="#group-board-files">Board files</a></li>
+          <li><a href="#group-window-shortcuts-and-data">Window, shortcuts and data</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-add-cards">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Add cards</h3>
+            <span class="docs-count">11</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-board-1">
+            <h4 class="docs-fn__name">Note button</h4>
+            <p class="docs-fn__what">Adds a note card with “New note” and “Double-click to edit” in the next free slot around the centre of the view. The card is selected and the board becomes unsaved.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Note in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-2">
+            <h4 class="docs-fn__name">File button</h4>
+            <p class="docs-fn__what">Opens a native file picker titled “Add a file” with the All files filter and adds the picked file as a File card showing the file name and path. The file is linked by its path, not copied.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click File in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-3">
+            <h4 class="docs-fn__name">Image button</h4>
+            <p class="docs-fn__what">Opens a native file picker titled “Add an image” with an image filter and adds the picked file as an Image card with a preview when the image can be loaded. The image is linked by its path, not copied.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Image in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-4">
+            <h4 class="docs-fn__name">Link button</h4>
+            <p class="docs-fn__what">Opens the Web link dialog with Title and Address boxes and adds a link card when you save. An address with no scheme gets https:// added; a blank title uses the host name.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Link in the toolbar, fill in Title and Address, and click Save.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-5">
+            <h4 class="docs-fn__name">Link dialog validation and cancel</h4>
+            <p class="docs-fn__what">Shows “Enter a web address.” when Address is blank and keeps the dialog open. Cancel or Esc closes without adding or changing a card.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>In the Web link dialog, click Save with an empty Address, or click Cancel / press Esc.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-6">
+            <h4 class="docs-fn__name">Drop files and images from Explorer</h4>
+            <p class="docs-fn__what">Accepts files dropped from Windows Explorer or another app. Each dropped image extension becomes an Image card; every other file becomes a File card. The first dropped card is centered on the pointer in board coordinates, taking zoom and pan into account; each further card in the same drop cascades 24 pixels down and right.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag one or more files from Windows Explorer and release them on the board.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-7">
+            <h4 class="docs-fn__name">Drop web link text</h4>
+            <p class="docs-fn__what">Dropped or dragged text that starts with http:// or https:// becomes a link card centered on the drop point, with the host name as title.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag selected URL text from a browser or another app and drop it on the board.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-8">
+            <h4 class="docs-fn__name">Drop plain text</h4>
+            <p class="docs-fn__what">Dropped text that is not a web address becomes a note card with that text, placed at the drop point.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag selected plain text from another app and drop it on the board.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-9">
+            <h4 class="docs-fn__name">Card slot placement</h4>
+            <p class="docs-fn__what">Cards added with the Note, File, Image and Link buttons go into a six-slot grid around the centre of the current view; each further set of six shifts 24 pixels down and right. Pan and zoom decide where those slots land. Dropped cards use the pointer position instead.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic when adding cards.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-10">
+            <h4 class="docs-fn__name">Note window</h4>
+            <p class="docs-fn__what">Opens when you double-click a note card. Edit the note in the Note text box, then click Save or press Enter. Click Cancel or press Esc to close without changing the note.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Double-click a note card.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-11">
+            <h4 class="docs-fn__name">Open a file or image card</h4>
+            <p class="docs-fn__what">Opens the linked file or image in its Windows default app if the file still exists. If the file is missing, the status line shows “Could not open the file.” or does nothing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Double-click a File or Image card.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-edit-select-and-connect">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Edit, select and connect</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-board-12">
+            <h4 class="docs-fn__name">Select a card</h4>
+            <p class="docs-fn__what">Marks a card as selected with an accent border. A left-click on empty canvas clears the selection.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a card.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-13">
+            <h4 class="docs-fn__name">Drag a card</h4>
+            <p class="docs-fn__what">Moves the card in the board coordinates, taking zoom into account, and updates its connection lines as it moves. It works at any pan and zoom and in Map view. The new position is saved when you release the mouse; a click without moving selects the card only.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Hold the left mouse button on a card and drag.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-14">
+            <h4 class="docs-fn__name">Edit a link card</h4>
+            <p class="docs-fn__what">Opens the Web link dialog filled with the card's title and address. Save updates the card, the status line and the board; Cancel or Esc closes without changes.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Double-click a link card.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-15">
+            <h4 class="docs-fn__name">Connect two cards</h4>
+            <p class="docs-fn__what">Starts Connect mode. Click the first card, then a different second card, to draw a line between their edges. Connect mode then ends. The same pair cannot be connected twice; the status line says “Those items are already connected.”</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Connect, then click two cards.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-16">
+            <h4 class="docs-fn__name">Cancel Connect</h4>
+            <p class="docs-fn__what">Leaves Connect mode without adding a line. Connect returns to its normal label.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Connect again while in Connect mode, click empty canvas, or press Esc.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-17">
+            <h4 class="docs-fn__name">Delete a card</h4>
+            <p class="docs-fn__what">Removes the selected card from the board and removes every connection attached to it. Updates the item and connection counts and marks the board unsaved.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select the card and click Delete, or press the Delete key when focus is not in a text box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-18">
+            <h4 class="docs-fn__name">Clear selection</h4>
+            <p class="docs-fn__what">Removes the selection border and leaves connect mode first if it is active.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Esc, or click empty canvas.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-view-pan-and-zoom">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">View: pan and zoom</h3>
+            <span class="docs-count">11</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-board-19">
+            <h4 class="docs-fn__name">Pan with empty canvas</h4>
+            <p class="docs-fn__what">Drags the whole board view and clears the selection.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Hold the left mouse button on empty canvas and drag.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-20">
+            <h4 class="docs-fn__name">Pan with right or middle drag</h4>
+            <p class="docs-fn__what">Drags the whole board view from anywhere on the board, including over cards.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Hold the right or middle mouse button and drag.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-21">
+            <h4 class="docs-fn__name">Zoom with the mouse wheel</h4>
+            <p class="docs-fn__what">Zooms in or out around the pointer position, from 25% to 250% in 10% steps. The status line and Zoom label update.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Turn the mouse wheel over the board.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-22">
+            <h4 class="docs-fn__name">Zoom out button</h4>
+            <p class="docs-fn__what">Zooms out by 10% around the centre of the viewport, down to 25%.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the Zoom out button in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-23">
+            <h4 class="docs-fn__name">Zoom in button</h4>
+            <p class="docs-fn__what">Zooms in by 10% around the centre of the viewport, up to 250%.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the Zoom in button in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-24">
+            <h4 class="docs-fn__name">Reset view</h4>
+            <p class="docs-fn__what">Sets zoom to 100% and pan to 0, 0. Cards do not move. Marks the board unsaved.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the Reset view button labelled 100% in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-25">
+            <h4 class="docs-fn__name">Empty board hint</h4>
+            <p class="docs-fn__what">Shows “Drop notes, files, images and web links here” with a short tip while the board has no cards. It hides when the first card is added.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic on an empty board.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-26">
+            <h4 class="docs-fn__name">Map view button</h4>
+            <p class="docs-fn__what">Turns Map view on or off. When on, the button shows the purple selected accent, the grey dot-grid plane appears behind the cards and the view fits all cards. When off, the grid hides and the flat near-black backdrop returns without moving any card. The choice is saved as MapView in the board file.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Map in the toolbar (AutomationId MapViewButton).</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-27">
+            <h4 class="docs-fn__name">Dot-grid map plane</h4>
+            <p class="docs-fn__what">A subtle grey dot grid on the near-black viewport behind the cards. It pans and zooms with the board, and a small MAP VIEW badge sits at the top left. Cards keep working as cards: select, drag, connect, edit and open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Turn on Map view.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-28">
+            <h4 class="docs-fn__name">Fit all cards</h4>
+            <p class="docs-fn__what">When Map view is turned on and the board has cards, sets zoom between 25% and 250% and pans the plane so every card fits with 70 units of padding around the group. An empty board returns to zoom 100% and pan 0, 0.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Turn on Map view.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-29">
+            <h4 class="docs-fn__name">Flat backdrop</h4>
+            <p class="docs-fn__what">When Map view is off, the viewport shows the plain near-black background with no dot grid or badge. Zoom, pan and card positions are unchanged.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Turn Map view off.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-board-files">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Board files</h3>
+            <span class="docs-count">8</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-board-30">
+            <h4 class="docs-fn__name">New board</h4>
+            <p class="docs-fn__what">Clears the view to a blank untitled board with zoom 100% and pan 0, 0. It does not ask to save the current board. The status line says “New board.”</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click New or press Ctrl+N.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-31">
+            <h4 class="docs-fn__name">Open board</h4>
+            <p class="docs-fn__what">Opens a native picker titled “Open board” with filters for nvll Board (*.nvllboard.json) and JSON (*.json). Loads the cards, connections and view from the file. On error, the status line shows “Could not open the board.” with the reason.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Open or press Ctrl+O.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-32">
+            <h4 class="docs-fn__name">Save board</h4>
+            <p class="docs-fn__what">Saves to the current file and shows “Saved &lt;file name&gt;”. If the board has no file yet, opens a Save dialog titled “Save board” with the default name board.nvllboard.json; adds the .nvllboard.json extension when none is typed.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Save or press Ctrl+S.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-33">
+            <h4 class="docs-fn__name">Auto-save</h4>
+            <p class="docs-fn__what">Once the board has a file, any change starts a 500 ms timer and saves quietly when it ends. Closing the window also saves the board if it has a file. An untitled board never auto-saves.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic after you have saved the board once.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-34">
+            <h4 class="docs-fn__name">Unsaved marker</h4>
+            <p class="docs-fn__what">The title strip shows the file name or “Untitled board”, with “· unsaved” while changes are waiting to save.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Top bar, after nvll board.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-35">
+            <h4 class="docs-fn__name">Last board restore</h4>
+            <p class="docs-fn__what">Keeps the full path of the last saved or opened board in state.json and opens it at the next start when the file still exists. Otherwise a blank untitled board opens.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Close the app and open it again.</dd></div>
+              <div><dt>Setting</dt><dd>state.json LastBoard</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-36">
+            <h4 class="docs-fn__name">Command-line board</h4>
+            <p class="docs-fn__what">Opens the file given with --file or as a bare path. If the file does not exist, creates it as a new empty board file.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>nvll-board.exe --file &quot;C:\path\plan.nvllboard.json&quot;, or nvll-board.exe &quot;C:\path\plan.nvllboard.json&quot;</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-37">
+            <h4 class="docs-fn__name">Board file format</h4>
+            <p class="docs-fn__what">JSON with Schema (1), Items (each with Id, Kind, X, Y, Width, Height and Text, Title or Target), Edges (Id, FromId, ToId), Zoom, PanX, PanY and MapView (true when Map view is on). File and image cards store absolute paths to the files and do not embed the file contents, so moving the source files breaks those cards.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a saved .nvllboard.json in a text editor.</dd></div>
+              <div><dt>Setting</dt><dd>.nvllboard.json</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-window-shortcuts-and-data">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Window, shortcuts and data</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-board-38">
+            <h4 class="docs-fn__name">Window controls</h4>
+            <p class="docs-fn__what">Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 800 by 520.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-39">
+            <h4 class="docs-fn__name">Dark theme</h4>
+            <p class="docs-fn__what">nvll Board always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Built in; there is no setting.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-40">
+            <h4 class="docs-fn__name">Shortcuts</h4>
+            <p class="docs-fn__what">Ctrl+N makes a new board, Ctrl+O opens a board, Ctrl+S saves the board, Delete deletes the selected card, and Esc cancels Connect mode or clears the selection.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Ctrl+N, Ctrl+O, Ctrl+S, Delete, Esc</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-41">
+            <h4 class="docs-fn__name">Status line</h4>
+            <p class="docs-fn__what">Shows item count, connection count and zoom, plus Connect prompts and messages such as Saved or errors. The right side reads “Offline · saved as a file”.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Bottom of the window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-42">
+            <h4 class="docs-fn__name">Data folder</h4>
+            <p class="docs-fn__what">Holds state.json and board.log. The default is %LOCALAPPDATA%\nvll\board.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_BOARD_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-43">
+            <h4 class="docs-fn__name">Change the data folder</h4>
+            <p class="docs-fn__what">Sets another folder for state.json and board.log. Set it before you start the app.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set the environment variable NVLL_BOARD_DATA_DIR to a folder path, then start nvll Board.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_BOARD_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-board-44">
+            <h4 class="docs-fn__name">Log file</h4>
+            <p class="docs-fn__what">Writes open, save and open-file errors to board.log in the data folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic.</dd></div>
+              <div><dt>Setting</dt><dd>board.log</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Board, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-1-3" data-app="board" data-version="1.1.3">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Board</span>
+              <div class="timeline__version"><span>v1.1.3</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
+              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
+              <ul class="timeline__points">
+                <li>Shared monochrome app icon</li>
+                <li>Window size, position and monitor memory</li>
+                <li>Follows built-in themes and accent hue</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-1-2" data-app="board" data-version="1.1.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Board</span>
+              <div class="timeline__version"><span>v1.1.2</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-1-1" data-app="board" data-version="1.1.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Board</span>
+              <div class="timeline__version"><span>v1.1.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Files on the board from nvll Files.</h3>
+              <p>Send to nvll Board in nvll Files adds the file to the current board as a file card or image card and saves the board.</p>
+              <ul class="timeline__points">
+                <li>Send to Board</li>
+                <li>File and image cards</li>
+                <li>Auto-save</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-1-0" data-app="board" data-version="1.1.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Board</span>
+              <div class="timeline__version"><span>v1.1.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Map view.</h3>
+              <p>Map view adds a grey dot grid and fits all cards on screen. Dropped files, images and links land under the pointer.</p>
+              <ul class="timeline__points">
+                <li>Map view</li>
+                <li>Dot grid</li>
+                <li>Drop at pointer</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="board" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Board</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>Notes, files, images and links sit on a local canvas. Drag cards, connect them with lines, pan, zoom and save the board.</p>
+              <ul class="timeline__points">
+                <li>Local canvas</li>
+                <li>Connections</li>
+                <li>Saved boards</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>No undo or redo, card resizing handles, multi-select, text formatting or export to an image.</li>
+            <li>Clicking a link card does not open the web address; double-click edits the link in the Web link dialog.</li>
+            <li>File and image cards link to absolute paths and do not embed the file contents.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="read.html">← nvll Read</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="search.html">nvll Search →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+            <li><a href="sites.html">nvll Sites</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

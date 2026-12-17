@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A CSV and TSV table editor with sort, filter, find, editable cells, rows and columns, and simple formulas. Saves back to the same file after an overwrite warning. Version 1.0.3, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0B0B0C">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/tables.html">
+  <title>nvll Tables documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Tables</span></p>
+        <div class="docs-hero__titlerow">
+          <span class="docs-hero__icon"><span class="app-icon app-icon--xl" style="--icon: url('../assets/app-icons/nvll-tables.svg')" aria-hidden="true"></span></span>
+          <h1 class="docs-title">nvll Tables</h1>
+        </div>
+        <p class="docs-lede">A CSV and TSV table editor with sort, filter, find, editable cells, rows and columns, and simple formulas. Saves back to the same file after an overwrite warning.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="tables" data-doc-field="version">1.0.3</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="tables" data-doc-field="size">66.3 MB</span> <span class="docs-meta__kind">ZIP</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>Windows x64</dd>
+          </div>
+          <div><dt>Source</dt><dd>apps/tables</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from the site release files when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll Tables</h2>
+          </div>
+          <p class="section-lede">Short steps for a person who just installed the app. Keys and paths match the app window.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Install nvll Tables from the nvll Launcher shelf, or unpack the release ZIP and open nvll-tables.exe.</li>
+            <li>Click Open to pick a .csv or .tsv file. You can also start the app with a file path: nvll-tables.exe C:\data\prices.csv.</li>
+            <li>The grid shows column letters across the top and row numbers down the left. The bottom bar shows the row and column counts.</li>
+            <li>Cell edits stay in the window until you click Save. Save shows an Overwrite warning before it replaces the file.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Open a CSV, edit a cell, add a formula and save</h3>
+            <ol class="docs-steps">
+            <li>Click Open and pick a CSV or TSV file.</li>
+            <li>Click a cell and type a new value. Press Enter to move down one row, or click another cell. Formula cells show their result and show the formula when you click into them.</li>
+            <li>Click a cell and type =A1+B2 to add two cells, or =SUM(A1:A5) to total a range.</li>
+            <li>Click Add row or Add column to extend the table. Select a cell and click Delete row or Delete column to remove it.</li>
+            <li>Click Save. Read the Overwrite warning and click Overwrite to replace the original file.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Sort the rows by one column</h4>
+            <ol class="docs-steps">
+              <li>Click the column letter button at the top of the column, for example B. The first click sorts A–Z (small to large).</li>
+              <li>Click the same column letter again to reverse the sort. The header shows ▲ or ▼.</li>
+              <li>You can also select any cell in the column and click Sort A–Z or Sort Z–A in the toolbar.</li>
+              <li>Numbers sort as numbers and text sorts without case. Sorting changes the display order and the saved file order when you save.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Filter rows</h4>
+            <ol class="docs-steps">
+              <li>Type text in the Filter rows box above the grid.</li>
+              <li>Only rows with that text in any visible column stay on screen. The status bar shows how many rows are shown.</li>
+              <li>Clear the Filter rows box to show every row again.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Find text in the table</h4>
+            <ol class="docs-steps">
+              <li>Type the text in the Find text box.</li>
+              <li>Click Find next, or press Enter in the Find box.</li>
+              <li>nvll Tables selects the next matching cell and scrolls it into view. Click Find next again to move to the next match.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Use a formula</h4>
+            <ol class="docs-steps">
+              <li>Click a cell and type a formula that starts with =, for example =A1+B2.</li>
+              <li>Use cell addresses with a column letter and row number, such as C4. Ranges use a colon: A1:A10.</li>
+              <li>Available functions are SUM, AVG, MIN, MAX and COUNT. For example =SUM(B2:B8) or =AVG(C2:C5).</li>
+              <li>Press Enter or click another cell. The cell shows the result. Click the cell again to see and edit the formula.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Add or remove a row or column</h4>
+            <ol class="docs-steps">
+              <li>Click Add row to add an empty row at the bottom. Click Add column to add an empty column at the right.</li>
+              <li>Click the × at the right of a column header to delete that column, or the × in a row header to delete that row.</li>
+              <li>You can also select a cell and click Delete row or Delete column in the toolbar.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Functions</span>
+            <h2 class="section-title" id="functions-title">Every function</h2>
+          </div>
+          <p class="section-lede">31 functions in 5 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Function groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-file">File</a></li>
+          <li><a href="#group-rows-and-columns">Rows and columns</a></li>
+          <li><a href="#group-sort-filter-and-find">Sort, filter and find</a></li>
+          <li><a href="#group-formulas">Formulas</a></li>
+          <li><a href="#group-data-and-window">Data and window</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-file">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">File</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tables-1">
+            <h4 class="docs-fn__name">Open a CSV or TSV file</h4>
+            <p class="docs-fn__what">Opens a file picker for .csv and .tsv files and loads the table into the grid. The file name shows in the title bar and status bar.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Open in the toolbar, or press Ctrl+O.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-2">
+            <h4 class="docs-fn__name">Open a file from the command line</h4>
+            <p class="docs-fn__what">Opens the app and loads the file path passed on the command line.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Run nvll-tables.exe with a .csv or .tsv file path.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-3">
+            <h4 class="docs-fn__name">Save to the same file</h4>
+            <p class="docs-fn__what">Writes the table back to the open file in the same format: comma for .csv, tab for .tsv. Quoted fields are kept.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Save in the toolbar, or press Ctrl+S.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-4">
+            <h4 class="docs-fn__name">Overwrite warning</h4>
+            <p class="docs-fn__what">Before Save replaces an existing file, a dialog asks Overwrite or Cancel. Cancel leaves the file unchanged.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Save on an open file, then choose Overwrite or Cancel.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-5">
+            <h4 class="docs-fn__name">Save a new table</h4>
+            <p class="docs-fn__what">When no file is open yet, Save asks for a name and format (.csv or .tsv). The file is then written and later saves use the same path.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Save with no file open.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-6">
+            <h4 class="docs-fn__name">Delimiter detection</h4>
+            <p class="docs-fn__what">A .tsv file uses tabs. A .csv file uses commas. Other files use whichever of tab or comma appears more in the first line.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open the file; the delimiter is picked automatically.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-rows-and-columns">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Rows and columns</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tables-7">
+            <h4 class="docs-fn__name">Add row</h4>
+            <p class="docs-fn__what">Adds one empty row at the bottom of the table.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Add row in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-8">
+            <h4 class="docs-fn__name">Add column</h4>
+            <p class="docs-fn__what">Adds one empty column at the right of the table with the next column letter.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Add column in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-9">
+            <h4 class="docs-fn__name">Delete row</h4>
+            <p class="docs-fn__what">Removes the row of the selected cell. When only one row is left, its cells are cleared instead.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a cell and click Delete row, or click × in the row header.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-10">
+            <h4 class="docs-fn__name">Delete column</h4>
+            <p class="docs-fn__what">Removes the column of the selected cell. When only one column is left, its cells are cleared instead.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Select a cell and click Delete column, or click × in the column header.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-11">
+            <h4 class="docs-fn__name">Edit a cell</h4>
+            <p class="docs-fn__what">A cell takes text, numbers or a formula. The change updates the table and any formula that uses the cell. Enter moves down one row; Esc restores the value before the edit.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click a cell and type. Press Enter to move down.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-12">
+            <h4 class="docs-fn__name">Cell address label</h4>
+            <p class="docs-fn__what">Shows the address of the selected cell, for example B4.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click any cell and read the bottom-right corner.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-sort-filter-and-find">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Sort, filter and find</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tables-13">
+            <h4 class="docs-fn__name">Sort by a column</h4>
+            <p class="docs-fn__what">Sorts the visible rows by that column. Clicking the same column again reverses the order. Numbers compare as numbers, text compares without case.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the column letter button at the top of the grid.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-14">
+            <h4 class="docs-fn__name">Sort A–Z</h4>
+            <p class="docs-fn__what">Sorts by the selected column, or by the last sorted column, small to large.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Sort A–Z in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-15">
+            <h4 class="docs-fn__name">Sort Z–A</h4>
+            <p class="docs-fn__what">Sorts by the selected column, or by the last sorted column, large to small.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click Sort Z–A in the toolbar.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-16">
+            <h4 class="docs-fn__name">Filter rows</h4>
+            <p class="docs-fn__what">Shows only rows where any column contains the typed text. The status bar counts the rows shown.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in the Filter rows box above the grid.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-17">
+            <h4 class="docs-fn__name">Clear the filter</h4>
+            <p class="docs-fn__what">Shows every row again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Clear the Filter rows box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-18">
+            <h4 class="docs-fn__name">Find text</h4>
+            <p class="docs-fn__what">Finds the next cell that contains the typed text and selects it. Matching wraps around to the top when it reaches the end.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type in the Find text box and click Find next, or press Enter in the box.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-19">
+            <h4 class="docs-fn__name">Focus the find box</h4>
+            <p class="docs-fn__what">Moves focus to the Find text box and selects its text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Press Ctrl+F.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-formulas">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Formulas</h3>
+            <span class="docs-count">7</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tables-20">
+            <h4 class="docs-fn__name">Cell references and arithmetic</h4>
+            <p class="docs-fn__what">A formula starts with = and can use cell addresses such as A1 or C12 with +, −, *, / and parentheses. The cell shows the result and shows the formula while it has focus.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type a formula in a cell, for example =A1+B2 or =(A1+A2)/2.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-21">
+            <h4 class="docs-fn__name">SUM</h4>
+            <p class="docs-fn__what">Adds the numbers in a range or list of cells. Text and blank cells in a range are skipped.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type =SUM(A1:A10) or =SUM(A1,B1,C1).</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-22">
+            <h4 class="docs-fn__name">AVG</h4>
+            <p class="docs-fn__what">Averages the numbers in a range or list of cells. A range with no numbers shows #DIV/0!.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type =AVG(A1:A10).</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-23">
+            <h4 class="docs-fn__name">MIN</h4>
+            <p class="docs-fn__what">Returns the smallest number in a range or list. An empty range returns 0.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type =MIN(A1:A10).</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-24">
+            <h4 class="docs-fn__name">MAX</h4>
+            <p class="docs-fn__what">Returns the largest number in a range or list. An empty range returns 0.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type =MAX(A1:A10).</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-25">
+            <h4 class="docs-fn__name">COUNT</h4>
+            <p class="docs-fn__what">Counts the numeric cells in a range or the values in a list.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Type =COUNT(A1:A10).</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-26">
+            <h4 class="docs-fn__name">Formula errors</h4>
+            <p class="docs-fn__what">A circular reference shows #CYCLE!, a missing or bad reference shows #REF!, division by zero shows #DIV/0!, an unknown function shows #NAME? and bad syntax shows #ERROR.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Shown in the cell in place of the result.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-data-and-window">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Data and window</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-tables-27">
+            <h4 class="docs-fn__name">CSV and TSV files</h4>
+            <p class="docs-fn__what">Files are read and written as UTF-8 text. Fields with commas, tabs, quotes or new lines are quoted, and quotes inside a field are doubled.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open or Save a .csv or .tsv file.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-28">
+            <h4 class="docs-fn__name">Formulas are saved</h4>
+            <p class="docs-fn__what">Save keeps the formulas in the file as typed, for example =A1+B2. Opening the file again shows the computed results again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Automatic on Save.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-29">
+            <h4 class="docs-fn__name">Data folder and log</h4>
+            <p class="docs-fn__what">nvll Tables writes tables.log to %LOCALAPPDATA%\nvll\tables. Table files stay where you opened them.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Set NVLL_TABLES_DATA_DIR to use another data folder for the log.</dd></div>
+              <div><dt>Setting</dt><dd>NVLL_TABLES_DATA_DIR</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-30">
+            <h4 class="docs-fn__name">Window controls and shortcuts</h4>
+            <p class="docs-fn__what">Drag the title bar to move the window and double-click it to maximize or restore. Ctrl+O opens, Ctrl+S saves and Ctrl+F finds. The window is resizable with a minimum size of 760 by 480.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Title bar and keyboard shortcuts.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-tables-31">
+            <h4 class="docs-fn__name">Dark theme</h4>
+            <p class="docs-fn__what">nvll Tables always uses the dark nvll theme with purple for focus, selection and the caret.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Built in; there is no setting.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Dated releases for nvll Tables, newest first. See every app together on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-0-3" data-app="tables" data-version="1.0.3">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Tables</span>
+              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
+              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
+              <ul class="timeline__points">
+                <li>Shared monochrome app icon</li>
+                <li>Window size, position and monitor memory</li>
+                <li>Follows built-in themes and accent hue</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-2" data-app="tables" data-version="1.0.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Tables</span>
+              <div class="timeline__version"><span>v1.0.2</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shelf hooks, trash, theme packs and crash notes.</h3>
+              <p>This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.</p>
+              <ul class="timeline__points">
+                <li>Local plugin hooks</li>
+                <li>Today and Wrapped data</li>
+                <li>One trash with restore</li>
+                <li>High contrast and purple</li>
+                <li>User theme text file</li>
+                <li>Local crash notes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-1" data-app="tables" data-version="1.0.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Tables</span>
+              <div class="timeline__version"><span>v1.0.1</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared shelf look and portable folder.</h3>
+              <p>This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.</p>
+              <ul class="timeline__points">
+                <li>Shared theme and accent</li>
+                <li>Shared settings window</li>
+                <li>Portable folder</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-1-0-0" data-app="tables" data-version="1.0.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Tables</span>
+              <div class="timeline__version"><span>v1.0.0</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First release on the shelf.</h3>
+              <p>A CSV and TSV editor with sort, filter, find, editable cells, rows and columns, and simple formulas.</p>
+              <ul class="timeline__points">
+                <li>CSV and TSV</li>
+                <li>Sort and filter</li>
+                <li>Simple formulas</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the app source. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>There is no undo history, no multiple sheets, no charts and no pivot tables.</li>
+            <li>Only the five formulas SUM, AVG, MIN, MAX and COUNT are available. There are no other functions.</li>
+            <li>There is no warning when you close with unsaved changes; Save is manual.</li>
+            <li>Very large files are drawn as one control per cell, so files with many thousands of rows will be slow to open.</li>
+        </ul>
+      </section>
+      <nav class="docs-appnav" aria-label="Other apps">
+        <a class="docs-appnav__link" href="search.html">← nvll Search</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="compress.html">nvll Compress →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+            <li><a href="sites.html">nvll Sites</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">Windows x64</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>

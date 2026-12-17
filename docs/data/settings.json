@@ -1,0 +1,200 @@
+{
+  "id": "settings",
+  "name": "nvll Settings",
+  "shortDescription": "One settings window for the whole shelf. Choose a built-in theme and accent hue with live preview, Continue where you left off, autostart rules, update channel and shortcuts. Every nvll app reads the same shelf.json.",
+  "version": "1.1.0",
+  "size": "66.3 MB",
+  "sizeBytes": 69517037,
+  "sizeKind": "ZIP",
+  "platform": "Windows x64",
+  "source": "apps/settings",
+  "order": 13,
+  "guide": {
+    "firstStart": [
+      "Install nvll Settings from the nvll Launcher shelf, or unpack the release ZIP and open nvll-settings.exe.",
+      "The window shows Theme, Accent, Update channel, Shortcuts and Portable mode in one place.",
+      "Pick the options you want and click Save settings. Theme and accent update immediately, and every nvll app reads the same shelf.json the next time it starts.",
+      "The shortcuts open Search and Settings from any app. The portable panel says whether this copy is running from a portable folder."
+    ],
+    "basicJob": {
+      "title": "Set one look for the shelf",
+      "steps": [
+        "Click Light, Dark or High contrast under Theme, or keep System to follow Windows.",
+        "Click Violet, Blue, Green, Amber or Purple under Accent. The selected option shows a dot and the accent colour.",
+        "Click Stable or Beta under Update channel.",
+        "Check the shortcut boxes: Ctrl+Alt+F opens Search and Ctrl+Alt+Comma opens Settings. Change them if needed, then click Save settings.",
+        "The status line says Saved with the chosen theme, accent and channel. The file is %LOCALAPPDATA%\\nvll\\shelf.json, or <portable root>\\data\\shelf.json in portable mode.",
+        "For autostart, type app ids separated by commas in Start with launcher, set Sleep after minutes, then click Save settings."
+      ]
+    },
+    "tasks": [
+      {
+        "title": "Change the theme and accent",
+        "steps": [
+          "Open nvll Settings and click a Theme option and an Accent option.",
+          "Click Save settings. The window repaints at once and the status line confirms the choice.",
+          "Start or restart any nvll app: it reads the same theme and accent from shelf.json."
+        ]
+      },
+      {
+        "title": "Choose the update channel",
+        "steps": [
+          "Click Stable or Beta under Update channel.",
+          "Click Save settings. The channel is stored in shelf.json for the shelf tools and apps."
+        ]
+      },
+      {
+        "title": "Change the shortcuts",
+        "steps": [
+          "Edit Open Search or Open Settings. Use Ctrl or Alt plus one key, for example Ctrl+Alt+F or Ctrl+Alt+Comma.",
+          "Make the two shortcuts different and click Save settings. Search and Settings register the saved shortcut when they start."
+        ]
+      },
+      {
+        "title": "Check portable mode",
+        "steps": [
+          "Look at the Portable mode panel. Off means data lives in %LOCALAPPDATA%\\nvll. On shows the folder that holds the shelf.",
+          "To turn it on, copy the apps and data into one folder, add an empty nvll-portable.flag file at its top, and start the apps from that folder. Or set NVLL_PORTABLE_ROOT to the folder."
+        ]
+      },
+      {
+        "title": "Turn Continue where you left off on or off",
+        "steps": [
+          "Open nvll Settings and find Continue where you left off.",
+          "Tick it to make nvll Launcher offer to reopen last time's apps and Browser tabs on start. Untick it to start clean on Home.",
+          "Click Save settings. You can also change the same option in the launcher Settings card."
+        ]
+      }
+    ]
+  },
+  "groups": [
+    {
+      "name": "Appearance and updates",
+      "items": [
+        {
+          "name": "Theme",
+          "what": "System follows Windows. Light and Dark force that look. Ink dark is near-black, Slate dark is blue-grey and Paper light is warm off-white. High contrast uses black, white and yellow. Every theme keeps text and panels readable.",
+          "how": "Click a Theme button, look at the live preview, then click Save settings."
+        },
+        {
+          "name": "Accent",
+          "what": "Violet, Blue, Green, Amber or Purple, or a custom hue from the slider. This sets the single accent colour used for focus, selection and the cursor, with NvAccentText kept readable in each theme.",
+          "how": "Click an Accent button or move the Hue slider, then click Save settings."
+        },
+        {
+          "name": "Update channel",
+          "what": "Stable or Beta. Stored in shelf.json.",
+          "how": "Click Stable or Beta and click Save settings."
+        },
+        {
+          "name": "User theme file",
+          "what": "One text file at <shelf data>\theme.txt holds a user theme. Lines such as theme=contrast and accent=purple override shelf.json.",
+          "how": "Create theme.txt in the shelf data folder, write theme= and accent= lines, then start any nvll app."
+        },
+        {
+          "name": "Accent hue and live preview",
+          "what": "The Hue slider picks a custom accent colour from 0 to 359 degrees. The preview card updates at once with panels, a primary button, an accent swatch, accent text and a progress bar.",
+          "how": "Move the Accent hue slider. The preview and all open nvll windows update before you save."
+        },
+        {
+          "name": "Reset to nvll default",
+          "what": "Restores the nvll look: near-black and grey panels with the dark purple #4A2B6B accent and #A585CB accent text.",
+          "how": "Click Reset to nvll default, then click Save settings."
+        },
+        {
+          "name": "Continue where you left off",
+          "what": "On by default. When on, nvll Launcher offers to reopen the apps and Browser tabs from last time on start. Off starts on Home with no offer.",
+          "how": "Tick or untick Continue where you left off, then click Save settings."
+        }
+      ]
+    },
+    {
+      "name": "Shortcuts and portable mode",
+      "items": [
+        {
+          "name": "Search shortcut",
+          "what": "Default Ctrl+Alt+F. nvll Search registers this global shortcut at startup.",
+          "how": "Edit Open Search and click Save settings."
+        },
+        {
+          "name": "Settings shortcut",
+          "what": "Default Ctrl+Alt+Comma. nvll Settings registers this global shortcut at startup.",
+          "how": "Edit Open Settings and click Save settings."
+        },
+        {
+          "name": "Shortcut check",
+          "what": "A shortcut needs Ctrl or Alt and one key. The two shortcuts must be different. A bad value shows a plain message and is not saved.",
+          "how": "Type an invalid shortcut and click Save settings."
+        },
+        {
+          "name": "Portable mode status",
+          "what": "Shows On and the shelf folder when running from a folder with nvll-portable.flag or NVLL_PORTABLE_ROOT. Shows Off and the normal data path otherwise.",
+          "how": "Read the Portable mode panel."
+        },
+        {
+          "name": "Autostart rules",
+          "what": "Choose which installed apps start with nvll Launcher and after how many idle minutes they sleep. Use app ids separated by commas and 0 to keep apps awake.",
+          "how": "Type app ids in Start with launcher, set Sleep after minutes, then click Save settings."
+        }
+      ]
+    }
+  ],
+  "notIncluded": [
+    "No accounts and no cloud sync.",
+    "The update channel value is stored for the shelf; it does not download updates by itself.",
+    "nvll Settings does not move an installed shelf to a USB stick for you; copy the folder and add the flag file.",
+    "Local plugin hooks and user themes never use the network."
+  ],
+  "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.1.0",
+      "title": "Built-in themes and accent hue editor.",
+      "summary": "nvll Settings adds Ink dark, Slate dark and Paper light themes, a hue slider for the single accent colour, a live preview card, and a reset to the nvll default near-black, grey and purple pair. It also lets you turn Continue where you left off on or off.",
+      "points": [
+        "Ink dark, Slate dark and Paper light",
+        "Accent hue picker with live preview",
+        "Reset to nvll default",
+        "Continue where you left off switch",
+        "High contrast stays readable"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.2",
+      "title": "Autostart rules.",
+      "summary": "Choose which apps start with the launcher and after how many idle minutes they sleep. The values live in shelf.json and apply to the launcher.",
+      "points": [
+        "Autostart app list",
+        "Idle sleep minutes",
+        "Saved in shelf.json"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.1",
+      "title": "Shelf hooks, trash, theme packs and crash notes.",
+      "summary": "Settings adds High contrast and Purple, shows the one-file user theme at theme.txt, and records open and save events for hooks and nvll Today.",
+      "points": [
+        "Local plugin hooks",
+        "Today and Wrapped data",
+        "One trash with restore",
+        "High contrast and purple",
+        "User theme text file",
+        "Local crash notes"
+      ]
+    },
+    {
+      "date": "2026-12-16",
+      "version": "1.0.0",
+      "title": "One settings window, one look.",
+      "summary": "nvll Settings is a new shelf app with theme, accent, update channel, shortcuts and portable mode status in one window.",
+      "points": [
+        "Theme and accent",
+        "Update channel",
+        "Shortcuts",
+        "Portable status"
+      ]
+    }
+  ]
+}
