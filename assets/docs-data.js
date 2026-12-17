@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-17T14:22:48.419Z",
+  "generated": "2026-12-17T14:52:52.768Z",
   "apps": [
     {
       "id": "launcher",
@@ -11739,7 +11739,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.43.iso is a bootable UEFI image, 9,607,168 bytes (9.2 MB), with SHA-256 6020616c8aabda961c81887b80ecc6b7a13778e56edd484ce19d2696ec7c9049. It is not a Windows installer. Do not double-click it in Windows.",
+              "what": "nvll-os-0.3.43.iso is a bootable UEFI image, 9,607,168 bytes (9.2 MB), with SHA-256 4f22920edded7b2b40bba1662734ecba732ff7aeddcbade94f2ab7741f4335b0. It is not a Windows installer. Do not double-click it in Windows.",
               "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.43.iso."
             },
             {

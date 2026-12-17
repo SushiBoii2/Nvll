@@ -4,7 +4,7 @@
   "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.43.",
   "version": "0.3.43",
   "size": "9.2 MB",
-  "sizeBytes": 9607168,
+  "sizeBytes": 9594880,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
@@ -101,7 +101,7 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.43.iso is a bootable UEFI image, 9,607,168 bytes (9.2 MB), with SHA-256 6020616c8aabda961c81887b80ecc6b7a13778e56edd484ce19d2696ec7c9049. It is not a Windows installer. Do not double-click it in Windows.",
+          "what": "nvll-os-0.3.43.iso is a bootable UEFI image, 9,607,168 bytes (9.2 MB), with SHA-256 4f22920edded7b2b40bba1662734ecba732ff7aeddcbade94f2ab7741f4335b0. It is not a Windows installer. Do not double-click it in Windows.",
           "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.43.iso."
         },
         {

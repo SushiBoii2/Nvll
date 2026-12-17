@@ -38,8 +38,10 @@ checks tab limits (8 per window, 16 total, 24 MiB), cycling, close rules, tab
 bar widths and hit tests at 100% and 150%, and short titles.
 
 The build is `.nvl` code lines 36,800 (assembly 15, inner 49); the kernel is
-11,607,040 bytes, compressed 777,581 bytes; the ISO is 9,607,168 bytes with
-SHA-256 `6020616c8aabda961c81887b80ecc6b7a13778e56edd484ce19d2696ec7c9049`.
+3,924,480 bytes (7,682,560 bytes of zero-initialised data move to the PE
+`.bss` section, so the file stays under the 8 MiB loader window), compressed
+769,126 bytes; the ISO is 9,594,880 bytes with SHA-256
+`4f22920edded7b2b40bba1662734ecba732ff7aeddcbade94f2ab7741f4335b0`.
 
 ## QEMU proof on a fresh disk
 
