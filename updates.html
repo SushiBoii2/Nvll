@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="One combined timeline of every nvll app update, newest first. Each app also keeps its own dated history on its documentation page.">
+  <meta name="description" content="One combined timeline of every nvll app update, newest first, with a link to the nvll OS documentation and release timeline. Each app also keeps its own dated history on its documentation page.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/updates.html">
-  <title>nvll updates — every app release</title>
+  <title>nvll updates — app releases and nvll OS docs</title>
   <script>
     try {
       var saved = localStorage.getItem("nvll-theme");
@@ -39,6 +39,7 @@
         <a href="index.html#os">nvll OS</a>
         <a href="index.html#apps">Apps</a>
         <a href="docs/index.html">Documentation</a>
+        <a href="docs/os.html">OS docs</a>
         <a href="index.html#features">Features</a>
         <a class="nav__active" href="updates.html" aria-current="page">Updates</a>
         <a href="index.html#privacy">Privacy</a>
@@ -66,10 +67,23 @@
           <span>79 releases · 19 apps</span>
         </p>
         <h1 class="docs-title" id="updates-title">Updates</h1>
-        <p class="docs-lede">Every release for every nvll app, newest first. Each app also keeps its own dated history on its documentation page.</p>
+        <p class="docs-lede">Every release for every nvll app, newest first. Each app also keeps its own dated history on its documentation page. The nvll OS timeline is on the nvll OS docs page.</p>
         <p class="fine">Pick an app name to open its documentation and full history. Older installers stay online.</p>
       </div>
     </section>
+
+    <!-- os-docs-callout:start -->
+    <section class="section updates-section" id="os-updates" aria-labelledby="os-updates-title">
+      <div class="shell">
+        <div class="callout">
+          <span class="micro">nvll OS</span>
+          <h2 class="updates-os-title" id="os-updates-title">nvll OS documentation and timeline</h2>
+          <p>nvll OS has its own release notes and a full timeline from 0.1.0 to 0.3.38, newest first. Read how to install it, use the desktop, change settings, handle safe updates and see the known limits.</p>
+          <p class="fine updates-os-links"><a class="btn btn--sm" href="docs/os.html">Open nvll OS docs</a> <a class="link-btn" href="docs/os.html#history">Jump to the OS timeline</a> <a class="link-btn" href="os/stable-os.json">stable-os.json</a> <a class="link-btn" href="os/nvll-os-0.3.38.iso">Latest ISO (9.1 MB)</a></p>
+        </div>
+      </div>
+    </section>
+    <!-- os-docs-callout:end -->
 
     <section class="section updates-section" aria-labelledby="all-updates-title">
       <div class="shell">
@@ -1398,6 +1412,7 @@
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="docs/index.html">Documentation</a></li>
+            <li><a href="docs/os.html">nvll OS docs</a></li>
             <li><a href="updates.html">All updates</a></li>
             <li><a href="index.html#privacy">Privacy</a></li>
           </ul>

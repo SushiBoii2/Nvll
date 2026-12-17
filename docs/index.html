@@ -39,6 +39,7 @@
         <a href="../index.html#os">nvll OS</a>
         <a href="../index.html#apps">Apps</a>
         <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="os.html">OS docs</a>
         <a href="../index.html#features">Features</a>
         <a href="../updates.html">Updates</a>
         <a href="../index.html#privacy">Privacy</a>
@@ -63,10 +64,10 @@
         <p class="eyebrow">
           <span>nvll docs</span>
           <span class="eyebrow__dot" aria-hidden="true"></span>
-          <span>19 apps · 912 functions</span>
+          <span>19 apps + nvll OS · 970 entries</span>
         </p>
         <h1 class="docs-title">Documentation</h1>
-        <p class="docs-lede">Every nvll app, every function it has, and a short guide for each one. Pick an app, or search for a function.</p>
+        <p class="docs-lede">Every nvll app, every function it has, and a short guide for each one. Pick an app or nvll OS, or search for a function.</p>
       </div>
     </section>
 
@@ -77,11 +78,11 @@
           <circle cx="10.5" cy="10.5" r="6.5"/>
           <path d="m15.5 15.5 5 5"/>
         </svg>
-        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
-        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <label class="sr-only" for="docs-search-input">Search apps, OS and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps, OS and functions" autocomplete="off" spellcheck="false" data-docs-search>
         <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
       </div>
-      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps, OS and functions.</p>
       <div class="docs-results" data-docs-results hidden>
         <ul class="docs-results__list" data-docs-results-list></ul>
       </div>
@@ -92,14 +93,74 @@
       <div class="shell">
         <div class="section-head">
           <div>
-            <span class="micro">Apps</span>
-            <h2 class="section-title" id="apps-title">Pick an app.</h2>
+            <span class="micro">Apps and OS</span>
+            <h2 class="section-title" id="apps-title">Pick an app or nvll OS.</h2>
           </div>
-          <p class="section-lede">Each page lists the published version and size, a short guide, and every function with the key or menu path that runs it. Search above looks in every app at once.</p>
+          <p class="section-lede">Each page lists the published version and size, a short guide, and every function with the key or menu path that runs it. The nvll OS page adds install steps, settings, apps, extensions, safe updates, known limits and its full release timeline. Search above looks in every app and nvll OS at once.</p>
         </div>
 
         <ul class="docs-cards" data-doc-cards>
-        <li class="docs-card" data-doc-card="launcher">
+        <li class="docs-card" data-doc-card="os">
+          <div class="docs-card__top">
+            <span class="micro">x86-64 UEFI</span>
+            <span class="docs-card__ver">v<span data-doc-app="os" data-doc-field="version">0.3.38</span></span>
+          </div>
+          <h2 class="docs-card__name">nvll OS</h2>
+          <p class="docs-card__desc">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.38.</p>
+          <dl class="docs-card__specs">
+            <div>
+              <dt>Version</dt>
+              <dd data-doc-app="os" data-doc-field="version">0.3.38</dd>
+            </div>
+            <div>
+              <dt>Size</dt>
+              <dd><span data-doc-app="os" data-doc-field="size">9.1 MB</span> ISO</dd>
+            </div>
+            <div>
+              <dt>Platform</dt>
+              <dd>x86-64 UEFI</dd>
+            </div>
+          </dl>
+          <p class="docs-card__count">58 topics · 7 groups · 6 tasks</p>
+          <ul class="docs-card__groups" aria-label="Feature groups">
+            <li><a href="os.html#group-get-nvll-os-and-install">Get nvll OS and install</a></li>
+            <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
+            <li><a href="os.html#group-settings">Settings</a></li>
+            <li><a href="os.html#group-default-apps">Default apps</a></li>
+            <li><a href="os.html#group-extensions">Extensions</a></li>
+            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
+            <li><a href="os.html#group-known-limits">Known limits</a></li>
+          </ul>
+          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
+        </li>
+        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
+            <li><a href="os.html#group-settings">Settings</a></li>
+            <li><a href="os.html#group-default-apps">Default apps</a></li>
+            <li><a href="os.html#group-extensions">Extensions</a></li>
+            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
+            <li><a href="os.html#group-known-limits">Known limits</a></li>
+          </ul>
+          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
+        </li>
+        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
+            <li><a href="os.html#group-settings">Settings</a></li>
+            <li><a href="os.html#group-default-apps">Default apps</a></li>
+            <li><a href="os.html#group-extensions">Extensions</a></li>
+            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
+            <li><a href="os.html#group-known-limits">Known limits</a></li>
+          </ul>
+          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
+        </li>
+                <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
+            <li><a href="os.html#group-settings">Settings</a></li>
+            <li><a href="os.html#group-default-apps">Default apps</a></li>
+            <li><a href="os.html#group-extensions">Extensions</a></li>
+            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
+            <li><a href="os.html#group-known-limits">Known limits</a></li>
+          </ul>
+          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
+        </li>
+<li class="docs-card" data-doc-card="launcher">
           <div class="docs-card__top">
             <span class="micro">Windows x64</span>
             <span class="docs-card__ver">v<span data-doc-app="launcher" data-doc-field="version">0.2.9</span></span>
@@ -738,6 +799,7 @@
           <h3>Docs</h3>
           <ul>
             <li><a href="index.html">All apps</a></li>
+            <li><a href="os.html">nvll OS</a></li>
             <li><a href="launcher.html">nvll Launcher</a></li>
             <li><a href="browser.html">nvll Browser</a></li>
             <li><a href="files.html">nvll Files</a></li>

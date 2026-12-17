@@ -1,0 +1,1551 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.38.">
+  <meta name="theme-color" content="#0F0F10">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
+  <title>nvll OS documentation — nvll</title>
+  <script>
+    try {
+      var saved = localStorage.getItem("nvll-theme");
+      if (saved === "light" || saved === "dark") {
+        document.documentElement.setAttribute("data-theme", saved);
+      }
+    } catch (error) {}
+  </script>
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/nvll.css">
+  <link rel="stylesheet" href="../assets/docs.css">
+</head>
+<body class="docs-body">
+<a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="shell header-inner">
+      <a class="brand" href="../index.html" aria-label="nvll home">
+        <svg class="brand__mark" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="0.75" y="0.75" width="30.5" height="30.5" rx="3.5" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M10.4 23V12.2h3v2c.85-1.53 2.35-2.4 4.3-2.4 2.93 0 4.78 1.9 4.78 5.2V23h-3.08v-5.7c0-1.83-.94-2.9-2.62-2.9-1.72 0-2.86 1.17-2.86 3.1V23h-3.52Z" fill="currentColor"/>
+        </svg>
+        <span class="brand__word">nvll</span>
+        <span class="brand__kind">docs</span>
+      </a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="../index.html#download">Launcher</a>
+        <a href="../index.html#os">nvll OS</a>
+        <a href="../index.html#apps">Apps</a>
+        <a href="index.html">Documentation</a>
+        <a class="nav__active" href="os.html" aria-current="page">OS docs</a>
+        <a href="../index.html#features">Features</a>
+        <a href="../updates.html">Updates</a>
+        <a href="../index.html#privacy">Privacy</a>
+        <a href="../index.html#faq">Questions</a>
+      </nav>
+
+      <div class="header-actions">
+        <span class="channel"><span class="channel__dot" aria-hidden="true"></span>stable</span>
+        <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true">
+            <circle cx="12" cy="12" r="7.5"/>
+            <path d="M12 4.5a7.5 7.5 0 0 0 0 15Z" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section class="docs-hero">
+      <div class="shell">
+        <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
+        <h1 class="docs-title">nvll OS</h1>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.38.</p>
+        <dl class="docs-meta">
+          <div class="docs-meta__item">
+            <dt>Version</dt>
+            <dd data-doc-app="os" data-doc-field="version">0.3.38</dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Size</dt>
+            <dd><span data-doc-app="os" data-doc-field="size">9.1 MB</span> <span class="docs-meta__kind">ISO</span></dd>
+          </div>
+          <div class="docs-meta__item">
+            <dt>Platform</dt>
+            <dd>x86-64 UEFI</dd>
+          </div>
+          <div><dt>Source</dt><dd>closed source</dd></div>
+        </dl>
+        <p class="fine docs-meta__note">The version and size are the values published on this site. They refresh from os/stable-os.json when you are online.</p>
+      </div>
+    </section>
+
+    <section class="docs-search-band" aria-label="Search the documentation">
+      <div class="shell">
+      <div class="docs-search" role="search">
+        <svg class="docs-search__icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+          <circle cx="10.5" cy="10.5" r="6.5"/>
+          <path d="m15.5 15.5 5 5"/>
+        </svg>
+        <label class="sr-only" for="docs-search-input">Search apps, OS and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps, OS and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
+      </div>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps, OS and functions.</p>
+      <div class="docs-results" data-docs-results hidden>
+        <ul class="docs-results__list" data-docs-results-list></ul>
+      </div>
+      </div>
+    </section>
+
+    <div class="shell">
+      <section class="docs-block" id="get" aria-labelledby="get-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Get nvll OS</span>
+            <h2 class="section-title" id="get-title">Download and manifest</h2>
+          </div>
+          <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
+        </div>
+        <div class="callout">
+          <span class="micro">Latest stable · v0.3.38</span>
+          <h3>nvll OS 0.3.38 — 150% scale layout pass and Files checks</h3>
+          <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
+          <p class="fine">SHA-256 <code>52f6f7133da9267188997dddf5f846da6a6e94267e1f94102ac6f1bc01316384</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.38.iso" download>Download ISO (9.1 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.38.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+        </div>
+      </section>
+
+      <section class="docs-block" id="guide" aria-labelledby="guide-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Guide</span>
+            <h2 class="section-title" id="guide-title">How to use nvll OS</h2>
+          </div>
+          <p class="section-lede">Short steps for a new virtual machine. Keys and paths match the desktop, Settings and Terminal.</p>
+        </div>
+
+        <div class="docs-guide-grid">
+          <div class="docs-guide-panel" id="guide-first-start">
+            <span class="micro">First start</span>
+            <ol class="docs-steps">
+            <li>Download nvll-os-0.3.38.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
+            <li>Start the virtual machine. Close the About window to see the desktop.</li>
+            <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
+            <li>Detach the ISO from the optical drive and boot the virtual machine again. It now starts from the disk and keeps files across reboots.</li>
+            </ol>
+          </div>
+
+          <div class="docs-guide-panel docs-guide-panel--raised" id="guide-basic">
+            <span class="micro">Basic job</span>
+            <h3 class="docs-guide__title">Boot the desktop and open an app</h3>
+            <ol class="docs-steps">
+            <li>Start nvll OS from the ISO or from an installed disk. The desktop opens with the target 1024x768 display when the firmware lists it.</li>
+            <li>Close the About window. The desktop has icons, the task bar along the bottom and the nvll button at the left.</li>
+            <li>Click the nvll button or press F10 to open the start menu.</li>
+            <li>Use Up and Down to pick an app, then press Enter or Space. Files, Editor, Terminal, Settings and other installed apps are in the list.</li>
+            <li>Drag a title bar to move a window. Drag an edge or corner to resize it. Use the title buttons to minimise, maximise or restore, and close.</li>
+            <li>Right-click empty desktop for New folder, Settings, Display 150%/100% and About.</li>
+            </ol>
+          </div>
+        </div>
+
+        <div class="docs-tasks-wrap" id="guide-tasks">
+          <h3 class="docs-subhead">Common tasks</h3>
+          <div class="docs-tasks">
+          <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Get the ISO and read the update manifest</h4>
+            <ol class="docs-steps">
+              <li>Open the nvll OS section of this site, or open docs/os.html and use the Download ISO link.</li>
+              <li>Compare the SHA-256 of the file with the value printed on the site and in os/stable-os.json.</li>
+              <li>The updater reads https://sushiboii2.github.io/Nvll/os/stable-os.json over HTTPS to find the latest version, size, URL and SHA-256.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Install nvll OS to a disk</h4>
+            <ol class="docs-steps">
+              <li>Add a 64 MB or larger disk to the virtual machine as the IDE primary master, and boot the ISO.</li>
+              <li>Open Terminal, type install and read the disk name and size it shows.</li>
+              <li>Type install yes. The installer writes a GPT, an EFI system partition and an nvlfs file system, and rewrites the whole disk.</li>
+              <li>Shut down the virtual machine, detach the ISO and start again. The disk boots on its own and keeps files and updates.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
+            <h4 class="docs-task__title">Use the desktop from the keyboard</h4>
+            <ol class="docs-steps">
+              <li>Press F10 to open the start menu. Use Up and Down, then Enter or Space to open the selected row. Esc closes the menu.</li>
+              <li>Press Alt+Tab to cycle through open windows. Press Alt+F4 to close the focused window.</li>
+              <li>Press F6 to move focus to the task bar. Left and Right move between the nvll button and the window buttons. Enter or Space presses the button, and Esc leaves the task bar.</li>
+              <li>In the start menu, the Display row switches between 150% and 100%.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-4">
+            <h4 class="docs-task__title">Change display scale and time</h4>
+            <ol class="docs-steps">
+              <li>Open Settings from the desktop icon, the start menu, the task bar Settings button or by clicking the tray clock.</li>
+              <li>On Display, click 100% or 150%. At 150% a 1024x768 screen becomes a 682x512 logical screen with a 682x480 desktop. Back at 100%, windows return to their saved rectangles.</li>
+              <li>On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-5">
+            <h4 class="docs-task__title">Install or remove an extension</h4>
+            <ol class="docs-steps">
+              <li>Open nvll Launcher from its desktop icon, start menu row or task bar button.</li>
+              <li>Press F2 or click the Extensions tab. Up and Down select an optional app.</li>
+              <li>Press Enter or click Install on the selected extension, for example nvll Tasks. Its name is saved in /extensions.txt and its icon, start menu row and Launcher cell appear.</li>
+              <li>To remove it, select it on the Extensions page and choose Remove. Removing asks first, closes its window and removes its icons, but keeps its files on disk.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-6">
+            <h4 class="docs-task__title">Check for and apply an update</h4>
+            <ol class="docs-steps">
+              <li>Connect the network card (Intel PRO/1000 MT Desktop in VirtualBox, or e1000 in QEMU). Open Terminal and run update check. It prints your version and the latest version on the public site.</li>
+              <li>Run update download. It fetches the ISO and compares its SHA-256 with stable-os.json. A bad or missing hash is refused with a plain message.</li>
+              <li>Run update apply. It hashes the image again, writes a backup, writes and verifies the new kernel, swaps it in and leaves user files untouched.</li>
+              <li>Reboot to finish. If the apply was cut short or the new kernel fails its check, the loader starts the old kernel and shows a plain fallback line at the top of the desktop.</li>
+            </ol>
+          </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="docs-block" id="functions" aria-labelledby="functions-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Reference</span>
+            <h2 class="section-title" id="functions-title">Every feature and setting</h2>
+          </div>
+          <p class="section-lede">58 topics in 7 groups. Each entry says what it does and how to find it.</p>
+        </div>
+
+        <nav class="docs-jump" aria-label="Feature groups">
+          <span class="micro">Jump to</span>
+          <ul>
+          <li><a href="#group-get-nvll-os-and-install">Get nvll OS and install</a></li>
+          <li><a href="#group-desktop-and-windows">Desktop and windows</a></li>
+          <li><a href="#group-settings">Settings</a></li>
+          <li><a href="#group-default-apps">Default apps</a></li>
+          <li><a href="#group-extensions">Extensions</a></li>
+          <li><a href="#group-safe-updates">Safe updates</a></li>
+          <li><a href="#group-known-limits">Known limits</a></li>
+          </ul>
+        </nav>
+
+        <div class="docs-groups">
+        <section class="docs-group" id="group-get-nvll-os-and-install">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Get nvll OS and install</h3>
+            <span class="docs-count">8</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-os-1">
+            <h4 class="docs-fn__name">What nvll OS is</h4>
+            <p class="docs-fn__what">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, nvlfs file system, shell, memory allocator, network stack and updater. Almost all of it is written in .nvl, the system's own language. The source is closed. It boots on UEFI only, not on legacy BIOS.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Read this page, then download the ISO from the nvll OS section of the site or from the download block above.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-2">
+            <h4 class="docs-fn__name">Download the ISO</h4>
+            <p class="docs-fn__what">nvll-os-0.3.38.iso is a bootable UEFI image, 9,553,920 bytes (9.1 MB), with SHA-256 52f6f7133da9267188997dddf5f846da6a6e94267e1f94102ac6f1bc01316384. It is not a Windows installer. Do not double-click it in Windows.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.38.iso.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-3">
+            <h4 class="docs-fn__name">Stable update manifest</h4>
+            <p class="docs-fn__what">os/stable-os.json on the public site is the manifest the updater reads. It holds the latest version, ISO URL, file size, SHA-256 and a short notes token.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open https://sushiboii2.github.io/Nvll/os/stable-os.json or run update check in Terminal.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-4">
+            <h4 class="docs-fn__name">Virtual machine settings</h4>
+            <p class="docs-fn__what">Use a 64-bit x86 virtual machine with UEFI firmware (EFI), 256 MB RAM or more, and a 64 MB or larger disk on the IDE primary master for installs. Put the ISO in the optical drive. QEMU with OVMF is the tested path. The VirtualBox steps are written down and the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB, but the current builds are not tested here on VirtualBox.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Create a new VM, enable EFI, add 256 MB RAM, attach the ISO to the optical drive and start it.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-5">
+            <h4 class="docs-fn__name">VirtualBox network adapter</h4>
+            <p class="docs-fn__what">In VirtualBox, set Adapter 1 to NAT and Adapter Type to Intel PRO/1000 MT Desktop. That is the e1000 card the tested driver takes. The default PCnet-FAST III is detected, but its receive path stalls after one frame.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Settings, Network, Adapter 1: tick Enable Network Adapter, attach to NAT, choose Intel PRO/1000 MT Desktop.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-6">
+            <h4 class="docs-fn__name">QEMU settings</h4>
+            <p class="docs-fn__what">The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.38.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-7">
+            <h4 class="docs-fn__name">Install to a disk</h4>
+            <p class="docs-fn__what">The install command writes a GPT, a FAT16 EFI system partition of 8 MiB and nvlfs in the rest of the disk. It rewrites every sector of the disk it names, so the disk must be blank or safe to erase. A disk smaller than about 6 MiB is refused. Files survive updates, but install does not keep an old file system.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Terminal, type install, read the disk name and size, then type install yes. Shut down, detach the ISO, and boot the disk again.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-8">
+            <h4 class="docs-fn__name">First boot and display</h4>
+            <p class="docs-fn__what">The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100% or 150%. At 150% a 1024x768 screen is a 682x512 logical screen with a 682x480 desktop.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Start the VM and close the About window. Check the resolution in the boot banner and the scale in Settings, Display.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-desktop-and-windows">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Desktop and windows</h3>
+            <span class="docs-count">10</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-os-9">
+            <h4 class="docs-fn__name">Desktop</h4>
+            <p class="docs-fn__what">A monochrome desktop with fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, Settings, Display 150%/100% and About.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Click an icon to select it and double-click or press Enter to open it. Right-click an icon for Open. Right-click empty desktop for the desktop menu.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-10">
+            <h4 class="docs-fn__name">Task bar</h4>
+            <p class="docs-fn__what">Shows the nvll mark, one button for each open window, and a tray with local time and date, network dot and Settings button. Click a window button to focus and raise its window. Click the focused window's button again to minimise it. Click a minimised window's button to restore it. The clock opens Settings on Time.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Use the task bar buttons with the mouse, or press F6 to focus the task bar and Left/Right plus Enter or Space.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-11">
+            <h4 class="docs-fn__name">Start menu</h4>
+            <p class="docs-fn__what">Opens from the nvll button. It lists installed apps and a Display 150%/100% row. When all six extensions are installed, the menu fits at 150% too.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-12">
+            <h4 class="docs-fn__name">Move a window</h4>
+            <p class="docs-fn__what">Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 150% to 100%.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Press and drag the title bar with the left mouse button.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-13">
+            <h4 class="docs-fn__name">Resize a window</h4>
+            <p class="docs-fn__what">Drag any edge or corner to resize. The smallest window is 200x140, and the window is clamped to the desktop.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Press and drag an edge or corner with the left mouse button.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-14">
+            <h4 class="docs-fn__name">Focus and raise a window</h4>
+            <p class="docs-fn__what">Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are six slots and one window per app kind; opening an open app raises its window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Click the window or its task bar button. Press Alt+Tab to cycle through visible windows.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-15">
+            <h4 class="docs-fn__name">Minimise, maximise and close</h4>
+            <p class="docs-fn__what">Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-16">
+            <h4 class="docs-fn__name">Alt+Tab and Alt+F4</h4>
+            <p class="docs-fn__what">Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Press Alt+Tab or Alt+F4 from the desktop or any focused window.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-17">
+            <h4 class="docs-fn__name">Keyboard basics</h4>
+            <p class="docs-fn__what">The keyboard is PS/2 scan code set 1 with a US English layout only. Typing goes to the focused window. Files, Editor, Terminal, Notes and other text apps take printable keys, Backspace, Delete, Enter, Tab and arrows. F6 focuses the task bar, F10 opens the start menu, and Esc closes menus and dialogs. There is no keyboard layout switch.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Use Tab and arrows in fields, Enter to confirm, Esc to cancel. Use the shortcuts printed in each app footer.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-18">
+            <h4 class="docs-fn__name">Mouse basics</h4>
+            <p class="docs-fn__what">The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop or Open on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click does nothing.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-settings">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Settings</h3>
+            <span class="docs-count">10</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-os-19">
+            <h4 class="docs-fn__name">Open Settings</h4>
+            <p class="docs-fn__what">One window with five sections on the left: Display, Time, Network, Storage and About. The task bar Settings button, the start menu row, the Settings desktop icon, the desktop right-click menu and the tray clock all open it.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Click Settings or press Enter on Settings in the start menu. Up/Down moves between sections, Left/Right changes a value and Enter activates a button.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-20">
+            <h4 class="docs-fn__name">Display scale</h4>
+            <p class="docs-fn__what">100% or 150%. 150% scales the whole desktop, including windows, text, desktop icons, start menu and task bar. Going from 150% back to 100% restores each window to its saved rectangle and clamps it to the screen. The scale is saved in /settings.txt as scale=100 or scale=150.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Settings, Display, click 100% or 150%. The shell command scale [100|150] also works.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-21">
+            <h4 class="docs-fn__name">Time zone</h4>
+            <p class="docs-fn__what">Whole-hour presets plus India (+5:30), Nepal (+5:45), Adelaide (+9:30) and Chatham (+12:45). The task bar clock, Settings Time, Journal, Today and Compress use the saved zone. Whole hours are stored in tz= and extra minutes in tz_min= in /settings.txt.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Settings, Time, click a time zone row or use the arrow controls. The footer confirms the saved zone.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-22">
+            <h4 class="docs-fn__name">Daylight saving</h4>
+            <p class="docs-fn__what">Named rules: off, Australia (Sydney), Europe (London) and US (New York). The rule adds one hour inside the summer dates for the current year. Settings Time shows the rule and the active UTC offset, for example active now: UTC+11 for Sydney.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Settings, Time, Daylight saving, choose DST with the arrow controls.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-23">
+            <h4 class="docs-fn__name">NTP time sync</h4>
+            <p class="docs-fn__what">The system syncs once at start after the network is up, and Settings Time has a Sync time now button. The SNTP client asks pool.ntp.org on UDP port 123 with a 5-second timeout and checks the 48-byte reply. On success it sets the clock, shows time sync ok and saves UTC to the CMOS real-time clock. On failure it shows time sync failed and keeps the current time.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Settings, Time, Sync time now. Connect a network card first.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-24">
+            <h4 class="docs-fn__name">Network DHCP</h4>
+            <p class="docs-fn__what">Shows the detected adapter, link state, IP address, gateway and DNS. DHCP is the default mode and saves net=dhcp in /settings.txt. Run DHCP asks the network for an address again.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Settings, Network, click Run DHCP.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-25">
+            <h4 class="docs-fn__name">Network static IP</h4>
+            <p class="docs-fn__what">Choose Static to edit Address, Mask, Gateway and DNS. Bad values show plain errors: invalid IP address, invalid subnet mask, invalid gateway, invalid DNS server or gateway is not in the subnet. Save static writes net=static with ip=, mask=, gw= and dns= to /settings.txt. A fresh boot applies the saved static values; bad saved values fall back to DHCP.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Settings, Network, click Static, click a value to edit it, then click Save static.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-26">
+            <h4 class="docs-fn__name">Storage</h4>
+            <p class="docs-fn__what">Shows the disk size and model, used and free space, and file count. On a memory disk it warns memory disk: settings are not kept. A real installed disk stores settings in /settings.txt.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Settings, Storage.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-27">
+            <h4 class="docs-fn__name">About</h4>
+            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.38. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Settings, About.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-28">
+            <h4 class="docs-fn__name">Saved settings</h4>
+            <p class="docs-fn__what">Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, net, ip, mask, gw and dns.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-default-apps">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Default apps</h3>
+            <span class="docs-count">10</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-os-29">
+            <h4 class="docs-fn__name">Files</h4>
+            <p class="docs-fn__what">Browses folders, opens folders with Enter or double-click and goes up with Backspace or ... Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete deletes with a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-30">
+            <h4 class="docs-fn__name">Editor</h4>
+            <p class="docs-fn__what">Edits text files with a 6144-byte limit. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use a 4096-byte shared clipboard. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open a text file from Files, or open Editor from the desktop, start menu or Launcher.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-31">
+            <h4 class="docs-fn__name">Terminal</h4>
+            <p class="docs-fn__what">Runs the nvll shell commands in a window. It keeps 256 lines of scrollback; Shift+PageUp and Shift+PageDown move through history. Ctrl+V pastes the shared clipboard and skips CR/LF. Commands include ls, cd, pwd, cat, write, mkdir, rm, format, disks, df, net, dhcp, dns, ping, fetch, https, https12, time, about, scale, install, update check, update download, update apply, update debug and crypto. A raw text shell is the fallback when the display is too small for the desktop.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Terminal from the desktop icon, start menu or Launcher. Type help for the command list.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-32">
+            <h4 class="docs-fn__name">Settings</h4>
+            <p class="docs-fn__what">The Settings app described in the Settings section: Display, Time, Network, Storage and About. It also opens from the tray clock, task bar button and desktop menu.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Settings from the desktop icon, start menu, task bar or Launcher.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-33">
+            <h4 class="docs-fn__name">Notes</h4>
+            <p class="docs-fn__what">Stores plain notes as /notes/&lt;name&gt;.txt. The left pane lists notes; the right pane edits the selected note with its own 6144-byte buffer, undo/redo, selection and shared clipboard. F2 or Ctrl+S saves, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a full note.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-34">
+            <h4 class="docs-fn__name">Compress</h4>
+            <p class="docs-fn__what">Has a file browser and a ZIP archive viewer. It makes standard stored-method ZIP files with folders and CRC-32. Enter on a .zip opens the viewer. E extracts all entries, X extracts the selected entry to a chosen folder. Bad CRC, unsupported methods and unsafe names such as ../evil.txt are refused with plain messages. Existing files are not overwritten.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Compress from the desktop, start menu or Launcher. Space marks files, C or F2 asks for an archive name, and Enter opens an archive.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-35">
+            <h4 class="docs-fn__name">Read</h4>
+            <p class="docs-fn__what">A read-only text viewer. The left library pane browses folders and the right pane shows text wrapped to the window. + and - change text size between 1x, 1.5x and 2x. The wheel and scroll bar move through the file. The footer shows the file name, line and total wrapped lines. Text files over 64 KiB are refused with a plain message.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Read from the desktop, start menu or Launcher, or press V on a text file in Files.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-36">
+            <h4 class="docs-fn__name">Player</h4>
+            <p class="docs-fn__what">Views PNG and BMP images and plays PCM WAV sound through the AC97 driver. Images are fitted inside the window and can be zoomed and panned. Caps: 1 MiB per image, 1024 pixels per side and 1,048,576 pixels. WAV must be PCM 8-bit or 16-bit, mono or stereo. Other files show open failed: not supported.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Player from the desktop, start menu or Launcher, or press Enter on a .png, .bmp or .wav file in Files.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-37">
+            <h4 class="docs-fn__name">Browser</h4>
+            <p class="docs-fn__what">A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS (with the same TLS client, certificate checks and six pinned roots as the updater), follows a few redirects, and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 256 KiB. Alt+Left or Backspace on the page goes back; F1 shows help.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Browser from the desktop, start menu or Launcher. A home page shows hints such as http://10.0.2.2/.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-38">
+            <h4 class="docs-fn__name">Launcher</h4>
+            <p class="docs-fn__what">Shows a 3-column grid of installed apps with a search box. Click or Enter opens an app; arrow keys move the selection. The search box filters as you type; F5 or Esc clears it. The footer shows how many apps are installed. F2 or the Extensions tab opens the Extensions page. The grid pages when more apps are installed.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Launcher from the desktop icon, start menu or task bar button. Press F2 for Extensions.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-extensions">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Extensions</h3>
+            <span class="docs-count">9</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-os-39">
+            <h4 class="docs-fn__name">How extensions work</h4>
+            <p class="docs-fn__what">Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Extensions page lists them all. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Launcher grid. The Launcher grid pages when all six are installed.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Launcher, then press F2 or click Extensions.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-40">
+            <h4 class="docs-fn__name">Install an extension</h4>
+            <p class="docs-fn__what">Select an optional app on the Extensions page and choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Launcher cell appear. Tasks opens a to-do list, Journal opens daily entries, and so on.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Launcher, Extensions page, select the extension with Up/Down, then press Enter or click Install.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-41">
+            <h4 class="docs-fn__name">Remove an extension</h4>
+            <p class="docs-fn__what">Select an installed extension on the Extensions page and choose Remove. It asks first. Removing closes its window and removes its desktop icon, start menu row and Launcher cell. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Launcher, Extensions page, select the extension, choose Remove and confirm with Enter or click Remove.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-42">
+            <h4 class="docs-fn__name">Tasks</h4>
+            <p class="docs-fn__what">A simple to-do list stored in /tasks.txt. A or N adds an item, Space or Enter marks it done, Delete asks before removing it, and F5 reloads. When Tasks is not installed, the file stays safe on disk. Tasks survives reboot.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Install Tasks from Launcher, Extensions, then open it from the desktop, start menu or Launcher.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-43">
+            <h4 class="docs-fn__name">Journal</h4>
+            <p class="docs-fn__what">Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 6144-byte buffer, undo/redo, selection and shared clipboard. Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Install Journal from Launcher, Extensions, then open it and press Ctrl+N to start today's entry.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-44">
+            <h4 class="docs-fn__name">Today</h4>
+            <p class="docs-fn__what">A read-only home dashboard. It shows a greeting based on the local hour, the open task count and the latest journal entry. It reads the same files as Tasks and Journal. If one is not installed its section says so. F5 refreshes the view.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Install Today from Launcher, Extensions, then open it from the desktop, start menu or Launcher.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-45">
+            <h4 class="docs-fn__name">Search</h4>
+            <p class="docs-fn__what">A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Install Search from Launcher, Extensions, then open it, type a word and press Enter.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-46">
+            <h4 class="docs-fn__name">Board</h4>
+            <p class="docs-fn__what">A whiteboard drawn with the mouse on a 640x360 canvas. The toolbar holds pen colours (background, white, muted grey and dark purple) and save/load actions. Mouse press, drag and release draw straight segments. Save writes /board.bmp as a real 24-bit BMP; Load reads it back.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Install Board from Launcher, Extensions, then open it, pick a colour and drag on the canvas.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-47">
+            <h4 class="docs-fn__name">Tables</h4>
+            <p class="docs-fn__what">A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width and long cell text is clipped; there is no horizontal table scroll.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Install Tables from Launcher, Extensions, then open a .csv file from its file list.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-safe-updates">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Safe updates</h3>
+            <span class="docs-count">5</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-os-48">
+            <h4 class="docs-fn__name">update check</h4>
+            <p class="docs-fn__what">Reads os/stable-os.json over HTTPS and compares the latest version with the running version. It prints the manifest URL, latest version and ISO size, then you have X, latest is Y or up to date. A manifest without a usable 64-hex sha256 is refused with could not read the manifest: the manifest has no 64-hex sha256= line. Connect the network card and run dhcp first if needed.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Terminal and type update check.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-49">
+            <h4 class="docs-fn__name">update download</h4>
+            <p class="docs-fn__what">Fetches the latest ISO from the public site into a temporary file on disk, prints progress, computes the SHA-256 of the file on disk and compares it with the manifest. A match prints hash matches the release manifest and saves /nvll-&lt;version&gt;.iso. A mismatch prints update failed: bad hash, deletes the download and leaves the disk unchanged. A bad or missing manifest hash is refused before download.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Terminal and type update download.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-50">
+            <h4 class="docs-fn__name">update apply</h4>
+            <p class="docs-fn__what">Hashes the verified image again. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses if no verified image is ready. The update command checks, downloads, verifies and offers to apply in one flow.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Terminal and type update apply, then reboot. The command update runs the whole flow.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-51">
+            <h4 class="docs-fn__name">Backup and fallback</h4>
+            <p class="docs-fn__what">The loader is a small stable stub that checks NVLL.KER against NVLL.SHA before starting the kernel. If the kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG or a temp file remains from a cut-short apply, it starts the old kernel and shows last update incomplete: old version is running. The line is printed on firmware console, COM1 and at the top of the desktop. A clean boot deletes the marker. Rerun update check, update download and update apply to finish.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Read the line at the top of the desktop or on the console. Reboot and run the update again after an incomplete apply.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-52">
+            <h4 class="docs-fn__name">Update messages</h4>
+            <p class="docs-fn__what">Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; update failed: bad hash; and the loader lines last update failed: old version is running and last update incomplete: old version is running.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Read the Terminal output or the line at the top of the desktop.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-known-limits">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Known limits</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-os-53">
+            <h4 class="docs-fn__name">Editor and text caps</h4>
+            <p class="docs-fn__what">Editor and Notes stop at 6144 bytes per file and show a plain message past the cap. Files and other apps have their own caps: Read 64 KiB, Browser 256 KiB, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Keep files under the cap, or use Terminal and another file for larger text.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-54">
+            <h4 class="docs-fn__name">Keyboard and input limits</h4>
+            <p class="docs-fn__what">The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. There is one window per app kind and six window slots, no second window for the same app. Desktop icons are fixed in place. A middle click does nothing.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Use the US layout and the printed shortcuts. Open another app in a different slot.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-55">
+            <h4 class="docs-fn__name">Network and TLS limits</h4>
+            <p class="docs-fn__what">There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses six pinned roots; it does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521, RSA keys over 8192 bits and most root chains are refused with a plain message. A CRL is checked only when the certificate names a distribution point, over HTTP. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Use an e1000 adapter. Expect many public HTTPS sites to be refused by name rather than loaded.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-56">
+            <h4 class="docs-fn__name">Tables and display limits</h4>
+            <p class="docs-fn__what">Tables uses equal-width columns and clips long cell text at both 100% and 150%; there is no horizontal table scroll. Display resolution is chosen by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered. There is no display or keyboard layout setting.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Shorten long cell text, or use another app for wide data. Use 150% for larger text.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-57">
+            <h4 class="docs-fn__name">Install and storage limits</h4>
+            <p class="docs-fn__what">nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. A memory disk is 8 MiB and loses files at reboot. Install rewrites the whole disk with a fixed layout: an 8 MiB FAT16 EFI system partition and nvlfs in the rest. There is no way to keep an old file system across install; only update apply keeps files. The ATA driver is PIO on the primary master, LBA28 only; no AHCI or SATA. Legacy BIOS does not boot the ISO; it is UEFI only.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Use a 64 MiB or larger disk on the IDE primary master for installs and updates.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-58">
+            <h4 class="docs-fn__name">Tested and untested paths</h4>
+            <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was not re-run on every release; 0.3.36 to 0.3.38 is the latest proven end-to-end path, and 0.3.37 to 0.3.38 was not run separately.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        </div>
+      </section>
+
+      <section class="docs-block" id="history" aria-labelledby="history-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">History</span>
+            <h2 class="section-title" id="history-title">Version history</h2>
+          </div>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.38, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+        </div>
+
+        <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-38" data-app="os" data-version="0.3.38">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.38</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">150% scale layout pass and Files checks</h3>
+              <p>Fixes desktop icons, the start menu and task bar buttons at 150%. Re-checks Files and Editor mouse behaviour at 100% and 150%.</p>
+              <ul class="timeline__points">
+                <li>Desktop icon grid wraps at 150%</li>
+                <li>Start menu fits with all six extensions</li>
+                <li>Task bar buttons stop before the tray</li>
+                <li>Files Shift range and Ctrl+click checked</li>
+                <li>Mouse wheel checked in Files and Editor</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-37" data-app="os" data-version="0.3.37">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.37</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Time zones, daylight saving, NTP sync and static IP</h3>
+              <p>Adds half and quarter-hour time zones, named daylight saving rules, NTP time sync with a CMOS write and static IPv4 settings.</p>
+              <ul class="timeline__points">
+                <li>Half and quarter-hour time zones</li>
+                <li>DST rules for Sydney, London and New York</li>
+                <li>NTP sync via pool.ntp.org</li>
+                <li>DHCP and static IPv4 settings</li>
+                <li>Settings saved atomically</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-36" data-app="os" data-version="0.3.36">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.36</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Verified app paths, Terminal scrollback and Editor word select</h3>
+              <p>Re-checks the shared-widget app paths and fixes the New folder key and Terminal paste. Adds Terminal scrollback and double-click word select in Editor.</p>
+              <ul class="timeline__points">
+                <li>Terminal keeps 256 lines of scrollback</li>
+                <li>Shift+PageUp and Shift+PageDown in Terminal</li>
+                <li>Double-click selects a word in Editor</li>
+                <li>Plain N makes a new folder in Files</li>
+                <li>Terminal paste skips CR/LF</li>
+                <li>Files copy, cut and paste re-checked</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-35" data-app="os" data-version="0.3.35">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.35</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Safe updates with rollback</h3>
+              <p>Splits the loader and compressed kernel, backs up the old kernel before apply and rolls back with plain messages when an update fails or is cut short.</p>
+              <ul class="timeline__points">
+                <li>Stable UEFI loader stub</li>
+                <li>Kernel stored compressed as NVLL.KER</li>
+                <li>Backups NVLL.OLD, NVLLO.SHA and BOOTX64.OLD</li>
+                <li>Temp write NVLL.NEW, hash check and swap</li>
+                <li>FAT16 EFI partition</li>
+                <li>Fallback messages for incomplete or failed updates</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-34" data-app="os" data-version="0.3.34">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.34</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">One toolkit for the older four apps</h3>
+              <p>Moves Files, Editor, Terminal and Settings onto the shared uiw.nvl toolkit so every app has the same look and widgets.</p>
+              <ul class="timeline__points">
+                <li>Files, Editor, Terminal and Settings use uiw.nvl</li>
+                <li>Shared list rows, path bar, scroll bars and buttons</li>
+                <li>Shared input line, Save As, Rename and delete dialogs</li>
+                <li>Existing features and keys kept</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-33" data-app="os" data-version="0.3.33">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.33</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">nvll Tables</h3>
+              <p>Adds the sixth extension, a CSV spreadsheet editor with a file list, grid editing, row add and delete, sorting and save.</p>
+              <ul class="timeline__points">
+                <li>Sixth extension: nvll Tables</li>
+                <li>Open, edit and save CSV in a grid</li>
+                <li>Add and delete rows, sort by column</li>
+                <li>Quoted fields and plain error lines</li>
+                <li>Limits: 64 KiB, 128 rows, 8 columns</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-32" data-app="os" data-version="0.3.32">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.32</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Neutral restyle</h3>
+              <p>Restyles the whole desktop to the nvll Launcher neutral palette. Purple stays only as a small accent for focus, selection and the cursor.</p>
+              <ul class="timeline__points">
+                <li>Black, white and grey palette</li>
+                <li>Purple only for focus, selection and cursor</li>
+                <li>All apps restyled to match Launcher</li>
+                <li>Board canvas keeps its colours</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-31" data-app="os" data-version="0.3.31">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.31</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">nvll Board</h3>
+              <p>Adds the fifth extension, a mouse whiteboard with pen colours, a 640x360 canvas, BMP save and load, and a paged Launcher grid.</p>
+              <ul class="timeline__points">
+                <li>Fifth extension: nvll Board</li>
+                <li>640x360 canvas with pen colours</li>
+                <li>Save and load /board.bmp</li>
+                <li>Launcher grid pages when full</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-30" data-app="os" data-version="0.3.30">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.30</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">nvll Search</h3>
+              <p>Adds the fourth extension, a read-only text search over user folders with path and line results and a 200-result cap.</p>
+              <ul class="timeline__points">
+                <li>Fourth extension: nvll Search</li>
+                <li>Case-insensitive plain-text search</li>
+                <li>Results sorted by path and line</li>
+                <li>Enter opens a result in Read</li>
+                <li>Cap of 200 results</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-29" data-app="os" data-version="0.3.29">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.29</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">nvll Today</h3>
+              <p>Adds the third extension, a read-only dashboard with a greeting, open task count and latest journal entry.</p>
+              <ul class="timeline__points">
+                <li>Third extension: nvll Today</li>
+                <li>Greeting by local hour</li>
+                <li>Open task count and latest journal entry</li>
+                <li>Reads Tasks and Journal files</li>
+                <li>F5 refreshes the view</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-28" data-app="os" data-version="0.3.28">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.28</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">nvll Journal</h3>
+              <p>Adds the second extension, a daily journal with one plain-text entry per day and its own editing buffer.</p>
+              <ul class="timeline__points">
+                <li>Second extension: nvll Journal</li>
+                <li>One entry per day in /journal/YYYY-MM-DD.txt</li>
+                <li>Undo, selection and shared clipboard</li>
+                <li>Ctrl+N creates today's entry</li>
+                <li>Removing Journal keeps entries</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-27" data-app="os" data-version="0.3.27">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.27</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">nvll Launcher, extensions and nvll Tasks</h3>
+              <p>Adds nvll Launcher with an app grid and search, an extension mechanism saved in /extensions.txt, and the first extension nvll Tasks.</p>
+              <ul class="timeline__points">
+                <li>Launcher app grid and search</li>
+                <li>Extensions page installs and removes optional apps</li>
+                <li>/extensions.txt stores installed names</li>
+                <li>First extension: nvll Tasks</li>
+                <li>Removing an extension keeps its files</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-26" data-app="os" data-version="0.3.26">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.26</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">nvll Browser</h3>
+              <p>Adds a small text web browser with an address bar, HTTP and HTTPS fetch, readable HTML text and numbered links.</p>
+              <ul class="timeline__points">
+                <li>Text web browser with address bar</li>
+                <li>HTTP and HTTPS fetch with redirects</li>
+                <li>HTML stripped to readable text</li>
+                <li>Numbered links under the page</li>
+                <li>Wheel and scroll bar; Back returns</li>
+                <li>256 KiB page cap</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-25" data-app="os" data-version="0.3.25">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.25</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">nvll Player</h3>
+              <p>Adds an image viewer for PNG and BMP and a WAV player with AC97 sound.</p>
+              <ul class="timeline__points">
+                <li>Image viewer for PNG and BMP</li>
+                <li>WAV player with AC97 sound</li>
+                <li>Fit, zoom and pan images</li>
+                <li>Caps: 1 MiB image, 1024 pixels per side</li>
+                <li>Enter on .png, .bmp or .wav opens Player</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-24" data-app="os" data-version="0.3.24">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.24</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">nvll Read</h3>
+              <p>Adds a read-only text viewer with a library pane, wrapped text, three text sizes and a 64 KiB cap.</p>
+              <ul class="timeline__points">
+                <li>Read-only text viewer</li>
+                <li>Library pane and wrapped text</li>
+                <li>1x, 1.5x and 2x text size</li>
+                <li>Wheel, scroll bar and line footer</li>
+                <li>64 KiB file cap</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-23" data-app="os" data-version="0.3.23">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.23</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">nvll Compress and standard ZIP</h3>
+              <p>Adds nvll Compress with a file browser and archive viewer, plus a stored-method ZIP writer and reader with CRC-32.</p>
+              <ul class="timeline__points">
+                <li>Compress window: browser and archive viewer</li>
+                <li>Stored ZIP writer with folders and CRC-32</li>
+                <li>Extract all or one entry</li>
+                <li>Bad CRC, unsupported method and unsafe names refused</li>
+                <li>PC-made ZIPs open and extract</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-22" data-app="os" data-version="0.3.22">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.22</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared UI toolkit and nvll Notes</h3>
+              <p>Adds the shared uiw.nvl widget toolkit and nvll Notes with plain-text notes under /notes.</p>
+              <ul class="timeline__points">
+                <li>uiw.nvl shared widgets and palette</li>
+                <li>New Notes app with /notes/&lt;name&gt;.txt</li>
+                <li>6144-byte notes buffer with undo and clipboard</li>
+                <li>Notes save, new and delete</li>
+                <li>Toolkit used by later apps</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-21" data-app="os" data-version="0.3.21">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.21</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Online update and atomic settings</h3>
+              <p>Proves update download and apply from the public site, refuses bad or missing hashes and saves /settings.txt atomically.</p>
+              <ul class="timeline__points">
+                <li>update download from the public site</li>
+                <li>update apply writes the verified EFI partition</li>
+                <li>Bad or missing manifest hash refused</li>
+                <li>Settings saved via /settings.tmp and /settings.old</li>
+                <li>0.3.20 to 0.3.21 update proof</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-20" data-app="os" data-version="0.3.20">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.20</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Files copy, move, multi-select and mouse wheel</h3>
+              <p>Adds marked sets, copy, cut, paste and recursive folder delete to Files, plus mouse wheel and scroll bars.</p>
+              <ul class="timeline__points">
+                <li>Marked set with Space, Shift and Ctrl+click</li>
+                <li>Copy, cut and paste files and folders</li>
+                <li>Recursive folder delete and rollback</li>
+                <li>Name clash and self-copy refusal</li>
+                <li>Mouse wheel and scroll bars in Files and Editor</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-19" data-app="os" data-version="0.3.19">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.19</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Editor and Files basics</h3>
+              <p>Adds undo, selection, clipboard and mouse placement to Editor, nested folders and 256-entry folders to Files, and fixes middle click.</p>
+              <ul class="timeline__points">
+                <li>Editor undo/redo, selection and clipboard</li>
+                <li>Ctrl shortcuts and mouse placement</li>
+                <li>Nested folders in Files</li>
+                <li>256-entry folders and 256 inodes on new disks</li>
+                <li>Middle click no longer opens context menus</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-18" data-app="os" data-version="0.3.18">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.18</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Settings and desktop polish</h3>
+              <p>Adds the Settings window, saved display scale and time zone, tray clock, desktop icons and Files scrolling.</p>
+              <ul class="timeline__points">
+                <li>Settings window: Display, Time, Network, Storage, About</li>
+                <li>Display scale and time zone saved in /settings.txt</li>
+                <li>Tray local clock, network dot and Settings button</li>
+                <li>Desktop menu adds Settings and About</li>
+                <li>Files scrolls long folders with a position count</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-17" data-app="os" data-version="0.3.17">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.17</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Files and Editor</h3>
+              <p>Gives Files and Editor real file work with plain errors, dialogs, keyboard editing and Save As.</p>
+              <ul class="timeline__points">
+                <li>Editor editing keys, Save As and New</li>
+                <li>Files rename, delete and new folder dialogs</li>
+                <li>Plain error messages</li>
+                <li>Files list with names, sizes and path bar</li>
+                <li>Editor scrolls long lines and marks unsaved changes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-16" data-app="os" data-version="0.3.16">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.16</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Keyboard and desktop basics</h3>
+              <p>Adds keyboard focus, Alt+Tab, Alt+F4, F6 task bar, F10 start menu, four open apps, a desktop menu and the task bar clock.</p>
+              <ul class="timeline__points">
+                <li>Keyboard focus and purple focus frame</li>
+                <li>Alt+Tab, Alt+F4, F6 task bar and F10 start menu</li>
+                <li>Files, Editor, About and Terminal open together</li>
+                <li>Desktop right-click menu and New folder</li>
+                <li>Task bar CMOS clock in UTC</li>
+                <li>Files type-ahead</li>
+                <li>150% back to 100% restores windows</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-15" data-app="os" data-version="0.3.15">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.15</span></div>
+              <time datetime="2026-12-16">Dec 16, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Window manager</h3>
+              <p>Adds the window manager, move and resize, minimise and maximise, start menu apps, 1024x768 mode and fixes for PRF and call stack issues.</p>
+              <ul class="timeline__points">
+                <li>Move, resize, minimise, maximise and restore</li>
+                <li>Six window slots with focus and task bar buttons</li>
+                <li>Start menu with app list and Display switch</li>
+                <li>1024x768 GOP mode and 150% scaling</li>
+                <li>PRF buffer overflow and call-space fixes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-14" data-app="os" data-version="0.3.14">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.14</span></div>
+              <time datetime="2026-12-14">Dec 14, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">TLS 1.2 handshake</h3>
+              <p>Fixes the PRF buffer overflow so TLS 1.2 completes, and adds the sixth certificate anchor.</p>
+              <ul class="timeline__points">
+                <li>TLS 1.2 ECDHE ChaCha20-Poly1305 handshake works</li>
+                <li>DigiCert TLS RSA4096 Root G5 added</li>
+                <li>PRF buffer overflow fixed</li>
+                <li>https12 forces TLS 1.2 for proof</li>
+                <li>github.com fetched over TLS 1.2</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-13" data-app="os" data-version="0.3.13">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.13</span></div>
+              <time datetime="2026-12-14">Dec 14, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Network security holes closed or named</h3>
+              <p>Extends RSA to 8192 bits and SHA-384/512, adds CRL checking, refuses P-521 by name and writes TLS 1.2.</p>
+              <ul class="timeline__points">
+                <li>RSA keys up to 8192 bits</li>
+                <li>RSA with SHA-384 and SHA-512</li>
+                <li>CRL fetch, verify and revoked serial refusal</li>
+                <li>ECDSA P-521 refused by name</li>
+                <li>TLS 1.2 written but disabled in this build</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-12" data-app="os" data-version="0.3.12">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.12</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">File system and console reliability</h3>
+              <p>Records why file appends fail, writes what fits, reports short writes and stops the console from dropping keys.</p>
+              <ul class="timeline__points">
+                <li>fs_append records reason codes for fsdiag</li>
+                <li>Partial append writes what fits</li>
+                <li>write reports a short write</li>
+                <li>Terminal and shell lines up to 250 characters</li>
+                <li>Keyboard queue holds 256 keys</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-11" data-app="os" data-version="0.3.11">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.11</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Update from the public site</h3>
+              <p>Adds RSA verification to the TLS client so the updater can read the public site over HTTPS.</p>
+              <ul class="timeline__points">
+                <li>RSA PKCS#1 v1.5 and RSA-PSS verification</li>
+                <li>ISRG Root X1 added to the root list</li>
+                <li>TLS record carry fixed for large downloads</li>
+                <li>Updater reads stable-os.json on the public site</li>
+                <li>0.3.9 update check to 0.3.10 served from the site</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-10" data-app="os" data-version="0.3.10">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.10</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Version order fix</h3>
+              <p>Compares versions as numbers so 0.3.10 is newer than 0.3.9, and publishes fixed release images.</p>
+              <ul class="timeline__points">
+                <li>Versions compared as numbers</li>
+                <li>0.3.10 is newer than 0.3.9</li>
+                <li>Release images rebuilt with the fix</li>
+                <li>Target image for the 0.3.9 update proof</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-9" data-app="os" data-version="0.3.9">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.9</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Download recovery and disk update</h3>
+              <p>Adds a TCP retransmit timer, stall watchdog, Range resume and proves update apply on an installed disk.</p>
+              <ul class="timeline__points">
+                <li>TCP retransmit timer and stall watchdog</li>
+                <li>Range resume after six seconds of silence</li>
+                <li>update apply version compare fixed</li>
+                <li>0.3.9 to 0.3.10 update and reboot proven</li>
+                <li>fs_rename keeps the leaf name</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-8" data-app="os" data-version="0.3.8">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.8</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Update target release</h3>
+              <p>Version marker used as the 0.3.7 update target while the disk install and update path were tested.</p>
+              <ul class="timeline__points">
+                <li>Version 0.3.7 updates to</li>
+                <li>Manifest points at the 0.3.8 image</li>
+                <li>Version bump only</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-7" data-app="os" data-version="0.3.7">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.7</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Install to disk</h3>
+              <p>Adds install to a GPT disk with an EFI system partition and nvlfs, and update apply that keeps files.</p>
+              <ul class="timeline__points">
+                <li>install writes GPT, EFI partition and nvlfs</li>
+                <li>install yes confirmation</li>
+                <li>Boots from disk without the ISO</li>
+                <li>update apply writes the EFI partition</li>
+                <li>ATAPI disc reader copies the boot image</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-6" data-app="os" data-version="0.3.6">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.6</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Update target release</h3>
+              <p>Version marker used as the 0.3.5 update target. One source builds 0.3.4, 0.3.5 and 0.3.6.</p>
+              <ul class="timeline__points">
+                <li>Version 0.3.5 updates to</li>
+                <li>One source builds 0.3.4, 0.3.5 and 0.3.6</li>
+                <li>Range header fixes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-5" data-app="os" data-version="0.3.5">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.5</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Update target and range fixes</h3>
+              <p>Version marker for the 0.3.4 update plus Content-Range and header case fixes on the download path.</p>
+              <ul class="timeline__points">
+                <li>Version 0.3.4 updates to</li>
+                <li>Content-Range read in any case</li>
+                <li>Header names matched in any case</li>
+                <li>Range number parsed</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-4" data-app="os" data-version="0.3.4">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.4</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">The download finishes</h3>
+              <p>Fixes the TLS record guard and download resume so a full ISO download completes and hashes correctly.</p>
+              <ul class="timeline__points">
+                <li>Download resumes at the last byte with Range</li>
+                <li>Content-Length is authoritative</li>
+                <li>32 KiB range version removed</li>
+                <li>update debug diagnostics</li>
+                <li>COM1 key input for headless tests</li>
+                <li>9 MiB file test for double indirect blocks</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-3" data-app="os" data-version="0.3.3">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.3</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Big files and the updater</h3>
+              <p>Adds nvlfs version 2 with indirect blocks and the update check, download and apply commands.</p>
+              <ul class="timeline__points">
+                <li>nvlfs version 2 with indirect blocks</li>
+                <li>Files up to the disk size (64 MiB cap)</li>
+                <li>update check, update download and update apply</li>
+                <li>Manifest and .part rename on success</li>
+                <li>TCP send and receive fixes</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-2" data-app="os" data-version="0.3.2">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.2</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">HTTPS with certificate checks</h3>
+              <p>Adds a hand-written TLS 1.3 client, HTTPS with certificate chain, host name and date checks, and four pins.</p>
+              <ul class="timeline__points">
+                <li>Hand-written TLS 1.3 client</li>
+                <li>X25519, HKDF and ChaCha20-Poly1305</li>
+                <li>Certificate chain, host name and date checks</li>
+                <li>Four pinned roots</li>
+                <li>https command and fetch over HTTPS</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-1" data-app="os" data-version="0.3.1">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.1</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Compiler fix and crypto floor</h3>
+              <p>Fixes the small-aggregate compiler fault and adds the crypto primitives with test vectors on the real machine.</p>
+              <ul class="timeline__points">
+                <li>Small-aggregate compiler fix</li>
+                <li>SHA-256, X25519, ChaCha20-Poly1305 and P-256 verification</li>
+                <li>RDRAND with a clock fallback</li>
+                <li>crypto command runs test vectors</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-0" data-app="os" data-version="0.3.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.0</span></div>
+              <time datetime="2026-12-12">Dec 12, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Networking</h3>
+              <p>Adds PCI scanning, Intel e1000 and PCnet drivers, IPv4, DHCP, DNS and a TCP client with shell commands.</p>
+              <ul class="timeline__points">
+                <li>PCI bus scan</li>
+                <li>Intel e1000 and PCnet-FAST III drivers</li>
+                <li>ARP, IPv4, ICMP and UDP</li>
+                <li>DHCP client and DNS A records</li>
+                <li>TCP client and network shell commands</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-2-0" data-app="os" data-version="0.2.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.2.0</span></div>
+              <time datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Desktop, storage and apps</h3>
+              <p>Adds the desktop with windows and task bar, ATA storage and nvlfs, and the Files, Editor, About and Terminal apps.</p>
+              <ul class="timeline__points">
+                <li>Desktop with windows, task bar and start menu</li>
+                <li>PS/2 mouse pointer</li>
+                <li>ATA PIO storage and nvlfs file system</li>
+                <li>8 MiB memory disk fallback</li>
+                <li>Files, Editor, About and Terminal apps</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-1-0" data-app="os" data-version="0.1.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.1.0</span></div>
+              <time datetime="2026-12-11">Dec 11, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">First public release</h3>
+              <p>The first bootable nvll OS ISO with its own UEFI loader, .nvl kernel, shell, paging and heap.</p>
+              <ul class="timeline__points">
+                <li>Own UEFI loader, kernel and shell in .nvl</li>
+                <li>PS/2 keyboard, timer and line editor</li>
+                <li>Paging, heap and memory map</li>
+                <li>Bootable UEFI ISO for QEMU</li>
+                <li>SHA-256 published with the release</li>
+              </ul>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="docs-block docs-gaps" id="gaps" aria-labelledby="gaps-title">
+        <div class="section-head">
+          <div>
+            <span class="micro">Known gaps</span>
+            <h2 class="section-title" id="gaps-title">Does not work yet, or differs from the label</h2>
+          </div>
+          <p class="section-lede">These points come from the current build, release notes and docs/progress.md. They are listed so you do not look for a control that is not there.</p>
+        </div>
+        <ul class="docs-gap-list">
+            <li>VirtualBox steps are written down but not tested here for the current builds; QEMU with OVMF is the tested path. The owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB.</li>
+            <li>The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.</li>
+            <li>There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.</li>
+            <li>The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.</li>
+            <li>Editor and Notes stop at 6144 bytes per file. Read stops at 64 KiB, Browser at 256 KiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.</li>
+            <li>TLS gaps: six pinned roots only; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. ECDSA P-521, RSA keys over 8192 bits and most public root chains are refused with a plain message.</li>
+            <li>The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. A CRL is checked only when the certificate names a distribution point, and it is fetched over HTTP.</li>
+            <li>Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.</li>
+            <li>One window per app kind and six window slots. Desktop icons are fixed in place. A middle click does nothing.</li>
+            <li>Display resolution is fixed by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered.</li>
+            <li>nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.</li>
+            <li>The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.</li>
+            <li>NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.</li>
+            <li>Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.36 to 0.3.38; 0.3.37 to 0.3.38 was not run separately.</li>
+            <li>No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97.</li>
+        </ul>
+      </section>
+
+      <nav class="docs-appnav" aria-label="Other docs">
+        <a class="docs-appnav__link" href="phone.html">← nvll Phone</a>
+        <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
+        <a class="docs-appnav__link" href="../updates.html">Updates →</a>
+      </nav>
+    </div>
+  </main>
+
+<footer class="site-footer">
+    <div class="shell">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <span class="footer-word">nvll</span>
+          <p>Part of the nvll ecosystem.</p>
+        </div>
+
+        <div class="footer-col">
+          <h3>Docs</h3>
+          <ul>
+            <li><a href="index.html">All apps</a></li>
+            <li><a href="os.html">nvll OS</a></li>
+            <li><a href="launcher.html">nvll Launcher</a></li>
+            <li><a href="browser.html">nvll Browser</a></li>
+            <li><a href="files.html">nvll Files</a></li>
+            <li><a href="notes.html">nvll Notes</a></li>
+            <li><a href="editor.html">nvll Editor</a></li>
+            <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="player.html">nvll Player</a></li>
+            <li><a href="terminal.html">nvll Terminal</a></li>
+            <li><a href="read.html">nvll Read</a></li>
+            <li><a href="board.html">nvll Board</a></li>
+            <li><a href="search.html">nvll Search</a></li>
+            <li><a href="tables.html">nvll Tables</a></li>
+            <li><a href="compress.html">nvll Compress</a></li>
+            <li><a href="settings.html">nvll Settings</a></li>
+            <li><a href="home.html">nvll Home</a></li>
+            <li><a href="today.html">nvll Today</a></li>
+            <li><a href="journal.html">nvll Journal</a></li>
+            <li><a href="phone.html">nvll Phone</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Site</h3>
+          <ul>
+            <li><a href="../index.html">Home</a></li>
+            <li><a href="../index.html#download">Downloads</a></li>
+            <li><a href="../updates.html">All updates</a></li>
+            <li><a href="../index.html#release-notes">Release notes</a></li>
+            <li><a href="../index.html#privacy">Privacy</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Release</h3>
+          <ul>
+            <li><span class="fine">Stable channel</span></li>
+            <li><span class="fine">x86-64 UEFI</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 nvll. All rights reserved.</span>
+        <span class="footer-legal">nvll Browser is built on Microsoft Edge WebView2. Windows is a trademark of Microsoft Corporation.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/docs-data.js"></script>
+  <script src="../assets/docs.js"></script>
+</body>
+</html>
