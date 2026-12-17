@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.41.",
-  "version": "0.3.41",
-  "size": "9.1 MB",
-  "sizeBytes": 9574400,
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.42.",
+  "version": "0.3.42",
+  "size": "9.2 MB",
+  "sizeBytes": 9598976,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.41.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.42.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -24,8 +24,9 @@
         "Close the About window. The desktop has icons, the task bar along the bottom and the nvll button at the left.",
         "Click the nvll button or press F10 to open the start menu.",
         "Use Up and Down to pick an app, then press Enter or Space. Files, Editor, Terminal, Settings and other installed apps are in the list.",
+        "To open a second window of Files, Editor, Notes, Terminal, Browser or an installed extension, use New window in the start menu or desktop right-click menu, Shift+click its desktop icon, or open it again from Launcher. The task bar gives each window its own button and number (Files 2, Editor 2).",
         "Drag a title bar to move a window. Drag an edge or corner to resize it. Use the title buttons to minimise, maximise or restore, and close.",
-        "Right-click empty desktop for New folder, Settings, Display 150%/100% and About."
+        "Right-click empty desktop for New folder, New window, Settings, Display 150%/100% and About."
       ]
     },
     "tasks": [
@@ -100,8 +101,8 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.41.iso is a bootable UEFI image, 9,574,400 bytes (9.1 MB), with SHA-256 e15b1aaccdff74c34d0173567754e9e6eb88c796e57f7e0a29518ebfa618a1c0. It is not a Windows installer. Do not double-click it in Windows.",
-          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.41.iso."
+          "what": "nvll-os-0.3.42.iso is a bootable UEFI image, 9,598,976 bytes (9.2 MB), with SHA-256 6489db5387d228a3d72ad9980da7e3b10a6d5f400554847999a555d20bf128cb. It is not a Windows installer. Do not double-click it in Windows.",
+          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.42.iso."
         },
         {
           "name": "Stable update manifest",
@@ -121,7 +122,7 @@
         {
           "name": "QEMU settings",
           "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.40.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.42.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
         },
         {
           "name": "Install to a disk",
@@ -140,17 +141,17 @@
       "items": [
         {
           "name": "Desktop",
-          "what": "A monochrome desktop with fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, Settings, Display 150%/100% and About.",
-          "how": "Click an icon to select it and double-click or press Enter to open it. Right-click an icon for Open. Right-click empty desktop for the desktop menu."
+          "what": "A monochrome desktop with fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, New window, Settings, Display 150%/100% and About.",
+          "how": "Click an icon to select it and double-click or press Enter to open it. Right-click an icon for Open and New window. Right-click empty desktop for the desktop menu."
         },
         {
           "name": "Task bar",
-          "what": "Shows the nvll mark, one button for each open window, and a tray with local time and date, network dot and Settings button. Click a window button to focus and raise its window. Click the focused window's button again to minimise it. Click a minimised window's button to restore it. The clock opens Settings on Time.",
+          "what": "Shows the nvll mark, one button for each open window, and a tray with local time and date, network dot and Settings button. Each button names its window; same-app windows are numbered (Files 1, Files 2, Editor 1: ...) and use compact labels such as Fi2 or Te1 when the button is narrow. Click a window button to focus and raise its window. Click the focused window's button again to minimise it. Click a minimised window's button to restore it. The clock opens Settings on Time.",
           "how": "Use the task bar buttons with the mouse, or press F6 to focus the task bar and Left/Right plus Enter or Space."
         },
         {
           "name": "Start menu",
-          "what": "Opens from the nvll button. It lists installed apps and a Display 150%/100% row. When all six extensions are installed, the menu fits at 150% too.",
+          "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, and a Display 150%/100% row. When all six extensions are installed, the menu fits at 150% too.",
           "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it."
         },
         {
@@ -165,8 +166,13 @@
         },
         {
           "name": "Focus and raise a window",
-          "what": "Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are six slots and one window per app kind; opening an open app raises its window.",
+          "what": "Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are 12 window slots; Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once, each with its own state, while About, Settings, Compress, Read, Player and Launcher stay single-window. When all 12 slots are full, a new window shows the plain line no room for another window and the system keeps running.",
           "how": "Click the window or its task bar button. Press Alt+Tab to cycle through visible windows."
+        },
+        {
+          "name": "Several windows of one app",
+          "what": "Files, Editor, Notes, Terminal, Browser and the extensions Tasks, Journal, Today, Search, Board and Tables can each have several windows at once. Each window keeps its own state: folder and marks in Files, text, cursor, unsaved mark and undo in Editor, open note in Notes, cwd, history and scrollback in Terminal, page, scroll and history in Browser, and each extension its own view. Closing one window does not disturb the others, and saving one Editor never overwrites another unsaved text.",
+          "how": "Use New window in the start menu or desktop right-click menu, right-click an icon and choose New window, Shift+click or double-click its desktop icon, or open the app again from Launcher. The task bar gives each window a numbered button."
         },
         {
           "name": "Minimise, maximise and close",
@@ -185,7 +191,7 @@
         },
         {
           "name": "Mouse basics",
-          "what": "The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop or Open on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
+          "what": "The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
           "how": "Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click does nothing."
         }
       ]
@@ -235,7 +241,7 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.41. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.42. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
@@ -385,13 +391,13 @@
       "items": [
         {
           "name": "Editor and text caps",
-          "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal keeps a 6144-byte buffer. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
+          "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
           "how": "Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB."
         },
         {
           "name": "Keyboard and input limits",
-          "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. There is one window per app kind and six window slots, no second window for the same app. Desktop icons are fixed in place. A middle click does nothing.",
-          "how": "Use the US layout and the printed shortcuts. Open another app in a different slot."
+          "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click does nothing.",
+          "how": "Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot."
         },
         {
           "name": "Network and TLS limits",
@@ -410,7 +416,7 @@
         },
         {
           "name": "Tested and untested paths",
-          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 on an installed disk; older releases were not re-run in this pass.",
+          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 on an installed disk; 0.3.42 did not re-run that path and older releases were not re-run in this pass.",
           "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
         }
       ]
@@ -421,11 +427,11 @@
     "The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.",
     "There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.",
     "The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.",
-    "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal keeps a 6144-byte buffer. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
+    "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
     "TLS gaps: nine pinned roots; no TLS 1.3 AES-256-GCM-SHA384 or HelloRetryRequest; TLS 1.2 is secp256r1 only with no CBC or RSA key exchange; chains stop at 16 certificates and 48 KiB; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. A CRL fetch buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message.",
     "The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. The Browser does not fetch CRLs; the shell CRL fetcher buffers 16 KiB and 64 serials and uses HTTP.",
     "Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.",
-    "One window per app kind and six window slots. Desktop icons are fixed in place. A middle click does nothing.",
+    "The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window and the system keeps running. Desktop icons are fixed in place. A middle click does nothing.",
     "Display resolution is fixed by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered.",
     "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
     "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
@@ -434,6 +440,20 @@
     "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
   ],
   "history": [
+    {
+      "date": "2026-12-17",
+      "version": "0.3.42",
+      "title": "Several windows of the same app",
+      "summary": "Allows several windows of Files, Editor, Notes, Terminal, Browser and all six extensions at once, each with its own state. Adds New window in the start menu, desktop right-click menu and icon menu, Shift+click and Launcher new-window opens, numbered task bar labels, compact labels when narrow, and the plain no-room notice when all 12 slots are full.",
+      "points": [
+        "Up to 12 windows; Files, Editor, Notes, Terminal, Browser and Tasks, Journal, Today, Search, Board, Tables each keep per-window state",
+        "New window in the start menu, desktop right-click menu and icon menu; Shift+click a desktop icon; Launcher opens a new window",
+        "Task bar labels same-app windows (Files 1, Files 2; compact labels when narrow); Alt+Tab, focus, move, resize, minimise, maximise and close work per window",
+        "All 12 slots full shows the plain no room for another window notice and the system keeps running; 100% and 150% checked",
+        "QEMU proof: two each of Files, Editor, Notes, Terminal and Browser keep state and close independently; 12 extension windows open; reboot keeps saved files at 100% and 150%",
+        "Fresh 0.3.42 disk; host suite 67 passed including 75_winctx"
+      ]
+    },
     {
       "date": "2026-12-17",
       "version": "0.3.41",
