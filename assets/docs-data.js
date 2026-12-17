@@ -1,12 +1,12 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-17T22:49:51.496Z",
+  "generated": "2026-12-17T22:57:59.211Z",
   "apps": [
     {
       "id": "launcher",
       "name": "nvll Launcher",
       "shortDescription": "The nvll app shelf for Windows, with a refreshed near-black and grey look. Two tabs: Home with the clock, date, greeting, widgets and Continue where you left off, and Apps with one list of all 19 shelf apps including nvll Browser. Local profiles, offline shelf, Data and storage meter, clipboard history, backups, Go back rollback, crash rescue, themes and shared monochrome icons.",
       "version": "0.8.0",
-      "size": "70.5 MB",
+      "size": "69.4 MB",
       "sizeKind": "installer",
       "platform": "Windows x64",
       "href": "launcher.html",

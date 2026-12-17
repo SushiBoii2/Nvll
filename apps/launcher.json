@@ -1,14 +1,14 @@
 {
   "channel": "stable",
   "version": "0.8.0",
-  "releaseDate": "2026-12-17T22:49:42.9505052+00:00",
+  "releaseDate": "2026-12-17T22:57:19.6581728+00:00",
   "minSupportedVersion": "0.1.0",
   "architecture": "x64",
   "installer": {
     "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-launcher-0.8.0-x64-setup.exe",
     "fileName": "nvll-launcher-0.8.0-x64-setup.exe",
-    "size": 73912320,
-    "sha256": "5d26f6aec26e2c143408fdb07a7d28d78bcfc5ec69d7f9e3c524ab6a38cf52df"
+    "size": 72791040,
+    "sha256": "fb3e7e180f50f54a16efe375e9c654df50cf4ab4d094a0f09f7468e34891d7bc"
   },
   "releaseNotes": [
     {
@@ -32,11 +32,11 @@
   "signature": {
     "algorithm": "RSA-PSS-SHA256",
     "keyId": "nvll-release-1",
-    "value": "T1SDfqp7N4/LHNerMn7EytE8g0bem0uHNlwAvBUyIn3dBajcZGeTq5s9csFC/zGayoMOXV3XbgcOzcPkkiBFUojSYiFlOM8I/Uqz6ksUgKvxHIBSTaZci7uMrHoTiH7WtiYpW2AMo\u002Ba6wSkDfZX1Lcw9bSq/midevQFfNd7Mllk1Bl/a/VSWVeoKCjYS0DYywwmvSy\u002BxQ2X1K3y5h8EVwXCAPYOc7aG/9zlA5Y090YZeIj\u002ByvAAz9rtcg\u002BWZpSTAXmrC1IkH7z3cQqo2lVe6iuT6kuNg2MiSev6cS0\u002B2PncXvko3mfjy8SoyXjdqWlFwD/bk8y61dXAqJdypS2f/RR1r1MooJ2nFds8Qs\u002B3JmGZAdzZuUy1fsXkmJDZNHjSixD3/utXYkW6AjzaV72hHEMcLO68ebDhzLE66ALfkkDRsK1RtxVtks6zbQ0qjCbU/5ehvWveq64WZEk9i1WIGshpDYaaHBJ2RlfXE1sOMXCKtPGnJP9kaGQ9lpClbYM4h"
+    "value": "T\u002BCNgATq9QMKPLziD6sbaim8Xj5OiryNs2LAhuncy8sbhTN5JqbDSEMnJbBMhn7M\u002Bmf51eVbCs8xV2AlRDWiJsvunygWrE\u002Bc5RNHvDgLbDgzaJSxbe4fGa4kt4LFqO\u002BfIbMc08ovX5mI7aqgHYLW9tkrIZOW9CzcICUmKiOqiYdpW1LkdAN4s7I2rMpOLaPk0nyN31HQdX8UzMI2KAeIarXSKLFe5t1MgvBchODZ7nPe30a\u002BKKrotOAAtM812s1gaS/dmbxVjNZh2x55mPThsXVpzBLa24DPpOHC2QCIuCiaGAqUDMiYvxwarv6IQaer1OtUJiriCRdm6DbG4KeTMXUdkK1n/ry5IptMdgDWEVhlT3VRXJQWqRkkbXbB\u002BCZ1Nw/P1Jsj4QZYCP7hxbVuCPFP9nQ9Lrz2Baz5k81LcAJ\u002BR/Tsyg/MP504TWJIZe8mje6yhXcjd4opkqpEAOm5q4mlLMgegoQHiGXcgY8uldBamDITdjYlXjRyzeiXmXsa"
   },
   "architectureSignature": {
     "algorithm": "RSA-PSS-SHA256",
     "keyId": "nvll-release-1",
-    "value": "BJ9vihXZzFVRasvtw3r8k3EjCK4rNYGTSkPmpb51/tLC0GM0qdvzRihjsK8cLNZVeAIJTNv/LKmIGxnsmm1mtqraTyIKoCuKdRaoTD\u002B1oBq7knhA34MMHIEiLtvBxlHa4UbapLPdzkgbgSGVWEzGiLCppGnPUzXL7do//L8xAdbC2ztscMXaTNX/rW\u002BqEc96v98Wi9w4iIHcxMFVmsWb16FFFWpioLFkXzQl4DEni5u0uJjVuBD\u002B8qQK0rl1nbDMYmVTDzi\u002BehdpVB9qFkoRr2exnFok7UY85kR9AYsx5ggfMRWtckKcV5M9Y64NwNHgIoLBcXRHQzBzmjWDoecRw510fVsUe4jZrbBaEPEs2ciJCTPwR2ywbdKb5/IWlO4Gf5vMRtOw3eB8t1R7wE0w0PnlPMZVur4Ad7zxJC9SGja4j8iRRpbSVtWb9p6VhzSFoJ/15\u002B4aYI02jx/rNw2MKfJG7p7j7RltrsWrKnvGWYxYJK63OMWmw\u002BhO3aBsCwwQ"
+    "value": "fzLY9qTpyBQeYEwv3EBsDCU4X4JLAhbEQBm20rnc6YbZ0SatDm8iZU/E\u002BmOmaMAEIA\u002BDi9Of29bfJfOIJwrGAv4MQahUTerNhL94bQqtwP8ys3m\u002ByaANFQnpU8Iwb19H3gOzwI5Kx1ntLJhauCv5tQEdgJ67ki\u002BFj4EmQDfkMnf9LrptV68ptW8n992zsEzH0929/A0h\u002BnUyS2R7t4jzAPZg4rWLeldf2fRML2Xn8FTxrDeACL1YDVFS9T5TFcXMwR31Oxo6bcr\u002BPSoeEscOEQbwHzkQoMdT0OdpjKR9qBIOVr8WuwDlBtFFJXD9/bZcOiC25nCiwro4kTaVWlByhXa1QIoSlrVUMFMjsIDu/Kdz\u002B18gxleB5\u002BYTxGOtrEmDw\u002BIMsdVQAR0CgumhaYTgbcqgeTgMbhSuYxF6bddJG04TZ/j9LJH\u002BubliBzX/IIhfsEyNpMhViE2cOD6qLvDpMpCBoj9N2YcXEcA71xk2SMDNgVN\u002BMQ/eObUb5oVGO0bJ"
   }
 }
