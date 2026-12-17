@@ -101,7 +101,7 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.43.iso is a bootable UEFI image, 9,607,168 bytes (9.2 MB), with SHA-256 4f22920edded7b2b40bba1662734ecba732ff7aeddcbade94f2ab7741f4335b0. It is not a Windows installer. Do not double-click it in Windows.",
+          "what": "nvll-os-0.3.43.iso is a bootable UEFI image, 9,594,880 bytes (9.2 MB), with SHA-256 4f22920edded7b2b40bba1662734ecba732ff7aeddcbade94f2ab7741f4335b0. It is not a Windows installer. Do not double-click it in Windows.",
           "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.43.iso."
         },
         {
