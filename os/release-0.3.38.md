@@ -62,6 +62,21 @@ Network, Storage, About), Notes, Compress, Read, Player, Browser, Tasks,
 Journal, Today, Search, Board and Tables. No clipped rows, overlapping title
 bars or misplaced footers remain at 150%.
 
+The in-OS update path from a 0.3.36 disk to this live 0.3.38 release was also
+re-run. `update check` saw 0.3.38 (9,553,920 bytes), `update download` fetched
+the whole image and its SHA-256 matched the manifest, and `update apply`
+backed up the old kernel as `NVLL.OLD`, the old hash as `NVLLO.SHA` and the
+old loader as `BOOTX64.OLD`, wrote and verified `NVLL.NEW`, then swapped it
+in. After a cold boot About showed 0.3.38 and Files still listed the user
+files; `/keep.txt` still read `kept across 0.3.36 to 0.3.38 update`. Evidence:
+`p24-0.3.38-update-apply.log`, `-update-download.png`, `-update-applied.png`,
+`-update-backups.log`, `-update-reboot.log`, `-update-reboot.png`,
+`-update-reboot-files.png`. A fresh 0.3.38 guest `update check` against the
+live site says `up to date: you have 0.3.38, latest is 0.3.38`
+(`p24-0.3.38-update-check.log`, `-update-check.png`). The live site checks
+(manifest, ISO SHA-256 and size, kept 0.3.37 / 0.3.36 images and release
+notes) are in `p24-0.3.38-site.log`.
+
 ## Image
 
 * `nvll-os-0.3.38.iso`, 9,553,920 bytes
