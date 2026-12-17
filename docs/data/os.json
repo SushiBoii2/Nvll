@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.42.",
-  "version": "0.3.42",
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.43.",
+  "version": "0.3.43",
   "size": "9.2 MB",
-  "sizeBytes": 9598976,
+  "sizeBytes": 9607168,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.42.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.43.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -101,8 +101,8 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.42.iso is a bootable UEFI image, 9,598,976 bytes (9.2 MB), with SHA-256 6489db5387d228a3d72ad9980da7e3b10a6d5f400554847999a555d20bf128cb. It is not a Windows installer. Do not double-click it in Windows.",
-          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.42.iso."
+          "what": "nvll-os-0.3.43.iso is a bootable UEFI image, 9,607,168 bytes (9.2 MB), with SHA-256 6020616c8aabda961c81887b80ecc6b7a13778e56edd484ce19d2696ec7c9049. It is not a Windows installer. Do not double-click it in Windows.",
+          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.43.iso."
         },
         {
           "name": "Stable update manifest",
@@ -122,7 +122,7 @@
         {
           "name": "QEMU settings",
           "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.42.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.43.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
         },
         {
           "name": "Install to a disk",
@@ -192,7 +192,7 @@
         {
           "name": "Mouse basics",
           "what": "The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
-          "how": "Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click does nothing."
+          "how": "Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing."
         }
       ]
     },
@@ -241,7 +241,7 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.42. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.43. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
@@ -296,8 +296,13 @@
         },
         {
           "name": "Browser",
-          "what": "A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS with the same TLS client, certificate checks and nine pinned roots as the updater. The TLS client offers TLS 1.3 with ChaCha20-Poly1305 or AES-128-GCM and TLS 1.2 ECDHE AES-GCM. It follows a few redirects and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 1 MiB of HTML; rendered text stops at 256 KiB and 64 links are kept. A bad certificate shows the plain line page failed: TLS failed. Alt+Left or Backspace on the page goes back; F1 shows help.",
-          "how": "Open Browser from the desktop, start menu or Launcher. A home page shows hints such as http://10.0.2.2/."
+          "what": "A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS with the same TLS client, certificate checks and nine pinned roots as the updater. The TLS client offers TLS 1.3 with ChaCha20-Poly1305 or AES-128-GCM and TLS 1.2 ECDHE AES-GCM. It follows a few redirects and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 1 MiB of HTML; rendered text stops at 256 KiB and 64 links are kept. A bad certificate shows the plain line page failed: TLS failed. Alt+Left or Backspace on the page goes back; F1 shows help. A tab bar above the address bar shows open tabs with short titles and marks the active tab. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; switching tabs restores the page and scroll. Ctrl+T opens a blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar, and Ctrl+click or middle-click on a link opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running.",
+          "how": "Open Browser from the desktop, start menu or Launcher. Type an address or follow a link in the active tab; use the tab bar, its x buttons or the tab keys to manage tabs."
+        },
+        {
+          "name": "Browser tabs",
+          "what": "Each Browser window has a tab bar with short tab titles; the active tab is marked. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list, so switching tabs restores the page and scroll. Ctrl+T opens a new blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, and Ctrl+L focuses the address bar. Ctrl+click or middle-click on a link in the links list opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running. Each tab owns one heap block that returns to a Browser free list and is reused when the tab closes.",
+          "how": "Click a tab to switch and its x to close it, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab and Ctrl+L. Ctrl+click or middle-click a link in the links list to open it in a new tab."
         },
         {
           "name": "Launcher",
@@ -395,8 +400,13 @@
           "how": "Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB."
         },
         {
+          "name": "Browser tab limits",
+          "what": "A Browser window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap. Each tab has 1 MiB of HTML, 256 KiB of rendered text and 64 links. Closing a tab returns its block to a Browser free list and new tabs reuse it; the kernel heap high-water mark does not shrink. When the cap is reached a new tab shows the plain line no room for another tab and the system keeps running.",
+          "how": "Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab."
+        },
+        {
           "name": "Keyboard and input limits",
-          "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click does nothing.",
+          "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB.",
           "how": "Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot."
         },
         {
@@ -416,7 +426,7 @@
         },
         {
           "name": "Tested and untested paths",
-          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 on an installed disk; 0.3.42 did not re-run that path and older releases were not re-run in this pass.",
+          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; older releases were not re-run in this pass.",
           "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
         }
       ]
@@ -427,7 +437,7 @@
     "The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.",
     "There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.",
     "The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.",
-    "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
+    "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links per tab, holds at most 8 tabs per window and 16 tabs in total within 24 MiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
     "TLS gaps: nine pinned roots; no TLS 1.3 AES-256-GCM-SHA384 or HelloRetryRequest; TLS 1.2 is secp256r1 only with no CBC or RSA key exchange; chains stop at 16 certificates and 48 KiB; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. A CRL fetch buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message.",
     "The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. The Browser does not fetch CRLs; the shell CRL fetcher buffers 16 KiB and 64 serials and uses HTTP.",
     "Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.",
@@ -440,6 +450,20 @@
     "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
   ],
   "history": [
+    {
+      "date": "2026-12-17",
+      "version": "0.3.43",
+      "title": "Browser tabs",
+      "summary": "Adds tabs to the nvll Browser. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab, Ctrl+L, Ctrl+click and middle-click work, with up to 8 tabs per window and 16 tabs in total within 24 MiB.",
+      "points": [
+        "Tab bar with short titles, active tab mark, click to switch and click x to close; closing the last tab opens a fresh blank tab",
+        "Each tab keeps address, loaded page, scroll, back/forward history and link list; back, forward, reload and link following act on the active tab only",
+        "Ctrl+T new tab, Ctrl+W close tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar; Ctrl+click or middle-click a link opens it in a new tab",
+        "Cap 8 tabs per window and 16 tabs in total within 24 MiB; full shows the plain line no room for another tab; closed tab blocks return to a free list",
+        "QEMU proof on a fresh 0.3.43 disk at 100% and 150%: two tabs with scroll restore, link follow and back, close tab and last tab, Ctrl+click new tab, real HTTPS in a tab; update path 0.3.41 to 0.3.43 keeps files",
+        "Fresh 0.3.43 disk; host suite 68 passed including 76_browsertabs"
+      ]
+    },
     {
       "date": "2026-12-17",
       "version": "0.3.42",

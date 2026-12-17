@@ -1,7 +1,7 @@
 {
-  "version": "0.3.42",
-  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.42.iso",
-  "notes": "multi-window",
-  "size": 9598976,
-  "sha256": "6489db5387d228a3d72ad9980da7e3b10a6d5f400554847999a555d20bf128cb"
+  "version": "0.3.43",
+  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.43.iso",
+  "notes": "browser-tabs",
+  "size": 9607168,
+  "sha256": "6020616c8aabda961c81887b80ecc6b7a13778e56edd484ce19d2696ec7c9049"
 }

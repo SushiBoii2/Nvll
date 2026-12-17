@@ -2,7 +2,7 @@
 /*
  * Static checks for the gh-pages site: accessibility basics, docs navigation,
  * internal links, the combined Updates timeline and the nvll OS documentation
- * page plus its full 0.1.0 to 0.3.42 timeline.
+ * page plus its full 0.1.0 to 0.3.43 timeline.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -54,7 +54,7 @@ function htmlOf(rel) {
 
 // Expected OS release order.
 const expectedVersions = ["0.1.0", "0.2.0"];
-for (let i = 0; i <= 42; i += 1) expectedVersions.push(`0.3.${i}`);
+for (let i = 0; i <= 43; i += 1) expectedVersions.push(`0.3.${i}`);
 const expectedNewestFirst = [...expectedVersions].reverse();
 
 const stableOs = JSON.parse(read("os/stable-os.json"));
@@ -136,7 +136,7 @@ const osText = stripTags(osHtml);
 const osTextLower = osText.toLowerCase();
 const requiredTerms = [
   "stable-os.json",
-  "nvll-os-0.3.42.iso",
+  "nvll-os-0.3.43.iso",
   "65536",
   "VirtualBox",
   "Intel PRO/1000 MT Desktop",
@@ -184,9 +184,9 @@ const requiredTerms = [
 for (const term of requiredTerms) {
   check(osTextLower.includes(term.toLowerCase()), `docs/os.html: missing required term "${term}"`);
 }
-check(/href="\.\.\/os\/nvll-os-0\.3\.42\.iso"/.test(osHtml), "docs/os.html: missing ISO link");
+check(/href="\.\.\/os\/nvll-os-0\.3\.43\.iso"/.test(osHtml), "docs/os.html: missing ISO link");
 check(/href="\.\.\/os\/stable-os\.json"/.test(osHtml), "docs/os.html: missing stable-os.json link");
-check(/href="\.\.\/os\/release-0\.3\.42\.md"/.test(osHtml), "docs/os.html: missing release notes link");
+check(/href="\.\.\/os\/release-0\.3\.43\.md"/.test(osHtml), "docs/os.html: missing release notes link");
 check(/<a class="nav__active" href="os\.html" aria-current="page">OS docs<\/a>/.test(osHtml), "docs/os.html: OS docs nav link is not active");
 check(/id="guide"/.test(osHtml) && /id="functions"/.test(osHtml) && /id="history"/.test(osHtml) && /id="gaps"/.test(osHtml), "docs/os.html: missing main sections");
 check(/id="get"/.test(osHtml), "docs/os.html: missing get/download section");
@@ -231,10 +231,10 @@ function parseTimeline(html, className) {
 const osTimeline = parseTimeline(osHtml, "docs-history");
 check(Array.isArray(osTimeline), "docs/os.html: no docs-history timeline");
 if (osTimeline) {
-  check(osTimeline.length === 45, `docs/os.html: expected 45 releases, found ${osTimeline.length}`);
+  check(osTimeline.length === 46, `docs/os.html: expected 46 releases, found ${osTimeline.length}`);
   check(
     osTimeline.map((item) => item.version).join(",") === expectedNewestFirst.join(","),
-    "docs/os.html: release timeline is not a complete newest-first 0.1.0 to 0.3.42 list"
+    "docs/os.html: release timeline is not a complete newest-first 0.1.0 to 0.3.43 list"
   );
   const seenIds = new Set();
   let previousDate = "9999-99-99";
@@ -252,7 +252,7 @@ if (osTimeline) {
     check(item.summary.length > 0, `docs/os.html: empty summary for ${item.version}`);
     check(item.points.length > 0, `docs/os.html: no change points for ${item.version}`);
     if (index === 0) {
-      check(new RegExp(`id="history-0-3-42"[\\s\\S]*?v0\\.3\\.42[\\s\\S]*?timeline__badge">Latest<`).test(osHtml), "docs/os.html: latest badge missing on 0.3.41");
+      check(new RegExp(`id="history-0-3-43"[\\s\\S]*?v0\\.3\\.43[\\s\\S]*?timeline__badge">Latest<`).test(osHtml), "docs/os.html: latest badge missing on 0.3.43");
     }
   }
 }
@@ -263,7 +263,7 @@ check(osData.version === stableOs.version, "docs/data/os.json: version does not 
 check(osData.sizeBytes === Number(stableOs.size), "docs/data/os.json: size does not match os/stable-os.json");
 check(
   osData.history.map((h) => h.version).join(",") === expectedNewestFirst.join(","),
-  "docs/data/os.json: history is not complete newest-first 0.1.0 to 0.3.42"
+  "docs/data/os.json: history is not complete newest-first 0.1.0 to 0.3.43"
 );
 check(osData.history.every((h) => /^\d{4}-\d{2}-\d{2}$/.test(h.date) && h.title && h.summary && h.points?.length), "docs/data/os.json: history entry missing date/title/summary/points");
 
@@ -313,7 +313,7 @@ if (docsData && Array.isArray(docsData.apps)) {
   if (osEntry) {
     check(osEntry.href === "os.html", "assets/docs-data.js: OS href wrong");
     check(osEntry.version === stableOs.version, "assets/docs-data.js: OS version stale");
-    check(osEntry.history?.length === 45, "assets/docs-data.js: OS history incomplete");
+    check(osEntry.history?.length === 46, "assets/docs-data.js: OS history incomplete");
     check(
       osEntry.history?.map((h) => h.version).join(",") === expectedNewestFirst.join(","),
       "assets/docs-data.js: OS history order wrong"
