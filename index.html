@@ -280,11 +280,11 @@
 
         <div class="download" id="os-download">
           <div class="download__main">
-            <span class="micro">v0.3.29 · nvll Today</span>
-            <h3 class="download__title">nvll OS 0.3.29 — nvll Today</h3>
+            <span class="micro">v0.3.30 · nvll Search</span>
+            <h3 class="download__title">nvll OS 0.3.30 — nvll Search</h3>
             <p class="download__desc">A small operating system that boots a machine, written in its own language. It updates itself from this page.</p>
 
-            <a class="btn btn--primary download__button" href="https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.29.iso" download="nvll-os-0.3.29.iso">
+            <a class="btn btn--primary download__button" href="https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.30.iso" download="nvll-os-0.3.30.iso">
               <span>Download ISO</span>
               <span class="download__button-meta">
                 <span>13.0 MB</span>
@@ -296,7 +296,7 @@
 
             <div class="hash hash--wide">
               <span class="hash__label">SHA-256</span>
-              <code class="hash__value">0d0a6eb6aefa26474ab17d8dca76ba35ae831b83ae15e7fee63430d7f2986002</code>
+              <code class="hash__value">a70cede22576b5edf1cb42041cf08a23abcf59268733c3e6d23a510d084659ec</code>
             </div>
           </div>
 
@@ -304,15 +304,15 @@
             <dl class="specs">
               <div class="specs__row">
                 <dt>Version</dt>
-                <dd>0.3.29 — nvll Today</dd>
+                <dd>0.3.30 — nvll Search</dd>
               </div>
               <div class="specs__row">
                 <dt>Image</dt>
-                <dd>nvll-os-0.3.29.iso</dd>
+                <dd>nvll-os-0.3.30.iso</dd>
               </div>
               <div class="specs__row">
                 <dt>Size</dt>
-                <dd>14,968,832 bytes</dd>
+                <dd>15,144,960 bytes</dd>
               </div>
               <div class="specs__row">
                 <dt>Boots on</dt>
@@ -331,7 +331,7 @@
             <div class="verify-row">
               <p class="fine">It has its own UEFI loader, kernel, desktop, file system, network stack and updater. Almost all of it is written in .nvl, the system's own language. It installs to a disk and updates itself: it reads <code>os/stable-os.json</code> on this site over HTTPS, downloads the image and checks its SHA-256 before it writes it.</p>
               <p class="fine">The source is closed.</p>
-              <p class="fine"><a class="link-btn" href="https://sushiboii2.github.io/Nvll/os/release-0.3.29.md" rel="noopener">Release notes</a> <a class="link-btn" href="https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.28.iso" rel="noopener">Previous image (0.3.28)</a></p>
+              <p class="fine"><a class="link-btn" href="https://sushiboii2.github.io/Nvll/os/release-0.3.30.md" rel="noopener">Release notes</a> <a class="link-btn" href="https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.29.iso" rel="noopener">Previous image (0.3.29)</a></p>
             </div>
           </div>
         </div>
@@ -340,14 +340,14 @@
           <div class="boot__item">
             <span class="step__num">01</span>
             <h3>VirtualBox</h3>
-            <p>Make a new VM. Type: <b>Other / Unknown (64-bit)</b>. Memory: 256 MB or more. Tick <b>Enable EFI</b>. Put <code>nvll-os-0.3.29.iso</code> in the optical drive. Start it. No hard disk is needed; add one if you want to run install.</p>
+            <p>Make a new VM. Type: <b>Other / Unknown (64-bit)</b>. Memory: 256 MB or more. Tick <b>Enable EFI</b>. Put <code>nvll-os-0.3.30.iso</code> in the optical drive. Start it. No hard disk is needed; add one if you want to run install.</p>
             <p class="fine">nvll OS is proven to boot in QEMU. These VirtualBox steps are written down but not tested yet.</p>
           </div>
           <div class="boot__item">
             <span class="step__num">02</span>
             <h3>QEMU</h3>
             <p>Run this line from the folder that holds the ISO. It uses the OVMF firmware and needs no hard disk.</p>
-            <pre class="cmd">qemu-system-x86_64 -machine q35 -m 256 -nic none -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,unit=1,file=OVMF_VARS.fd -cdrom nvll-os-0.3.29.iso</pre>
+            <pre class="cmd">qemu-system-x86_64 -machine q35 -m 256 -nic none -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,unit=1,file=OVMF_VARS.fd -cdrom nvll-os-0.3.30.iso</pre>
             <p>Make <code>OVMF_VARS.fd</code> a writable copy first: <code>cp /usr/share/OVMF/OVMF_VARS_4M.fd OVMF_VARS.fd</code></p>
           </div>
         </div>
