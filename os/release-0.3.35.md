@@ -53,6 +53,6 @@ A bad-hash manifest and a missing-hash manifest were refused.
 
 ## Image
 
-* `nvll-os-0.3.35.iso`, 9,535,488 bytes
-* sha256 `7977de7a8d53f78136f4cbc8f10395f4b7bf51164273656b8a7dc666e334dbcf`
+* `nvll-os-0.3.35.iso`, 9,537,536 bytes
+* sha256 `f58c36e439d7aa8032dc258f4f0050667cfb621c53ade7e9d42e3cca6a02eb54`
 * The previous image is `nvll-os-0.3.34.iso`.
