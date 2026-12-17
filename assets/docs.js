@@ -310,17 +310,6 @@
       } catch (error) {}
     })());
 
-    jobs.push(
-      fetchJson("../os/stable-os.json")
-        .then(function (manifest) {
-          if (!manifest) return;
-          setField("os", "version", manifest.version);
-          var size = formatBytes(Number(manifest.size));
-          if (size) setField("os", "size", size);
-        })
-        .catch(function () {})
-    );
-
     await Promise.all(jobs);
   }
 

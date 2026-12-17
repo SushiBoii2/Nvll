@@ -16,11 +16,6 @@
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sushiboii2.github.io/Nvll/docs/os.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-  <url>
     <loc>https://sushiboii2.github.io/Nvll/docs/launcher.html</loc>
     <changefreq>weekly</changefreq>
     <priority>0.6</priority>

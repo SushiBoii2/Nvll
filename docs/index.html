@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Documentation for nvll apps. Every function, where to find it, and short guides for each app.">
-  <meta name="theme-color" content="#0F0F10">
+  <meta name="theme-color" content="#0B0B0C">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/">
   <title>nvll documentation — apps, functions and guides</title>
@@ -39,7 +39,6 @@
         <a href="../index.html#os">nvll OS</a>
         <a href="../index.html#apps">Apps</a>
         <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
-        <a href="os.html">OS docs</a>
         <a href="../index.html#features">Features</a>
         <a href="../updates.html">Updates</a>
         <a href="../index.html#privacy">Privacy</a>
@@ -64,10 +63,10 @@
         <p class="eyebrow">
           <span>nvll docs</span>
           <span class="eyebrow__dot" aria-hidden="true"></span>
-          <span>19 apps + nvll OS · 975 entries</span>
+          <span>20 apps · 955 functions</span>
         </p>
         <h1 class="docs-title">Documentation</h1>
-        <p class="docs-lede">Every nvll app, every function it has, and a short guide for each one. Pick an app or nvll OS, or search for a function.</p>
+        <p class="docs-lede">Every nvll app, every function it has, and a short guide for each one. Pick an app, or search for a function.</p>
       </div>
     </section>
 
@@ -78,11 +77,11 @@
           <circle cx="10.5" cy="10.5" r="6.5"/>
           <path d="m15.5 15.5 5 5"/>
         </svg>
-        <label class="sr-only" for="docs-search-input">Search apps, OS and functions</label>
-        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps, OS and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
         <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
       </div>
-      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps, OS and functions.</p>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
       <div class="docs-results" data-docs-results hidden>
         <ul class="docs-results__list" data-docs-results-list></ul>
       </div>
@@ -93,222 +92,41 @@
       <div class="shell">
         <div class="section-head">
           <div>
-            <span class="micro">Apps and OS</span>
-            <h2 class="section-title" id="apps-title">Pick an app or nvll OS.</h2>
+            <span class="micro">Apps</span>
+            <h2 class="section-title" id="apps-title">Pick an app.</h2>
           </div>
-          <p class="section-lede">Each page lists the published version and size, a short guide, and every function with the key or menu path that runs it. The nvll OS page adds install steps, settings, apps, extensions, safe updates, known limits and its full release timeline. Search above looks in every app and nvll OS at once.</p>
+          <p class="section-lede">Each page lists the published version and size, a short guide, and every function with the key or menu path that runs it. Search above looks in every app at once.</p>
         </div>
 
         <ul class="docs-cards" data-doc-cards>
-        <li class="docs-card" data-doc-card="os">
+        <li class="docs-card" data-doc-card="launcher">
           <div class="docs-card__top">
-            <span class="micro">x86-64 UEFI</span>
-            <span class="docs-card__ver">v<span data-doc-app="os" data-doc-field="version">0.3.45</span></span>
-          </div>
-          <h2 class="docs-card__name">nvll OS</h2>
-          <p class="docs-card__desc">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.45.</p>
-          <dl class="docs-card__specs">
-            <div>
-              <dt>Version</dt>
-              <dd data-doc-app="os" data-doc-field="version">0.3.45</dd>
-            </div>
-            <div>
-              <dt>Size</dt>
-              <dd><span data-doc-app="os" data-doc-field="size">9.2 MB</span> ISO</dd>
-            </div>
-            <div>
-              <dt>Platform</dt>
-              <dd>x86-64 UEFI</dd>
-            </div>
-          </dl>
-          <p class="docs-card__count">63 topics · 7 groups · 7 tasks</p>
-          <ul class="docs-card__groups" aria-label="Feature groups">
-            <li><a href="os.html#group-get-nvll-os-and-install">Get nvll OS and install</a></li>
-            <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-        <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-                <li><a href="os.html#group-desktop-and-windows">Desktop and windows</a></li>
-            <li><a href="os.html#group-settings">Settings</a></li>
-            <li><a href="os.html#group-default-apps">Default apps</a></li>
-            <li><a href="os.html#group-extensions">Extensions</a></li>
-            <li><a href="os.html#group-safe-updates">Safe updates</a></li>
-            <li><a href="os.html#group-known-limits">Known limits</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="os.html">Open documentation</a>
-        </li>
-<li class="docs-card" data-doc-card="launcher">
-          <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="launcher" data-doc-field="version">0.2.9</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-launcher.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="launcher" data-doc-field="version">0.8.0</span></span>
           </div>
           <h2 class="docs-card__name">nvll Launcher</h2>
-          <p class="docs-card__desc">A small Windows shelf that installs nvll apps on request and keeps them updated.</p>
+          <p class="docs-card__desc">The nvll app shelf for Windows, with a refreshed near-black and grey look. Two tabs: Home with the clock, date, greeting, widgets and Continue where you left off, and Apps with one list of all 19 shelf apps including nvll Browser. Local profiles, offline shelf, Data and storage meter, clipboard history, backups, Go back rollback, crash rescue, themes and shared monochrome icons.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="launcher" data-doc-field="version">0.2.9</dd>
+              <dd data-doc-app="launcher" data-doc-field="version">0.8.0</dd>
             </div>
             <div>
               <dt>Size</dt>
-              <dd><span data-doc-app="launcher" data-doc-field="size">66.4 MB</span> installer</dd>
+              <dd><span data-doc-app="launcher" data-doc-field="size">70.5 MB</span> installer</dd>
             </div>
             <div>
               <dt>Platform</dt>
               <dd>Windows x64</dd>
             </div>
           </dl>
-          <p class="docs-card__count">55 functions · 9 groups · 6 tasks</p>
+          <p class="docs-card__count">76 functions · 13 groups · 15 tasks</p>
           <ul class="docs-card__groups" aria-label="Function groups">
+            <li><a href="launcher.html#group-home-and-apps-tabs">Home and Apps tabs</a></li>
+            <li><a href="launcher.html#group-home-and-restore">Home and restore</a></li>
             <li><a href="launcher.html#group-shelf-and-window">Shelf and window</a></li>
             <li><a href="launcher.html#group-shelf-states-and-errors">Shelf states and errors</a></li>
             <li><a href="launcher.html#group-app-tiles">App tiles</a></li>
@@ -318,20 +136,25 @@
             <li><a href="launcher.html#group-keyboard-shortcuts">Keyboard shortcuts</a></li>
             <li><a href="launcher.html#group-installer-and-removal">Installer and removal</a></li>
             <li><a href="launcher.html#group-command-line-and-environment">Command line and environment</a></li>
+            <li><a href="launcher.html#group-clipboard-history-backups-and-crash-rescue">Clipboard history, backups and crash rescue</a></li>
+            <li><a href="launcher.html#group-profiles-offline-shelf-and-data-meter">Profiles, offline shelf and data meter</a></li>
           </ul>
           <a class="btn btn--sm docs-card__link" href="launcher.html">Open documentation</a>
         </li>
         <li class="docs-card" data-doc-card="browser">
           <div class="docs-card__top">
-            <span class="micro">Windows x64 and ARM64</span>
-            <span class="docs-card__ver">v<span data-doc-app="browser" data-doc-field="version">1.4.3</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-browser.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="browser" data-doc-field="version">1.5.0</span></span>
           </div>
           <h2 class="docs-card__name">nvll Browser</h2>
-          <p class="docs-card__desc">A Windows browser around Microsoft Edge WebView2 with tabs, bookmarks, private windows and local data.</p>
+          <p class="docs-card__desc">A quiet, private Windows browser with a refreshed near-black and grey look. Tabs, workspaces, split view, a notes panel, downloads, vault, gestures, shortcuts, quiet mode, history, bookmarks, private windows, session restore, built-in pages and a clean site frame for nvll Sites.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="browser" data-doc-field="version">1.4.3</dd>
+              <dd data-doc-app="browser" data-doc-field="version">1.5.0</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -339,12 +162,13 @@
             </div>
             <div>
               <dt>Platform</dt>
-              <dd>Windows x64 and ARM64</dd>
+              <dd>Windows x64</dd>
             </div>
           </dl>
-          <p class="docs-card__count">187 functions · 15 groups · 7 tasks</p>
+          <p class="docs-card__count">189 functions · 16 groups · 9 tasks</p>
           <ul class="docs-card__groups" aria-label="Function groups">
             <li><a href="browser.html#group-tabs-and-windows">Tabs and windows</a></li>
+            <li><a href="browser.html#group-saved-sites-and-clean-frame">Saved sites and clean frame</a></li>
             <li><a href="browser.html#group-navigation-and-address-bar">Navigation and address bar</a></li>
             <li><a href="browser.html#group-bookmarks">Bookmarks</a></li>
             <li><a href="browser.html#group-history">History</a></li>
@@ -364,19 +188,22 @@
         </li>
         <li class="docs-card" data-doc-card="files">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="files" data-doc-field="version">1.2.7</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-files.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="files" data-doc-field="version">1.2.8</span></span>
           </div>
           <h2 class="docs-card__name">nvll Files</h2>
           <p class="docs-card__desc">Windows file manager with tabs, split panes, search, previews, a disk map and a Recycle Bin.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="files" data-doc-field="version">1.2.7</dd>
+              <dd data-doc-app="files" data-doc-field="version">1.2.8</dd>
             </div>
             <div>
               <dt>Size</dt>
-              <dd><span data-doc-app="files" data-doc-field="size">66.3 MB</span> ZIP</dd>
+              <dd><span data-doc-app="files" data-doc-field="size">66.4 MB</span> ZIP</dd>
             </div>
             <div>
               <dt>Platform</dt>
@@ -403,19 +230,22 @@
         </li>
         <li class="docs-card" data-doc-card="notes">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="notes" data-doc-field="version">1.2.7</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-notes.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="notes" data-doc-field="version">1.2.8</span></span>
           </div>
           <h2 class="docs-card__name">nvll Notes</h2>
           <p class="docs-card__desc">Markdown notes as plain .md files, with live preview, folders, tags, pinning, search, quick capture, history, a note-link graph, vault ZIP export and password-locked notes.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="notes" data-doc-field="version">1.2.7</dd>
+              <dd data-doc-app="notes" data-doc-field="version">1.2.8</dd>
             </div>
             <div>
               <dt>Size</dt>
-              <dd><span data-doc-app="notes" data-doc-field="size">66.3 MB</span> ZIP</dd>
+              <dd><span data-doc-app="notes" data-doc-field="size">66.4 MB</span> ZIP</dd>
             </div>
             <div>
               <dt>Platform</dt>
@@ -442,15 +272,18 @@
         </li>
         <li class="docs-card" data-doc-card="editor">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="editor" data-doc-field="version">1.2.6</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-editor.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="editor" data-doc-field="version">1.2.7</span></span>
           </div>
           <h2 class="docs-card__name">nvll Editor</h2>
           <p class="docs-card__desc">Code and text editor with a file tree, tabs, find and replace, project-wide search with a diff preview, build, run and test task buttons, syntax highlighting and a PowerShell terminal.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="editor" data-doc-field="version">1.2.6</dd>
+              <dd data-doc-app="editor" data-doc-field="version">1.2.7</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -476,17 +309,55 @@
           </ul>
           <a class="btn btn--sm docs-card__link" href="editor.html">Open documentation</a>
         </li>
+        <li class="docs-card" data-doc-card="tasks">
+          <div class="docs-card__top">
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-tasks.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="tasks" data-doc-field="version">1.0.3</span></span>
+          </div>
+          <h2 class="docs-card__name">nvll Tasks</h2>
+          <p class="docs-card__desc">A plain-text task list with typed due dates, sectioned into Today, Upcoming and None, saved to tasks.txt.</p>
+          <dl class="docs-card__specs">
+            <div>
+              <dt>Version</dt>
+              <dd data-doc-app="tasks" data-doc-field="version">1.0.3</dd>
+            </div>
+            <div>
+              <dt>Size</dt>
+              <dd><span data-doc-app="tasks" data-doc-field="size">66.3 MB</span> ZIP</dd>
+            </div>
+            <div>
+              <dt>Platform</dt>
+              <dd>Windows x64</dd>
+            </div>
+          </dl>
+          <p class="docs-card__count">43 functions · 6 groups · 4 tasks</p>
+          <ul class="docs-card__groups" aria-label="Function groups">
+            <li><a href="tasks.html#group-add-tasks">Add tasks</a></li>
+            <li><a href="tasks.html#group-task-list-and-sections">Task list and sections</a></li>
+            <li><a href="tasks.html#group-edit-tick-and-delete-tasks">Edit, tick and delete tasks</a></li>
+            <li><a href="tasks.html#group-typed-dates">Typed dates</a></li>
+            <li><a href="tasks.html#group-plain-text-file-and-data">Plain text file and data</a></li>
+            <li><a href="tasks.html#group-window-theme-and-shortcuts">Window, theme and shortcuts</a></li>
+          </ul>
+          <a class="btn btn--sm docs-card__link" href="tasks.html">Open documentation</a>
+        </li>
         <li class="docs-card" data-doc-card="video">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="video" data-doc-field="version">1.4.3</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-video.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="video" data-doc-field="version">1.4.4</span></span>
           </div>
           <h2 class="docs-card__name">nvll Video</h2>
           <p class="docs-card__desc">A timeline video editor for Windows with video, audio and text tracks, masks, keyframes, an audio waveform under the timeline and H.264 MP4 export.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="video" data-doc-field="version">1.4.3</dd>
+              <dd data-doc-app="video" data-doc-field="version">1.4.4</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -515,49 +386,20 @@
           </ul>
           <a class="btn btn--sm docs-card__link" href="video.html">Open documentation</a>
         </li>
-        <li class="docs-card" data-doc-card="tasks">
-          <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="tasks" data-doc-field="version">1.0.2</span></span>
-          </div>
-          <h2 class="docs-card__name">nvll Tasks</h2>
-          <p class="docs-card__desc">A plain-text task list with typed due dates, sectioned into Today, Upcoming and None, saved to tasks.txt.</p>
-          <dl class="docs-card__specs">
-            <div>
-              <dt>Version</dt>
-              <dd data-doc-app="tasks" data-doc-field="version">1.0.2</dd>
-            </div>
-            <div>
-              <dt>Size</dt>
-              <dd><span data-doc-app="tasks" data-doc-field="size">66.3 MB</span> ZIP</dd>
-            </div>
-            <div>
-              <dt>Platform</dt>
-              <dd>Windows x64</dd>
-            </div>
-          </dl>
-          <p class="docs-card__count">43 functions · 6 groups · 4 tasks</p>
-          <ul class="docs-card__groups" aria-label="Function groups">
-            <li><a href="tasks.html#group-add-tasks">Add tasks</a></li>
-            <li><a href="tasks.html#group-task-list-and-sections">Task list and sections</a></li>
-            <li><a href="tasks.html#group-edit-tick-and-delete-tasks">Edit, tick and delete tasks</a></li>
-            <li><a href="tasks.html#group-typed-dates">Typed dates</a></li>
-            <li><a href="tasks.html#group-plain-text-file-and-data">Plain text file and data</a></li>
-            <li><a href="tasks.html#group-window-theme-and-shortcuts">Window, theme and shortcuts</a></li>
-          </ul>
-          <a class="btn btn--sm docs-card__link" href="tasks.html">Open documentation</a>
-        </li>
         <li class="docs-card" data-doc-card="player">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="player" data-doc-field="version">1.0.2</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-player.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="player" data-doc-field="version">1.0.3</span></span>
           </div>
           <h2 class="docs-card__name">nvll Player</h2>
           <p class="docs-card__desc">A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="player" data-doc-field="version">1.0.2</dd>
+              <dd data-doc-app="player" data-doc-field="version">1.0.3</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -579,15 +421,18 @@
         </li>
         <li class="docs-card" data-doc-card="terminal">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="terminal" data-doc-field="version">1.0.2</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-terminal.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="terminal" data-doc-field="version">1.0.3</span></span>
           </div>
           <h2 class="docs-card__name">nvll Terminal</h2>
           <p class="docs-card__desc">A local tabbed terminal with split panes, shell profiles, folder launch and scrollback, built on a ConPTY session.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="terminal" data-doc-field="version">1.0.2</dd>
+              <dd data-doc-app="terminal" data-doc-field="version">1.0.3</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -611,15 +456,18 @@
         </li>
         <li class="docs-card" data-doc-card="read">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="read" data-doc-field="version">1.0.2</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-read.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="read" data-doc-field="version">1.0.3</span></span>
           </div>
           <h2 class="docs-card__name">nvll Read</h2>
           <p class="docs-card__desc">A local PDF and EPUB reader with page navigation, zoom, contents, bookmarks and highlights saved to nvll Notes.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="read" data-doc-field="version">1.0.2</dd>
+              <dd data-doc-app="read" data-doc-field="version">1.0.3</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -644,15 +492,18 @@
         </li>
         <li class="docs-card" data-doc-card="board">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="board" data-doc-field="version">1.1.2</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-board.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="board" data-doc-field="version">1.1.3</span></span>
           </div>
           <h2 class="docs-card__name">nvll Board</h2>
           <p class="docs-card__desc">A local visual board of notes, files, images and web links with connections, pan and zoom, a dot-grid Map view and saved positions as a JSON file.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="board" data-doc-field="version">1.1.2</dd>
+              <dd data-doc-app="board" data-doc-field="version">1.1.3</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -675,15 +526,18 @@
         </li>
         <li class="docs-card" data-doc-card="search">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="search" data-doc-field="version">1.0.1</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-search.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="search" data-doc-field="version">1.0.2</span></span>
           </div>
           <h2 class="docs-card__name">nvll Search</h2>
           <p class="docs-card__desc">One search box across the shelf. Finds a file, a note, a bookmark, an open tab and a setting, and opens the result. Opens from the launcher or with Ctrl+Alt+F.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="search" data-doc-field="version">1.0.1</dd>
+              <dd data-doc-app="search" data-doc-field="version">1.0.2</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -703,15 +557,18 @@
         </li>
         <li class="docs-card" data-doc-card="tables">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="tables" data-doc-field="version">1.0.2</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-tables.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="tables" data-doc-field="version">1.0.3</span></span>
           </div>
           <h2 class="docs-card__name">nvll Tables</h2>
           <p class="docs-card__desc">A CSV and TSV table editor with sort, filter, find, editable cells, rows and columns, and simple formulas. Saves back to the same file after an overwrite warning.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="tables" data-doc-field="version">1.0.2</dd>
+              <dd data-doc-app="tables" data-doc-field="version">1.0.3</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -734,15 +591,18 @@
         </li>
         <li class="docs-card" data-doc-card="compress">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="compress" data-doc-field="version">1.0.2</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-compress.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="compress" data-doc-field="version">1.0.3</span></span>
           </div>
           <h2 class="docs-card__name">nvll Compress</h2>
           <p class="docs-card__desc">Zip and unzip with a progress bar. Open an archive like a folder, browse inside, extract one file or all, and make a ZIP from picked files or a folder using built-in code.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="compress" data-doc-field="version">1.0.2</dd>
+              <dd data-doc-app="compress" data-doc-field="version">1.0.3</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -764,15 +624,18 @@
         </li>
         <li class="docs-card" data-doc-card="settings">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="settings" data-doc-field="version">1.0.2</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-settings.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="settings" data-doc-field="version">1.1.0</span></span>
           </div>
           <h2 class="docs-card__name">nvll Settings</h2>
-          <p class="docs-card__desc">One settings window for the whole shelf. Choose theme, accent, autostart rules, update channel and shortcuts, and see portable mode status. Every nvll app reads the same shelf.json.</p>
+          <p class="docs-card__desc">One settings window for the whole shelf. Choose a built-in theme and accent hue with live preview, Continue where you left off, autostart rules, update channel and shortcuts. Every nvll app reads the same shelf.json.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="settings" data-doc-field="version">1.0.2</dd>
+              <dd data-doc-app="settings" data-doc-field="version">1.1.0</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -783,7 +646,7 @@
               <dd>Windows x64</dd>
             </div>
           </dl>
-          <p class="docs-card__count">9 functions · 2 groups · 4 tasks</p>
+          <p class="docs-card__count">12 functions · 2 groups · 5 tasks</p>
           <ul class="docs-card__groups" aria-label="Function groups">
             <li><a href="settings.html#group-appearance-and-updates">Appearance and updates</a></li>
             <li><a href="settings.html#group-shortcuts-and-portable-mode">Shortcuts and portable mode</a></li>
@@ -792,15 +655,18 @@
         </li>
         <li class="docs-card" data-doc-card="home">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="home" data-doc-field="version">1.0.2</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-home.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="home" data-doc-field="version">1.0.3</span></span>
           </div>
           <h2 class="docs-card__name">nvll Home</h2>
           <p class="docs-card__desc">A local start page with today's date, Open Tasks, recent files, pinned Notes and one search box that finds across Tasks, Notes, Files and Board.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="home" data-doc-field="version">1.0.2</dd>
+              <dd data-doc-app="home" data-doc-field="version">1.0.3</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -821,15 +687,18 @@
         </li>
         <li class="docs-card" data-doc-card="today">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="today" data-doc-field="version">1.0.0</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-today.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="today" data-doc-field="version">1.0.1</span></span>
           </div>
           <h2 class="docs-card__name">nvll Today</h2>
           <p class="docs-card__desc">A local timeline of today's activity, a wrapped review of a month or a year from the same data, and one trash with restore for files and notes. It also shows crash note count.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="today" data-doc-field="version">1.0.0</dd>
+              <dd data-doc-app="today" data-doc-field="version">1.0.1</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -849,15 +718,18 @@
         </li>
         <li class="docs-card" data-doc-card="journal">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="journal" data-doc-field="version">1.0.2</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-journal.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="journal" data-doc-field="version">1.0.3</span></span>
           </div>
           <h2 class="docs-card__name">nvll Journal</h2>
           <p class="docs-card__desc">One page per day with a mood pick, quick capture line, notes, search across all days and a calendar. Saved as plain Markdown files.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="journal" data-doc-field="version">1.0.2</dd>
+              <dd data-doc-app="journal" data-doc-field="version">1.0.3</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -880,15 +752,18 @@
         </li>
         <li class="docs-card" data-doc-card="phone">
           <div class="docs-card__top">
-            <span class="micro">Windows x64</span>
-            <span class="docs-card__ver">v<span data-doc-app="phone" data-doc-field="version">1.0.2</span></span>
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-phone.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="phone" data-doc-field="version">1.1.0</span></span>
           </div>
           <h2 class="docs-card__name">nvll Phone</h2>
-          <p class="docs-card__desc">Phone companion in the phone browser over your local network. Files, Notes, Browser and Transfer, plus a QR code on A6 for code handoff. No account, no cloud.</p>
+          <p class="docs-card__desc">Phone link over Bluetooth Classic RFCOMM or local Wi-Fi. A clear What to share list sends only ticked settings and app data, refuses the rest with plain reasons, shows connection state and a transfer log, and keeps the local web shelf and QR handoff. The Android app has Home, Browser and Apps tabs, and its Browser tab keeps a built-in browser on the phone.</p>
           <dl class="docs-card__specs">
             <div>
               <dt>Version</dt>
-              <dd data-doc-app="phone" data-doc-field="version">1.0.2</dd>
+              <dd data-doc-app="phone" data-doc-field="version">1.1.0</dd>
             </div>
             <div>
               <dt>Size</dt>
@@ -899,13 +774,45 @@
               <dd>Windows x64</dd>
             </div>
           </dl>
-          <p class="docs-card__count">9 functions · 3 groups · 3 tasks</p>
+          <p class="docs-card__count">21 functions · 5 groups · 6 tasks</p>
           <ul class="docs-card__groups" aria-label="Function groups">
+            <li><a href="phone.html#group-bluetooth-link-and-chosen-data-share">Bluetooth link and chosen data share</a></li>
+            <li><a href="phone.html#group-nvll-computer-on-android">nvll Computer on Android</a></li>
             <li><a href="phone.html#group-phone-shelf-in-the-browser">Phone shelf in the browser</a></li>
             <li><a href="phone.html#group-code-handoff-on-a6">Code handoff on A6</a></li>
             <li><a href="phone.html#group-local-data">Local data</a></li>
           </ul>
           <a class="btn btn--sm docs-card__link" href="phone.html">Open documentation</a>
+        </li>
+        <li class="docs-card" data-doc-card="sites">
+          <div class="docs-card__top">
+            <span class="docs-card__ident">
+              <span class="app-icon app-icon--lg docs-card__icon" style="--icon: url('../assets/app-icons/nvll-sites.svg')" aria-hidden="true"></span>
+              <span class="micro">Windows x64</span>
+            </span>
+            <span class="docs-card__ver">v<span data-doc-app="sites" data-doc-field="version">1.2.0</span></span>
+          </div>
+          <h2 class="docs-card__name">nvll Sites</h2>
+          <p class="docs-card__desc">A shelf of saved sites. Add a name, URL and optional glyph or letter, then click a tile to open the site in nvll Browser in a clean frame. Keep offline saves the title, text and links for use with no network.</p>
+          <dl class="docs-card__specs">
+            <div>
+              <dt>Version</dt>
+              <dd data-doc-app="sites" data-doc-field="version">1.2.0</dd>
+            </div>
+            <div>
+              <dt>Size</dt>
+              <dd><span data-doc-app="sites" data-doc-field="size">66.3 MB</span> ZIP</dd>
+            </div>
+            <div>
+              <dt>Platform</dt>
+              <dd>Windows x64</dd>
+            </div>
+          </dl>
+          <p class="docs-card__count">5 functions · 1 groups · 4 tasks</p>
+          <ul class="docs-card__groups" aria-label="Function groups">
+            <li><a href="sites.html#group-sites-shelf">Sites shelf</a></li>
+          </ul>
+          <a class="btn btn--sm docs-card__link" href="sites.html">Open documentation</a>
         </li>
         </ul>
         <p class="fine docs-empty" data-doc-empty hidden>No apps match this search.</p>
@@ -925,14 +832,13 @@
           <h3>Docs</h3>
           <ul>
             <li><a href="index.html">All apps</a></li>
-            <li><a href="os.html">nvll OS</a></li>
             <li><a href="launcher.html">nvll Launcher</a></li>
             <li><a href="browser.html">nvll Browser</a></li>
             <li><a href="files.html">nvll Files</a></li>
             <li><a href="notes.html">nvll Notes</a></li>
             <li><a href="editor.html">nvll Editor</a></li>
-            <li><a href="video.html">nvll Video</a></li>
             <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="video.html">nvll Video</a></li>
             <li><a href="player.html">nvll Player</a></li>
             <li><a href="terminal.html">nvll Terminal</a></li>
             <li><a href="read.html">nvll Read</a></li>
@@ -945,6 +851,7 @@
             <li><a href="today.html">nvll Today</a></li>
             <li><a href="journal.html">nvll Journal</a></li>
             <li><a href="phone.html">nvll Phone</a></li>
+            <li><a href="sites.html">nvll Sites</a></li>
           </ul>
         </div>
 

@@ -2,9 +2,9 @@
   "id": "files",
   "name": "nvll Files",
   "shortDescription": "Windows file manager with tabs, split panes, search, previews, a disk map and a Recycle Bin.",
-  "version": "1.2.7",
-  "size": "66.3 MB",
-  "sizeBytes": 69570359,
+  "version": "1.2.8",
+  "size": "66.4 MB",
+  "sizeBytes": 69589756,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/files",
@@ -520,6 +520,17 @@
   ],
   "notIncluded": [],
   "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.2.8",
+      "title": "Shared folder icon, tiny tab icons and window memory.",
+      "summary": "nvll Files shows the shared folder glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.",
+      "points": [
+        "Shared Folder icon and tab glyph",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
     {
       "date": "2026-12-16",
       "version": "1.2.7",

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A small Windows shelf that installs nvll apps on request and keeps them updated. Version 0.2.9, 66.4 MB installer. Every function and a short guide.">
-  <meta name="theme-color" content="#0F0F10">
+  <meta name="description" content="The nvll app shelf for Windows, with a refreshed near-black and grey look. Two tabs: Home with the clock, date, greeting, widgets and Continue where you left off, and Apps with one list of all 19 shelf apps including nvll Browser. Local profiles, offline shelf, Data and storage meter, clipboard history, backups, Go back rollback, crash rescue, themes and shared monochrome icons. Version 0.8.0, 70.5 MB installer. Every function and a short guide.">
+  <meta name="theme-color" content="#0B0B0C">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/launcher.html">
   <title>nvll Launcher documentation — nvll</title>
@@ -39,7 +39,6 @@
         <a href="../index.html#os">nvll OS</a>
         <a href="../index.html#apps">Apps</a>
         <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
-        <a href="os.html">OS docs</a>
         <a href="../index.html#features">Features</a>
         <a href="../updates.html">Updates</a>
         <a href="../index.html#privacy">Privacy</a>
@@ -62,16 +61,19 @@
     <section class="docs-hero">
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Launcher</span></p>
-        <h1 class="docs-title">nvll Launcher</h1>
-        <p class="docs-lede">A small Windows shelf that installs nvll apps on request and keeps them updated.</p>
+        <div class="docs-hero__titlerow">
+          <span class="docs-hero__icon"><span class="app-icon app-icon--xl" style="--icon: url('../assets/app-icons/nvll-launcher.svg')" aria-hidden="true"></span></span>
+          <h1 class="docs-title">nvll Launcher</h1>
+        </div>
+        <p class="docs-lede">The nvll app shelf for Windows, with a refreshed near-black and grey look. Two tabs: Home with the clock, date, greeting, widgets and Continue where you left off, and Apps with one list of all 19 shelf apps including nvll Browser. Local profiles, offline shelf, Data and storage meter, clipboard history, backups, Go back rollback, crash rescue, themes and shared monochrome icons.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="launcher" data-doc-field="version">0.2.9</dd>
+            <dd data-doc-app="launcher" data-doc-field="version">0.8.0</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
-            <dd><span data-doc-app="launcher" data-doc-field="size">66.4 MB</span> <span class="docs-meta__kind">installer</span></dd>
+            <dd><span data-doc-app="launcher" data-doc-field="size">70.5 MB</span> <span class="docs-meta__kind">installer</span></dd>
           </div>
           <div class="docs-meta__item">
             <dt>Platform</dt>
@@ -90,11 +92,11 @@
           <circle cx="10.5" cy="10.5" r="6.5"/>
           <path d="m15.5 15.5 5 5"/>
         </svg>
-        <label class="sr-only" for="docs-search-input">Search apps, OS and functions</label>
-        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps, OS and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
         <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
       </div>
-      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps, OS and functions.</p>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
       <div class="docs-results" data-docs-results hidden>
         <ul class="docs-results__list" data-docs-results-list></ul>
       </div>
@@ -117,9 +119,9 @@
             <ol class="docs-steps">
             <li>Run the setup file. Keep the default install folder, or choose Browse to pick another folder.</li>
             <li>Untick Create a desktop shortcut or Launch nvll Launcher after installation if you do not want them.</li>
-            <li>Choose Install. When the setup shows Installed. The shelf is ready, choose Close.</li>
-            <li>Start nvll Launcher from the Start menu if the setup did not start it. The shelf lists the apps from the nvll site.</li>
-            <li>No app is installed at first. Choose Get on an app that you want.</li>
+            <li>Choose Install. When the setup shows Installed. The launcher is ready, choose Close.</li>
+            <li>Start nvll Launcher from the Start menu if the setup did not start it. It opens on Home with the clock, date and greeting.</li>
+            <li>Choose Apps at the top to see the shelf. No app is installed at first. nvll Browser is a normal shelf app: choose Get on its tile to install it.</li>
             </ol>
           </div>
 
@@ -127,10 +129,11 @@
             <span class="micro">Basic job</span>
             <h3 class="docs-guide__title">Install and open an app from the shelf</h3>
             <ol class="docs-steps">
-            <li>Find the app tile on the shelf. Type in Search apps to filter the list if you need to.</li>
+            <li>Choose Apps at the top of the launcher. One list shows every app on the shelf, including nvll Browser.</li>
+            <li>Find the app tile in the list. Type in Search apps to filter it if you need to.</li>
             <li>Choose Get on the tile. The tile shows a progress bar and the current step.</li>
             <li>Wait for the status line to say that the app is installed. The tile now shows the installed version and an Open button.</li>
-            <li>Choose Open. The app starts from its own folder.</li>
+            <li>Choose Open. The app starts from its own folder as its own window.</li>
             </ol>
           </div>
         </div>
@@ -139,6 +142,25 @@
           <h3 class="docs-subhead">Common tasks</h3>
           <div class="docs-tasks">
           <article class="docs-task" id="task-1">
+            <h4 class="docs-task__title">Use the Home widgets and Continue where you left off</h4>
+            <ol class="docs-steps">
+              <li>Open nvll Launcher. It opens on Home with the clock, date and greeting, and cards below for Clock, Tasks, Downloads and now playing. Choose Apps at the top for the one list of shelf apps.</li>
+              <li>Open nvll Player with a file or nvll Video with a project to make the Now playing card appear. Click Play or Pause on the card.</li>
+              <li>Add tasks in nvll Tasks and start a download in nvll Browser to see the Tasks and Downloads cards update.</li>
+              <li>Leave apps open, close the launcher and start it again. Choose Continue where you left off on the banner to reopen those apps.</li>
+              <li>Choose Settings on Home to turn Continue where you left off off, or choose Open theme settings to change theme and accent hue in nvll Settings.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-2">
+            <h4 class="docs-task__title">Install nvll Browser and open a saved site in a clean frame</h4>
+            <ol class="docs-steps">
+              <li>Choose Apps at the top of nvll Launcher. One list shows every shelf app, including nvll Browser.</li>
+              <li>Choose Get on the nvll Browser tile, wait for the install, then choose Open. nvll Browser opens in its own window with its full feature set.</li>
+              <li>Open nvll Sites and click a saved site tile. The site opens in nvll Browser in a clean frame with no browser bars and a small bar with the site name.</li>
+              <li>Choose Back to Sites in the small bar to return to nvll Sites.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-3">
             <h4 class="docs-task__title">Update an app</h4>
             <ol class="docs-steps">
               <li>Look for a small dot on the tile. It means a newer version is on the shelf.</li>
@@ -147,7 +169,7 @@
               <li>Choose Open when the update finishes.</li>
             </ol>
           </article>
-          <article class="docs-task" id="task-2">
+          <article class="docs-task" id="task-4">
             <h4 class="docs-task__title">Remove an app from this PC</h4>
             <ol class="docs-steps">
               <li>Choose Remove on the app tile.</li>
@@ -155,7 +177,7 @@
               <li>If the app used a shared pack and no other app uses it, choose Remove pack in the banner that appears, or choose Keep to keep the pack.</li>
             </ol>
           </article>
-          <article class="docs-task" id="task-3">
+          <article class="docs-task" id="task-5">
             <h4 class="docs-task__title">Check for updates at a different time</h4>
             <ol class="docs-steps">
               <li>Choose Check now at the top right of the shelf to check at any time.</li>
@@ -163,7 +185,7 @@
               <li>Choose Done. The launcher still loads the shelf when it starts, and Check now still works when the setting is off.</li>
             </ol>
           </article>
-          <article class="docs-task" id="task-4">
+          <article class="docs-task" id="task-6">
             <h4 class="docs-task__title">Use the tray icon and quit</h4>
             <ol class="docs-steps">
               <li>Choose the X button to hide the window. The launcher keeps running in the tray.</li>
@@ -172,7 +194,7 @@
               <li>Choose Quit nvll Launcher from the tray menu, or from Settings, to stop the launcher completely.</li>
             </ol>
           </article>
-          <article class="docs-task" id="task-5">
+          <article class="docs-task" id="task-7">
             <h4 class="docs-task__title">Update nvll Launcher itself</h4>
             <ol class="docs-steps">
               <li>Wait for the update bar above the shelf. It appears when the site lists a newer launcher version.</li>
@@ -180,12 +202,78 @@
               <li>When the check passes, the setup closes the old copy and starts the new one. Your installed apps stay in place.</li>
             </ol>
           </article>
-          <article class="docs-task" id="task-6">
+          <article class="docs-task" id="task-8">
             <h4 class="docs-task__title">Remove nvll Editor from the Open with list</h4>
             <ol class="docs-steps">
               <li>Choose the gear button to open Settings.</li>
               <li>Find the Open with row and choose Remove.</li>
               <li>Read the status line in Settings. Then choose Done.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-9">
+            <h4 class="docs-task__title">Use clipboard history</h4>
+            <ol class="docs-steps">
+              <li>Copy text in the launcher, nvll Browser or a nvll app. nvll keeps the last 20 copied text items in a local file.</li>
+              <li>Choose the clipboard button in the title bar or press Ctrl+Shift+V to open Clipboard history.</li>
+              <li>Type in the search box to filter the list. Choose Copy on an item to put it back on the clipboard.</li>
+              <li>Choose Pin to keep an item at the top. Choose Clear all to empty the history.</li>
+              <li>Passwords from the vault and password fields are never recorded.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-10">
+            <h4 class="docs-task__title">Back up and restore the shelf</h4>
+            <ol class="docs-steps">
+              <li>Choose the gear button to open Settings and find the Backups section.</li>
+              <li>Read what is included: settings, themes and icon choice, shortcuts and saved tab workspaces, sites, notes, tasks, bookmarks, history, reading list, session, downloads and vault data when it can be copied safely.</li>
+              <li>Choose Back up now. nvll writes one dated zip in %LOCALAPPDATA%\nvll\profiles\&lt;profile-id&gt;\data\backups and keeps the last 7 backups. It also takes one automatic backup each day.</li>
+              <li>Choose Restore, pick a backup from the list and read the confirm. Choose Yes, restore to write the files back. Current data is saved to a safety backup first.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-11">
+            <h4 class="docs-task__title">Go back to an older version of an app</h4>
+            <ol class="docs-steps">
+              <li>Open Settings and look at Installed apps and Go back. Each app row shows its version and how many kept copies exist.</li>
+              <li>nvll keeps the last two versions of each installed app. When an older kept copy exists, the row has a Go back button.</li>
+              <li>Close the app if it is open. Choose Go back, read the confirm and choose Go back now.</li>
+              <li>The older version becomes the active copy and the app data stays as it is.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-12">
+            <h4 class="docs-task__title">Recover after nvll closes unexpectedly</h4>
+            <ol class="docs-steps">
+              <li>If the launcher, nvll Browser or another app stops by itself, nvll writes a short local crash note with the version, time and last activity.</li>
+              <li>Start nvll Launcher again. A card says nvll closed unexpectedly and asks Reopen what you had.</li>
+              <li>Choose Continue to reopen the apps that were open, or Dismiss to start fresh.</li>
+              <li>In nvll Browser, choose Restore session on its restore bar to reopen the browser tabs. If a page stops, nvll Browser writes a page crash note and reloads the page.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-13">
+            <h4 class="docs-task__title">See what uses disk space and clear it</h4>
+            <ol class="docs-steps">
+              <li>Choose the gear button to open Settings and find Data and storage.</li>
+              <li>Read the total line. It shows all nvll data, saved site data, and the number of app folders and saved sites.</li>
+              <li>Each row shows an app data folder or a saved site, its size and a small bar. Choose Clear to remove its data.</li>
+              <li>Read the confirm. It names the exact folder or site. Choose Clear now to continue, or Cancel to keep everything.</li>
+              <li>Clear app data deletes the files in the named folder only. Clear site data deletes cookies, local site data and any offline copy for that site only.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-14">
+            <h4 class="docs-task__title">Keep a page or a saved site offline</h4>
+            <ol class="docs-steps">
+              <li>Open a page in nvll Browser, choose the reading list button, then choose Keep this page offline. Or open nvll Sites and choose Keep offline on a saved site tile.</li>
+              <li>nvll saves the title, text and links locally. Distant images, scripts and logins are not saved.</li>
+              <li>With no network, open the page in nvll Browser or click the saved site tile. The site opens in nvll Browser in a clean frame with an Offline copy badge. When online, it opens live.</li>
+              <li>Open Settings and find Offline shelf to see each offline item with its size. Choose Remove to delete one.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-15">
+            <h4 class="docs-task__title">Add profiles and switch in one click</h4>
+            <ol class="docs-steps">
+              <li>Choose the gear button to open Settings and find Profiles.</li>
+              <li>Type a name such as Guest in New profile name and choose Add profile. Each profile gets its own folder under the nvll data folder.</li>
+              <li>Choose Switch on a profile row, or click the avatar button in the title bar and choose a profile. The tray menu also lists the profiles. The launcher reloads with the chosen profile.</li>
+              <li>Each profile has its own settings, theme, apps list, tabs and saved workspaces, notes, tasks, sites, clipboard history, history, bookmarks and vault.</li>
+              <li>Existing nvll data becomes the Default profile when you upgrade. Profiles have no passwords. This is not security against someone on the same Windows account.</li>
             </ol>
           </article>
           </div>
@@ -197,12 +285,14 @@
             <span class="micro">Functions</span>
             <h2 class="section-title" id="functions-title">Every function</h2>
           </div>
-          <p class="section-lede">55 functions in 9 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
+          <p class="section-lede">76 functions in 13 groups. Each entry gives the plain name, what it does, and the key or menu path that runs it.</p>
         </div>
 
         <nav class="docs-jump" aria-label="Function groups">
           <span class="micro">Jump to</span>
           <ul>
+          <li><a href="#group-home-and-apps-tabs">Home and Apps tabs</a></li>
+          <li><a href="#group-home-and-restore">Home and restore</a></li>
           <li><a href="#group-shelf-and-window">Shelf and window</a></li>
           <li><a href="#group-shelf-states-and-errors">Shelf states and errors</a></li>
           <li><a href="#group-app-tiles">App tiles</a></li>
@@ -212,94 +302,175 @@
           <li><a href="#group-keyboard-shortcuts">Keyboard shortcuts</a></li>
           <li><a href="#group-installer-and-removal">Installer and removal</a></li>
           <li><a href="#group-command-line-and-environment">Command line and environment</a></li>
+          <li><a href="#group-clipboard-history-backups-and-crash-rescue">Clipboard history, backups and crash rescue</a></li>
+          <li><a href="#group-profiles-offline-shelf-and-data-meter">Profiles, offline shelf and data meter</a></li>
           </ul>
         </nav>
 
         <div class="docs-groups">
+        <section class="docs-group" id="group-home-and-apps-tabs">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Home and Apps tabs</h3>
+            <span class="docs-count">3</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-launcher-1">
+            <h4 class="docs-fn__name">Two tabs: Home and Apps</h4>
+            <p class="docs-fn__what">The title bar has two tabs: Home and Apps. Home shows the clock, date, greeting and widgets. Apps shows the shelf with every app. There is no Browser tab in the launcher on Windows; nvll Browser is a normal downloadable app on the shelf.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Choose Home or Apps at the top of the launcher window. nvll Launcher opens on Home.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-2">
+            <h4 class="docs-fn__name">One list of all apps</h4>
+            <p class="docs-fn__what">The Apps tab shows one grid of every app on the shelf, including nvll Browser, nvll Notes, nvll Files, nvll Editor, nvll Terminal, nvll Compress, nvll Home, nvll Today, nvll Search, nvll Sites, nvll Phone and nvll Video. There is no separate group or heading for computer-only apps.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Choose Apps at the top, then scroll the grid or type in Search apps.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-3">
+            <h4 class="docs-fn__name">Install nvll Browser from the shelf</h4>
+            <p class="docs-fn__what">nvll Browser is a normal app on the shelf, with its own version and release. Choose Get on its tile to download and install it, then choose Open. nvll Sites opens saved sites in nvll Browser.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open Apps, find nvll Browser and choose Get. When it is installed, choose Open.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-home-and-restore">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Home and restore</h3>
+            <span class="docs-count">6</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-launcher-4">
+            <h4 class="docs-fn__name">Home view</h4>
+            <p class="docs-fn__what">The launcher opens on Home. It shows a large clock and date, a greeting line, and a widgets strip with the clock card, today's open Tasks, nvll Browser download progress and a now playing card when nvll Player or nvll Video is open.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start nvll Launcher. It opens on Home. Choose Home or Apps at the top to switch tabs.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-5">
+            <h4 class="docs-fn__name">Now playing controls</h4>
+            <p class="docs-fn__what">When nvll Player or nvll Video is open, the card shows the current file or project, Play or Pause, and Previous and Next for a Player playlist.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open a file in nvll Player or a project in nvll Video, then click Play or Pause on the Home card.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-6">
+            <h4 class="docs-fn__name">Tasks and downloads cards</h4>
+            <p class="docs-fn__what">The Tasks card counts open tasks for today and earlier from nvll Tasks. The Downloads card shows active nvll Browser downloads with a progress bar and percentage.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Read the cards on Home, or choose Open Tasks to start nvll Tasks.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-7">
+            <h4 class="docs-fn__name">Continue where you left off</h4>
+            <p class="docs-fn__what">On start, the launcher offers to reopen the apps that were open last time. A crash still keeps the last session and marks it as unexpected. nvll Browser keeps its own session restore for its tabs. The setting is on by default.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Choose Continue where you left off on the banner, or Dismiss to ignore it. Turn the setting off in the launcher Settings card or in nvll Settings.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-8">
+            <h4 class="docs-fn__name">Shared app icons</h4>
+            <p class="docs-fn__what">Every app tile, Home quick app and the tray icon use the shared 16x16 monochrome glyph from shared/icons/nvll-app-icons.json.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Look at the app tiles in the Apps view, the quick app tiles on Home, and the notification area tray icon.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-9">
+            <h4 class="docs-fn__name">Window size, position and monitor</h4>
+            <p class="docs-fn__what">Each app window, including the launcher, reopens at the size and position it last had on the same monitor. If that monitor is gone, the window moves to the main screen.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Move or resize an app window, close it, then open it again.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
         <section class="docs-group" id="group-shelf-and-window">
           <div class="docs-group__head">
             <h3 class="docs-group__name">Shelf and window</h3>
             <span class="docs-count">12</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-launcher-1">
+          <li class="docs-fn" id="fn-launcher-10">
             <h4 class="docs-fn__name">Shelf grid</h4>
-            <p class="docs-fn__what">Shows one tile for each app in the nvll catalogue, sorted by name. The grid uses three columns on a wide window, two on a narrower window and one on a small window.</p>
+            <p class="docs-fn__what">The Apps tab shows one list of all 19 shelf apps, including nvll Browser, Notes, Files, Editor, Terminal, Compress, Home, Today, Search, Sites, Phone and the rest. Nothing is under a separate group, and every app installs the same way.</p>
             <dl class="docs-fn__meta">
-              <div><dt>Run</dt><dd>Open the launcher window. Resize the window to change the number of columns.</dd></div>
+              <div><dt>Run</dt><dd>Open nvll Launcher and choose Apps at the top.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-2">
+          <li class="docs-fn" id="fn-launcher-11">
             <h4 class="docs-fn__name">Search apps</h4>
             <p class="docs-fn__what">Filters the tiles as you type. It matches the app name and the app description. A count such as 2 of 5 appears beside the box.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Type in the Search apps box at the top of the shelf.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-3">
+          <li class="docs-fn" id="fn-launcher-12">
             <h4 class="docs-fn__name">Clear search</h4>
             <p class="docs-fn__what">Empties the search box and shows the full shelf again.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose the X button inside the Search apps box, or choose Clear search in the No apps match card.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-4">
+          <li class="docs-fn" id="fn-launcher-13">
             <h4 class="docs-fn__name">Tile details</h4>
             <p class="docs-fn__what">Each tile shows the app name, its version, a short description, and either the download size and architecture or the installed version. A dot on the tile means an update is available.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Look at the tile on the shelf.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-5">
+          <li class="docs-fn" id="fn-launcher-14">
             <h4 class="docs-fn__name">Shelf summary</h4>
             <p class="docs-fn__what">The line under the Apps heading shows how many apps are on the shelf, how many are installed and how many updates are ready. The footer shows the installed app count and the apps folder.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Read the line under Apps and the footer at the bottom of the window.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-6">
+          <li class="docs-fn" id="fn-launcher-15">
             <h4 class="docs-fn__name">Check now</h4>
             <p class="docs-fn__what">Fetches the catalogue from the nvll site again and updates the tiles. The text beside the button shows the last check time, or Could not check when a check fails.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose Check now at the top right of the shelf.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-7">
+          <li class="docs-fn" id="fn-launcher-16">
             <h4 class="docs-fn__name">Move the window</h4>
             <p class="docs-fn__what">Moves the window when you drag the title bar.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Drag the nvll launcher title bar with the left mouse button.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-8">
+          <li class="docs-fn" id="fn-launcher-17">
             <h4 class="docs-fn__name">Maximize or restore the window</h4>
             <p class="docs-fn__what">Switches the window between maximized and its normal size.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Double-click the title bar.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-9">
+          <li class="docs-fn" id="fn-launcher-18">
             <h4 class="docs-fn__name">Minimize</h4>
             <p class="docs-fn__what">Sends the window to the taskbar.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose the minimize button in the title bar.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-10">
+          <li class="docs-fn" id="fn-launcher-19">
             <h4 class="docs-fn__name">Close to the tray</h4>
             <p class="docs-fn__what">Hides the window and keeps the launcher running in the tray. The first time, a tray notification says that the launcher is still running.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose the X button in the title bar, or close the window.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-11">
+          <li class="docs-fn" id="fn-launcher-20">
             <h4 class="docs-fn__name">One instance</h4>
             <p class="docs-fn__what">If nvll Launcher is already running, starting it again does not open a second copy. The running window comes to the front.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Start nvll Launcher while it is already open or in the tray.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-12">
+          <li class="docs-fn" id="fn-launcher-21">
             <h4 class="docs-fn__name">Start in the tray</h4>
             <p class="docs-fn__what">Starts the launcher without showing the window. It waits in the tray.</p>
             <dl class="docs-fn__meta">
@@ -314,35 +485,35 @@
             <span class="docs-count">5</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-launcher-13">
+          <li class="docs-fn" id="fn-launcher-22">
             <h4 class="docs-fn__name">Reading the shelf</h4>
             <p class="docs-fn__what">Shows a card while the catalogue loads for the first time.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Open the launcher while the catalogue is still loading.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-14">
+          <li class="docs-fn" id="fn-launcher-23">
             <h4 class="docs-fn__name">Empty shelf</h4>
             <p class="docs-fn__what">Shows The shelf is empty. when the catalogue lists no apps. The Check again button loads the catalogue again.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose Check again in the empty shelf card.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-15">
+          <li class="docs-fn" id="fn-launcher-24">
             <h4 class="docs-fn__name">No apps match</h4>
             <p class="docs-fn__what">Shows this card when a search finds no app. Clear search shows the whole shelf again.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose Clear search in the card.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-16">
+          <li class="docs-fn" id="fn-launcher-25">
             <h4 class="docs-fn__name">The shelf could not load</h4>
             <p class="docs-fn__what">Shows the offline card when the catalogue cannot be fetched and no tiles are shown. It shows the reason, the time of the try, and a Try again button. Installed apps still work.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose Try again in the offline card.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-17">
+          <li class="docs-fn" id="fn-launcher-26">
             <h4 class="docs-fn__name">Check failed with tiles shown</h4>
             <p class="docs-fn__what">Shows a banner with the reason and keeps the apps from the last check on the shelf.</p>
             <dl class="docs-fn__meta">
@@ -357,70 +528,70 @@
             <span class="docs-count">10</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-launcher-18">
+          <li class="docs-fn" id="fn-launcher-27">
             <h4 class="docs-fn__name">Get</h4>
             <p class="docs-fn__what">Downloads the app ZIP, checks its size and SHA-256, unpacks it and installs it to its own folder. The tile shows a progress bar with the percentage and the current step, such as Downloading, Checking the download, Unpacking or Finishing.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose Get on the app tile.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-19">
+          <li class="docs-fn" id="fn-launcher-28">
             <h4 class="docs-fn__name">Update</h4>
             <p class="docs-fn__what">Downloads the newer version and replaces the installed one. If the app is running, the tile asks you to close it first. After the update, a note tells you if an older version folder is still there.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose Update &lt;version&gt; on the tile, or choose Update to &lt;version&gt; in the tile right-click menu.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-20">
+          <li class="docs-fn" id="fn-launcher-29">
             <h4 class="docs-fn__name">Open</h4>
             <p class="docs-fn__what">Starts the installed app from its own folder.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose Open on the tile, or choose Open in the tile right-click menu.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-21">
+          <li class="docs-fn" id="fn-launcher-30">
             <h4 class="docs-fn__name">Remove</h4>
             <p class="docs-fn__what">Starts the remove step. The tile asks for confirmation with Keep and Remove buttons. Confirm removes only the apps folder for this app. For nvll Editor, it also removes the Open with entries first.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose Remove on the tile or Remove from this PC in the right-click menu, then choose Remove again to confirm or Keep to cancel.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-22">
+          <li class="docs-fn" id="fn-launcher-31">
             <h4 class="docs-fn__name">Try again</h4>
             <p class="docs-fn__what">If a download or install fails, the tile shows the reason and the Get button changes to Try again. Choosing it starts the same install again.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose Try again on the tile after a failed install or update.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-23">
+          <li class="docs-fn" id="fn-launcher-32">
             <h4 class="docs-fn__name">Get pack</h4>
             <p class="docs-fn__what">Downloads a shared pack that an installed app needs but does not have, such as the media tools pack. One copy of a pack serves every app that needs it.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose Get pack on the tile when it appears. The tile shows Needs the shared &lt;name&gt; pack.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-24">
+          <li class="docs-fn" id="fn-launcher-33">
             <h4 class="docs-fn__name">Shared pack offer</h4>
             <p class="docs-fn__what">When you remove the last app that uses a shared pack, a banner offers Remove pack or Keep. Remove pack deletes the pack folder. Keep leaves it for a later install.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Remove the last app that uses the pack, then choose Remove pack or Keep in the banner above the shelf.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-25">
+          <li class="docs-fn" id="fn-launcher-34">
             <h4 class="docs-fn__name">Tile right-click menu</h4>
             <p class="docs-fn__what">A menu with the actions that apply to the tile now: Open, Update to &lt;version&gt;, Remove from this PC, Reveal folder in Explorer and Copy version. Items that cannot run are left out.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Right-click the app tile.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-26">
+          <li class="docs-fn" id="fn-launcher-35">
             <h4 class="docs-fn__name">Reveal folder in Explorer</h4>
             <p class="docs-fn__what">Opens the installed version folder for the app in File Explorer.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Right-click the app tile, then choose Reveal folder in Explorer.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-27">
+          <li class="docs-fn" id="fn-launcher-36">
             <h4 class="docs-fn__name">Copy version</h4>
             <p class="docs-fn__what">Copies the installed version, or the catalogue version when the app is not installed, to the clipboard.</p>
             <dl class="docs-fn__meta">
@@ -435,7 +606,7 @@
             <span class="docs-count">3</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-launcher-28">
+          <li class="docs-fn" id="fn-launcher-37">
             <h4 class="docs-fn__name">Automatic app update check</h4>
             <p class="docs-fn__what">Checks the catalogue on launch and every hour. When a newer version appears, the tile gets a dot and, if the launcher was already running, a tray notification appears.</p>
             <dl class="docs-fn__meta">
@@ -443,14 +614,14 @@
               <div><dt>Setting</dt><dd>Check for updates on launch and every hour</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-29">
+          <li class="docs-fn" id="fn-launcher-38">
             <h4 class="docs-fn__name">Update notification</h4>
             <p class="docs-fn__what">Shows a tray notification with the name of the app or the count of apps that have a new version. One notification shows for each app version.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Wait for an update to appear while the launcher is running, or after a manual check.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-30">
+          <li class="docs-fn" id="fn-launcher-39">
             <h4 class="docs-fn__name">Launcher update bar</h4>
             <p class="docs-fn__what">Appears above the shelf when the site lists a newer nvll Launcher version. The button shows Update &lt;version&gt;. It downloads the setup, checks its size and SHA-256, starts the setup, then closes the old copy.</p>
             <dl class="docs-fn__meta">
@@ -465,35 +636,35 @@
             <span class="docs-count">5</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-launcher-31">
+          <li class="docs-fn" id="fn-launcher-40">
             <h4 class="docs-fn__name">Tray icon</h4>
             <p class="docs-fn__what">Shows the launcher in the Windows notification area and keeps the launcher running when the window is hidden. The icon returns after Explorer restarts.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>The icon appears when nvll Launcher starts.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-32">
+          <li class="docs-fn" id="fn-launcher-41">
             <h4 class="docs-fn__name">Open from the tray</h4>
             <p class="docs-fn__what">Shows the shelf window and brings it to the front.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Click the tray icon once, or right-click it and choose Open nvll Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-33">
+          <li class="docs-fn" id="fn-launcher-42">
             <h4 class="docs-fn__name">Check for updates now</h4>
             <p class="docs-fn__what">Checks the catalogue for new app versions straight away.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Right-click the tray icon, then choose Check for updates now.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-34">
+          <li class="docs-fn" id="fn-launcher-43">
             <h4 class="docs-fn__name">Quit from the tray</h4>
             <p class="docs-fn__what">Closes the launcher, saves settings and removes the tray icon.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Right-click the tray icon, then choose Quit nvll Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-35">
+          <li class="docs-fn" id="fn-launcher-44">
             <h4 class="docs-fn__name">Tray menu keys</h4>
             <p class="docs-fn__what">The tray menu takes keyboard focus. Escape closes it, and clicking elsewhere closes it.</p>
             <dl class="docs-fn__meta">
@@ -508,14 +679,14 @@
             <span class="docs-count">7</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-launcher-36">
+          <li class="docs-fn" id="fn-launcher-45">
             <h4 class="docs-fn__name">Open Settings</h4>
             <p class="docs-fn__what">Opens the Settings card over the shelf. It shows the launcher version and architecture.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Choose the gear button in the title bar.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-37">
+          <li class="docs-fn" id="fn-launcher-46">
             <h4 class="docs-fn__name">Check for updates on launch and every hour</h4>
             <p class="docs-fn__what">Turns the hourly update check on or off and saves the choice. When off, the hourly check stops. The shelf still loads at launch, and Check now still works.</p>
             <dl class="docs-fn__meta">
@@ -523,7 +694,7 @@
               <div><dt>Setting</dt><dd>Check for updates on launch and every hour</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-38">
+          <li class="docs-fn" id="fn-launcher-47">
             <h4 class="docs-fn__name">Start with Windows, in the tray</h4>
             <p class="docs-fn__what">Adds or removes a per-user Windows startup entry that starts the launcher with --tray when you sign in. The box shows the current startup state each time Settings opens.</p>
             <dl class="docs-fn__meta">
@@ -531,7 +702,7 @@
               <div><dt>Setting</dt><dd>Start with Windows, in the tray</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-39">
+          <li class="docs-fn" id="fn-launcher-48">
             <h4 class="docs-fn__name">Theme</h4>
             <p class="docs-fn__what">Shows the current theme. The launcher always follows the Windows light or dark setting and changes when Windows changes.</p>
             <dl class="docs-fn__meta">
@@ -539,21 +710,21 @@
               <div><dt>Setting</dt><dd>Theme</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-40">
+          <li class="docs-fn" id="fn-launcher-49">
             <h4 class="docs-fn__name">Remove Open with entries</h4>
             <p class="docs-fn__what">Removes the nvll Editor entries from the Windows Open with list. A status line in Settings says if it worked. nvll Editor adds the entries again when you install it from the shelf.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Settings, then choose Remove in the Open with row.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-41">
+          <li class="docs-fn" id="fn-launcher-50">
             <h4 class="docs-fn__name">Quit nvll Launcher</h4>
             <p class="docs-fn__what">Closes the launcher fully and removes the tray icon.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Settings, then choose Quit nvll Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-42">
+          <li class="docs-fn" id="fn-launcher-51">
             <h4 class="docs-fn__name">Close Settings</h4>
             <p class="docs-fn__what">Closes the Settings card and returns to the shelf.</p>
             <dl class="docs-fn__meta">
@@ -568,21 +739,21 @@
             <span class="docs-count">3</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-launcher-43">
+          <li class="docs-fn" id="fn-launcher-52">
             <h4 class="docs-fn__name">Focus the search box</h4>
             <p class="docs-fn__what">Moves the cursor to the Search apps box and selects its text.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Press Ctrl+F in the launcher window.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-44">
+          <li class="docs-fn" id="fn-launcher-53">
             <h4 class="docs-fn__name">Focus the search box with a slash</h4>
             <p class="docs-fn__what">Moves the cursor to the Search apps box when you are not typing in a text box.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Press / in the launcher window.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-45">
+          <li class="docs-fn" id="fn-launcher-54">
             <h4 class="docs-fn__name">Escape</h4>
             <p class="docs-fn__what">Closes Settings when it is open. Otherwise it clears the search box when it has text.</p>
             <dl class="docs-fn__meta">
@@ -597,58 +768,58 @@
             <span class="docs-count">8</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-launcher-46">
+          <li class="docs-fn" id="fn-launcher-55">
             <h4 class="docs-fn__name">Setup window</h4>
             <p class="docs-fn__what">Shows the install folder, a Browse button, two checkboxes and the Install and Cancel buttons. It installs for the current user without administrator rights.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Run nvll-launcher-&lt;version&gt;-x64-setup.exe.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-47">
+          <li class="docs-fn" id="fn-launcher-56">
             <h4 class="docs-fn__name">Install folder</h4>
             <p class="docs-fn__what">Sets the folder for the launcher program. The default is %LOCALAPPDATA%\Programs\nvll Launcher.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Type in the Install folder box in the setup, or choose Browse.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-48">
+          <li class="docs-fn" id="fn-launcher-57">
             <h4 class="docs-fn__name">Create a desktop shortcut</h4>
             <p class="docs-fn__what">Adds a desktop shortcut when ticked. It is not ticked by default.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Tick or untick Create a desktop shortcut in the setup.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-49">
+          <li class="docs-fn" id="fn-launcher-58">
             <h4 class="docs-fn__name">Launch nvll Launcher after installation</h4>
             <p class="docs-fn__what">Starts the launcher when the setup finishes. It is ticked by default.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Tick or untick Launch nvll Launcher after installation in the setup.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-50">
+          <li class="docs-fn" id="fn-launcher-59">
             <h4 class="docs-fn__name">Silent install options</h4>
             <p class="docs-fn__what">The setup takes these options: /S for silent mode, /D=&lt;path&gt; for the install folder, /LAUNCH=0 to skip the start after install, /NOSTARTMENU to skip the Start menu shortcut, /NODESKTOP to skip the desktop shortcut and /NOREG to skip the uninstall registry entry.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Run the setup file from a command prompt with the options, for example nvll-launcher-0.2.7-x64-setup.exe /S /LAUNCH=0.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-51">
+          <li class="docs-fn" id="fn-launcher-60">
             <h4 class="docs-fn__name">Remove nvll Launcher</h4>
             <p class="docs-fn__what">Opens a removal window with a Remove button and a Cancel button. The launcher, its shortcuts and its registry entry are removed. Installed nvll apps and browser data stay.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Run nvll-uninstall.exe, or open Windows Settings, Installed apps, find nvll Launcher and choose Uninstall.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-52">
+          <li class="docs-fn" id="fn-launcher-61">
             <h4 class="docs-fn__name">Also remove launcher settings</h4>
             <p class="docs-fn__what">When ticked in the removal window, deletes the launcher settings folder. Installed apps stay.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Tick Also remove launcher settings in the removal window, then choose Remove. From a command prompt, run nvll-uninstall.exe with the /DATA option.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-53">
+          <li class="docs-fn" id="fn-launcher-62">
             <h4 class="docs-fn__name">Data folders</h4>
-            <p class="docs-fn__what">Launcher settings are in %LOCALAPPDATA%\nvll\launcher, installed apps in %LOCALAPPDATA%\nvll\apps, shared packs in %LOCALAPPDATA%\nvll\packs and logs in %LOCALAPPDATA%\nvll\logs.</p>
+            <p class="docs-fn__what">nvll keeps profile data in %LOCALAPPDATA%\nvll\profiles\&lt;profile-id&gt;\data. For the Default profile this is %LOCALAPPDATA%\nvll\profiles\default\data, with launcher settings in launcher, installed apps in apps, shared packs in packs and logs in logs. The profile registry is %LOCALAPPDATA%\nvll\profiles.json.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Open the folders in File Explorer.</dd></div>
             </dl>
@@ -661,18 +832,118 @@
             <span class="docs-count">2</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-launcher-54">
+          <li class="docs-fn" id="fn-launcher-63">
             <h4 class="docs-fn__name">--install &lt;app-id&gt;</h4>
             <p class="docs-fn__what">Loads the real shelf, then installs one app from it and prints the progress. Add --report &lt;path&gt; to write a JSON report. The command exits with 0 on success.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Run nvll-launcher.exe --install nvll-video --report report.json.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-launcher-55">
+          <li class="docs-fn" id="fn-launcher-64">
             <h4 class="docs-fn__name">NVLL_LAUNCHER_DATA_DIR, NVLL_LAUNCHER_APPS_DIR and NVLL_LAUNCHER_PACKS_DIR</h4>
             <p class="docs-fn__what">Environment variables that override the launcher data folder, the apps folder and the packs folder.</p>
             <dl class="docs-fn__meta">
               <div><dt>Run</dt><dd>Set the variables before you start nvll Launcher.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-clipboard-history-backups-and-crash-rescue">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Clipboard history, backups and crash rescue</h3>
+            <span class="docs-count">4</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-launcher-65">
+            <h4 class="docs-fn__name">Clipboard history</h4>
+            <p class="docs-fn__what">A launcher panel that keeps the last 20 copied text items from nvll copy actions, including text copied in nvll Browser, in a local file. Items can be pinned, searched, copied again and cleared. Vault passwords and password fields are never recorded.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Choose the clipboard button in the title bar, or press Ctrl+Shift+V.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-66">
+            <h4 class="docs-fn__name">Backups</h4>
+            <p class="docs-fn__what">Settings saves a dated zip of settings, themes and icon choice, shortcuts, saved tab workspaces, sites, notes, tasks, bookmarks, history, reading list, session, downloads, and vault.dat or logins.dat when they can be copied safely. nvll keeps the last 7 backups and takes one automatic backup each day. Restore lists the backups and asks first.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open Settings, find Backups, choose Back up now or Restore.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-67">
+            <h4 class="docs-fn__name">Go back rollback</h4>
+            <p class="docs-fn__what">nvll keeps the last two versions of each installed app. Settings shows every app with its version and kept copy count. Go back asks first, switches to the older kept copy and keeps app data.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open Settings, find Installed apps and Go back, then choose Go back on an app that has an older kept copy.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-68">
+            <h4 class="docs-fn__name">Crash rescue</h4>
+            <p class="docs-fn__what">A short crash note keeps the version, time and last activity when the launcher, nvll Browser or another app stops. The next launcher start shows a nvll closed unexpectedly card with Continue and Dismiss. Continue reopens the apps that were open last time. nvll Browser also writes a page crash note and offers its own restore bar for tabs.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Start nvll Launcher after a stop, then choose Continue or Dismiss on the card. In nvll Browser, choose Restore session on the bar.</dd></div>
+            </dl>
+          </li>
+          </ul>
+        </section>
+        <section class="docs-group" id="group-profiles-offline-shelf-and-data-meter">
+          <div class="docs-group__head">
+            <h3 class="docs-group__name">Profiles, offline shelf and data meter</h3>
+            <span class="docs-count">8</span>
+          </div>
+          <ul class="docs-fn-list">
+          <li class="docs-fn" id="fn-launcher-69">
+            <h4 class="docs-fn__name">Local profiles</h4>
+            <p class="docs-fn__what">nvll keeps two or more local profiles on one PC, for example Sushi and Guest. Each profile has its own folder with its own settings, theme, apps list, tabs and saved workspaces, notes, tasks, sites, clipboard history, history, bookmarks and vault. The first existing data becomes the Default profile on upgrade without loss.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Profiles → type a name in New profile name → Add profile.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-70">
+            <h4 class="docs-fn__name">Switch profile</h4>
+            <p class="docs-fn__what">The launcher reloads the chosen profile in one click, without a Windows account. The avatar button in the title bar opens a small profile list. The tray menu also lists the profiles. Profiles have no passwords and are not security against someone on the same Windows account.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Click the profile avatar button and choose a profile, or right-click the tray icon and choose a profile.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-71">
+            <h4 class="docs-fn__name">Profile folders</h4>
+            <p class="docs-fn__what">Profiles sit in separate folders under the nvll data folder. The registry is %LOCALAPPDATA%\nvll\profiles.json. Profile data is in %LOCALAPPDATA%\nvll\profiles\&lt;profile-id&gt;\data, with apps, browser, sites, notes, tasks and the other app data for that profile.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open %LOCALAPPDATA%\nvll\profiles in File Explorer.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-72">
+            <h4 class="docs-fn__name">Keep a page or saved site offline</h4>
+            <p class="docs-fn__what">Mark a browser page or a site in nvll Sites as Keep offline. nvll saves the title, text and links locally under the browser offline folder. Distant images, scripts and logins are not saved.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>nvll Browser reading list button → Keep this page offline, or nvll Sites tile → Keep offline.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-73">
+            <h4 class="docs-fn__name">Offline copy badge and online pages</h4>
+            <p class="docs-fn__what">With no network, a kept page opens in nvll Browser with a small Offline copy badge. A saved site from nvll Sites opens in nvll Browser in a clean frame with the Offline copy badge. It also opens the offline copy if the live page fails to connect. When online, the page opens live.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Open the kept page in nvll Browser, or click a saved site tile in nvll Sites, with no network and then with a network.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-74">
+            <h4 class="docs-fn__name">Offline shelf list</h4>
+            <p class="docs-fn__what">Settings lists each offline item with its title, address, size and a Remove button. Remove deletes the saved copy and its folder.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Offline shelf → Remove on an item.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-75">
+            <h4 class="docs-fn__name">Data and storage meter</h4>
+            <p class="docs-fn__what">Settings shows how much disk each app data folder uses and how much each saved site uses for cache, site data and any offline copy. It shows a simple total, a small bar for each row and a Clear button for each app folder and saved site. Clear asks to confirm and names the exact folder or site before anything is removed.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Data and storage → read the rows, then choose Clear on a row.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-launcher-76">
+            <h4 class="docs-fn__name">Clear app or site data</h4>
+            <p class="docs-fn__what">Clear app data deletes only the contents of the named app data folder. Clear site data deletes cookies, local site data and any offline copy for that one saved site. Other folders and sites stay.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>Run</dt><dd>Settings → Data and storage → Clear → read the confirm → Clear now or Cancel.</dd></div>
             </dl>
           </li>
           </ul>
@@ -689,10 +960,121 @@
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-8-0" data-app="launcher" data-version="0.8.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Launcher</span>
+              <div class="timeline__version"><span>v0.8.0</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-18">Dec 18, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Home and Apps tabs, one app list, and nvll Browser as a download.</h3>
+              <p>nvll Launcher is a shell with two tabs: Home with the clock, date, greeting, widgets and Continue where you left off, and Apps with one list of all 19 shelf apps. nvll Browser is a normal downloadable app again with its full feature set and its own version, and nvll Sites opens saved sites in nvll Browser in a clean frame. The separate shelf groups are gone.</p>
+              <ul class="timeline__points">
+                <li>Two tabs only: Home and Apps</li>
+                <li>One Apps list with all 19 shelf apps, including nvll Browser</li>
+                <li>nvll Browser is a downloadable shelf app again (v1.5.0)</li>
+                <li>nvll Sites 1.2.0 opens saved sites in nvll Browser in a clean frame</li>
+                <li>No separate shelf groups or computer-only headings</li>
+                <li>Android app keeps its own tabs: Home, Browser and Apps</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-7-0" data-app="launcher" data-version="0.7.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Launcher</span>
+              <div class="timeline__version"><span>v0.7.0</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Full look refresh across the launcher, browser and Sites.</h3>
+              <p>A cleaner look with near-black and grey surfaces, one type scale, softer corners, clearer buttons and hover states, tidy empty states and more even spacing. Home, Apps, nvll Browser, Settings, Sites, clipboard history, profiles, backups and the tray menu all use the same refreshed controls. Dark, Light, ink and High contrast themes stay readable, and purple marks focus, selection and the cursor only.</p>
+              <ul class="timeline__points">
+                <li>Refreshed near-black and grey palette for Dark, Light and ink themes</li>
+                <li>One type scale, softer corners and even spacing on Home and Apps</li>
+                <li>Clearer buttons, hover states, focus rings and checkboxes</li>
+                <li>Refreshed Settings panel, clipboard history, profiles and tray menu</li>
+                <li>Matching browser pages, new tab and nvll Sites look</li>
+                <li>Settings panel fits the default window again</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-6-0" data-app="launcher" data-version="0.6.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Launcher</span>
+              <div class="timeline__version"><span>v0.6.0</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Data meter, offline shelf and local profiles.</h3>
+              <p>Settings gains Data and storage with a bar and Clear button for each app folder and saved site, an Offline shelf list with size and Remove, and local profiles with one-click switching. A kept page or saved site opens in nvll Browser with an Offline copy badge when there is no network.</p>
+              <ul class="timeline__points">
+                <li>Data and storage meter with total, bars and confirmed Clear for apps and saved sites</li>
+                <li>Keep offline for nvll Browser pages and nvll Sites tiles</li>
+                <li>Offline copy badge and live open when online</li>
+                <li>Offline shelf list with size and Remove</li>
+                <li>Local profiles with one-click switch from the avatar button and tray menu</li>
+                <li>Existing data becomes the Default profile on upgrade</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-5-0" data-app="launcher" data-version="0.5.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Launcher</span>
+              <div class="timeline__version"><span>v0.5.0</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Clipboard history, backups, Go back and crash rescue.</h3>
+              <p>The launcher gains a local clipboard history panel, dated backups with restore, Go back rollback that keeps the last two versions, and crash rescue for the launcher, nvll Browser and apps.</p>
+              <ul class="timeline__points">
+                <li>Clipboard history with pin, search, copy again and clear all</li>
+                <li>Backups in Settings with daily automatic backup, keep 7 and confirmed restore</li>
+                <li>Go back keeps the last two app versions and app data</li>
+                <li>Crash notes with version, time and last activity</li>
+                <li>nvll closed unexpectedly card with Continue and Dismiss</li>
+                <li>Full nvll Browser feature set carried into nvll Browser 1.5.0</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-4-0" data-app="launcher" data-version="0.4.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Launcher</span>
+              <div class="timeline__version"><span>v0.4.0</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Browser merged into the launcher (corrected in 0.8.0).</h3>
+              <p>For a short time nvll Browser ran inside nvll Launcher and the shelf used two groups. Version 0.8.0 corrects this: nvll Browser is a separate downloadable app again and Apps is one list.</p>
+              <ul class="timeline__points">
+                <li>Temporary merge of nvll Browser into nvll Launcher</li>
+                <li>Temporary two-group shelf</li>
+                <li>nvll Sites app and clean site frame</li>
+                <li>Corrected in 0.8.0</li>
+              </ul>
+            </div>
+          </li>
+          <li class="timeline__item" id="history-0-3-0" data-app="launcher" data-version="0.3.0">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Launcher</span>
+              <div class="timeline__version"><span>v0.3.0</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Home view, Continue where you left off and shared icons.</h3>
+              <p>nvll Launcher opens on a starter Home page with a clock, greeting and live cards for now playing, tasks and downloads. It offers to reopen last session's apps and nvll Browser tabs, remembers each window's size and monitor, and uses the shared monochrome icon for every app.</p>
+              <ul class="timeline__points">
+                <li>Home starter page and live widgets</li>
+                <li>Continue where you left off</li>
+                <li>18 shared monochrome icons</li>
+                <li>Themes and accent hue in nvll Settings</li>
+                <li>Window size, position and monitor memory</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-2-9" data-app="launcher" data-version="0.2.9">
             <div class="timeline__meta">
               <span class="timeline__app">nvll Launcher</span>
-              <div class="timeline__version"><span>v0.2.9</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.2.9</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -791,14 +1173,13 @@
           <h3>Docs</h3>
           <ul>
             <li><a href="index.html">All apps</a></li>
-            <li><a href="os.html">nvll OS</a></li>
             <li><a href="launcher.html">nvll Launcher</a></li>
             <li><a href="browser.html">nvll Browser</a></li>
             <li><a href="files.html">nvll Files</a></li>
             <li><a href="notes.html">nvll Notes</a></li>
             <li><a href="editor.html">nvll Editor</a></li>
-            <li><a href="video.html">nvll Video</a></li>
             <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="video.html">nvll Video</a></li>
             <li><a href="player.html">nvll Player</a></li>
             <li><a href="terminal.html">nvll Terminal</a></li>
             <li><a href="read.html">nvll Read</a></li>
@@ -811,6 +1192,7 @@
             <li><a href="today.html">nvll Today</a></li>
             <li><a href="journal.html">nvll Journal</a></li>
             <li><a href="phone.html">nvll Phone</a></li>
+            <li><a href="sites.html">nvll Sites</a></li>
           </ul>
         </div>
 

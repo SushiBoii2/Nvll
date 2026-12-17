@@ -2,9 +2,9 @@
   "id": "home",
   "name": "nvll Home",
   "shortDescription": "A local start page with today's date, Open Tasks, recent files, pinned Notes and one search box that finds across Tasks, Notes, Files and Board.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "size": "66.3 MB",
-  "sizeBytes": 69502431,
+  "sizeBytes": 69520370,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/home",
@@ -183,6 +183,17 @@
     "There are no accounts, no cloud sync, no widgets, no weather and no web search."
   ],
   "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.0.3",
+      "title": "Shared icon, window memory and theme support.",
+      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+      "points": [
+        "Shared monochrome app icon",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
     {
       "date": "2026-12-16",
       "version": "1.0.2",
