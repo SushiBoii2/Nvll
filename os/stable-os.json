@@ -1,7 +1,7 @@
 {
-  "version": "0.3.36",
-  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.36.iso",
-  "notes": "apps-scrollback-word-select",
-  "size": 9537536,
-  "sha256": "b1300f460925360ab1cff14e0a755e06d75a9dfcc7dab28594ff8e01148599ce"
+  "version": "0.3.37",
+  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.37.iso",
+  "notes": "time-zones-dst-ntp-static-ip",
+  "size": 9553920,
+  "sha256": "911af76a0b2f70d36e4060abf33ca6e231a540bf0ffd29ba31ab68f22c551053"
 }
