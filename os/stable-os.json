@@ -1,7 +1,7 @@
 {
-  "version": "0.3.39",
-  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.39.iso",
-  "notes": "64k-editor-notes",
-  "size": 9555968,
-  "sha256": "5fa3e16832821d1270cdb6323f03a54d79bad82abd5ae45383ef560b09b83709"
+  "version": "0.3.40",
+  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.40.iso",
+  "notes": "tls-https",
+  "size": 9568256,
+  "sha256": "901afaaa2e2f35988607be8bd5d244eeeb4d07dda4bcb6c6d978a000de3a2555"
 }

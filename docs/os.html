@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.39.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.40.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.39.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.40.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.39</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.40</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.39</span>
-          <h3>nvll OS 0.3.39 — Editor and Notes 64 KiB text limit</h3>
+          <span class="micro">Latest stable · v0.3.40</span>
+          <h3>nvll OS 0.3.40 — Public HTTPS TLS fixes and Browser page cap</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>5fa3e16832821d1270cdb6323f03a54d79bad82abd5ae45383ef560b09b83709</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.39.iso" download>Download ISO (9.1 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.39.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>901afaaa2e2f35988607be8bd5d244eeeb4d07dda4bcb6c6d978a000de3a2555</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.40.iso" download>Download ISO (9.1 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.40.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.39.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.40.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. Close the About window to see the desktop.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -251,9 +251,9 @@
           </li>
           <li class="docs-fn" id="fn-os-2">
             <h4 class="docs-fn__name">Download the ISO</h4>
-            <p class="docs-fn__what">nvll-os-0.3.39.iso is a bootable UEFI image, 9,555,968 bytes (9.1 MB), with SHA-256 5fa3e16832821d1270cdb6323f03a54d79bad82abd5ae45383ef560b09b83709. It is not a Windows installer. Do not double-click it in Windows.</p>
+            <p class="docs-fn__what">nvll-os-0.3.40.iso is a bootable UEFI image, 9,568,256 bytes (9.1 MB), with SHA-256 901afaaa2e2f35988607be8bd5d244eeeb4d07dda4bcb6c6d978a000de3a2555. It is not a Windows installer. Do not double-click it in Windows.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.39.iso.</dd></div>
+              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.40.iso.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-3">
@@ -281,7 +281,7 @@
             <h4 class="docs-fn__name">QEMU settings</h4>
             <p class="docs-fn__what">The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.39.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
+              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.40.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-7">
@@ -442,7 +442,7 @@
           </li>
           <li class="docs-fn" id="fn-os-27">
             <h4 class="docs-fn__name">About</h4>
-            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.39. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
+            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.40. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, About.</dd></div>
             </dl>
@@ -520,7 +520,7 @@
           </li>
           <li class="docs-fn" id="fn-os-37">
             <h4 class="docs-fn__name">Browser</h4>
-            <p class="docs-fn__what">A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS (with the same TLS client, certificate checks and six pinned roots as the updater), follows a few redirects, and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 256 KiB. Alt+Left or Backspace on the page goes back; F1 shows help.</p>
+            <p class="docs-fn__what">A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS with the same TLS client, certificate checks and nine pinned roots as the updater. The TLS client offers TLS 1.3 with ChaCha20-Poly1305 or AES-128-GCM and TLS 1.2 ECDHE AES-GCM. It follows a few redirects and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 1 MiB of HTML; rendered text stops at 256 KiB and 64 links are kept. A bad certificate shows the plain line page failed: TLS failed. Alt+Left or Backspace on the page goes back; F1 shows help.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Browser from the desktop, start menu or Launcher. A home page shows hints such as http://10.0.2.2/.</dd></div>
             </dl>
@@ -656,7 +656,7 @@
           <ul class="docs-fn-list">
           <li class="docs-fn" id="fn-os-53">
             <h4 class="docs-fn__name">Editor and text caps</h4>
-            <p class="docs-fn__what">Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal keeps a 6144-byte buffer. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 256 KiB, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.</p>
+            <p class="docs-fn__what">Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal keeps a 6144-byte buffer. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB.</dd></div>
             </dl>
@@ -670,9 +670,9 @@
           </li>
           <li class="docs-fn" id="fn-os-55">
             <h4 class="docs-fn__name">Network and TLS limits</h4>
-            <p class="docs-fn__what">There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses six pinned roots; it does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521, RSA keys over 8192 bits and most root chains are refused with a plain message. A CRL is checked only when the certificate names a distribution point, over HTTP. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.</p>
+            <p class="docs-fn__what">There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses nine pinned roots and speaks TLS 1.3 (ChaCha20-Poly1305 or AES-128-GCM, x25519 or P-256) and TLS 1.2 (ECDHE secp256r1 with AES-128/256-GCM and SHA-256/384). It does not implement TLS 1.3 AES-256-GCM-SHA384, HelloRetryRequest, CBC or RSA key exchange. Certificate chains stop at 16 certificates and 48 KiB, handshake messages at 49,152 bytes and the transcript at 81,920 bytes. The CRL fetcher buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded; the Browser does not fetch CRLs. It does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Use an e1000 adapter. Expect many public HTTPS sites to be refused by name rather than loaded.</dd></div>
+              <div><dt>How</dt><dd>Use an e1000 adapter. Ordinary public HTTPS sites load; unsupported suites, over-limit chains or untrusted roots are refused by name.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-56">
@@ -691,7 +691,7 @@
           </li>
           <li class="docs-fn" id="fn-os-58">
             <h4 class="docs-fn__name">Tested and untested paths</h4>
-            <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was not re-run on every release; 0.3.36 to 0.3.38 is the latest proven end-to-end path, and 0.3.37 to 0.3.38 was not run separately. 0.3.38 to 0.3.39 was not re-run separately.</p>
+            <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was not re-run on every release; 0.3.36 to 0.3.38 is the latest proven end-to-end path, and 0.3.37 to 0.3.38, 0.3.38 to 0.3.39 and 0.3.39 to 0.3.40 were not run separately.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested.</dd></div>
             </dl>
@@ -707,14 +707,34 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.39, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.40, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-40" data-app="os" data-version="0.3.40">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.40</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Public HTTPS TLS fixes and Browser page cap</h3>
+              <p>Fixes TLS so ordinary public HTTPS sites load in the Browser: adds AES-128-GCM, P-256 key shares, TLS 1.2 SHA-384/AES-GCM and new pinned roots, and raises Browser HTML to 1 MiB.</p>
+              <ul class="timeline__points">
+                <li>example.com loads via pinned SSL.com TLS ECC Root CA 2022</li>
+                <li>bing.com loads with TLS 1.3 AES-128-GCM and P-256; www.bing.com verifies via DigiCert Global Root G3</li>
+                <li>TLS 1.2 ECDHE AES-GCM SHA-256/384 and NewSessionTicket transcript</li>
+                <li>Chains up to 16 certificates and 48 KiB; 30,658-byte chain proof</li>
+                <li>github.com loads with a lazy 1 MiB Browser HTML buffer</li>
+                <li>Bad certificate refused with a plain line; HTTP still loads</li>
+                <li>Fresh disk QEMU proof: example.com, wikipedia.org plus link, github.com, bing.com</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-39" data-app="os" data-version="0.3.39">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.39</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.39</span></div>
               <time datetime="2026-12-17">Dec 17, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1480,16 +1500,16 @@
             <li>The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.</li>
             <li>There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.</li>
             <li>The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.</li>
-            <li>Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal keeps a 6144-byte buffer. Browser stops at 256 KiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.</li>
-            <li>TLS gaps: six pinned roots only; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. ECDSA P-521, RSA keys over 8192 bits and most public root chains are refused with a plain message.</li>
-            <li>The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. A CRL is checked only when the certificate names a distribution point, and it is fetched over HTTP.</li>
+            <li>Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal keeps a 6144-byte buffer. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.</li>
+            <li>TLS gaps: nine pinned roots; no TLS 1.3 AES-256-GCM-SHA384 or HelloRetryRequest; TLS 1.2 is secp256r1 only with no CBC or RSA key exchange; chains stop at 16 certificates and 48 KiB; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. A CRL fetch buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message.</li>
+            <li>The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. The Browser does not fetch CRLs; the shell CRL fetcher buffers 16 KiB and 64 serials and uses HTTP.</li>
             <li>Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.</li>
             <li>One window per app kind and six window slots. Desktop icons are fixed in place. A middle click does nothing.</li>
             <li>Display resolution is fixed by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered.</li>
             <li>nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.</li>
             <li>The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.</li>
             <li>NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.</li>
-            <li>Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.36 to 0.3.38; 0.3.37 to 0.3.38 and 0.3.38 to 0.3.39 were not run separately.</li>
+            <li>Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.36 to 0.3.38; 0.3.37 to 0.3.38, 0.3.38 to 0.3.39 and 0.3.39 to 0.3.40 were not run separately.</li>
             <li>No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97.</li>
         </ul>
       </section>
