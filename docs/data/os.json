@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.40.",
-  "version": "0.3.40",
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.41.",
+  "version": "0.3.41",
   "size": "9.1 MB",
-  "sizeBytes": 9568256,
+  "sizeBytes": 9574400,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.40.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.41.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -100,8 +100,8 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.40.iso is a bootable UEFI image, 9,568,256 bytes (9.1 MB), with SHA-256 901afaaa2e2f35988607be8bd5d244eeeb4d07dda4bcb6c6d978a000de3a2555. It is not a Windows installer. Do not double-click it in Windows.",
-          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.40.iso."
+          "what": "nvll-os-0.3.41.iso is a bootable UEFI image, 9,574,400 bytes (9.1 MB), with SHA-256 e15b1aaccdff74c34d0173567754e9e6eb88c796e57f7e0a29518ebfa618a1c0. It is not a Windows installer. Do not double-click it in Windows.",
+          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.41.iso."
         },
         {
           "name": "Stable update manifest",
@@ -235,7 +235,7 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.40. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.41. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
@@ -270,7 +270,7 @@
         },
         {
           "name": "Notes",
-          "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory.",
+          "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory.",
           "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked."
         },
         {
@@ -325,7 +325,7 @@
         },
         {
           "name": "Journal",
-          "what": "Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 6144-byte buffer, undo/redo, selection and shared clipboard. Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.",
+          "what": "Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Entries over 65536 bytes show the plain line entry too large (max 65536 bytes). Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.",
           "how": "Install Journal from Launcher, Extensions, then open it and press Ctrl+N to start today's entry."
         },
         {
@@ -345,7 +345,7 @@
         },
         {
           "name": "Tables",
-          "what": "A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width and long cell text is clipped; there is no horizontal table scroll.",
+          "what": "A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. The footer shows a cell view line with the full value of the selected cell and a position counter; Shift+Left and Shift+Right scroll the focused cell in 8-character steps, and Enter/F2 opens a wide edit input across the window. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width; the grid itself does not scroll sideways, but the cell view line and horizontal table scroll of the focused cell show and edit the full value.",
           "how": "Install Tables from Launcher, Extensions, then open a .csv file from its file list."
         }
       ]
@@ -410,7 +410,7 @@
         },
         {
           "name": "Tested and untested paths",
-          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was not re-run on every release; 0.3.36 to 0.3.38 is the latest proven end-to-end path, and 0.3.37 to 0.3.38, 0.3.38 to 0.3.39 and 0.3.39 to 0.3.40 were not run separately.",
+          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 on an installed disk; older releases were not re-run in this pass.",
           "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
         }
       ]
@@ -434,6 +434,20 @@
     "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
   ],
   "history": [
+    {
+      "date": "2026-12-17",
+      "version": "0.3.41",
+      "title": "Tables cell view, Notes drag select and Journal 64 KiB",
+      "summary": "Polishes three limits: Tables shows and edits the full focused cell with a footer view line, Shift+Left/Right horizontal scroll and a wide edit input; Notes supports mouse-drag selection with cut/copy/paste; Journal raises its buffer from 6144 bytes to 65536 bytes (64 KiB).",
+      "points": [
+        "Tables footer cell view line shows the full selected cell and position counter",
+        "Shift+Left/Right scrolls the focused cell in 8-character steps; Enter/F2 opens a wide edit input",
+        "Tables arrows, edit, add/delete row, sort and Ctrl+S kept; checked at 100% and 150%",
+        "Notes click-and-drag selection with Ctrl+C/X/V; checked at 100% and 150%",
+        "Journal 64 KiB buffer with plain over-limit error; checked at 100% and 150%",
+        "QEMU update path proven from 0.3.39 to 0.3.41: check, download, hash match, apply, reboot, user file kept"
+      ]
+    },
     {
       "date": "2026-12-17",
       "version": "0.3.40",
