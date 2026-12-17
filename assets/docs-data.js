@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-17T20:41:13.289Z",
+  "generated": "2026-12-17T22:18:01.515Z",
   "apps": [
     {
       "id": "launcher",
@@ -11641,15 +11641,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.44.",
-      "version": "0.3.44",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.45.",
+      "version": "0.3.45",
       "size": "9.2 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.44.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.45.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. Close the About window to see the desktop.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -11750,8 +11750,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.44.iso is a bootable UEFI image, 9,619,456 bytes (9.2 MB), with SHA-256 9bf2e3853f7adfa7325913c03ea83bfe1ba32308ccff5eb61b70ff189b3a52b8. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.44.iso."
+              "what": "nvll-os-0.3.45.iso is a bootable UEFI image, 9,623,552 bytes (9.2 MB), with SHA-256 112c78ede01433772566783d52f7ceb11369b90d40a61f85ec08b4838000fef1. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.45.iso."
             },
             {
               "name": "Stable update manifest",
@@ -11771,7 +11771,7 @@ window.NVLL_DOCS = {
             {
               "name": "QEMU settings",
               "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.44.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.45.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
             },
             {
               "name": "Install to a disk",
@@ -11890,7 +11890,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.44. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.45. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
               "how": "Settings, About."
             },
             {
@@ -12080,7 +12080,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Tested and untested paths",
-              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44 did not re-run the update path and older releases were not re-run in this pass.",
+              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44 and 0.3.45 did not re-run the update path and older releases were not re-run in this pass.",
               "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
             },
             {
@@ -12092,6 +12092,19 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-17",
+          "version": "0.3.45",
+          "title": "UI refresh",
+          "summary": "Refreshes the nvll OS interface to match the refreshed nvll Launcher 0.7.0 and site: flat panels, thin 1 px borders, clean title bars and a shared palette of #0F0F10 background, #191A1B panels, #222325 raised controls, #2E2F32 borders, #EDEDEF text and #9A9C9F muted text. Purple is used only for focus, selection, cursor and small active markers. The desktop, task bar, Start menu, window chrome, uiw.nvl widgets and every built-in app, extension and Task Manager move to the new style, with layout glitches fixed at 100% and 150%.",
+          "points": [
+            "Shared palette and flat style across desktop, task bar, Start menu, window chrome, menus, uiw.nvl widgets and every built-in app, extension and Task Manager; purple only for focus, selection, cursor and small active markers",
+            "Layout fixes: Task Manager compact table at 150%, clipped About and footer text, Start menu fit at 150%, and wallpaper watermark overlap with three icon columns; Read and Player library selection syncs to the opened path",
+            "Board drawing palette changed from purple to neutral greys (0x6B6D70 dark, 0xC9CACC light); test 63_board updated to match",
+            "QEMU proof on a fresh 0.3.45 disk at 100% and 150%: desktop, Start menu, Launcher apps and extensions, Files, Editor, Read, Player, Compress, Notes, Settings, Task Manager (Processes, Performance, About), Tasks, About, Journal, Today, Search, Board, Tables and Browser loaded; install and extension setup",
+            "Host suite 69 passed, including 64_palette and updated 63_board; ISO 9,623,552 bytes, SHA-256 112c78ede01433772566783d52f7ceb11369b90d40a61f85ec08b4838000fef1"
+          ]
+        },
         {
           "date": "2026-12-17",
           "version": "0.3.44",
@@ -12720,7 +12733,7 @@ window.NVLL_DOCS = {
         "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
         "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
         "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
-        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44 did not re-run the update path and older releases were not re-run separately.",
+        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44 and 0.3.45 did not re-run the update path and older releases were not re-run separately.",
         "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
       ]
     }

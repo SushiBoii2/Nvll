@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.44.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.45.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.44.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.45.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.44</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.45</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.44</span>
-          <h3>nvll OS 0.3.44 — Task Manager</h3>
+          <span class="micro">Latest stable · v0.3.45</span>
+          <h3>nvll OS 0.3.45 — UI refresh</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>9bf2e3853f7adfa7325913c03ea83bfe1ba32308ccff5eb61b70ff189b3a52b8</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.44.iso" download>Download ISO (9.2 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.44.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>112c78ede01433772566783d52f7ceb11369b90d40a61f85ec08b4838000fef1</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.45.iso" download>Download ISO (9.2 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.45.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.44.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.45.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. Close the About window to see the desktop.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -262,9 +262,9 @@
           </li>
           <li class="docs-fn" id="fn-os-2">
             <h4 class="docs-fn__name">Download the ISO</h4>
-            <p class="docs-fn__what">nvll-os-0.3.44.iso is a bootable UEFI image, 9,619,456 bytes (9.2 MB), with SHA-256 9bf2e3853f7adfa7325913c03ea83bfe1ba32308ccff5eb61b70ff189b3a52b8. It is not a Windows installer. Do not double-click it in Windows.</p>
+            <p class="docs-fn__what">nvll-os-0.3.45.iso is a bootable UEFI image, 9,623,552 bytes (9.2 MB), with SHA-256 112c78ede01433772566783d52f7ceb11369b90d40a61f85ec08b4838000fef1. It is not a Windows installer. Do not double-click it in Windows.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.44.iso.</dd></div>
+              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.45.iso.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-3">
@@ -292,7 +292,7 @@
             <h4 class="docs-fn__name">QEMU settings</h4>
             <p class="docs-fn__what">The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.44.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
+              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.45.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-7">
@@ -460,7 +460,7 @@
           </li>
           <li class="docs-fn" id="fn-os-28">
             <h4 class="docs-fn__name">About</h4>
-            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.44. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
+            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.45. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, About.</dd></div>
             </dl>
@@ -730,7 +730,7 @@
           </li>
           <li class="docs-fn" id="fn-os-62">
             <h4 class="docs-fn__name">Tested and untested paths</h4>
-            <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44 did not re-run the update path and older releases were not re-run in this pass.</p>
+            <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44 and 0.3.45 did not re-run the update path and older releases were not re-run in this pass.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested.</dd></div>
             </dl>
@@ -753,14 +753,32 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.44, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.45, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-45" data-app="os" data-version="0.3.45">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.45</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">UI refresh</h3>
+              <p>Refreshes the nvll OS interface to match the refreshed nvll Launcher 0.7.0 and site: flat panels, thin 1 px borders, clean title bars and a shared palette of #0F0F10 background, #191A1B panels, #222325 raised controls, #2E2F32 borders, #EDEDEF text and #9A9C9F muted text. Purple is used only for focus, selection, cursor and small active markers. The desktop, task bar, Start menu, window chrome, uiw.nvl widgets and every built-in app, extension and Task Manager move to the new style, with layout glitches fixed at 100% and 150%.</p>
+              <ul class="timeline__points">
+                <li>Shared palette and flat style across desktop, task bar, Start menu, window chrome, menus, uiw.nvl widgets and every built-in app, extension and Task Manager; purple only for focus, selection, cursor and small active markers</li>
+                <li>Layout fixes: Task Manager compact table at 150%, clipped About and footer text, Start menu fit at 150%, and wallpaper watermark overlap with three icon columns; Read and Player library selection syncs to the opened path</li>
+                <li>Board drawing palette changed from purple to neutral greys (0x6B6D70 dark, 0xC9CACC light); test 63_board updated to match</li>
+                <li>QEMU proof on a fresh 0.3.45 disk at 100% and 150%: desktop, Start menu, Launcher apps and extensions, Files, Editor, Read, Player, Compress, Notes, Settings, Task Manager (Processes, Performance, About), Tasks, About, Journal, Today, Search, Board, Tables and Browser loaded; install and extension setup</li>
+                <li>Host suite 69 passed, including 64_palette and updated 63_board; ISO 9,623,552 bytes, SHA-256 112c78ede01433772566783d52f7ceb11369b90d40a61f85ec08b4838000fef1</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-44" data-app="os" data-version="0.3.44">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.44</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.44</span></div>
               <time datetime="2026-12-17">Dec 17, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1630,7 +1648,7 @@
             <li>nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.</li>
             <li>The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.</li>
             <li>NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.</li>
-            <li>Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44 did not re-run the update path and older releases were not re-run separately.</li>
+            <li>Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44 and 0.3.45 did not re-run the update path and older releases were not re-run separately.</li>
             <li>No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97.</li>
         </ul>
       </section>
