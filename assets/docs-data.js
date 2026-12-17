@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-17T07:47:05.247Z",
+  "generated": "2026-12-17T08:33:14.131Z",
   "apps": [
     {
       "id": "launcher",
@@ -11641,15 +11641,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.38.",
-      "version": "0.3.38",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.39.",
+      "version": "0.3.39",
       "size": "9.1 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.38.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.39.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. Close the About window to see the desktop.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -11738,8 +11738,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.38.iso is a bootable UEFI image, 9,553,920 bytes (9.1 MB), with SHA-256 52f6f7133da9267188997dddf5f846da6a6e94267e1f94102ac6f1bc01316384. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.38.iso."
+              "what": "nvll-os-0.3.39.iso is a bootable UEFI image, 9,555,968 bytes (9.1 MB), with SHA-256 5fa3e16832821d1270cdb6323f03a54d79bad82abd5ae45383ef560b09b83709. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.39.iso."
             },
             {
               "name": "Stable update manifest",
@@ -11759,7 +11759,7 @@ window.NVLL_DOCS = {
             {
               "name": "QEMU settings",
               "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.38.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.39.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
             },
             {
               "name": "Install to a disk",
@@ -11873,7 +11873,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.38. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.39. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
               "how": "Settings, About."
             },
             {
@@ -11893,7 +11893,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Editor",
-              "what": "Edits text files with a 6144-byte limit. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use a 4096-byte shared clipboard. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.",
+              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use a 4096-byte shared clipboard; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.",
               "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher."
             },
             {
@@ -11908,7 +11908,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Notes",
-              "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 6144-byte buffer, undo/redo, selection and shared clipboard. F2 or Ctrl+S saves, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a full note.",
+              "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory.",
               "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked."
             },
             {
@@ -12023,8 +12023,8 @@ window.NVLL_DOCS = {
           "items": [
             {
               "name": "Editor and text caps",
-              "what": "Editor and Notes stop at 6144 bytes per file and show a plain message past the cap. Files and other apps have their own caps: Read 64 KiB, Browser 256 KiB, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
-              "how": "Keep files under the cap, or use Terminal and another file for larger text."
+              "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal keeps a 6144-byte buffer. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 256 KiB, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
+              "how": "Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB."
             },
             {
               "name": "Keyboard and input limits",
@@ -12048,13 +12048,27 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Tested and untested paths",
-              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was not re-run on every release; 0.3.36 to 0.3.38 is the latest proven end-to-end path, and 0.3.37 to 0.3.38 was not run separately.",
+              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was not re-run on every release; 0.3.36 to 0.3.38 is the latest proven end-to-end path, and 0.3.37 to 0.3.38 was not run separately. 0.3.38 to 0.3.39 was not re-run separately.",
               "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
             }
           ]
         }
       ],
       "history": [
+        {
+          "date": "2026-12-17",
+          "version": "0.3.39",
+          "title": "Editor and Notes 64 KiB text limit",
+          "summary": "Raises the nvll Editor and Notes text limit from 6144 bytes to 65536 bytes (64 KiB), matching Read. Large files scroll, edit, undo and save, with plain errors above the cap.",
+          "points": [
+            "Editor and Notes open, edit and save files up to 64 KiB",
+            "Editor Save As writes a large file copy",
+            "Wheel, scroll bar, drag select, clipboard and undo work on large files",
+            "Plain error for files over 65536 bytes and paste that would pass it",
+            "Notes keeps the 64 KiB limit under /notes",
+            "100% and 150% scale checked in QEMU"
+          ]
+        },
         {
           "date": "2026-12-17",
           "version": "0.3.38",
@@ -12590,7 +12604,7 @@ window.NVLL_DOCS = {
         "The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.",
         "There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.",
         "The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.",
-        "Editor and Notes stop at 6144 bytes per file. Read stops at 64 KiB, Browser at 256 KiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
+        "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal keeps a 6144-byte buffer. Browser stops at 256 KiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
         "TLS gaps: six pinned roots only; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. ECDSA P-521, RSA keys over 8192 bits and most public root chains are refused with a plain message.",
         "The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. A CRL is checked only when the certificate names a distribution point, and it is fetched over HTTP.",
         "Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.",
@@ -12599,7 +12613,7 @@ window.NVLL_DOCS = {
         "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
         "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
         "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
-        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.36 to 0.3.38; 0.3.37 to 0.3.38 was not run separately.",
+        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.36 to 0.3.38; 0.3.37 to 0.3.38 and 0.3.38 to 0.3.39 were not run separately.",
         "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
       ]
     }
