@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-18T11:12:23.336Z",
+  "generated": "2026-12-18T11:42:43.318Z",
   "apps": [
     {
       "id": "launcher",
@@ -12652,15 +12652,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.48.",
-      "version": "0.3.48",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.49.",
+      "version": "0.3.49",
       "size": "9.2 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.48.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.49.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. Close the About window to see the desktop.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12750,6 +12750,16 @@ window.NVLL_DOCS = {
               "Open Performance to watch the CPU, heap memory, disk and network curves from real kernel counters, and About for the version, processor, memory totals, uptime and the read list."
             ],
             "anchor": "task-7"
+          },
+          {
+            "title": "Use the shared clipboard and history",
+            "steps": [
+              "Select text in Editor, Notes, Journal or Read, or type in Terminal, Search, Browser, Settings or Task Manager, and press Ctrl+C to copy or Ctrl+X to cut. The clipboard is shared by every app.",
+              "Press Ctrl+V in any text field to paste the current entry. Paste into a non-text window or Launcher does nothing.",
+              "Press Win+V or click the clipboard button in the task bar to open the history panel. Up and Down move, Enter picks an entry and pastes it into the focused text field, Delete removes an entry and Esc closes the panel.",
+              "History keeps the 8 most recent entries, newest first, moves duplicates to the top and cuts each entry to 4096 bytes. It lives in RAM only: reboot clears it and it is never written to disk."
+            ],
+            "anchor": "task-8"
           }
         ]
       },
@@ -12764,8 +12774,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.48.iso is a bootable UEFI image, 9,639,936 bytes (9.2 MB), with SHA-256 4ede77eda7c7a770febac4dbea91f8b9543897e10aefd76145407b0a6fb027ba. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.48.iso."
+              "what": "nvll-os-0.3.49.iso is a bootable UEFI image, 9,644,032 bytes (9.2 MB), with SHA-256 3774911ce7d6c9f7a0776ba6dc3548d74692e0f771db6a81447d922489914d87. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.49.iso."
             },
             {
               "name": "Stable update manifest",
@@ -12785,7 +12795,7 @@ window.NVLL_DOCS = {
             {
               "name": "QEMU settings",
               "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.48.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.49.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
             },
             {
               "name": "Install to a disk",
@@ -12909,7 +12919,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.48. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.49. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
               "how": "Settings, About."
             },
             {
@@ -12929,12 +12939,12 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Editor",
-              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use a 4096-byte shared clipboard; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.",
+              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.",
               "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher."
             },
             {
               "name": "Terminal",
-              "what": "Runs the nvll shell commands in a window. It keeps 256 lines of scrollback; Shift+PageUp and Shift+PageDown move through history. Ctrl+V pastes the shared clipboard and skips CR/LF. Commands include ls, cd, pwd, cat, write, mkdir, rm, format, disks, df, net, dhcp, dns, ping, fetch, https, https12, time, about, scale, install, update check, update download, update apply, update debug and crypto. A raw text shell is the fallback when the display is too small for the desktop.",
+              "what": "Runs the nvll shell commands in a window. It keeps 256 lines of scrollback; Shift+PageUp and Shift+PageDown move through history. Ctrl+C copies the input line, Ctrl+X copies and clears it, and Ctrl+V pastes the shared clipboard and skips CR/LF. Commands include ls, cd, pwd, cat, write, mkdir, rm, format, disks, df, net, dhcp, dns, ping, fetch, https, https12, time, about, scale, install, update check, update download, update apply, update debug and crypto. A raw text shell is the fallback when the display is too small for the desktop.",
               "how": "Open Terminal from the desktop icon, start menu or Launcher. Type help for the command list."
             },
             {
@@ -12954,7 +12964,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Read",
-              "what": "A read-only text viewer. The left library pane browses folders and the right pane shows text wrapped to the window. + and - change text size between 1x, 1.5x and 2x. The wheel and scroll bar move through the file. The footer shows the file name, line and total wrapped lines. Text files over 64 KiB are refused with a plain message.",
+              "what": "A read-only text viewer. The left library pane browses folders and the right pane shows text wrapped to the window. + and - change text size between 1x, 1.5x and 2x. The wheel and scroll bar move through the file. The footer shows the file name, line and total wrapped lines. Ctrl+A selects all and Ctrl+C copies up to 4096 bytes; Ctrl+X and Ctrl+V show plain read only messages. Text files over 64 KiB are refused with a plain message.",
               "how": "Open Read from the desktop, start menu or Launcher, or press V on a text file in Files."
             },
             {
@@ -12979,7 +12989,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Task Manager",
-              "what": "Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. At 150% the table uses compact columns so the details panel fits.",
+              "what": "Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. Ctrl+C/X/V work in the search box. At 150% the table uses compact columns so the details panel fits.",
               "how": "Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab."
             }
           ]
@@ -13019,7 +13029,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Search",
-              "what": "A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.",
+              "what": "A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. Ctrl+C/X/V work in the query box. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.",
               "how": "Install Search from Launcher, Extensions, then open it, type a word and press Enter."
             },
             {
@@ -13069,7 +13079,7 @@ window.NVLL_DOCS = {
           "items": [
             {
               "name": "Editor and text caps",
-              "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
+              "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard keeps 8 entries of up to 4096 bytes in RAM only, cleared on reboot and never written to disk, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
               "how": "Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB."
             },
             {
@@ -13099,7 +13109,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Tested and untested paths",
-              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44, 0.3.45, 0.3.46, 0.3.47 and 0.3.48 did not re-run the update path and older releases were not re-run in this pass.",
+              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44, 0.3.45, 0.3.46, 0.3.47, 0.3.48 and 0.3.49 did not re-run the update path and older releases were not re-run in this pass.",
               "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
             },
             {
@@ -13111,6 +13121,19 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-18",
+          "version": "0.3.49",
+          "title": "Shared clipboard history",
+          "summary": "Adds one shared text clipboard for the whole OS with an 8-entry RAM-only history. Ctrl+C, Ctrl+X and Ctrl+V work in Editor, Notes, Journal, Terminal, Read, Search, Browser address bar, Settings fields and Task Manager search. Win+V or the task bar clipboard button opens a monochrome history panel; arrows and Enter pick an entry and paste it into the focused text field, Delete removes an entry and Esc closes. Duplicates move to the top, each entry is cut to 4096 bytes, and history is cleared on reboot and never written to disk.",
+          "points": [
+            "Shared clipboard history in os/kernel/editbuf.nvl: 8 entries, newest first, duplicates moved to the top, 4096-byte cap per entry, RAM only and cleared on reboot",
+            "Win+V (0x305) in kbd.nvl and a 28 px clipboard tray button in ui.nvl open the panel; arrows, Home/End, Enter, Delete and Esc work, with plain empty and no-text-focus messages",
+            "Ctrl+C/X/V wired in Editor, Notes, Journal, Terminal input line, Read (copy; cut/paste show read only), Search query, Browser address bar, Settings fields and Task Manager search; Launcher and non-text windows ignore paste",
+            "Monochrome panel with purple only for selection, focus and cursor; task bar layout, 12 slots, Alt+Tab, snapping, 100% and 150% scaling and launcher tabs kept",
+            "QEMU proof on a fresh 0.3.49 disk at 100% and 150%: copy in Editor, paste in Notes, history panel, picking an older entry, Delete, Esc, task bar button, empty state, Terminal to Browser, Search, Task Manager and Launcher; host suite 73 passed including new 81_clipboard; ISO 9,644,032 bytes, SHA-256 3774911ce7d6c9f7a0776ba6dc3548d74692e0f771db6a81447d922489914d87"
+          ]
+        },
         {
           "date": "2026-12-18",
           "version": "0.3.48",
@@ -13783,7 +13806,7 @@ window.NVLL_DOCS = {
         "The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.",
         "There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.",
         "The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.",
-        "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links per tab, holds at most 8 tabs per window and 16 tabs in total within 24 MiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
+        "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard keeps 8 entries of up to 4096 bytes in RAM only; it is cleared on reboot and never written to disk. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links per tab, holds at most 8 tabs per window and 16 tabs in total within 24 MiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
         "TLS gaps: nine pinned roots; no TLS 1.3 AES-256-GCM-SHA384 or HelloRetryRequest; TLS 1.2 is secp256r1 only with no CBC or RSA key exchange; chains stop at 16 certificates and 48 KiB; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. A CRL fetch buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message.",
         "The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. The Browser does not fetch CRLs; the shell CRL fetcher buffers 16 KiB and 64 serials and uses HTTP.",
         "Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.",
@@ -13792,7 +13815,7 @@ window.NVLL_DOCS = {
         "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
         "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
         "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
-        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44, 0.3.45, 0.3.46, 0.3.47 and 0.3.48 did not re-run the update path and older releases were not re-run separately.",
+        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44, 0.3.45, 0.3.46, 0.3.47, 0.3.48 and 0.3.49 did not re-run the update path and older releases were not re-run separately.",
         "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
       ]
     }
