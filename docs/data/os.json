@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.62.",
-  "version": "0.3.62",
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.63.",
+  "version": "0.3.63",
   "size": "9.3 MB",
-  "sizeBytes": 9773056,
+  "sizeBytes": 9785344,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.62.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.63.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -216,6 +216,17 @@
           "Press Esc or click Close: the bar closes and focus returns to the text at the current match, with the selection kept. Press Ctrl+F again to focus the bar with the last search words kept; Ctrl+F while the bar already has focus does not open a second bar.",
           "Switch tabs: each tab remembers its own search words and current match, and the bar only acts on the active tab. Find does not mark the file dirty or change undo history or saved bytes; F2, Ctrl+S and Ctrl+Shift+S Save As still work."
         ]
+      },
+      {
+        "anchor": "task-19",
+        "title": "Preview Markdown in Editor or Notes",
+        "steps": [
+          "Open a file whose name ends in .md or .markdown in Editor, or a note whose name ends in .md, or save a file with that name with Save As or Ctrl+N. A plain Preview button appears at the right of the Editor tab bar or the Notes header, and Preview Markdown appears in the command palette.",
+          "Press Ctrl+Shift+P or click Preview. The text becomes a read-only Markdown preview drawn with the existing widgets: H1 and H2 headings are larger (double size), H3 to H6 stay normal size, bullets, numbered lists and task boxes show plain text markers, code blocks and quotes are muted with a left bar, horizontal rules draw a thin line, links show label plus URL, and images show alt text plus path.",
+          "Type some text, then press Ctrl+Shift+P or click Preview before saving: the preview shows the current text including unsaved edits, with * on the tab and Preview * in the footer. Preview does not change the text, cursor, selection, dirty flag or undo history.",
+          "Scroll the preview with the wheel, Page Up, Page Down, Home or End. Press Ctrl+Shift+P again or click Edit to return to editing with the cursor and selection unchanged. Each tab remembers its own preview on or off; new tabs start in edit mode. Find bar, save, tabs and undo keep working.",
+          "Inline bold, italic and code markers are dropped because the text layer has no per-word styles; H3 to H6 have no larger size beyond H1 and H2. There is no HTML rendering and no image drawing; links are shown as label plus URL and images as alt text plus path."
+        ]
       }
     ]
   },
@@ -415,7 +426,7 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.62. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.63. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
@@ -440,7 +451,7 @@
         },
         {
           "name": "Editor",
-          "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, Ctrl+Shift+S opens Save As, F3 finds the next match in the Find bar, F4 or Ctrl+N opens a new buffer. Ctrl+F opens the Find bar at the bottom of the window: type words to search the active tab as you type, case-insensitive for plain letters; Enter, F3 or Next goes to the next match with wrap, Shift+Enter or Shift+F3 goes to the previous match, and the current match is selected and scrolled into view. Esc or Close closes the bar and returns to the text at the current match; Ctrl+F again focuses the bar with the last words kept. Empty search words show Type to find and no matches show No matches; Find is read-only and each tab keeps its own words and match index. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally. Editor windows keep up to 8 file tabs at the top: each tab shows the file name, a * when unsaved and a thin purple mark on the active tab, with its own path, text, cursor, selection, scroll, undo history and unsaved flag. Click a tab or its x, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Shift+Ctrl+Tab and Ctrl+S; closing a dirty tab asks Save, Discard or Cancel. Closing the whole Editor window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
+          "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, Ctrl+Shift+S opens Save As, Ctrl+Shift+P toggles a read-only Markdown preview for .md and .markdown files (also Preview Markdown in the command palette and a plain Preview/Edit button in the tab bar): headings, lists, task boxes, code blocks, quotes, rules, links as label plus URL, images as alt text plus path, current text including unsaved edits, scroll with wheel/Page Up/Down/Home/End, per-tab preview state, new tabs start in edit mode, F3 finds the next match in the Find bar, F4 or Ctrl+N opens a new buffer. Ctrl+F opens the Find bar at the bottom of the window: type words to search the active tab as you type, case-insensitive for plain letters; Enter, F3 or Next goes to the next match with wrap, Shift+Enter or Shift+F3 goes to the previous match, and the current match is selected and scrolled into view. Esc or Close closes the bar and returns to the text at the current match; Ctrl+F again focuses the bar with the last words kept. Empty search words show Type to find and no matches show No matches; Find is read-only and each tab keeps its own words and match index. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally. Editor windows keep up to 8 file tabs at the top: each tab shows the file name, a * when unsaved and a thin purple mark on the active tab, with its own path, text, cursor, selection, scroll, undo history and unsaved flag. Click a tab or its x, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Shift+Ctrl+Tab and Ctrl+S; closing a dirty tab asks Save, Discard or Cancel. Closing the whole Editor window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
           "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher."
         },
         {
@@ -460,7 +471,7 @@
         },
         {
           "name": "Notes",
-          "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+F opens the same Find bar as Editor (type to search the active note, Enter/F3 next, Shift+Enter/Shift+F3 previous, Esc/Close back to the text), Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory. Notes windows keep up to 8 note tabs: open notes from the list into tabs, switch by clicking a tab or Ctrl+Tab/Shift+Ctrl+Tab, Ctrl+T for a new note tab, Ctrl+W to close a tab and Ctrl+S to save. A dirty tab shows * and closing asks Save, Discard or Cancel. Closing the whole Notes window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
+          "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+Shift+P toggles the same read-only Markdown preview for note names ending in .md (also Preview Markdown in the command palette and a plain Preview/Edit button in the header), showing unsaved edits and keeping cursor and selection; each tab remembers its own preview state and new tabs start in edit mode, Ctrl+F opens the same Find bar as Editor (type to search the active note, Enter/F3 next, Shift+Enter/Shift+F3 previous, Esc/Close back to the text), Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory. Notes windows keep up to 8 note tabs: open notes from the list into tabs, switch by clicking a tab or Ctrl+Tab/Shift+Ctrl+Tab, Ctrl+T for a new note tab, Ctrl+W to close a tab and Ctrl+S to save. A dirty tab shows * and closing asks Save, Discard or Cancel. Closing the whole Notes window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
           "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked."
         },
         {
@@ -663,6 +674,22 @@
     "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows."
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "version": "0.3.63",
+      "title": "Markdown preview in Editor and Notes",
+      "summary": "Adds a read-only Markdown preview to Editor and Notes for files ending in .md or .markdown. Ctrl+Shift+P or the command palette Preview Markdown or a plain Preview/Edit button toggles it; the preview shows current text including unsaved edits, draws headings in larger text, lists, task boxes, muted code and quotes, rules, links as label plus URL and images as alt text plus path, scrolls with wheel/Page Up/Page Down/Home/End, and returns to editing with cursor and selection unchanged. Inline markers are dropped and there is no HTML or image drawing.",
+      "points": [
+        "New pure os/kernel/markdown.nvl: file name test for .md and .markdown, line rules for blank, headings H1 to H6, bullets, numbered lists, task boxes, fenced code, blockquotes and horizontal rules, inline links and images as label plus URL or path, emphasis and code markers dropped, escapes kept, and word wrap including hard breaks and long lines",
+        "Editor and Notes: Ctrl+Shift+P toggles preview, command palette command 28 Preview Markdown runs the same toggle, and a plain Preview/Edit button sits in the Editor tab bar and Notes header; F4 stays New file in Editor",
+        "Preview is read-only and shows current text including unsaved edits with the * dirty mark; toggling back returns to editing with cursor and selection unchanged; dirty state, undo history, tabs and Find bar keep working; each tab remembers its own preview on or off and new tabs start in edit mode; Save As to a non-markdown name clears preview",
+        "Renderer draws with existing uiw widgets and monochrome palette: H1 and H2 double size, H3 to H6 normal size, bullet, numbered and task prefixes as plain text, code and quotes muted with a left bar, horizontal rules, links label plus URL, images alt plus path; inline bold, italic and code markers are dropped and no HTML is interpreted and no image is drawn",
+        "Preview scrolls with mouse wheel, Page Up/Down and Home/End, blocks editing keys while active, and allows Ctrl+C, Find, save, tabs and toggle",
+        "Host suite 87 passed, 0 failed, including new 95_markdown for headings, lists, code fences, quotes, links, escapes, empty text and long line wrap",
+        "QEMU proof at 100% and 150% on Editor and Notes: /doc.md and doc.md created, preview drawn, scrolled with Page Down and Home/End, toggled back, saved; Notes unsaved edit shown in preview; palette, header button, Find bar, wheel and per-tab edit mode checked",
+        "ISO 9,785,344 bytes, SHA-256 645a3726123c03d0473cd5e3230d062a82ee23f66114a7cb53fca528263a81de"
+      ]
+    },
     {
       "date": "2026-12-18",
       "version": "0.3.62",
