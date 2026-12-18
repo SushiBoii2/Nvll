@@ -1,1377 +1,6 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-18T09:49:43.066Z",
+  "generated": "2026-12-18T10:38:01.510Z",
   "apps": [
-    {
-      "id": "os",
-      "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.46.",
-      "version": "0.3.46",
-      "size": "9.2 MB",
-      "sizeKind": "ISO",
-      "platform": "x86-64 UEFI",
-      "href": "os.html",
-      "guide": {
-        "firstStart": [
-          "Download nvll-os-0.3.46.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
-          "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
-          "Start the virtual machine. Close the About window to see the desktop.",
-          "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
-          "Detach the ISO from the optical drive and boot the virtual machine again. It now starts from the disk and keeps files across reboots."
-        ],
-        "basicJob": {
-          "title": "Boot the desktop and open an app",
-          "steps": [
-            "Start nvll OS from the ISO or from an installed disk. The desktop opens with the target 1024x768 display when the firmware lists it.",
-            "Close the About window. The desktop has icons, the task bar along the bottom and the nvll button at the left.",
-            "Click the nvll button or press F10 to open the start menu.",
-            "Use Up and Down to pick an app, then press Enter or Space. Files, Editor, Terminal, Settings and other installed apps are in the list.",
-            "To open a second window of Files, Editor, Notes, Terminal, Browser or an installed extension, use New window in the start menu or desktop right-click menu, Shift+click its desktop icon, or open it again from Launcher. The task bar gives each window its own button and number (Files 2, Editor 2).",
-            "Drag a title bar to move a window. Drag an edge or corner to resize it. Use the title buttons to minimise, maximise or restore, and close.",
-            "Right-click empty desktop for New folder, New window, Settings, Display 150%/100% and About."
-          ]
-        },
-        "tasks": [
-          {
-            "title": "Get the ISO and read the update manifest",
-            "steps": [
-              "Open the nvll OS section of this site, or open docs/os.html and use the Download ISO link.",
-              "Compare the SHA-256 of the file with the value printed on the site and in os/stable-os.json.",
-              "The updater reads https://sushiboii2.github.io/Nvll/os/stable-os.json over HTTPS to find the latest version, size, URL and SHA-256."
-            ],
-            "anchor": "task-1"
-          },
-          {
-            "title": "Install nvll OS to a disk",
-            "steps": [
-              "Add a 64 MB or larger disk to the virtual machine as the IDE primary master, and boot the ISO.",
-              "Open Terminal, type install and read the disk name and size it shows.",
-              "Type install yes. The installer writes a GPT, an EFI system partition and an nvlfs file system, and rewrites the whole disk.",
-              "Shut down the virtual machine, detach the ISO and start again. The disk boots on its own and keeps files and updates."
-            ],
-            "anchor": "task-2"
-          },
-          {
-            "title": "Use the desktop from the keyboard",
-            "steps": [
-              "Press F10 to open the start menu. Use Up and Down, then Enter or Space to open the selected row. Esc closes the menu.",
-              "Press Alt+Tab to cycle through open windows. Press Alt+F4 to close the focused window.",
-              "Press F6 to move focus to the task bar. Left and Right move between the nvll button and the window buttons. Enter or Space presses the button, and Esc leaves the task bar.",
-              "In the start menu, the Display row switches between 150% and 100%.",
-              "Press Ctrl+Shift+Esc to open Task Manager or bring it to the front."
-            ],
-            "anchor": "task-3"
-          },
-          {
-            "title": "Change display scale and time",
-            "steps": [
-              "Open Settings from the desktop icon, the start menu, the task bar Settings button or by clicking the tray clock.",
-              "On Display, click 100% or 150%. At 150% a 1024x768 screen becomes a 682x512 logical screen with a 682x480 desktop. Back at 100%, windows return to their saved rectangles.",
-              "On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time."
-            ],
-            "anchor": "task-4"
-          },
-          {
-            "title": "Install or remove an extension",
-            "steps": [
-              "Open nvll Launcher from its desktop icon, start menu row or task bar button.",
-              "Press F2 or click the Extensions tab. Up and Down select an optional app.",
-              "Press Enter or click Install on the selected extension, for example nvll Tasks. Its name is saved in /extensions.txt and its icon, start menu row and Launcher cell appear.",
-              "To remove it, select it on the Extensions page and choose Remove. Removing asks first, closes its window and removes its icons, but keeps its files on disk."
-            ],
-            "anchor": "task-5"
-          },
-          {
-            "title": "Check for and apply an update",
-            "steps": [
-              "Connect the network card (Intel PRO/1000 MT Desktop in VirtualBox, or e1000 in QEMU). Open Terminal and run update check. It prints your version and the latest version on the public site.",
-              "Run update download. It fetches the ISO and compares its SHA-256 with stable-os.json. A bad or missing hash is refused with a plain message.",
-              "Run update apply. It hashes the image again, writes a backup, writes and verifies the new kernel, swaps it in and leaves user files untouched.",
-              "Reboot to finish. If the apply was cut short or the new kernel fails its check, the loader starts the old kernel and shows a plain fallback line at the top of the desktop."
-            ],
-            "anchor": "task-6"
-          },
-          {
-            "title": "Inspect an app and end it with Task Manager",
-            "steps": [
-              "Press Ctrl+Shift+Esc, or open Task Manager from its desktop icon, Start menu, Launcher or task bar button.",
-              "On Processes, click a column header to sort, click the search box or press / or Ctrl+F and type to filter, and click a row to see its details.",
-              "Click End task or press Delete on the selected app, then confirm with Enter or End task. Every window of that app closes; Esc or Cancel keeps them.",
-              "Open Performance to watch the CPU, heap memory, disk and network curves from real kernel counters, and About for the version, processor, memory totals, uptime and the read list."
-            ],
-            "anchor": "task-7"
-          }
-        ]
-      },
-      "groups": [
-        {
-          "name": "Get nvll OS and install",
-          "anchor": "group-get-nvll-os-and-install",
-          "items": [
-            {
-              "name": "What nvll OS is",
-              "what": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, nvlfs file system, shell, memory allocator, network stack and updater. Almost all of it is written in .nvl, the system's own language. The source is closed. It boots on UEFI only, not on legacy BIOS.",
-              "how": "Read this page, then download the ISO from the nvll OS section of the site or from the download block above.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-1"
-            },
-            {
-              "name": "Download the ISO",
-              "what": "nvll-os-0.3.46.iso is a bootable UEFI image, 9,623,552 bytes (9.2 MB), with SHA-256 f20c8c4d13bada8381fd59c818753eaf493d9976323929309a6b55dcca9c4167. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.46.iso.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-2"
-            },
-            {
-              "name": "Stable update manifest",
-              "what": "os/stable-os.json on the public site is the manifest the updater reads. It holds the latest version, ISO URL, file size, SHA-256 and a short notes token.",
-              "how": "Open https://sushiboii2.github.io/Nvll/os/stable-os.json or run update check in Terminal.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-3"
-            },
-            {
-              "name": "Virtual machine settings",
-              "what": "Use a 64-bit x86 virtual machine with UEFI firmware (EFI), 256 MB RAM or more, and a 64 MB or larger disk on the IDE primary master for installs. Put the ISO in the optical drive. QEMU with OVMF is the tested path. The VirtualBox steps are written down and the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB, but the current builds are not tested here on VirtualBox.",
-              "how": "Create a new VM, enable EFI, add 256 MB RAM, attach the ISO to the optical drive and start it.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-4"
-            },
-            {
-              "name": "VirtualBox network adapter",
-              "what": "In VirtualBox, set Adapter 1 to NAT and Adapter Type to Intel PRO/1000 MT Desktop. That is the e1000 card the tested driver takes. The default PCnet-FAST III is detected, but its receive path stalls after one frame.",
-              "how": "Settings, Network, Adapter 1: tick Enable Network Adapter, attach to NAT, choose Intel PRO/1000 MT Desktop.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-5"
-            },
-            {
-              "name": "QEMU settings",
-              "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.46.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-6"
-            },
-            {
-              "name": "Install to a disk",
-              "what": "The install command writes a GPT, a FAT16 EFI system partition of 8 MiB and nvlfs in the rest of the disk. It rewrites every sector of the disk it names, so the disk must be blank or safe to erase. A disk smaller than about 6 MiB is refused. Files survive updates, but install does not keep an old file system.",
-              "how": "Open Terminal, type install, read the disk name and size, then type install yes. Shut down, detach the ISO, and boot the disk again.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-7"
-            },
-            {
-              "name": "First boot and display",
-              "what": "The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100% or 150%. At 150% a 1024x768 screen is a 682x512 logical screen with a 682x480 desktop.",
-              "how": "Start the VM and close the About window. Check the resolution in the boot banner and the scale in Settings, Display.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-8"
-            }
-          ]
-        },
-        {
-          "name": "Desktop and windows",
-          "anchor": "group-desktop-and-windows",
-          "items": [
-            {
-              "name": "Desktop",
-              "what": "A monochrome desktop with fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, New window, Settings, Display 150%/100% and About.",
-              "how": "Click an icon to select it and double-click or press Enter to open it. Right-click an icon for Open and New window. Right-click empty desktop for the desktop menu.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-9"
-            },
-            {
-              "name": "Task bar",
-              "what": "Shows the nvll mark, one button for each open window, and a tray with local time and date, network dot and Settings button. Each button names its window; same-app windows are numbered (Files 1, Files 2, Editor 1: ...) and use compact labels such as Fi2 or Te1 when the button is narrow. Click a window button to focus and raise its window. Click the focused window's button again to minimise it. Click a minimised window's button to restore it. The clock opens Settings on Time.",
-              "how": "Use the task bar buttons with the mouse, or press F6 to focus the task bar and Left/Right plus Enter or Space.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-10"
-            },
-            {
-              "name": "Start menu",
-              "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, and a Display 150%/100% row. When all six extensions are installed, the menu fits at 150% too.",
-              "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-11"
-            },
-            {
-              "name": "Move a window",
-              "what": "Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 150% to 100%.",
-              "how": "Press and drag the title bar with the left mouse button.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-12"
-            },
-            {
-              "name": "Resize a window",
-              "what": "Drag any edge or corner to resize. The smallest window is 200x140, and the window is clamped to the desktop.",
-              "how": "Press and drag an edge or corner with the left mouse button.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-13"
-            },
-            {
-              "name": "Focus and raise a window",
-              "what": "Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are 12 window slots; Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once, each with its own state, while About, Settings, Compress, Read, Player and Launcher stay single-window. When all 12 slots are full, a new window shows the plain line no room for another window and the system keeps running.",
-              "how": "Click the window or its task bar button. Press Alt+Tab to cycle through visible windows.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-14"
-            },
-            {
-              "name": "Several windows of one app",
-              "what": "Files, Editor, Notes, Terminal, Browser and the extensions Tasks, Journal, Today, Search, Board and Tables can each have several windows at once. Each window keeps its own state: folder and marks in Files, text, cursor, unsaved mark and undo in Editor, open note in Notes, cwd, history and scrollback in Terminal, page, scroll and history in Browser, and each extension its own view. Closing one window does not disturb the others, and saving one Editor never overwrites another unsaved text.",
-              "how": "Use New window in the start menu or desktop right-click menu, right-click an icon and choose New window, Shift+click or double-click its desktop icon, or open the app again from Launcher. The task bar gives each window a numbered button.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-15"
-            },
-            {
-              "name": "Minimise, maximise and close",
-              "what": "Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners.",
-              "how": "Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-16"
-            },
-            {
-              "name": "Alt+Tab and Alt+F4",
-              "what": "Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window.",
-              "how": "Press Alt+Tab or Alt+F4 from the desktop or any focused window.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-17"
-            },
-            {
-              "name": "Keyboard basics",
-              "what": "The keyboard is PS/2 scan code set 1 with a US English layout only. Typing goes to the focused window. Files, Editor, Terminal, Notes and other text apps take printable keys, Backspace, Delete, Enter, Tab and arrows. F6 focuses the task bar, F10 opens the start menu, and Esc closes menus and dialogs. There is no keyboard layout switch.",
-              "how": "Use Tab and arrows in fields, Enter to confirm, Esc to cancel. Use the shortcuts printed in each app footer.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-18"
-            },
-            {
-              "name": "Mouse basics",
-              "what": "The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
-              "how": "Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-19"
-            }
-          ]
-        },
-        {
-          "name": "Settings",
-          "anchor": "group-settings",
-          "items": [
-            {
-              "name": "Open Settings",
-              "what": "One window with five sections on the left: Display, Time, Network, Storage and About. The task bar Settings button, the start menu row, the Settings desktop icon, the desktop right-click menu and the tray clock all open it.",
-              "how": "Click Settings or press Enter on Settings in the start menu. Up/Down moves between sections, Left/Right changes a value and Enter activates a button.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-20"
-            },
-            {
-              "name": "Display scale",
-              "what": "100% or 150%. 150% scales the whole desktop, including windows, text, desktop icons, start menu and task bar. Going from 150% back to 100% restores each window to its saved rectangle and clamps it to the screen. The scale is saved in /settings.txt as scale=100 or scale=150.",
-              "how": "Settings, Display, click 100% or 150%. The shell command scale [100|150] also works.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-21"
-            },
-            {
-              "name": "Time zone",
-              "what": "Whole-hour presets plus India (+5:30), Nepal (+5:45), Adelaide (+9:30) and Chatham (+12:45). The task bar clock, Settings Time, Journal, Today and Compress use the saved zone. Whole hours are stored in tz= and extra minutes in tz_min= in /settings.txt.",
-              "how": "Settings, Time, click a time zone row or use the arrow controls. The footer confirms the saved zone.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-22"
-            },
-            {
-              "name": "Daylight saving",
-              "what": "Named rules: off, Australia (Sydney), Europe (London) and US (New York). The rule adds one hour inside the summer dates for the current year. Settings Time shows the rule and the active UTC offset, for example active now: UTC+11 for Sydney.",
-              "how": "Settings, Time, Daylight saving, choose DST with the arrow controls.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-23"
-            },
-            {
-              "name": "NTP time sync",
-              "what": "The system syncs once at start after the network is up, and Settings Time has a Sync time now button. The SNTP client asks pool.ntp.org on UDP port 123 with a 5-second timeout and checks the 48-byte reply. On success it sets the clock, shows time sync ok and saves UTC to the CMOS real-time clock. On failure it shows time sync failed and keeps the current time.",
-              "how": "Settings, Time, Sync time now. Connect a network card first.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-24"
-            },
-            {
-              "name": "Network DHCP",
-              "what": "Shows the detected adapter, link state, IP address, gateway and DNS. DHCP is the default mode and saves net=dhcp in /settings.txt. Run DHCP asks the network for an address again.",
-              "how": "Settings, Network, click Run DHCP.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-25"
-            },
-            {
-              "name": "Network static IP",
-              "what": "Choose Static to edit Address, Mask, Gateway and DNS. Bad values show plain errors: invalid IP address, invalid subnet mask, invalid gateway, invalid DNS server or gateway is not in the subnet. Save static writes net=static with ip=, mask=, gw= and dns= to /settings.txt. A fresh boot applies the saved static values; bad saved values fall back to DHCP.",
-              "how": "Settings, Network, click Static, click a value to edit it, then click Save static.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-26"
-            },
-            {
-              "name": "Storage",
-              "what": "Shows the disk size and model, used and free space, and file count. On a memory disk it warns memory disk: settings are not kept. A real installed disk stores settings in /settings.txt.",
-              "how": "Settings, Storage.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-27"
-            },
-            {
-              "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.46. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
-              "how": "Settings, About.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-28"
-            },
-            {
-              "name": "Saved settings",
-              "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, net, ip, mask, gw and dns.",
-              "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-29"
-            }
-          ]
-        },
-        {
-          "name": "Default apps",
-          "anchor": "group-default-apps",
-          "items": [
-            {
-              "name": "Files",
-              "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete deletes with a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder.",
-              "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-30"
-            },
-            {
-              "name": "Editor",
-              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use a 4096-byte shared clipboard; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.",
-              "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-31"
-            },
-            {
-              "name": "Terminal",
-              "what": "Runs the nvll shell commands in a window. It keeps 256 lines of scrollback; Shift+PageUp and Shift+PageDown move through history. Ctrl+V pastes the shared clipboard and skips CR/LF. Commands include ls, cd, pwd, cat, write, mkdir, rm, format, disks, df, net, dhcp, dns, ping, fetch, https, https12, time, about, scale, install, update check, update download, update apply, update debug and crypto. A raw text shell is the fallback when the display is too small for the desktop.",
-              "how": "Open Terminal from the desktop icon, start menu or Launcher. Type help for the command list.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-32"
-            },
-            {
-              "name": "Settings",
-              "what": "The Settings app described in the Settings section: Display, Time, Network, Storage and About. It also opens from the tray clock, task bar button and desktop menu.",
-              "how": "Open Settings from the desktop icon, start menu, task bar or Launcher.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-33"
-            },
-            {
-              "name": "Notes",
-              "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory.",
-              "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-34"
-            },
-            {
-              "name": "Compress",
-              "what": "Has a file browser and a ZIP archive viewer. It makes standard stored-method ZIP files with folders and CRC-32. Enter on a .zip opens the viewer. E extracts all entries, X extracts the selected entry to a chosen folder. Bad CRC, unsupported methods and unsafe names such as ../evil.txt are refused with plain messages. Existing files are not overwritten.",
-              "how": "Open Compress from the desktop, start menu or Launcher. Space marks files, C or F2 asks for an archive name, and Enter opens an archive.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-35"
-            },
-            {
-              "name": "Read",
-              "what": "A read-only text viewer. The left library pane browses folders and the right pane shows text wrapped to the window. + and - change text size between 1x, 1.5x and 2x. The wheel and scroll bar move through the file. The footer shows the file name, line and total wrapped lines. Text files over 64 KiB are refused with a plain message.",
-              "how": "Open Read from the desktop, start menu or Launcher, or press V on a text file in Files.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-36"
-            },
-            {
-              "name": "Player",
-              "what": "Views PNG and BMP images and plays PCM WAV sound through the AC97 driver. Images are fitted inside the window and can be zoomed and panned. Caps: 1 MiB per image, 1024 pixels per side and 1,048,576 pixels. WAV must be PCM 8-bit or 16-bit, mono or stereo. Other files show open failed: not supported.",
-              "how": "Open Player from the desktop, start menu or Launcher, or press Enter on a .png, .bmp or .wav file in Files.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-37"
-            },
-            {
-              "name": "Browser",
-              "what": "A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS with the same TLS client, certificate checks and nine pinned roots as the updater. The TLS client offers TLS 1.3 with ChaCha20-Poly1305 or AES-128-GCM and TLS 1.2 ECDHE AES-GCM. It follows a few redirects and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 1 MiB of HTML; rendered text stops at 256 KiB and 64 links are kept. A bad certificate shows the plain line page failed: TLS failed. Alt+Left or Backspace on the page goes back; F1 shows help. A tab bar above the address bar shows open tabs with short titles and marks the active tab. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; switching tabs restores the page and scroll. Ctrl+T opens a blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar, and Ctrl+click or middle-click on a link opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running.",
-              "how": "Open Browser from the desktop, start menu or Launcher. Type an address or follow a link in the active tab; use the tab bar, its x buttons or the tab keys to manage tabs.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-38"
-            },
-            {
-              "name": "Browser tabs",
-              "what": "Each Browser window has a tab bar with short tab titles; the active tab is marked. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list, so switching tabs restores the page and scroll. Ctrl+T opens a new blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, and Ctrl+L focuses the address bar. Ctrl+click or middle-click on a link in the links list opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running. Each tab owns one heap block that returns to a Browser free list and is reused when the tab closes.",
-              "how": "Click a tab to switch and its x to close it, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab and Ctrl+L. Ctrl+click or middle-click a link in the links list to open it in a new tab.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-39"
-            },
-            {
-              "name": "Launcher",
-              "what": "Shows a 3-column grid of installed apps with a search box. Click or Enter opens an app; arrow keys move the selection. The search box filters as you type; F5 or Esc clears it. The footer shows how many apps are installed. F2 or the Extensions tab opens the Extensions page. The grid pages when more apps are installed.",
-              "how": "Open Launcher from the desktop icon, start menu or task bar button. Press F2 for Extensions.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-40"
-            },
-            {
-              "name": "Task Manager",
-              "what": "Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. At 150% the table uses compact columns so the details panel fits.",
-              "how": "Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-41"
-            }
-          ]
-        },
-        {
-          "name": "Extensions",
-          "anchor": "group-extensions",
-          "items": [
-            {
-              "name": "How extensions work",
-              "what": "Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Extensions page lists them all. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Launcher grid. The Launcher grid pages when all six are installed.",
-              "how": "Open Launcher, then press F2 or click Extensions.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-42"
-            },
-            {
-              "name": "Install an extension",
-              "what": "Select an optional app on the Extensions page and choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Launcher cell appear. Tasks opens a to-do list, Journal opens daily entries, and so on.",
-              "how": "Launcher, Extensions page, select the extension with Up/Down, then press Enter or click Install.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-43"
-            },
-            {
-              "name": "Remove an extension",
-              "what": "Select an installed extension on the Extensions page and choose Remove. It asks first. Removing closes its window and removes its desktop icon, start menu row and Launcher cell. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.",
-              "how": "Launcher, Extensions page, select the extension, choose Remove and confirm with Enter or click Remove.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-44"
-            },
-            {
-              "name": "Tasks",
-              "what": "A simple to-do list stored in /tasks.txt. A or N adds an item, Space or Enter marks it done, Delete asks before removing it, and F5 reloads. When Tasks is not installed, the file stays safe on disk. Tasks survives reboot.",
-              "how": "Install Tasks from Launcher, Extensions, then open it from the desktop, start menu or Launcher.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-45"
-            },
-            {
-              "name": "Journal",
-              "what": "Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Entries over 65536 bytes show the plain line entry too large (max 65536 bytes). Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.",
-              "how": "Install Journal from Launcher, Extensions, then open it and press Ctrl+N to start today's entry.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-46"
-            },
-            {
-              "name": "Today",
-              "what": "A read-only home dashboard. It shows a greeting based on the local hour, the open task count and the latest journal entry. It reads the same files as Tasks and Journal. If one is not installed its section says so. F5 refreshes the view.",
-              "how": "Install Today from Launcher, Extensions, then open it from the desktop, start menu or Launcher.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-47"
-            },
-            {
-              "name": "Search",
-              "what": "A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.",
-              "how": "Install Search from Launcher, Extensions, then open it, type a word and press Enter.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-48"
-            },
-            {
-              "name": "Board",
-              "what": "A whiteboard drawn with the mouse on a 640x360 canvas. The toolbar holds pen colours (background, white, muted grey and dark purple) and save/load actions. Mouse press, drag and release draw straight segments. Save writes /board.bmp as a real 24-bit BMP; Load reads it back.",
-              "how": "Install Board from Launcher, Extensions, then open it, pick a colour and drag on the canvas.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-49"
-            },
-            {
-              "name": "Tables",
-              "what": "A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. The footer shows a cell view line with the full value of the selected cell and a position counter; Shift+Left and Shift+Right scroll the focused cell in 8-character steps, and Enter/F2 opens a wide edit input across the window. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width; the grid itself does not scroll sideways, but the cell view line and horizontal table scroll of the focused cell show and edit the full value.",
-              "how": "Install Tables from Launcher, Extensions, then open a .csv file from its file list.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-50"
-            }
-          ]
-        },
-        {
-          "name": "Safe updates",
-          "anchor": "group-safe-updates",
-          "items": [
-            {
-              "name": "update check",
-              "what": "Reads os/stable-os.json over HTTPS and compares the latest version with the running version. It prints the manifest URL, latest version and ISO size, then you have X, latest is Y or up to date. A manifest without a usable 64-hex sha256 is refused with could not read the manifest: the manifest has no 64-hex sha256= line. Connect the network card and run dhcp first if needed.",
-              "how": "Open Terminal and type update check.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-51"
-            },
-            {
-              "name": "update download",
-              "what": "Fetches the latest ISO from the public site into a temporary file on disk, prints progress, computes the SHA-256 of the file on disk and compares it with the manifest. A match prints hash matches the release manifest and saves /nvll-<version>.iso. A mismatch prints update failed: bad hash, deletes the download and leaves the disk unchanged. A bad or missing manifest hash is refused before download.",
-              "how": "Open Terminal and type update download.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-52"
-            },
-            {
-              "name": "update apply",
-              "what": "Hashes the verified image again. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses if no verified image is ready. The update command checks, downloads, verifies and offers to apply in one flow.",
-              "how": "Open Terminal and type update apply, then reboot. The command update runs the whole flow.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-53"
-            },
-            {
-              "name": "Backup and fallback",
-              "what": "The loader is a small stable stub that checks NVLL.KER against NVLL.SHA before starting the kernel. If the kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG or a temp file remains from a cut-short apply, it starts the old kernel and shows last update incomplete: old version is running. The line is printed on firmware console, COM1 and at the top of the desktop. A clean boot deletes the marker. Rerun update check, update download and update apply to finish.",
-              "how": "Read the line at the top of the desktop or on the console. Reboot and run the update again after an incomplete apply.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-54"
-            },
-            {
-              "name": "Update messages",
-              "what": "Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; and the loader lines last update failed: old version is running and last update incomplete: old version is running.",
-              "how": "Read the Terminal output or the line at the top of the desktop.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-55"
-            }
-          ]
-        },
-        {
-          "name": "Known limits",
-          "anchor": "group-known-limits",
-          "items": [
-            {
-              "name": "Editor and text caps",
-              "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
-              "how": "Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-56"
-            },
-            {
-              "name": "Browser tab limits",
-              "what": "A Browser window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap. Each tab has 1 MiB of HTML, 256 KiB of rendered text and 64 links. Closing a tab returns its block to a Browser free list and new tabs reuse it; the kernel heap high-water mark does not shrink. When the cap is reached a new tab shows the plain line no room for another tab and the system keeps running.",
-              "how": "Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-57"
-            },
-            {
-              "name": "Keyboard and input limits",
-              "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB.",
-              "how": "Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-58"
-            },
-            {
-              "name": "Network and TLS limits",
-              "what": "There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses nine pinned roots and speaks TLS 1.3 (ChaCha20-Poly1305 or AES-128-GCM, x25519 or P-256) and TLS 1.2 (ECDHE secp256r1 with AES-128/256-GCM and SHA-256/384). It does not implement TLS 1.3 AES-256-GCM-SHA384, HelloRetryRequest, CBC or RSA key exchange. Certificate chains stop at 16 certificates and 48 KiB, handshake messages at 49,152 bytes and the transcript at 81,920 bytes. The CRL fetcher buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded; the Browser does not fetch CRLs. It does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.",
-              "how": "Use an e1000 adapter. Ordinary public HTTPS sites load; unsupported suites, over-limit chains or untrusted roots are refused by name.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-59"
-            },
-            {
-              "name": "Tables and display limits",
-              "what": "Tables uses equal-width columns and clips long cell text at both 100% and 150%; there is no horizontal table scroll. Display resolution is chosen by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered. There is no display or keyboard layout setting.",
-              "how": "Shorten long cell text, or use another app for wide data. Use 150% for larger text.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-60"
-            },
-            {
-              "name": "Install and storage limits",
-              "what": "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. A memory disk is 8 MiB and loses files at reboot. Install rewrites the whole disk with a fixed layout: an 8 MiB FAT16 EFI system partition and nvlfs in the rest. There is no way to keep an old file system across install; only update apply keeps files. The ATA driver is PIO on the primary master, LBA28 only; no AHCI or SATA. Legacy BIOS does not boot the ISO; it is UEFI only.",
-              "how": "Use a 64 MiB or larger disk on the IDE primary master for installs and updates.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-61"
-            },
-            {
-              "name": "Tested and untested paths",
-              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44, 0.3.45 and 0.3.46 did not re-run the update path and older releases were not re-run in this pass.",
-              "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-62"
-            },
-            {
-              "name": "Task Manager readings",
-              "what": "Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.",
-              "how": "Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-os-63"
-            }
-          ]
-        }
-      ],
-      "history": [
-        {
-          "date": "2026-12-17",
-          "version": "0.3.46",
-          "title": "Shared app icons",
-          "summary": "Adopts the shared nvll Launcher monochrome icon set inside nvll OS, offline. The 18 shared 16x16 icons from apps/nvll-app-icons.json are copied into the OS and drawn by one small routine in ink #EDEDEF or muted #9A9C9F. They appear on desktop icons, Start menu rows, task bar buttons, window title bars, the Launcher app grid and extension list, the Alt+Tab task switcher and Task Manager process rows and details. Task Manager gets its own custom 16x16 bar graph glyph; purple stays limited to focus, selection and cursor. Every app function, layout and 0.3.45 fix is kept.",
-          "points": [
-            "Shared icon JSON (schema 1, grid 16, 18 icons) copied offline to os/kernel/nvll-app-icons.json; tools/genappicons.py builds os/kernel/appicons.nvl with 304 bit rows and a --check mode",
-            "One routine app_icon_draw(kind, x, y, rgb, scale) draws the icons in ink #EDEDEF or muted #9A9C9F on desktop icons, Start menu rows, task bar Launcher/window/tray buttons, window title bars, the Launcher app grid and extension list, the Alt+Tab task switcher overlay, and Task Manager process rows and details",
-            "Task Manager-only custom 16x16 bar graph glyph (four bars at columns 3, 7, 11 and 14, rows 4 to 13, label Bar graph); About has no shared entry and uses the shared nvll-launcher App grid icon",
-            "0.3.45 layout fixes kept and task bar adjusted for icons: Launcher button 92 px, window buttons from 188 px, tray Settings 92 px, Task Manager compact columns at 150% retuned to 124/54/42/34/50/50/50/50 px so the icon and full Task Manager name fit",
-            "QEMU proof on a fresh 0.3.46 disk at 100% and 150% covering desktop, Start menu, Launcher apps and extensions, Files, Notes, Tasks, Board, Task Manager Processes/Performance/About and the Alt+Tab switcher; host suite 70 passed including new 78_appicons; ISO 9,623,552 bytes, SHA-256 f20c8c4d13bada8381fd59c818753eaf493d9976323929309a6b55dcca9c4167"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.45",
-          "title": "UI refresh",
-          "summary": "Refreshes the nvll OS interface to match the refreshed nvll Launcher 0.7.0 and site: flat panels, thin 1 px borders, clean title bars and a shared palette of #0F0F10 background, #191A1B panels, #222325 raised controls, #2E2F32 borders, #EDEDEF text and #9A9C9F muted text. Purple is used only for focus, selection, cursor and small active markers. The desktop, task bar, Start menu, window chrome, uiw.nvl widgets and every built-in app, extension and Task Manager move to the new style, with layout glitches fixed at 100% and 150%.",
-          "points": [
-            "Shared palette and flat style across desktop, task bar, Start menu, window chrome, menus, uiw.nvl widgets and every built-in app, extension and Task Manager; purple only for focus, selection, cursor and small active markers",
-            "Layout fixes: Task Manager compact table at 150%, clipped About and footer text, Start menu fit at 150%, and wallpaper watermark overlap with three icon columns; Read and Player library selection syncs to the opened path",
-            "Board drawing palette changed from purple to neutral greys (0x6B6D70 dark, 0xC9CACC light); test 63_board updated to match",
-            "QEMU proof on a fresh 0.3.45 disk at 100% and 150%: desktop, Start menu, Launcher apps and extensions, Files, Editor, Read, Player, Compress, Notes, Settings, Task Manager (Processes, Performance, About), Tasks, About, Journal, Today, Search, Board, Tables and Browser loaded; install and extension setup",
-            "Host suite 69 passed, including 64_palette and updated 63_board; ISO 9,623,552 bytes, SHA-256 112c78ede01433772566783d52f7ceb11369b90d40a61f85ec08b4838000fef1"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.44",
-          "title": "Task Manager",
-          "summary": "Adds nvll Task Manager, a built-in app with Processes, Performance and About pages, an overview strip of small live monochrome curves and a status bar. It shows real per-app CPU ticks as recent percent, heap bytes, 512-byte disk read/write counters, network frame bytes and window count; unmeasured values are left out. Sortable columns, search, details and End task with confirmation close every window of an app. A desktop icon, Start menu entry, Launcher cell, task bar button and Ctrl+Shift+Esc open or focus it.",
-          "points": [
-            "Built-in Task Manager window (kind 18): Processes, Performance, About, overview strip, status bar; desktop icon, Start menu, Launcher, task bar and Ctrl+Shift+Esc open or focus",
-            "Real readings only: CPU ticks around app calls shown as percent over a 1 s sample, heap bytes charged through kmalloc, 512-byte disk read/write sectors, network frame bytes and window counts; no estimates or unmeasured values",
-            "Processes table with sortable columns (Process, CPU, Mem, Disk R/W, Net TX/RX, Win), search, details view, and End task confirm that closes every window of that app (proven with two Files windows)",
-            "Performance page with monochrome CPU curve, memory bar, disk and network curves and real peaks; About shows OS version, one 8254-timed processor, usable RAM/heap, uptime and what is read or left out",
-            "QEMU proof on a fresh 0.3.44 disk at 100% and 150%, including compact table layout at 150% and task bar focus; host suite 69 passed including 77_taskmgr"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.43",
-          "title": "Browser tabs",
-          "summary": "Adds tabs to the nvll Browser. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab, Ctrl+L, Ctrl+click and middle-click work, with up to 8 tabs per window and 16 tabs in total within 24 MiB.",
-          "points": [
-            "Tab bar with short titles, active tab mark, click to switch and click x to close; closing the last tab opens a fresh blank tab",
-            "Each tab keeps address, loaded page, scroll, back/forward history and link list; back, forward, reload and link following act on the active tab only",
-            "Ctrl+T new tab, Ctrl+W close tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar; Ctrl+click or middle-click a link opens it in a new tab",
-            "Cap 8 tabs per window and 16 tabs in total within 24 MiB; full shows the plain line no room for another tab; closed tab blocks return to a free list",
-            "QEMU proof on a fresh 0.3.43 disk at 100% and 150%: two tabs with scroll restore, link follow and back, close tab and last tab, Ctrl+click new tab, real HTTPS in a tab; update path 0.3.41 to 0.3.43 keeps files",
-            "Fresh 0.3.43 disk; host suite 68 passed including 76_browsertabs"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.42",
-          "title": "Several windows of the same app",
-          "summary": "Allows several windows of Files, Editor, Notes, Terminal, Browser and all six extensions at once, each with its own state. Adds New window in the start menu, desktop right-click menu and icon menu, Shift+click and Launcher new-window opens, numbered task bar labels, compact labels when narrow, and the plain no-room notice when all 12 slots are full.",
-          "points": [
-            "Up to 12 windows; Files, Editor, Notes, Terminal, Browser and Tasks, Journal, Today, Search, Board, Tables each keep per-window state",
-            "New window in the start menu, desktop right-click menu and icon menu; Shift+click a desktop icon; Launcher opens a new window",
-            "Task bar labels same-app windows (Files 1, Files 2; compact labels when narrow); Alt+Tab, focus, move, resize, minimise, maximise and close work per window",
-            "All 12 slots full shows the plain no room for another window notice and the system keeps running; 100% and 150% checked",
-            "QEMU proof: two each of Files, Editor, Notes, Terminal and Browser keep state and close independently; 12 extension windows open; reboot keeps saved files at 100% and 150%",
-            "Fresh 0.3.42 disk; host suite 67 passed including 75_winctx"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.41",
-          "title": "Tables cell view, Notes drag select and Journal 64 KiB",
-          "summary": "Polishes three limits: Tables shows and edits the full focused cell with a footer view line, Shift+Left/Right horizontal scroll and a wide edit input; Notes supports mouse-drag selection with cut/copy/paste; Journal raises its buffer from 6144 bytes to 65536 bytes (64 KiB).",
-          "points": [
-            "Tables footer cell view line shows the full selected cell and position counter",
-            "Shift+Left/Right scrolls the focused cell in 8-character steps; Enter/F2 opens a wide edit input",
-            "Tables arrows, edit, add/delete row, sort and Ctrl+S kept; checked at 100% and 150%",
-            "Notes click-and-drag selection with Ctrl+C/X/V; checked at 100% and 150%",
-            "Journal 64 KiB buffer with plain over-limit error; checked at 100% and 150%",
-            "QEMU update path proven from 0.3.39 to 0.3.41: check, download, hash match, apply, reboot, user file kept"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.40",
-          "title": "Public HTTPS TLS fixes and Browser page cap",
-          "summary": "Fixes TLS so ordinary public HTTPS sites load in the Browser: adds AES-128-GCM, P-256 key shares, TLS 1.2 SHA-384/AES-GCM and new pinned roots, and raises Browser HTML to 1 MiB.",
-          "points": [
-            "example.com loads via pinned SSL.com TLS ECC Root CA 2022",
-            "bing.com loads with TLS 1.3 AES-128-GCM and P-256; www.bing.com verifies via DigiCert Global Root G3",
-            "TLS 1.2 ECDHE AES-GCM SHA-256/384 and NewSessionTicket transcript",
-            "Chains up to 16 certificates and 48 KiB; 30,658-byte chain proof",
-            "github.com loads with a lazy 1 MiB Browser HTML buffer",
-            "Bad certificate refused with a plain line; HTTP still loads",
-            "Fresh disk QEMU proof: example.com, wikipedia.org plus link, github.com, bing.com"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.39",
-          "title": "Editor and Notes 64 KiB text limit",
-          "summary": "Raises the nvll Editor and Notes text limit from 6144 bytes to 65536 bytes (64 KiB), matching Read. Large files scroll, edit, undo and save, with plain errors above the cap.",
-          "points": [
-            "Editor and Notes open, edit and save files up to 64 KiB",
-            "Editor Save As writes a large file copy",
-            "Wheel, scroll bar, drag select, clipboard and undo work on large files",
-            "Plain error for files over 65536 bytes and paste that would pass it",
-            "Notes keeps the 64 KiB limit under /notes",
-            "100% and 150% scale checked in QEMU"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.38",
-          "title": "150% scale layout pass and Files checks",
-          "summary": "Fixes desktop icons, the start menu and task bar buttons at 150%. Re-checks Files and Editor mouse behaviour at 100% and 150%.",
-          "points": [
-            "Desktop icon grid wraps at 150%",
-            "Start menu fits with all six extensions",
-            "Task bar buttons stop before the tray",
-            "Files Shift range and Ctrl+click checked",
-            "Mouse wheel checked in Files and Editor"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.37",
-          "title": "Time zones, daylight saving, NTP sync and static IP",
-          "summary": "Adds half and quarter-hour time zones, named daylight saving rules, NTP time sync with a CMOS write and static IPv4 settings.",
-          "points": [
-            "Half and quarter-hour time zones",
-            "DST rules for Sydney, London and New York",
-            "NTP sync via pool.ntp.org",
-            "DHCP and static IPv4 settings",
-            "Settings saved atomically"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.36",
-          "title": "Verified app paths, Terminal scrollback and Editor word select",
-          "summary": "Re-checks the shared-widget app paths and fixes the New folder key and Terminal paste. Adds Terminal scrollback and double-click word select in Editor.",
-          "points": [
-            "Terminal keeps 256 lines of scrollback",
-            "Shift+PageUp and Shift+PageDown in Terminal",
-            "Double-click selects a word in Editor",
-            "Plain N makes a new folder in Files",
-            "Terminal paste skips CR/LF",
-            "Files copy, cut and paste re-checked"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.35",
-          "title": "Safe updates with rollback",
-          "summary": "Splits the loader and compressed kernel, backs up the old kernel before apply and rolls back with plain messages when an update fails or is cut short.",
-          "points": [
-            "Stable UEFI loader stub",
-            "Kernel stored compressed as NVLL.KER",
-            "Backups NVLL.OLD, NVLLO.SHA and BOOTX64.OLD",
-            "Temp write NVLL.NEW, hash check and swap",
-            "FAT16 EFI partition",
-            "Fallback messages for incomplete or failed updates"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.34",
-          "title": "One toolkit for the older four apps",
-          "summary": "Moves Files, Editor, Terminal and Settings onto the shared uiw.nvl toolkit so every app has the same look and widgets.",
-          "points": [
-            "Files, Editor, Terminal and Settings use uiw.nvl",
-            "Shared list rows, path bar, scroll bars and buttons",
-            "Shared input line, Save As, Rename and delete dialogs",
-            "Existing features and keys kept"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.33",
-          "title": "nvll Tables",
-          "summary": "Adds the sixth extension, a CSV spreadsheet editor with a file list, grid editing, row add and delete, sorting and save.",
-          "points": [
-            "Sixth extension: nvll Tables",
-            "Open, edit and save CSV in a grid",
-            "Add and delete rows, sort by column",
-            "Quoted fields and plain error lines",
-            "Limits: 64 KiB, 128 rows, 8 columns"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.32",
-          "title": "Neutral restyle",
-          "summary": "Restyles the whole desktop to the nvll Launcher neutral palette. Purple stays only as a small accent for focus, selection and the cursor.",
-          "points": [
-            "Black, white and grey palette",
-            "Purple only for focus, selection and cursor",
-            "All apps restyled to match Launcher",
-            "Board canvas keeps its colours"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.31",
-          "title": "nvll Board",
-          "summary": "Adds the fifth extension, a mouse whiteboard with pen colours, a 640x360 canvas, BMP save and load, and a paged Launcher grid.",
-          "points": [
-            "Fifth extension: nvll Board",
-            "640x360 canvas with pen colours",
-            "Save and load /board.bmp",
-            "Launcher grid pages when full"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.30",
-          "title": "nvll Search",
-          "summary": "Adds the fourth extension, a read-only text search over user folders with path and line results and a 200-result cap.",
-          "points": [
-            "Fourth extension: nvll Search",
-            "Case-insensitive plain-text search",
-            "Results sorted by path and line",
-            "Enter opens a result in Read",
-            "Cap of 200 results"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.29",
-          "title": "nvll Today",
-          "summary": "Adds the third extension, a read-only dashboard with a greeting, open task count and latest journal entry.",
-          "points": [
-            "Third extension: nvll Today",
-            "Greeting by local hour",
-            "Open task count and latest journal entry",
-            "Reads Tasks and Journal files",
-            "F5 refreshes the view"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.28",
-          "title": "nvll Journal",
-          "summary": "Adds the second extension, a daily journal with one plain-text entry per day and its own editing buffer.",
-          "points": [
-            "Second extension: nvll Journal",
-            "One entry per day in /journal/YYYY-MM-DD.txt",
-            "Undo, selection and shared clipboard",
-            "Ctrl+N creates today's entry",
-            "Removing Journal keeps entries"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.27",
-          "title": "nvll Launcher, extensions and nvll Tasks",
-          "summary": "Adds nvll Launcher with an app grid and search, an extension mechanism saved in /extensions.txt, and the first extension nvll Tasks.",
-          "points": [
-            "Launcher app grid and search",
-            "Extensions page installs and removes optional apps",
-            "/extensions.txt stores installed names",
-            "First extension: nvll Tasks",
-            "Removing an extension keeps its files"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.26",
-          "title": "nvll Browser",
-          "summary": "Adds a small text web browser with an address bar, HTTP and HTTPS fetch, readable HTML text and numbered links.",
-          "points": [
-            "Text web browser with address bar",
-            "HTTP and HTTPS fetch with redirects",
-            "HTML stripped to readable text",
-            "Numbered links under the page",
-            "Wheel and scroll bar; Back returns",
-            "256 KiB page cap"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.25",
-          "title": "nvll Player",
-          "summary": "Adds an image viewer for PNG and BMP and a WAV player with AC97 sound.",
-          "points": [
-            "Image viewer for PNG and BMP",
-            "WAV player with AC97 sound",
-            "Fit, zoom and pan images",
-            "Caps: 1 MiB image, 1024 pixels per side",
-            "Enter on .png, .bmp or .wav opens Player"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.24",
-          "title": "nvll Read",
-          "summary": "Adds a read-only text viewer with a library pane, wrapped text, three text sizes and a 64 KiB cap.",
-          "points": [
-            "Read-only text viewer",
-            "Library pane and wrapped text",
-            "1x, 1.5x and 2x text size",
-            "Wheel, scroll bar and line footer",
-            "64 KiB file cap"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.23",
-          "title": "nvll Compress and standard ZIP",
-          "summary": "Adds nvll Compress with a file browser and archive viewer, plus a stored-method ZIP writer and reader with CRC-32.",
-          "points": [
-            "Compress window: browser and archive viewer",
-            "Stored ZIP writer with folders and CRC-32",
-            "Extract all or one entry",
-            "Bad CRC, unsupported method and unsafe names refused",
-            "PC-made ZIPs open and extract"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.22",
-          "title": "Shared UI toolkit and nvll Notes",
-          "summary": "Adds the shared uiw.nvl widget toolkit and nvll Notes with plain-text notes under /notes.",
-          "points": [
-            "uiw.nvl shared widgets and palette",
-            "New Notes app with /notes/<name>.txt",
-            "6144-byte notes buffer with undo and clipboard",
-            "Notes save, new and delete",
-            "Toolkit used by later apps"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.21",
-          "title": "Online update and atomic settings",
-          "summary": "Proves update download and apply from the public site, refuses bad or missing hashes and saves /settings.txt atomically.",
-          "points": [
-            "update download from the public site",
-            "update apply writes the verified EFI partition",
-            "Bad or missing manifest hash refused",
-            "Settings saved via /settings.tmp and /settings.old",
-            "0.3.20 to 0.3.21 update proof"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.20",
-          "title": "Files copy, move, multi-select and mouse wheel",
-          "summary": "Adds marked sets, copy, cut, paste and recursive folder delete to Files, plus mouse wheel and scroll bars.",
-          "points": [
-            "Marked set with Space, Shift and Ctrl+click",
-            "Copy, cut and paste files and folders",
-            "Recursive folder delete and rollback",
-            "Name clash and self-copy refusal",
-            "Mouse wheel and scroll bars in Files and Editor"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.19",
-          "title": "Editor and Files basics",
-          "summary": "Adds undo, selection, clipboard and mouse placement to Editor, nested folders and 256-entry folders to Files, and fixes middle click.",
-          "points": [
-            "Editor undo/redo, selection and clipboard",
-            "Ctrl shortcuts and mouse placement",
-            "Nested folders in Files",
-            "256-entry folders and 256 inodes on new disks",
-            "Middle click no longer opens context menus"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.18",
-          "title": "Settings and desktop polish",
-          "summary": "Adds the Settings window, saved display scale and time zone, tray clock, desktop icons and Files scrolling.",
-          "points": [
-            "Settings window: Display, Time, Network, Storage, About",
-            "Display scale and time zone saved in /settings.txt",
-            "Tray local clock, network dot and Settings button",
-            "Desktop menu adds Settings and About",
-            "Files scrolls long folders with a position count"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.17",
-          "title": "Files and Editor",
-          "summary": "Gives Files and Editor real file work with plain errors, dialogs, keyboard editing and Save As.",
-          "points": [
-            "Editor editing keys, Save As and New",
-            "Files rename, delete and new folder dialogs",
-            "Plain error messages",
-            "Files list with names, sizes and path bar",
-            "Editor scrolls long lines and marks unsaved changes"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.16",
-          "title": "Keyboard and desktop basics",
-          "summary": "Adds keyboard focus, Alt+Tab, Alt+F4, F6 task bar, F10 start menu, four open apps, a desktop menu and the task bar clock.",
-          "points": [
-            "Keyboard focus and purple focus frame",
-            "Alt+Tab, Alt+F4, F6 task bar and F10 start menu",
-            "Files, Editor, About and Terminal open together",
-            "Desktop right-click menu and New folder",
-            "Task bar CMOS clock in UTC",
-            "Files type-ahead",
-            "150% back to 100% restores windows"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.15",
-          "title": "Window manager",
-          "summary": "Adds the window manager, move and resize, minimise and maximise, start menu apps, 1024x768 mode and fixes for PRF and call stack issues.",
-          "points": [
-            "Move, resize, minimise, maximise and restore",
-            "Six window slots with focus and task bar buttons",
-            "Start menu with app list and Display switch",
-            "1024x768 GOP mode and 150% scaling",
-            "PRF buffer overflow and call-space fixes"
-          ]
-        },
-        {
-          "date": "2026-12-14",
-          "version": "0.3.14",
-          "title": "TLS 1.2 handshake",
-          "summary": "Fixes the PRF buffer overflow so TLS 1.2 completes, and adds the sixth certificate anchor.",
-          "points": [
-            "TLS 1.2 ECDHE ChaCha20-Poly1305 handshake works",
-            "DigiCert TLS RSA4096 Root G5 added",
-            "PRF buffer overflow fixed",
-            "https12 forces TLS 1.2 for proof",
-            "github.com fetched over TLS 1.2"
-          ]
-        },
-        {
-          "date": "2026-12-14",
-          "version": "0.3.13",
-          "title": "Network security holes closed or named",
-          "summary": "Extends RSA to 8192 bits and SHA-384/512, adds CRL checking, refuses P-521 by name and writes TLS 1.2.",
-          "points": [
-            "RSA keys up to 8192 bits",
-            "RSA with SHA-384 and SHA-512",
-            "CRL fetch, verify and revoked serial refusal",
-            "ECDSA P-521 refused by name",
-            "TLS 1.2 written but disabled in this build"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.12",
-          "title": "File system and console reliability",
-          "summary": "Records why file appends fail, writes what fits, reports short writes and stops the console from dropping keys.",
-          "points": [
-            "fs_append records reason codes for fsdiag",
-            "Partial append writes what fits",
-            "write reports a short write",
-            "Terminal and shell lines up to 250 characters",
-            "Keyboard queue holds 256 keys"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.11",
-          "title": "Update from the public site",
-          "summary": "Adds RSA verification to the TLS client so the updater can read the public site over HTTPS.",
-          "points": [
-            "RSA PKCS#1 v1.5 and RSA-PSS verification",
-            "ISRG Root X1 added to the root list",
-            "TLS record carry fixed for large downloads",
-            "Updater reads stable-os.json on the public site",
-            "0.3.9 update check to 0.3.10 served from the site"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.10",
-          "title": "Version order fix",
-          "summary": "Compares versions as numbers so 0.3.10 is newer than 0.3.9, and publishes fixed release images.",
-          "points": [
-            "Versions compared as numbers",
-            "0.3.10 is newer than 0.3.9",
-            "Release images rebuilt with the fix",
-            "Target image for the 0.3.9 update proof"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.9",
-          "title": "Download recovery and disk update",
-          "summary": "Adds a TCP retransmit timer, stall watchdog, Range resume and proves update apply on an installed disk.",
-          "points": [
-            "TCP retransmit timer and stall watchdog",
-            "Range resume after six seconds of silence",
-            "update apply version compare fixed",
-            "0.3.9 to 0.3.10 update and reboot proven",
-            "fs_rename keeps the leaf name"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.8",
-          "title": "Update target release",
-          "summary": "Version marker used as the 0.3.7 update target while the disk install and update path were tested.",
-          "points": [
-            "Version 0.3.7 updates to",
-            "Manifest points at the 0.3.8 image",
-            "Version bump only"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.7",
-          "title": "Install to disk",
-          "summary": "Adds install to a GPT disk with an EFI system partition and nvlfs, and update apply that keeps files.",
-          "points": [
-            "install writes GPT, EFI partition and nvlfs",
-            "install yes confirmation",
-            "Boots from disk without the ISO",
-            "update apply writes the EFI partition",
-            "ATAPI disc reader copies the boot image"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.6",
-          "title": "Update target release",
-          "summary": "Version marker used as the 0.3.5 update target. One source builds 0.3.4, 0.3.5 and 0.3.6.",
-          "points": [
-            "Version 0.3.5 updates to",
-            "One source builds 0.3.4, 0.3.5 and 0.3.6",
-            "Range header fixes"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.5",
-          "title": "Update target and range fixes",
-          "summary": "Version marker for the 0.3.4 update plus Content-Range and header case fixes on the download path.",
-          "points": [
-            "Version 0.3.4 updates to",
-            "Content-Range read in any case",
-            "Header names matched in any case",
-            "Range number parsed"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.4",
-          "title": "The download finishes",
-          "summary": "Fixes the TLS record guard and download resume so a full ISO download completes and hashes correctly.",
-          "points": [
-            "Download resumes at the last byte with Range",
-            "Content-Length is authoritative",
-            "32 KiB range version removed",
-            "update debug diagnostics",
-            "COM1 key input for headless tests",
-            "9 MiB file test for double indirect blocks"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.3",
-          "title": "Big files and the updater",
-          "summary": "Adds nvlfs version 2 with indirect blocks and the update check, download and apply commands.",
-          "points": [
-            "nvlfs version 2 with indirect blocks",
-            "Files up to the disk size (64 MiB cap)",
-            "update check, update download and update apply",
-            "Manifest and .part rename on success",
-            "TCP send and receive fixes"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.2",
-          "title": "HTTPS with certificate checks",
-          "summary": "Adds a hand-written TLS 1.3 client, HTTPS with certificate chain, host name and date checks, and four pins.",
-          "points": [
-            "Hand-written TLS 1.3 client",
-            "X25519, HKDF and ChaCha20-Poly1305",
-            "Certificate chain, host name and date checks",
-            "Four pinned roots",
-            "https command and fetch over HTTPS"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.1",
-          "title": "Compiler fix and crypto floor",
-          "summary": "Fixes the small-aggregate compiler fault and adds the crypto primitives with test vectors on the real machine.",
-          "points": [
-            "Small-aggregate compiler fix",
-            "SHA-256, X25519, ChaCha20-Poly1305 and P-256 verification",
-            "RDRAND with a clock fallback",
-            "crypto command runs test vectors"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.0",
-          "title": "Networking",
-          "summary": "Adds PCI scanning, Intel e1000 and PCnet drivers, IPv4, DHCP, DNS and a TCP client with shell commands.",
-          "points": [
-            "PCI bus scan",
-            "Intel e1000 and PCnet-FAST III drivers",
-            "ARP, IPv4, ICMP and UDP",
-            "DHCP client and DNS A records",
-            "TCP client and network shell commands"
-          ]
-        },
-        {
-          "date": "2026-12-11",
-          "version": "0.2.0",
-          "title": "Desktop, storage and apps",
-          "summary": "Adds the desktop with windows and task bar, ATA storage and nvlfs, and the Files, Editor, About and Terminal apps.",
-          "points": [
-            "Desktop with windows, task bar and start menu",
-            "PS/2 mouse pointer",
-            "ATA PIO storage and nvlfs file system",
-            "8 MiB memory disk fallback",
-            "Files, Editor, About and Terminal apps"
-          ]
-        },
-        {
-          "date": "2026-12-11",
-          "version": "0.1.0",
-          "title": "First public release",
-          "summary": "The first bootable nvll OS ISO with its own UEFI loader, .nvl kernel, shell, paging and heap.",
-          "points": [
-            "Own UEFI loader, kernel and shell in .nvl",
-            "PS/2 keyboard, timer and line editor",
-            "Paging, heap and memory map",
-            "Bootable UEFI ISO for QEMU",
-            "SHA-256 published with the release"
-          ]
-        }
-      ],
-      "notIncluded": [
-        "VirtualBox steps are written down but not tested here for the current builds; QEMU with OVMF is the tested path. The owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB.",
-        "The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.",
-        "There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.",
-        "The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.",
-        "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links per tab, holds at most 8 tabs per window and 16 tabs in total within 24 MiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
-        "TLS gaps: nine pinned roots; no TLS 1.3 AES-256-GCM-SHA384 or HelloRetryRequest; TLS 1.2 is secp256r1 only with no CBC or RSA key exchange; chains stop at 16 certificates and 48 KiB; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. A CRL fetch buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message.",
-        "The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. The Browser does not fetch CRLs; the shell CRL fetcher buffers 16 KiB and 64 serials and uses HTTP.",
-        "Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.",
-        "The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window and the system keeps running. Desktop icons are fixed in place. A middle click does nothing.",
-        "Display resolution is fixed by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered.",
-        "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
-        "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
-        "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
-        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44, 0.3.45 and 0.3.46 did not re-run the update path and older releases were not re-run separately.",
-        "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
-      ]
-    },
     {
       "id": "launcher",
       "name": "nvll Launcher",
@@ -14019,6 +12648,1131 @@ window.NVLL_DOCS = {
         }
       ],
       "notIncluded": []
+    },
+    {
+      "id": "os",
+      "name": "nvll OS",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.47.",
+      "version": "0.3.47",
+      "size": "9.2 MB",
+      "sizeKind": "ISO",
+      "platform": "x86-64 UEFI",
+      "href": "os.html",
+      "guide": {
+        "firstStart": [
+          "Download nvll-os-0.3.47.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
+          "Start the virtual machine. Close the About window to see the desktop.",
+          "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
+          "Detach the ISO from the optical drive and boot the virtual machine again. It now starts from the disk and keeps files across reboots."
+        ],
+        "basicJob": {
+          "title": "Boot the desktop and open an app",
+          "steps": [
+            "Start nvll OS from the ISO or from an installed disk. The desktop opens with the target 1024x768 display when the firmware lists it.",
+            "Close the About window. The desktop has icons, the task bar along the bottom and the nvll button at the left.",
+            "Click the nvll button or press F10 to open the start menu.",
+            "Use Up and Down to pick an app, then press Enter or Space. Files, Editor, Terminal, Settings and other installed apps are in the list.",
+            "To open a second window of Files, Editor, Notes, Terminal, Browser or an installed extension, use New window in the start menu or desktop right-click menu, Shift+click its desktop icon, or open it again from Launcher. The task bar gives each window its own button and number (Files 2, Editor 2).",
+            "Drag a title bar to move a window. Drag an edge or corner to resize it. Use the title buttons to minimise, maximise or restore, and close.",
+            "Right-click empty desktop for New folder, New window, Settings, Display 150%/100% and About."
+          ]
+        },
+        "tasks": [
+          {
+            "title": "Get the ISO and read the update manifest",
+            "steps": [
+              "Open the nvll OS section of this site, or open docs/os.html and use the Download ISO link.",
+              "Compare the SHA-256 of the file with the value printed on the site and in os/stable-os.json.",
+              "The updater reads https://sushiboii2.github.io/Nvll/os/stable-os.json over HTTPS to find the latest version, size, URL and SHA-256."
+            ],
+            "anchor": "task-1"
+          },
+          {
+            "title": "Install nvll OS to a disk",
+            "steps": [
+              "Add a 64 MB or larger disk to the virtual machine as the IDE primary master, and boot the ISO.",
+              "Open Terminal, type install and read the disk name and size it shows.",
+              "Type install yes. The installer writes a GPT, an EFI system partition and an nvlfs file system, and rewrites the whole disk.",
+              "Shut down the virtual machine, detach the ISO and start again. The disk boots on its own and keeps files and updates."
+            ],
+            "anchor": "task-2"
+          },
+          {
+            "title": "Use the desktop from the keyboard",
+            "steps": [
+              "Press F10 to open the start menu. Use Up and Down, then Enter or Space to open the selected row. Esc closes the menu.",
+              "Press Alt+Tab to cycle through open windows. Press Alt+F4 to close the focused window.",
+              "Press F6 to move focus to the task bar. Left and Right move between the nvll button and the window buttons. Enter or Space presses the button, and Esc leaves the task bar.",
+              "In the start menu, the Display row switches between 150% and 100%.",
+              "Press Ctrl+Shift+Esc to open Task Manager or bring it to the front."
+            ],
+            "anchor": "task-3"
+          },
+          {
+            "title": "Change display scale and time",
+            "steps": [
+              "Open Settings from the desktop icon, the start menu, the task bar Settings button or by clicking the tray clock.",
+              "On Display, click 100% or 150%. At 150% a 1024x768 screen becomes a 682x512 logical screen with a 682x480 desktop. Back at 100%, windows return to their saved rectangles.",
+              "On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time."
+            ],
+            "anchor": "task-4"
+          },
+          {
+            "title": "Install or remove an extension",
+            "steps": [
+              "Open nvll Launcher from its desktop icon, start menu row or task bar button.",
+              "Home opens first; click Apps or press F2 to see one list of every OS app and all six extensions.",
+              "Select an uninstalled extension such as nvll Tasks with the arrow keys and press Enter or click it to install it. Its name is saved in /extensions.txt and its icon, start menu row and Apps entry appear.",
+              "To remove it, select its row and choose Remove or press Delete. Removing asks first, closes its window and removes its icons, but keeps its files on disk."
+            ],
+            "anchor": "task-5"
+          },
+          {
+            "title": "Check for and apply an update",
+            "steps": [
+              "Connect the network card (Intel PRO/1000 MT Desktop in VirtualBox, or e1000 in QEMU). Open Terminal and run update check. It prints your version and the latest version on the public site.",
+              "Run update download. It fetches the ISO and compares its SHA-256 with stable-os.json. A bad or missing hash is refused with a plain message.",
+              "Run update apply. It hashes the image again, writes a backup, writes and verifies the new kernel, swaps it in and leaves user files untouched.",
+              "Reboot to finish. If the apply was cut short or the new kernel fails its check, the loader starts the old kernel and shows a plain fallback line at the top of the desktop."
+            ],
+            "anchor": "task-6"
+          },
+          {
+            "title": "Inspect an app and end it with Task Manager",
+            "steps": [
+              "Press Ctrl+Shift+Esc, or open Task Manager from its desktop icon, Start menu, Launcher or task bar button.",
+              "On Processes, click a column header to sort, click the search box or press / or Ctrl+F and type to filter, and click a row to see its details.",
+              "Click End task or press Delete on the selected app, then confirm with Enter or End task. Every window of that app closes; Esc or Cancel keeps them.",
+              "Open Performance to watch the CPU, heap memory, disk and network curves from real kernel counters, and About for the version, processor, memory totals, uptime and the read list."
+            ],
+            "anchor": "task-7"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "name": "Get nvll OS and install",
+          "items": [
+            {
+              "name": "What nvll OS is",
+              "what": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, nvlfs file system, shell, memory allocator, network stack and updater. Almost all of it is written in .nvl, the system's own language. The source is closed. It boots on UEFI only, not on legacy BIOS.",
+              "how": "Read this page, then download the ISO from the nvll OS section of the site or from the download block above."
+            },
+            {
+              "name": "Download the ISO",
+              "what": "nvll-os-0.3.47.iso is a bootable UEFI image, 9,635,840 bytes (9.2 MB), with SHA-256 e282417d47a9d4ff62d8622a880ab4e780a2acbf0b6d2eaf7157ccb346464a89. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.47.iso."
+            },
+            {
+              "name": "Stable update manifest",
+              "what": "os/stable-os.json on the public site is the manifest the updater reads. It holds the latest version, ISO URL, file size, SHA-256 and a short notes token.",
+              "how": "Open https://sushiboii2.github.io/Nvll/os/stable-os.json or run update check in Terminal."
+            },
+            {
+              "name": "Virtual machine settings",
+              "what": "Use a 64-bit x86 virtual machine with UEFI firmware (EFI), 256 MB RAM or more, and a 64 MB or larger disk on the IDE primary master for installs. Put the ISO in the optical drive. QEMU with OVMF is the tested path. The VirtualBox steps are written down and the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB, but the current builds are not tested here on VirtualBox.",
+              "how": "Create a new VM, enable EFI, add 256 MB RAM, attach the ISO to the optical drive and start it."
+            },
+            {
+              "name": "VirtualBox network adapter",
+              "what": "In VirtualBox, set Adapter 1 to NAT and Adapter Type to Intel PRO/1000 MT Desktop. That is the e1000 card the tested driver takes. The default PCnet-FAST III is detected, but its receive path stalls after one frame.",
+              "how": "Settings, Network, Adapter 1: tick Enable Network Adapter, attach to NAT, choose Intel PRO/1000 MT Desktop."
+            },
+            {
+              "name": "QEMU settings",
+              "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.47.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+            },
+            {
+              "name": "Install to a disk",
+              "what": "The install command writes a GPT, a FAT16 EFI system partition of 8 MiB and nvlfs in the rest of the disk. It rewrites every sector of the disk it names, so the disk must be blank or safe to erase. A disk smaller than about 6 MiB is refused. Files survive updates, but install does not keep an old file system.",
+              "how": "Open Terminal, type install, read the disk name and size, then type install yes. Shut down, detach the ISO, and boot the disk again."
+            },
+            {
+              "name": "First boot and display",
+              "what": "The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100% or 150%. At 150% a 1024x768 screen is a 682x512 logical screen with a 682x480 desktop.",
+              "how": "Start the VM and close the About window. Check the resolution in the boot banner and the scale in Settings, Display."
+            }
+          ]
+        },
+        {
+          "name": "Desktop and windows",
+          "items": [
+            {
+              "name": "Desktop",
+              "what": "A monochrome desktop with fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, New window, Settings, Display 150%/100% and About.",
+              "how": "Click an icon to select it and double-click or press Enter to open it. Right-click an icon for Open and New window. Right-click empty desktop for the desktop menu."
+            },
+            {
+              "name": "Task bar",
+              "what": "Shows the nvll mark, one button for each open window, and a tray with local time and date, network dot and Settings button. Each button names its window; same-app windows are numbered (Files 1, Files 2, Editor 1: ...) and use compact labels such as Fi2 or Te1 when the button is narrow. Click a window button to focus and raise its window. Click the focused window's button again to minimise it. Click a minimised window's button to restore it. The clock opens Settings on Time.",
+              "how": "Use the task bar buttons with the mouse, or press F6 to focus the task bar and Left/Right plus Enter or Space."
+            },
+            {
+              "name": "Start menu",
+              "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, and a Display 150%/100% row. When all six extensions are installed, the menu fits at 150% too.",
+              "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it."
+            },
+            {
+              "name": "Move a window",
+              "what": "Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 150% to 100%.",
+              "how": "Press and drag the title bar with the left mouse button."
+            },
+            {
+              "name": "Resize a window",
+              "what": "Drag any edge or corner to resize. The smallest window is 200x140, and the window is clamped to the desktop.",
+              "how": "Press and drag an edge or corner with the left mouse button."
+            },
+            {
+              "name": "Focus and raise a window",
+              "what": "Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are 12 window slots; Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once, each with its own state, while About, Settings, Compress, Read, Player and Launcher stay single-window. When all 12 slots are full, a new window shows the plain line no room for another window and the system keeps running.",
+              "how": "Click the window or its task bar button. Press Alt+Tab to cycle through visible windows."
+            },
+            {
+              "name": "Several windows of one app",
+              "what": "Files, Editor, Notes, Terminal, Browser and the extensions Tasks, Journal, Today, Search, Board and Tables can each have several windows at once. Each window keeps its own state: folder and marks in Files, text, cursor, unsaved mark and undo in Editor, open note in Notes, cwd, history and scrollback in Terminal, page, scroll and history in Browser, and each extension its own view. Closing one window does not disturb the others, and saving one Editor never overwrites another unsaved text.",
+              "how": "Use New window in the start menu or desktop right-click menu, right-click an icon and choose New window, Shift+click or double-click its desktop icon, or open the app again from Launcher. The task bar gives each window a numbered button."
+            },
+            {
+              "name": "Minimise, maximise and close",
+              "what": "Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners.",
+              "how": "Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore."
+            },
+            {
+              "name": "Alt+Tab and Alt+F4",
+              "what": "Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window.",
+              "how": "Press Alt+Tab or Alt+F4 from the desktop or any focused window."
+            },
+            {
+              "name": "Keyboard basics",
+              "what": "The keyboard is PS/2 scan code set 1 with a US English layout only. Typing goes to the focused window. Files, Editor, Terminal, Notes and other text apps take printable keys, Backspace, Delete, Enter, Tab and arrows. F6 focuses the task bar, F10 opens the start menu, and Esc closes menus and dialogs. There is no keyboard layout switch.",
+              "how": "Use Tab and arrows in fields, Enter to confirm, Esc to cancel. Use the shortcuts printed in each app footer."
+            },
+            {
+              "name": "Mouse basics",
+              "what": "The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
+              "how": "Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing."
+            }
+          ]
+        },
+        {
+          "name": "Settings",
+          "items": [
+            {
+              "name": "Open Settings",
+              "what": "One window with five sections on the left: Display, Time, Network, Storage and About. The task bar Settings button, the start menu row, the Settings desktop icon, the desktop right-click menu and the tray clock all open it.",
+              "how": "Click Settings or press Enter on Settings in the start menu. Up/Down moves between sections, Left/Right changes a value and Enter activates a button."
+            },
+            {
+              "name": "Display scale",
+              "what": "100% or 150%. 150% scales the whole desktop, including windows, text, desktop icons, start menu and task bar. Going from 150% back to 100% restores each window to its saved rectangle and clamps it to the screen. The scale is saved in /settings.txt as scale=100 or scale=150.",
+              "how": "Settings, Display, click 100% or 150%. The shell command scale [100|150] also works."
+            },
+            {
+              "name": "Time zone",
+              "what": "Whole-hour presets plus India (+5:30), Nepal (+5:45), Adelaide (+9:30) and Chatham (+12:45). The task bar clock, Settings Time, Journal, Today and Compress use the saved zone. Whole hours are stored in tz= and extra minutes in tz_min= in /settings.txt.",
+              "how": "Settings, Time, click a time zone row or use the arrow controls. The footer confirms the saved zone."
+            },
+            {
+              "name": "Daylight saving",
+              "what": "Named rules: off, Australia (Sydney), Europe (London) and US (New York). The rule adds one hour inside the summer dates for the current year. Settings Time shows the rule and the active UTC offset, for example active now: UTC+11 for Sydney.",
+              "how": "Settings, Time, Daylight saving, choose DST with the arrow controls."
+            },
+            {
+              "name": "NTP time sync",
+              "what": "The system syncs once at start after the network is up, and Settings Time has a Sync time now button. The SNTP client asks pool.ntp.org on UDP port 123 with a 5-second timeout and checks the 48-byte reply. On success it sets the clock, shows time sync ok and saves UTC to the CMOS real-time clock. On failure it shows time sync failed and keeps the current time.",
+              "how": "Settings, Time, Sync time now. Connect a network card first."
+            },
+            {
+              "name": "Network DHCP",
+              "what": "Shows the detected adapter, link state, IP address, gateway and DNS. DHCP is the default mode and saves net=dhcp in /settings.txt. Run DHCP asks the network for an address again.",
+              "how": "Settings, Network, click Run DHCP."
+            },
+            {
+              "name": "Network static IP",
+              "what": "Choose Static to edit Address, Mask, Gateway and DNS. Bad values show plain errors: invalid IP address, invalid subnet mask, invalid gateway, invalid DNS server or gateway is not in the subnet. Save static writes net=static with ip=, mask=, gw= and dns= to /settings.txt. A fresh boot applies the saved static values; bad saved values fall back to DHCP.",
+              "how": "Settings, Network, click Static, click a value to edit it, then click Save static."
+            },
+            {
+              "name": "Storage",
+              "what": "Shows the disk size and model, used and free space, and file count. On a memory disk it warns memory disk: settings are not kept. A real installed disk stores settings in /settings.txt.",
+              "how": "Settings, Storage."
+            },
+            {
+              "name": "About",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.47. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "how": "Settings, About."
+            },
+            {
+              "name": "Saved settings",
+              "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, net, ip, mask, gw and dns.",
+              "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt."
+            }
+          ]
+        },
+        {
+          "name": "Default apps",
+          "items": [
+            {
+              "name": "Files",
+              "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete deletes with a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder.",
+              "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player."
+            },
+            {
+              "name": "Editor",
+              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use a 4096-byte shared clipboard; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.",
+              "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher."
+            },
+            {
+              "name": "Terminal",
+              "what": "Runs the nvll shell commands in a window. It keeps 256 lines of scrollback; Shift+PageUp and Shift+PageDown move through history. Ctrl+V pastes the shared clipboard and skips CR/LF. Commands include ls, cd, pwd, cat, write, mkdir, rm, format, disks, df, net, dhcp, dns, ping, fetch, https, https12, time, about, scale, install, update check, update download, update apply, update debug and crypto. A raw text shell is the fallback when the display is too small for the desktop.",
+              "how": "Open Terminal from the desktop icon, start menu or Launcher. Type help for the command list."
+            },
+            {
+              "name": "Settings",
+              "what": "The Settings app described in the Settings section: Display, Time, Network, Storage and About. It also opens from the tray clock, task bar button and desktop menu.",
+              "how": "Open Settings from the desktop icon, start menu, task bar or Launcher."
+            },
+            {
+              "name": "Notes",
+              "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory.",
+              "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked."
+            },
+            {
+              "name": "Compress",
+              "what": "Has a file browser and a ZIP archive viewer. It makes standard stored-method ZIP files with folders and CRC-32. Enter on a .zip opens the viewer. E extracts all entries, X extracts the selected entry to a chosen folder. Bad CRC, unsupported methods and unsafe names such as ../evil.txt are refused with plain messages. Existing files are not overwritten.",
+              "how": "Open Compress from the desktop, start menu or Launcher. Space marks files, C or F2 asks for an archive name, and Enter opens an archive."
+            },
+            {
+              "name": "Read",
+              "what": "A read-only text viewer. The left library pane browses folders and the right pane shows text wrapped to the window. + and - change text size between 1x, 1.5x and 2x. The wheel and scroll bar move through the file. The footer shows the file name, line and total wrapped lines. Text files over 64 KiB are refused with a plain message.",
+              "how": "Open Read from the desktop, start menu or Launcher, or press V on a text file in Files."
+            },
+            {
+              "name": "Player",
+              "what": "Views PNG and BMP images and plays PCM WAV sound through the AC97 driver. Images are fitted inside the window and can be zoomed and panned. Caps: 1 MiB per image, 1024 pixels per side and 1,048,576 pixels. WAV must be PCM 8-bit or 16-bit, mono or stereo. Other files show open failed: not supported.",
+              "how": "Open Player from the desktop, start menu or Launcher, or press Enter on a .png, .bmp or .wav file in Files."
+            },
+            {
+              "name": "Browser",
+              "what": "A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS with the same TLS client, certificate checks and nine pinned roots as the updater. The TLS client offers TLS 1.3 with ChaCha20-Poly1305 or AES-128-GCM and TLS 1.2 ECDHE AES-GCM. It follows a few redirects and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 1 MiB of HTML; rendered text stops at 256 KiB and 64 links are kept. A bad certificate shows the plain line page failed: TLS failed. Alt+Left or Backspace on the page goes back; F1 shows help. A tab bar above the address bar shows open tabs with short titles and marks the active tab. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; switching tabs restores the page and scroll. Ctrl+T opens a blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar, and Ctrl+click or middle-click on a link opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running.",
+              "how": "Open Browser from the desktop, start menu or Launcher. Type an address or follow a link in the active tab; use the tab bar, its x buttons or the tab keys to manage tabs."
+            },
+            {
+              "name": "Browser tabs",
+              "what": "Each Browser window has a tab bar with short tab titles; the active tab is marked. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list, so switching tabs restores the page and scroll. Ctrl+T opens a new blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, and Ctrl+L focuses the address bar. Ctrl+click or middle-click on a link in the links list opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running. Each tab owns one heap block that returns to a Browser free list and is reused when the tab closes.",
+              "how": "Click a tab to switch and its x to close it, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab and Ctrl+L. Ctrl+click or middle-click a link in the links list to open it in a new tab."
+            },
+            {
+              "name": "Launcher",
+              "what": "The nvll Launcher has two tabs, Home and Apps, and stays a single window. Home shows a big clock and full local date from the OS clock, a greeting that changes with the local hour, a Continue where you left off row of the last four opened apps (one click opens one), and four widgets fed by real OS data: Tasks open count and first open items from /tasks.txt when Tasks is installed, the latest Journal entry from /journal when Journal is installed, System version and latest release, and Storage free space and memory. Missing extensions say not installed and an unchecked release says not checked, never fake numbers. Widgets refresh on open, tab switch, F5 and once a second. The Apps tab is one 3-column paged list of all 17 apps with shared icons: 11 built-in apps and all six extensions in the same tab, with a name search box and installed/not installed labels on extension rows. Enter or click opens an installed app or installs a missing extension; the Install/Remove button or Delete removes an extension after confirmation. Arrow keys and Enter work in both tabs, F2 switches tabs, and the footer shows the installed count and page N/2.",
+              "how": "Open Launcher from the desktop icon, start menu or task bar button. Home opens first; press F2 or click Apps for the app list, and F2 again for Home."
+            },
+            {
+              "name": "Task Manager",
+              "what": "Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. At 150% the table uses compact columns so the details panel fits.",
+              "how": "Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab."
+            }
+          ]
+        },
+        {
+          "name": "Extensions",
+          "items": [
+            {
+              "name": "How extensions work",
+              "what": "Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Apps tab lists every app and all six extensions in one list, with each extension labelled installed or not installed. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Apps list; the list pages when more apps are installed.",
+              "how": "Open Launcher, press F2 or click Apps, then select the extension row."
+            },
+            {
+              "name": "Install an extension",
+              "what": "Select an uninstalled extension in the Apps list and press Enter or click it, or choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Apps entry appear. Tasks opens a to-do list, Journal opens daily entries, and so on.",
+              "how": "Launcher, Apps tab, select the extension with the arrow keys, then press Enter or click the row or Install."
+            },
+            {
+              "name": "Remove an extension",
+              "what": "Select an installed extension in the Apps list and choose Remove or press Delete. It asks first. Removing closes its window and removes its desktop icon, start menu row and Apps entry. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.",
+              "how": "Launcher, Apps tab, select the extension, choose Remove or press Delete and confirm with Enter or click Remove."
+            },
+            {
+              "name": "Tasks",
+              "what": "A simple to-do list stored in /tasks.txt. A or N adds an item, Space or Enter marks it done, Delete asks before removing it, and F5 reloads. When Tasks is not installed, the file stays safe on disk. Tasks survives reboot.",
+              "how": "Install Tasks from Launcher, Extensions, then open it from the desktop, start menu or Launcher."
+            },
+            {
+              "name": "Journal",
+              "what": "Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Entries over 65536 bytes show the plain line entry too large (max 65536 bytes). Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.",
+              "how": "Install Journal from Launcher, Extensions, then open it and press Ctrl+N to start today's entry."
+            },
+            {
+              "name": "Today",
+              "what": "A read-only home dashboard. It shows a greeting based on the local hour, the open task count and the latest journal entry. It reads the same files as Tasks and Journal. If one is not installed its section says so. F5 refreshes the view.",
+              "how": "Install Today from Launcher, Extensions, then open it from the desktop, start menu or Launcher."
+            },
+            {
+              "name": "Search",
+              "what": "A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.",
+              "how": "Install Search from Launcher, Extensions, then open it, type a word and press Enter."
+            },
+            {
+              "name": "Board",
+              "what": "A whiteboard drawn with the mouse on a 640x360 canvas. The toolbar holds pen colours (background, white, muted grey and dark purple) and save/load actions. Mouse press, drag and release draw straight segments. Save writes /board.bmp as a real 24-bit BMP; Load reads it back.",
+              "how": "Install Board from Launcher, Extensions, then open it, pick a colour and drag on the canvas."
+            },
+            {
+              "name": "Tables",
+              "what": "A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. The footer shows a cell view line with the full value of the selected cell and a position counter; Shift+Left and Shift+Right scroll the focused cell in 8-character steps, and Enter/F2 opens a wide edit input across the window. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width; the grid itself does not scroll sideways, but the cell view line and horizontal table scroll of the focused cell show and edit the full value.",
+              "how": "Install Tables from Launcher, Extensions, then open a .csv file from its file list."
+            }
+          ]
+        },
+        {
+          "name": "Safe updates",
+          "items": [
+            {
+              "name": "update check",
+              "what": "Reads os/stable-os.json over HTTPS and compares the latest version with the running version. It prints the manifest URL, latest version and ISO size, then you have X, latest is Y or up to date. A manifest without a usable 64-hex sha256 is refused with could not read the manifest: the manifest has no 64-hex sha256= line. Connect the network card and run dhcp first if needed.",
+              "how": "Open Terminal and type update check."
+            },
+            {
+              "name": "update download",
+              "what": "Fetches the latest ISO from the public site into a temporary file on disk, prints progress, computes the SHA-256 of the file on disk and compares it with the manifest. A match prints hash matches the release manifest and saves /nvll-<version>.iso. A mismatch prints update failed: bad hash, deletes the download and leaves the disk unchanged. A bad or missing manifest hash is refused before download.",
+              "how": "Open Terminal and type update download."
+            },
+            {
+              "name": "update apply",
+              "what": "Hashes the verified image again. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses if no verified image is ready. The update command checks, downloads, verifies and offers to apply in one flow.",
+              "how": "Open Terminal and type update apply, then reboot. The command update runs the whole flow."
+            },
+            {
+              "name": "Backup and fallback",
+              "what": "The loader is a small stable stub that checks NVLL.KER against NVLL.SHA before starting the kernel. If the kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG or a temp file remains from a cut-short apply, it starts the old kernel and shows last update incomplete: old version is running. The line is printed on firmware console, COM1 and at the top of the desktop. A clean boot deletes the marker. Rerun update check, update download and update apply to finish.",
+              "how": "Read the line at the top of the desktop or on the console. Reboot and run the update again after an incomplete apply."
+            },
+            {
+              "name": "Update messages",
+              "what": "Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; and the loader lines last update failed: old version is running and last update incomplete: old version is running.",
+              "how": "Read the Terminal output or the line at the top of the desktop."
+            }
+          ]
+        },
+        {
+          "name": "Known limits",
+          "items": [
+            {
+              "name": "Editor and text caps",
+              "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
+              "how": "Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB."
+            },
+            {
+              "name": "Browser tab limits",
+              "what": "A Browser window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap. Each tab has 1 MiB of HTML, 256 KiB of rendered text and 64 links. Closing a tab returns its block to a Browser free list and new tabs reuse it; the kernel heap high-water mark does not shrink. When the cap is reached a new tab shows the plain line no room for another tab and the system keeps running.",
+              "how": "Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab."
+            },
+            {
+              "name": "Keyboard and input limits",
+              "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB.",
+              "how": "Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot."
+            },
+            {
+              "name": "Network and TLS limits",
+              "what": "There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses nine pinned roots and speaks TLS 1.3 (ChaCha20-Poly1305 or AES-128-GCM, x25519 or P-256) and TLS 1.2 (ECDHE secp256r1 with AES-128/256-GCM and SHA-256/384). It does not implement TLS 1.3 AES-256-GCM-SHA384, HelloRetryRequest, CBC or RSA key exchange. Certificate chains stop at 16 certificates and 48 KiB, handshake messages at 49,152 bytes and the transcript at 81,920 bytes. The CRL fetcher buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded; the Browser does not fetch CRLs. It does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.",
+              "how": "Use an e1000 adapter. Ordinary public HTTPS sites load; unsupported suites, over-limit chains or untrusted roots are refused by name."
+            },
+            {
+              "name": "Tables and display limits",
+              "what": "Tables uses equal-width columns and clips long cell text at both 100% and 150%; there is no horizontal table scroll. Display resolution is chosen by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered. There is no display or keyboard layout setting.",
+              "how": "Shorten long cell text, or use another app for wide data. Use 150% for larger text."
+            },
+            {
+              "name": "Install and storage limits",
+              "what": "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. A memory disk is 8 MiB and loses files at reboot. Install rewrites the whole disk with a fixed layout: an 8 MiB FAT16 EFI system partition and nvlfs in the rest. There is no way to keep an old file system across install; only update apply keeps files. The ATA driver is PIO on the primary master, LBA28 only; no AHCI or SATA. Legacy BIOS does not boot the ISO; it is UEFI only.",
+              "how": "Use a 64 MiB or larger disk on the IDE primary master for installs and updates."
+            },
+            {
+              "name": "Tested and untested paths",
+              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44, 0.3.45, 0.3.46 and 0.3.47 did not re-run the update path and older releases were not re-run in this pass.",
+              "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
+            },
+            {
+              "name": "Task Manager readings",
+              "what": "Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.",
+              "how": "Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out."
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-18",
+          "version": "0.3.47",
+          "title": "nvll Launcher Home and Apps",
+          "summary": "Brings the full nvll Launcher into nvll OS, matching nvll Launcher 0.8.0. The Launcher window stays a single window and now has two tabs, Home and Apps. Home shows a big clock and local date, a time-of-day greeting, a Continue where you left off row of recently opened apps that open with one click, and four widgets fed by real OS data: open Tasks and count, latest Journal entry, version and latest release, and free space and memory. Missing data shows a plain not installed or not checked state. Apps is one list of all 17 apps with shared 0.3.46 icons, including all six extensions in the same tab. Arrow keys and Enter work in both tabs, F2 switches tabs, and purple stays limited to focus, selection and cursor.",
+          "points": [
+            "Two tabs, Home and Apps, in the single Launcher window (kind 11) opened from the desktop icon, task bar and Start menu; F2 switches tabs, arrow keys and Enter work in both, focus ring stays visible",
+            "Home: scale-3 clock and full local date from the OS clock, time-of-day greeting, Continue where you left off row (last 4 opened apps, newest first, deduplicated, one click opens), four real-data widgets (Tasks open count and first open items from /tasks.txt, latest Journal entry from /journal, System version and latest release, Storage free space and memory) refreshing on open, tab switch, F5 and once a second",
+            "Apps: one 3-column paged list of all 17 apps with shared icons, 11 built-ins and all six extensions in the same tab with installed/not installed labels, name search, Enter or click opens or installs, Install/Remove button or Delete removes with confirmation, footer count 11 plus installed extensions",
+            "Pure rules in os/kernel/launcherrules.nvl for tabs, all 24 greeting hours, recent list push/dedupe/cap, fixed 17-entry order, extension slots and widget text; recent push in desktop_open_app",
+            "QEMU proof on a fresh 0.3.47 disk installed from the ISO: all six extensions installed through the Apps tab, tasks/notes/journal fixtures injected, Home and Apps screenshots at 100% and 150%, F2 switch, arrow keys + Enter opening Notes, Home recent row updating and one-click recent open; host suite 71 passed including new 79_launcher; ISO 9,635,840 bytes, SHA-256 e282417d47a9d4ff62d8622a880ab4e780a2acbf0b6d2eaf7157ccb346464a89"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.46",
+          "title": "Shared app icons",
+          "summary": "Adopts the shared nvll Launcher monochrome icon set inside nvll OS, offline. The 18 shared 16x16 icons from apps/nvll-app-icons.json are copied into the OS and drawn by one small routine in ink #EDEDEF or muted #9A9C9F. They appear on desktop icons, Start menu rows, task bar buttons, window title bars, the Launcher app grid and extension list, the Alt+Tab task switcher and Task Manager process rows and details. Task Manager gets its own custom 16x16 bar graph glyph; purple stays limited to focus, selection and cursor. Every app function, layout and 0.3.45 fix is kept.",
+          "points": [
+            "Shared icon JSON (schema 1, grid 16, 18 icons) copied offline to os/kernel/nvll-app-icons.json; tools/genappicons.py builds os/kernel/appicons.nvl with 304 bit rows and a --check mode",
+            "One routine app_icon_draw(kind, x, y, rgb, scale) draws the icons in ink #EDEDEF or muted #9A9C9F on desktop icons, Start menu rows, task bar Launcher/window/tray buttons, window title bars, the Launcher app grid and extension list, the Alt+Tab task switcher overlay, and Task Manager process rows and details",
+            "Task Manager-only custom 16x16 bar graph glyph (four bars at columns 3, 7, 11 and 14, rows 4 to 13, label Bar graph); About has no shared entry and uses the shared nvll-launcher App grid icon",
+            "0.3.45 layout fixes kept and task bar adjusted for icons: Launcher button 92 px, window buttons from 188 px, tray Settings 92 px, Task Manager compact columns at 150% retuned to 124/54/42/34/50/50/50/50 px so the icon and full Task Manager name fit",
+            "QEMU proof on a fresh 0.3.46 disk at 100% and 150% covering desktop, Start menu, Launcher apps and extensions, Files, Notes, Tasks, Board, Task Manager Processes/Performance/About and the Alt+Tab switcher; host suite 70 passed including new 78_appicons; ISO 9,623,552 bytes, SHA-256 f20c8c4d13bada8381fd59c818753eaf493d9976323929309a6b55dcca9c4167"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.45",
+          "title": "UI refresh",
+          "summary": "Refreshes the nvll OS interface to match the refreshed nvll Launcher 0.7.0 and site: flat panels, thin 1 px borders, clean title bars and a shared palette of #0F0F10 background, #191A1B panels, #222325 raised controls, #2E2F32 borders, #EDEDEF text and #9A9C9F muted text. Purple is used only for focus, selection, cursor and small active markers. The desktop, task bar, Start menu, window chrome, uiw.nvl widgets and every built-in app, extension and Task Manager move to the new style, with layout glitches fixed at 100% and 150%.",
+          "points": [
+            "Shared palette and flat style across desktop, task bar, Start menu, window chrome, menus, uiw.nvl widgets and every built-in app, extension and Task Manager; purple only for focus, selection, cursor and small active markers",
+            "Layout fixes: Task Manager compact table at 150%, clipped About and footer text, Start menu fit at 150%, and wallpaper watermark overlap with three icon columns; Read and Player library selection syncs to the opened path",
+            "Board drawing palette changed from purple to neutral greys (0x6B6D70 dark, 0xC9CACC light); test 63_board updated to match",
+            "QEMU proof on a fresh 0.3.45 disk at 100% and 150%: desktop, Start menu, Launcher apps and extensions, Files, Editor, Read, Player, Compress, Notes, Settings, Task Manager (Processes, Performance, About), Tasks, About, Journal, Today, Search, Board, Tables and Browser loaded; install and extension setup",
+            "Host suite 69 passed, including 64_palette and updated 63_board; ISO 9,623,552 bytes, SHA-256 112c78ede01433772566783d52f7ceb11369b90d40a61f85ec08b4838000fef1"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.44",
+          "title": "Task Manager",
+          "summary": "Adds nvll Task Manager, a built-in app with Processes, Performance and About pages, an overview strip of small live monochrome curves and a status bar. It shows real per-app CPU ticks as recent percent, heap bytes, 512-byte disk read/write counters, network frame bytes and window count; unmeasured values are left out. Sortable columns, search, details and End task with confirmation close every window of an app. A desktop icon, Start menu entry, Launcher cell, task bar button and Ctrl+Shift+Esc open or focus it.",
+          "points": [
+            "Built-in Task Manager window (kind 18): Processes, Performance, About, overview strip, status bar; desktop icon, Start menu, Launcher, task bar and Ctrl+Shift+Esc open or focus",
+            "Real readings only: CPU ticks around app calls shown as percent over a 1 s sample, heap bytes charged through kmalloc, 512-byte disk read/write sectors, network frame bytes and window counts; no estimates or unmeasured values",
+            "Processes table with sortable columns (Process, CPU, Mem, Disk R/W, Net TX/RX, Win), search, details view, and End task confirm that closes every window of that app (proven with two Files windows)",
+            "Performance page with monochrome CPU curve, memory bar, disk and network curves and real peaks; About shows OS version, one 8254-timed processor, usable RAM/heap, uptime and what is read or left out",
+            "QEMU proof on a fresh 0.3.44 disk at 100% and 150%, including compact table layout at 150% and task bar focus; host suite 69 passed including 77_taskmgr"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.43",
+          "title": "Browser tabs",
+          "summary": "Adds tabs to the nvll Browser. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab, Ctrl+L, Ctrl+click and middle-click work, with up to 8 tabs per window and 16 tabs in total within 24 MiB.",
+          "points": [
+            "Tab bar with short titles, active tab mark, click to switch and click x to close; closing the last tab opens a fresh blank tab",
+            "Each tab keeps address, loaded page, scroll, back/forward history and link list; back, forward, reload and link following act on the active tab only",
+            "Ctrl+T new tab, Ctrl+W close tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar; Ctrl+click or middle-click a link opens it in a new tab",
+            "Cap 8 tabs per window and 16 tabs in total within 24 MiB; full shows the plain line no room for another tab; closed tab blocks return to a free list",
+            "QEMU proof on a fresh 0.3.43 disk at 100% and 150%: two tabs with scroll restore, link follow and back, close tab and last tab, Ctrl+click new tab, real HTTPS in a tab; update path 0.3.41 to 0.3.43 keeps files",
+            "Fresh 0.3.43 disk; host suite 68 passed including 76_browsertabs"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.42",
+          "title": "Several windows of the same app",
+          "summary": "Allows several windows of Files, Editor, Notes, Terminal, Browser and all six extensions at once, each with its own state. Adds New window in the start menu, desktop right-click menu and icon menu, Shift+click and Launcher new-window opens, numbered task bar labels, compact labels when narrow, and the plain no-room notice when all 12 slots are full.",
+          "points": [
+            "Up to 12 windows; Files, Editor, Notes, Terminal, Browser and Tasks, Journal, Today, Search, Board, Tables each keep per-window state",
+            "New window in the start menu, desktop right-click menu and icon menu; Shift+click a desktop icon; Launcher opens a new window",
+            "Task bar labels same-app windows (Files 1, Files 2; compact labels when narrow); Alt+Tab, focus, move, resize, minimise, maximise and close work per window",
+            "All 12 slots full shows the plain no room for another window notice and the system keeps running; 100% and 150% checked",
+            "QEMU proof: two each of Files, Editor, Notes, Terminal and Browser keep state and close independently; 12 extension windows open; reboot keeps saved files at 100% and 150%",
+            "Fresh 0.3.42 disk; host suite 67 passed including 75_winctx"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.41",
+          "title": "Tables cell view, Notes drag select and Journal 64 KiB",
+          "summary": "Polishes three limits: Tables shows and edits the full focused cell with a footer view line, Shift+Left/Right horizontal scroll and a wide edit input; Notes supports mouse-drag selection with cut/copy/paste; Journal raises its buffer from 6144 bytes to 65536 bytes (64 KiB).",
+          "points": [
+            "Tables footer cell view line shows the full selected cell and position counter",
+            "Shift+Left/Right scrolls the focused cell in 8-character steps; Enter/F2 opens a wide edit input",
+            "Tables arrows, edit, add/delete row, sort and Ctrl+S kept; checked at 100% and 150%",
+            "Notes click-and-drag selection with Ctrl+C/X/V; checked at 100% and 150%",
+            "Journal 64 KiB buffer with plain over-limit error; checked at 100% and 150%",
+            "QEMU update path proven from 0.3.39 to 0.3.41: check, download, hash match, apply, reboot, user file kept"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.40",
+          "title": "Public HTTPS TLS fixes and Browser page cap",
+          "summary": "Fixes TLS so ordinary public HTTPS sites load in the Browser: adds AES-128-GCM, P-256 key shares, TLS 1.2 SHA-384/AES-GCM and new pinned roots, and raises Browser HTML to 1 MiB.",
+          "points": [
+            "example.com loads via pinned SSL.com TLS ECC Root CA 2022",
+            "bing.com loads with TLS 1.3 AES-128-GCM and P-256; www.bing.com verifies via DigiCert Global Root G3",
+            "TLS 1.2 ECDHE AES-GCM SHA-256/384 and NewSessionTicket transcript",
+            "Chains up to 16 certificates and 48 KiB; 30,658-byte chain proof",
+            "github.com loads with a lazy 1 MiB Browser HTML buffer",
+            "Bad certificate refused with a plain line; HTTP still loads",
+            "Fresh disk QEMU proof: example.com, wikipedia.org plus link, github.com, bing.com"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.39",
+          "title": "Editor and Notes 64 KiB text limit",
+          "summary": "Raises the nvll Editor and Notes text limit from 6144 bytes to 65536 bytes (64 KiB), matching Read. Large files scroll, edit, undo and save, with plain errors above the cap.",
+          "points": [
+            "Editor and Notes open, edit and save files up to 64 KiB",
+            "Editor Save As writes a large file copy",
+            "Wheel, scroll bar, drag select, clipboard and undo work on large files",
+            "Plain error for files over 65536 bytes and paste that would pass it",
+            "Notes keeps the 64 KiB limit under /notes",
+            "100% and 150% scale checked in QEMU"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.38",
+          "title": "150% scale layout pass and Files checks",
+          "summary": "Fixes desktop icons, the start menu and task bar buttons at 150%. Re-checks Files and Editor mouse behaviour at 100% and 150%.",
+          "points": [
+            "Desktop icon grid wraps at 150%",
+            "Start menu fits with all six extensions",
+            "Task bar buttons stop before the tray",
+            "Files Shift range and Ctrl+click checked",
+            "Mouse wheel checked in Files and Editor"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.37",
+          "title": "Time zones, daylight saving, NTP sync and static IP",
+          "summary": "Adds half and quarter-hour time zones, named daylight saving rules, NTP time sync with a CMOS write and static IPv4 settings.",
+          "points": [
+            "Half and quarter-hour time zones",
+            "DST rules for Sydney, London and New York",
+            "NTP sync via pool.ntp.org",
+            "DHCP and static IPv4 settings",
+            "Settings saved atomically"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.36",
+          "title": "Verified app paths, Terminal scrollback and Editor word select",
+          "summary": "Re-checks the shared-widget app paths and fixes the New folder key and Terminal paste. Adds Terminal scrollback and double-click word select in Editor.",
+          "points": [
+            "Terminal keeps 256 lines of scrollback",
+            "Shift+PageUp and Shift+PageDown in Terminal",
+            "Double-click selects a word in Editor",
+            "Plain N makes a new folder in Files",
+            "Terminal paste skips CR/LF",
+            "Files copy, cut and paste re-checked"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.35",
+          "title": "Safe updates with rollback",
+          "summary": "Splits the loader and compressed kernel, backs up the old kernel before apply and rolls back with plain messages when an update fails or is cut short.",
+          "points": [
+            "Stable UEFI loader stub",
+            "Kernel stored compressed as NVLL.KER",
+            "Backups NVLL.OLD, NVLLO.SHA and BOOTX64.OLD",
+            "Temp write NVLL.NEW, hash check and swap",
+            "FAT16 EFI partition",
+            "Fallback messages for incomplete or failed updates"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.34",
+          "title": "One toolkit for the older four apps",
+          "summary": "Moves Files, Editor, Terminal and Settings onto the shared uiw.nvl toolkit so every app has the same look and widgets.",
+          "points": [
+            "Files, Editor, Terminal and Settings use uiw.nvl",
+            "Shared list rows, path bar, scroll bars and buttons",
+            "Shared input line, Save As, Rename and delete dialogs",
+            "Existing features and keys kept"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.33",
+          "title": "nvll Tables",
+          "summary": "Adds the sixth extension, a CSV spreadsheet editor with a file list, grid editing, row add and delete, sorting and save.",
+          "points": [
+            "Sixth extension: nvll Tables",
+            "Open, edit and save CSV in a grid",
+            "Add and delete rows, sort by column",
+            "Quoted fields and plain error lines",
+            "Limits: 64 KiB, 128 rows, 8 columns"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.32",
+          "title": "Neutral restyle",
+          "summary": "Restyles the whole desktop to the nvll Launcher neutral palette. Purple stays only as a small accent for focus, selection and the cursor.",
+          "points": [
+            "Black, white and grey palette",
+            "Purple only for focus, selection and cursor",
+            "All apps restyled to match Launcher",
+            "Board canvas keeps its colours"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.31",
+          "title": "nvll Board",
+          "summary": "Adds the fifth extension, a mouse whiteboard with pen colours, a 640x360 canvas, BMP save and load, and a paged Launcher grid.",
+          "points": [
+            "Fifth extension: nvll Board",
+            "640x360 canvas with pen colours",
+            "Save and load /board.bmp",
+            "Launcher grid pages when full"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.30",
+          "title": "nvll Search",
+          "summary": "Adds the fourth extension, a read-only text search over user folders with path and line results and a 200-result cap.",
+          "points": [
+            "Fourth extension: nvll Search",
+            "Case-insensitive plain-text search",
+            "Results sorted by path and line",
+            "Enter opens a result in Read",
+            "Cap of 200 results"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.29",
+          "title": "nvll Today",
+          "summary": "Adds the third extension, a read-only dashboard with a greeting, open task count and latest journal entry.",
+          "points": [
+            "Third extension: nvll Today",
+            "Greeting by local hour",
+            "Open task count and latest journal entry",
+            "Reads Tasks and Journal files",
+            "F5 refreshes the view"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.28",
+          "title": "nvll Journal",
+          "summary": "Adds the second extension, a daily journal with one plain-text entry per day and its own editing buffer.",
+          "points": [
+            "Second extension: nvll Journal",
+            "One entry per day in /journal/YYYY-MM-DD.txt",
+            "Undo, selection and shared clipboard",
+            "Ctrl+N creates today's entry",
+            "Removing Journal keeps entries"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.27",
+          "title": "nvll Launcher, extensions and nvll Tasks",
+          "summary": "Adds nvll Launcher with an app grid and search, an extension mechanism saved in /extensions.txt, and the first extension nvll Tasks.",
+          "points": [
+            "Launcher app grid and search",
+            "Extensions page installs and removes optional apps",
+            "/extensions.txt stores installed names",
+            "First extension: nvll Tasks",
+            "Removing an extension keeps its files"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.26",
+          "title": "nvll Browser",
+          "summary": "Adds a small text web browser with an address bar, HTTP and HTTPS fetch, readable HTML text and numbered links.",
+          "points": [
+            "Text web browser with address bar",
+            "HTTP and HTTPS fetch with redirects",
+            "HTML stripped to readable text",
+            "Numbered links under the page",
+            "Wheel and scroll bar; Back returns",
+            "256 KiB page cap"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.25",
+          "title": "nvll Player",
+          "summary": "Adds an image viewer for PNG and BMP and a WAV player with AC97 sound.",
+          "points": [
+            "Image viewer for PNG and BMP",
+            "WAV player with AC97 sound",
+            "Fit, zoom and pan images",
+            "Caps: 1 MiB image, 1024 pixels per side",
+            "Enter on .png, .bmp or .wav opens Player"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.24",
+          "title": "nvll Read",
+          "summary": "Adds a read-only text viewer with a library pane, wrapped text, three text sizes and a 64 KiB cap.",
+          "points": [
+            "Read-only text viewer",
+            "Library pane and wrapped text",
+            "1x, 1.5x and 2x text size",
+            "Wheel, scroll bar and line footer",
+            "64 KiB file cap"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.23",
+          "title": "nvll Compress and standard ZIP",
+          "summary": "Adds nvll Compress with a file browser and archive viewer, plus a stored-method ZIP writer and reader with CRC-32.",
+          "points": [
+            "Compress window: browser and archive viewer",
+            "Stored ZIP writer with folders and CRC-32",
+            "Extract all or one entry",
+            "Bad CRC, unsupported method and unsafe names refused",
+            "PC-made ZIPs open and extract"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.22",
+          "title": "Shared UI toolkit and nvll Notes",
+          "summary": "Adds the shared uiw.nvl widget toolkit and nvll Notes with plain-text notes under /notes.",
+          "points": [
+            "uiw.nvl shared widgets and palette",
+            "New Notes app with /notes/<name>.txt",
+            "6144-byte notes buffer with undo and clipboard",
+            "Notes save, new and delete",
+            "Toolkit used by later apps"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.21",
+          "title": "Online update and atomic settings",
+          "summary": "Proves update download and apply from the public site, refuses bad or missing hashes and saves /settings.txt atomically.",
+          "points": [
+            "update download from the public site",
+            "update apply writes the verified EFI partition",
+            "Bad or missing manifest hash refused",
+            "Settings saved via /settings.tmp and /settings.old",
+            "0.3.20 to 0.3.21 update proof"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.20",
+          "title": "Files copy, move, multi-select and mouse wheel",
+          "summary": "Adds marked sets, copy, cut, paste and recursive folder delete to Files, plus mouse wheel and scroll bars.",
+          "points": [
+            "Marked set with Space, Shift and Ctrl+click",
+            "Copy, cut and paste files and folders",
+            "Recursive folder delete and rollback",
+            "Name clash and self-copy refusal",
+            "Mouse wheel and scroll bars in Files and Editor"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.19",
+          "title": "Editor and Files basics",
+          "summary": "Adds undo, selection, clipboard and mouse placement to Editor, nested folders and 256-entry folders to Files, and fixes middle click.",
+          "points": [
+            "Editor undo/redo, selection and clipboard",
+            "Ctrl shortcuts and mouse placement",
+            "Nested folders in Files",
+            "256-entry folders and 256 inodes on new disks",
+            "Middle click no longer opens context menus"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.18",
+          "title": "Settings and desktop polish",
+          "summary": "Adds the Settings window, saved display scale and time zone, tray clock, desktop icons and Files scrolling.",
+          "points": [
+            "Settings window: Display, Time, Network, Storage, About",
+            "Display scale and time zone saved in /settings.txt",
+            "Tray local clock, network dot and Settings button",
+            "Desktop menu adds Settings and About",
+            "Files scrolls long folders with a position count"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.17",
+          "title": "Files and Editor",
+          "summary": "Gives Files and Editor real file work with plain errors, dialogs, keyboard editing and Save As.",
+          "points": [
+            "Editor editing keys, Save As and New",
+            "Files rename, delete and new folder dialogs",
+            "Plain error messages",
+            "Files list with names, sizes and path bar",
+            "Editor scrolls long lines and marks unsaved changes"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.16",
+          "title": "Keyboard and desktop basics",
+          "summary": "Adds keyboard focus, Alt+Tab, Alt+F4, F6 task bar, F10 start menu, four open apps, a desktop menu and the task bar clock.",
+          "points": [
+            "Keyboard focus and purple focus frame",
+            "Alt+Tab, Alt+F4, F6 task bar and F10 start menu",
+            "Files, Editor, About and Terminal open together",
+            "Desktop right-click menu and New folder",
+            "Task bar CMOS clock in UTC",
+            "Files type-ahead",
+            "150% back to 100% restores windows"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.15",
+          "title": "Window manager",
+          "summary": "Adds the window manager, move and resize, minimise and maximise, start menu apps, 1024x768 mode and fixes for PRF and call stack issues.",
+          "points": [
+            "Move, resize, minimise, maximise and restore",
+            "Six window slots with focus and task bar buttons",
+            "Start menu with app list and Display switch",
+            "1024x768 GOP mode and 150% scaling",
+            "PRF buffer overflow and call-space fixes"
+          ]
+        },
+        {
+          "date": "2026-12-14",
+          "version": "0.3.14",
+          "title": "TLS 1.2 handshake",
+          "summary": "Fixes the PRF buffer overflow so TLS 1.2 completes, and adds the sixth certificate anchor.",
+          "points": [
+            "TLS 1.2 ECDHE ChaCha20-Poly1305 handshake works",
+            "DigiCert TLS RSA4096 Root G5 added",
+            "PRF buffer overflow fixed",
+            "https12 forces TLS 1.2 for proof",
+            "github.com fetched over TLS 1.2"
+          ]
+        },
+        {
+          "date": "2026-12-14",
+          "version": "0.3.13",
+          "title": "Network security holes closed or named",
+          "summary": "Extends RSA to 8192 bits and SHA-384/512, adds CRL checking, refuses P-521 by name and writes TLS 1.2.",
+          "points": [
+            "RSA keys up to 8192 bits",
+            "RSA with SHA-384 and SHA-512",
+            "CRL fetch, verify and revoked serial refusal",
+            "ECDSA P-521 refused by name",
+            "TLS 1.2 written but disabled in this build"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.12",
+          "title": "File system and console reliability",
+          "summary": "Records why file appends fail, writes what fits, reports short writes and stops the console from dropping keys.",
+          "points": [
+            "fs_append records reason codes for fsdiag",
+            "Partial append writes what fits",
+            "write reports a short write",
+            "Terminal and shell lines up to 250 characters",
+            "Keyboard queue holds 256 keys"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.11",
+          "title": "Update from the public site",
+          "summary": "Adds RSA verification to the TLS client so the updater can read the public site over HTTPS.",
+          "points": [
+            "RSA PKCS#1 v1.5 and RSA-PSS verification",
+            "ISRG Root X1 added to the root list",
+            "TLS record carry fixed for large downloads",
+            "Updater reads stable-os.json on the public site",
+            "0.3.9 update check to 0.3.10 served from the site"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.10",
+          "title": "Version order fix",
+          "summary": "Compares versions as numbers so 0.3.10 is newer than 0.3.9, and publishes fixed release images.",
+          "points": [
+            "Versions compared as numbers",
+            "0.3.10 is newer than 0.3.9",
+            "Release images rebuilt with the fix",
+            "Target image for the 0.3.9 update proof"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.9",
+          "title": "Download recovery and disk update",
+          "summary": "Adds a TCP retransmit timer, stall watchdog, Range resume and proves update apply on an installed disk.",
+          "points": [
+            "TCP retransmit timer and stall watchdog",
+            "Range resume after six seconds of silence",
+            "update apply version compare fixed",
+            "0.3.9 to 0.3.10 update and reboot proven",
+            "fs_rename keeps the leaf name"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.8",
+          "title": "Update target release",
+          "summary": "Version marker used as the 0.3.7 update target while the disk install and update path were tested.",
+          "points": [
+            "Version 0.3.7 updates to",
+            "Manifest points at the 0.3.8 image",
+            "Version bump only"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.7",
+          "title": "Install to disk",
+          "summary": "Adds install to a GPT disk with an EFI system partition and nvlfs, and update apply that keeps files.",
+          "points": [
+            "install writes GPT, EFI partition and nvlfs",
+            "install yes confirmation",
+            "Boots from disk without the ISO",
+            "update apply writes the EFI partition",
+            "ATAPI disc reader copies the boot image"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.6",
+          "title": "Update target release",
+          "summary": "Version marker used as the 0.3.5 update target. One source builds 0.3.4, 0.3.5 and 0.3.6.",
+          "points": [
+            "Version 0.3.5 updates to",
+            "One source builds 0.3.4, 0.3.5 and 0.3.6",
+            "Range header fixes"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.5",
+          "title": "Update target and range fixes",
+          "summary": "Version marker for the 0.3.4 update plus Content-Range and header case fixes on the download path.",
+          "points": [
+            "Version 0.3.4 updates to",
+            "Content-Range read in any case",
+            "Header names matched in any case",
+            "Range number parsed"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.4",
+          "title": "The download finishes",
+          "summary": "Fixes the TLS record guard and download resume so a full ISO download completes and hashes correctly.",
+          "points": [
+            "Download resumes at the last byte with Range",
+            "Content-Length is authoritative",
+            "32 KiB range version removed",
+            "update debug diagnostics",
+            "COM1 key input for headless tests",
+            "9 MiB file test for double indirect blocks"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.3",
+          "title": "Big files and the updater",
+          "summary": "Adds nvlfs version 2 with indirect blocks and the update check, download and apply commands.",
+          "points": [
+            "nvlfs version 2 with indirect blocks",
+            "Files up to the disk size (64 MiB cap)",
+            "update check, update download and update apply",
+            "Manifest and .part rename on success",
+            "TCP send and receive fixes"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.2",
+          "title": "HTTPS with certificate checks",
+          "summary": "Adds a hand-written TLS 1.3 client, HTTPS with certificate chain, host name and date checks, and four pins.",
+          "points": [
+            "Hand-written TLS 1.3 client",
+            "X25519, HKDF and ChaCha20-Poly1305",
+            "Certificate chain, host name and date checks",
+            "Four pinned roots",
+            "https command and fetch over HTTPS"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.1",
+          "title": "Compiler fix and crypto floor",
+          "summary": "Fixes the small-aggregate compiler fault and adds the crypto primitives with test vectors on the real machine.",
+          "points": [
+            "Small-aggregate compiler fix",
+            "SHA-256, X25519, ChaCha20-Poly1305 and P-256 verification",
+            "RDRAND with a clock fallback",
+            "crypto command runs test vectors"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.0",
+          "title": "Networking",
+          "summary": "Adds PCI scanning, Intel e1000 and PCnet drivers, IPv4, DHCP, DNS and a TCP client with shell commands.",
+          "points": [
+            "PCI bus scan",
+            "Intel e1000 and PCnet-FAST III drivers",
+            "ARP, IPv4, ICMP and UDP",
+            "DHCP client and DNS A records",
+            "TCP client and network shell commands"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "version": "0.2.0",
+          "title": "Desktop, storage and apps",
+          "summary": "Adds the desktop with windows and task bar, ATA storage and nvlfs, and the Files, Editor, About and Terminal apps.",
+          "points": [
+            "Desktop with windows, task bar and start menu",
+            "PS/2 mouse pointer",
+            "ATA PIO storage and nvlfs file system",
+            "8 MiB memory disk fallback",
+            "Files, Editor, About and Terminal apps"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "version": "0.1.0",
+          "title": "First public release",
+          "summary": "The first bootable nvll OS ISO with its own UEFI loader, .nvl kernel, shell, paging and heap.",
+          "points": [
+            "Own UEFI loader, kernel and shell in .nvl",
+            "PS/2 keyboard, timer and line editor",
+            "Paging, heap and memory map",
+            "Bootable UEFI ISO for QEMU",
+            "SHA-256 published with the release"
+          ]
+        }
+      ],
+      "notIncluded": [
+        "VirtualBox steps are written down but not tested here for the current builds; QEMU with OVMF is the tested path. The owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB.",
+        "The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.",
+        "There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.",
+        "The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.",
+        "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links per tab, holds at most 8 tabs per window and 16 tabs in total within 24 MiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
+        "TLS gaps: nine pinned roots; no TLS 1.3 AES-256-GCM-SHA384 or HelloRetryRequest; TLS 1.2 is secp256r1 only with no CBC or RSA key exchange; chains stop at 16 certificates and 48 KiB; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. A CRL fetch buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message.",
+        "The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. The Browser does not fetch CRLs; the shell CRL fetcher buffers 16 KiB and 64 serials and uses HTTP.",
+        "Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.",
+        "The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window and the system keeps running. Desktop icons are fixed in place. A middle click does nothing.",
+        "Display resolution is fixed by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered.",
+        "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
+        "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
+        "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
+        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44, 0.3.45, 0.3.46 and 0.3.47 did not re-run the update path and older releases were not re-run separately.",
+        "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
+      ]
     }
   ]
 };
