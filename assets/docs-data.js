@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-18T13:38:34.175Z",
+  "generated": "2026-12-18T14:14:42.027Z",
   "apps": [
     {
       "id": "launcher",
@@ -12652,15 +12652,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.53.",
-      "version": "0.3.53",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.54.",
+      "version": "0.3.54",
       "size": "9.2 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.53.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.54.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. Close the About window to see the desktop.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12793,6 +12793,15 @@ window.NVLL_DOCS = {
               "Restart saves the desktops and their windows in /session.txt (nvll-session 2). On the next boot the desktops and windows return; older nvll-session 1 files load as a single desktop, and a corrupt file gives a clean boot."
             ],
             "anchor": "task-11"
+          },
+          {
+            "title": "Lock and unlock the screen",
+            "steps": [
+              "Press Win+L, or choose Lock in the Start menu or the command palette (Win+K, type lock, Enter).",
+              "Type the password and press Enter. With no password set, press Enter alone. A wrong password shows Wrong password and clears the box.",
+              "Set, change or remove the password in Settings, Lock screen. Only a salted SHA-256 hash is saved in /lock.txt."
+            ],
+            "anchor": "task-12"
           }
         ]
       },
@@ -12807,8 +12816,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.51.iso is a bootable UEFI image, 9,668,608 bytes (9.2 MB), with SHA-256 6db76f2ecd9a63ceb1aeb52fa1efb44407d37aedd853db3b4bcf712e89929d34. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.51.iso."
+              "what": "nvll-os-0.3.54.iso is a bootable UEFI image, 9,693,184 bytes (9.2 MB), with SHA-256 832a7d67d49e84599121011cca63307fa7ce329127736e692edf56a52388b248. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.54.iso."
             },
             {
               "name": "Stable update manifest",
@@ -12857,12 +12866,12 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Start menu",
-              "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, a Display 150%/100% row, and Restart and Shut down rows at the bottom. When all six extensions are installed, the menu fits at 100% and 150%.",
-              "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it. Restart saves the window session and reboots; Shut down flushes text saves, clears the session and powers off."
+              "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, a Display 150%/100% row, a Lock row, and Restart and Shut down rows at the bottom. When all six extensions are installed, the menu fits at 100% and 150%.",
+              "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it. Lock locks the screen at once. Restart saves the window session and reboots; Shut down flushes text saves, clears the session and powers off."
             },
             {
               "name": "Command palette",
-              "what": "Win+K opens a centered monochrome command palette with one text field and a list. Typing filters case-insensitively by substring on command names, best match first, and the selected row stays in view. Commands cover every OS app and installed extension, window actions on the focused window (Maximize, Snap left, Snap right, Minimize, Close), and system actions (Settings, Task Manager, Restart, Shut down, New desktop, Next desktop). New desktop is disabled with 4 desktops open at the cap and Next desktop is disabled with Only one desktop when there is one desktop. Uninstalled extensions are hidden; window actions show No focused window when no window has focus. Empty text shows recent apps then the first few apps.",
+              "what": "Win+K opens a centered monochrome command palette with one text field and a list. Typing filters case-insensitively by substring on command names, best match first, and the selected row stays in view. Commands cover every OS app and installed extension, window actions on the focused window (Maximize, Snap left, Snap right, Minimize, Close), and system actions (Settings, Task Manager, Lock, Restart, Shut down, New desktop, Next desktop). New desktop is disabled with 4 desktops open at the cap and Next desktop is disabled with Only one desktop when there is one desktop. Uninstalled extensions are hidden; window actions show No focused window when no window has focus. Empty text shows recent apps then the first few apps.",
               "how": "Press Win+K, type to filter, use Up/Down, Enter to run and Esc to close. Click a row to run it. Purple marks focus, cursor and selection."
             },
             {
@@ -12924,6 +12933,11 @@ window.NVLL_DOCS = {
               "name": "Notices (toasts)",
               "what": "Small monochrome toast panels in the bottom-right corner above the task bar. Up to 3 stack, newest at the bottom, each hides after about 4 seconds and a click dismisses it at once. Each toast has an app icon, a short title and one plain line of text, with purple only as a thin accent bar. Toasts show on the current desktop and do not move focus away from the window you are typing in. They fire for real events only: Update found: 0.3.xx, update download done or failed, update apply done or failed, Saved: <name> for Editor, Notes and Journal, Settings saved, Launcher extension install or remove, and Closed <app> when Task Manager ends a task.",
               "how": "Use the apps and updates as usual; notices appear by themselves. Turn them off in Settings, Display, Show notices."
+            },
+            {
+              "name": "Lock screen",
+              "what": "A full-screen lock screen with a near-black background and subtle dot pattern, a large local clock (same time zone and daylight saving as the task bar), the date and current UTC offset, the user name nvll, and a password box that says Press Enter to unlock. Typed password characters show only as asterisks. Purple is used only for the focus bar and cursor. Lock with Win+L, the Start menu Lock row or the command palette Lock command. While locked, windows, the task bar, menus, the command palette, desktop clicks and notices are hidden and inactive; only the lock screen takes input. A wrong password shows Wrong password and clears the box. With no password set, the lock screen says No password set and Enter alone unlocks. Unlocking returns the same windows and desktops as before. A reboot with a password set starts on the lock screen, and session restore continues after unlock.",
+              "how": "Press Win+L, or choose Lock in the Start menu (F10 then the Lock row) or the command palette (Win+K, type lock, Enter). Type the password and press Enter. With no password set, press Enter alone. Set, change or remove the password in Settings, Lock screen."
             }
           ]
         },
@@ -12944,6 +12958,11 @@ window.NVLL_DOCS = {
               "name": "Show notices",
               "what": "Turns desktop notices (toasts) on or off. The default is on. When on, real events show a toast in the bottom-right corner for about 4 seconds. When off, no toasts appear and existing ones are cleared. The choice is saved in /settings.txt as notices=0 when off; an old file without the key stays on.",
               "how": "Settings, Display, Show notices, click On or Off."
+            },
+            {
+              "name": "Lock screen password",
+              "what": "Settings, Lock screen sets a password (typed twice, 4 to 31 characters), changes it (needs the current password), or removes it (needs the current password). Only a random salt and a salted SHA-256 hash are stored in /lock.txt; the plain password is never saved or shown. The Settings prompt hides typed characters as asterisks. With no password set, Win+L still locks and Enter alone unlocks. An optional Lock after 5 minutes idle setting turns on idle lock and is saved as lock_idle=1 in /settings.txt only when on; the default is off.",
+              "how": "Settings, Lock screen: click Set password, Change password or Remove password. For idle lock click On or Off beside Lock after 5 minutes idle."
             },
             {
               "name": "Time zone",
@@ -12977,12 +12996,12 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.53. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.54. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
               "how": "Settings, About."
             },
             {
               "name": "Saved settings",
-              "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, net, ip, mask, gw and dns.",
+              "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, lock_idle, net, ip, mask, gw and dns. The lock screen password hash lives in /lock.txt, not in /settings.txt.",
               "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt."
             }
           ]
@@ -13184,6 +13203,21 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-18",
+          "version": "0.3.54",
+          "title": "Lock screen",
+          "summary": "Adds a full-screen lock screen with a large local clock, date, time zone and DST, user name nvll and a masked password box. Lock with Win+L, the Start menu Lock row or the command palette Lock command. While locked the desktop, windows, task bar, menus and notices are hidden and inactive; a wrong password shows a plain line and clears the box, and the correct password unlocks to the same windows and desktops. Settings, Lock screen sets, changes or removes a password using only a random salt and a salted SHA-256 hash in /lock.txt, with no plain password stored. With no password set, Enter alone unlocks. A reboot with a password set lands on the lock screen, session restore works after unlock, and an optional Lock after 5 minutes idle setting is saved in /settings.txt.",
+          "points": [
+            "Full-screen lock screen: near-black dot-pattern background, large local clock from the same time zone/DST source as the task bar, date and current UTC offset, user name nvll, and a password box with Press Enter to unlock; purple only for the focus bar and cursor",
+            "Password characters are masked as asterisks; a wrong password shows Wrong password and clears the box; with no password set it shows No password set and Enter alone unlocks; unlocking returns the same windows and desktops",
+            "Lock with Win+L, the Start menu Lock row, or the Lock command in the command palette; while locked, all windows, task bar, start menu, palette, desktop clicks and notices are hidden and inactive and shut down is not reachable",
+            "Settings, Lock screen sets a password (typed twice, 4 to 31 characters), changes it (needs old), or removes it (needs current); no plain password is stored, only a random salt and salted SHA-256 hash in /lock.txt using the existing SHA-256 code",
+            "A boot with a password set starts on the lock screen; session restore still restores windows after unlock; optional Lock after 5 minutes idle (default off) is saved as lock_idle=1 in /settings.txt only when on",
+            "Pure hash, file text and lock/input state in os/kernel/lockrules.nvl; /lock.txt storage in lockio.nvl; Settings page, lock draw and input routing in desktop.nvl and ui.nvl; Win+L in kbd.nvl; Lock command in paletterules.nvl; toast blocking while locked in toastrules.nvl",
+            "Host suite 78 passed including new 86_lock (hash verify, wrong password, set/change/remove, no-password unlock, lock state blocking input, settings persistence); QEMU proof at 100% and 150%: Win+L, wrong password refused, right password unlocks same windows, set password, reboot lands on lock screen, remove password and Win+L with Enter alone; ISO 9,693,184 bytes, SHA-256 832a7d67d49e84599121011cca63307fa7ce329127736e692edf56a52388b248"
+          ]
+        },
         {
           "date": "2026-12-18",
           "version": "0.3.53",
@@ -13939,7 +13973,8 @@ window.NVLL_DOCS = {
         "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
         "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.43 to 0.3.50; 0.3.44 to 0.3.49 and older releases were not re-run separately. update apply must run in the same session as update download because the verified-image marker is in RAM only.",
         "Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.",
-        "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
+        "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97.",
+        "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU."
       ]
     }
   ]
