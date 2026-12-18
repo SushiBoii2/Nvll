@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-18T16:10:49.357Z",
+  "generated": "2026-12-18T17:27:35.399Z",
   "apps": [
     {
       "id": "launcher",
@@ -12652,15 +12652,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.57.",
-      "version": "0.3.57",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.58.",
+      "version": "0.3.58",
       "size": "9.3 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.57.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.58.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. Close the About window to see the desktop.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12813,6 +12813,16 @@ window.NVLL_DOCS = {
               "To remove one item for good press Del or click Delete inside Trash; the confirm asks Delete permanently? To clear everything click Empty Trash and confirm once. When nothing is left the view shows Trash is empty."
             ],
             "anchor": "task-13"
+          },
+          {
+            "title": "Use tabs in Editor and Notes",
+            "steps": [
+              "In Files select a text file and press Enter: it opens in a tab of the Editor window. Open a second file the same way; it becomes a second tab in the same window, and opening a file already open in a tab switches to that tab.",
+              "Click a tab or its small x, or use Ctrl+Tab and Shift+Ctrl+Tab to move between tabs, Ctrl+T for a new tab, Ctrl+W to close the current tab and Ctrl+S to save the current tab. A * on a tab means that tab has unsaved changes.",
+              "Close a tab with unsaved changes and choose Enter or S to save, D to discard or Esc to cancel. Closing the last tab closes the window.",
+              "In Notes open notes from the list into tabs and edit or switch between them with the same tab keys and unsaved confirm. A window holds at most 8 tabs and all Editor and Notes tabs share a 24 MiB text memory cap."
+            ],
+            "anchor": "task-14"
           }
         ]
       },
@@ -12827,8 +12837,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.57.iso is a bootable UEFI image, 9,734,144 bytes (9.3 MB), with SHA-256 2cd764d62092f6dc7968bd9e5f5df11dcf2057ecc548169493e60f35a804e246. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.57.iso."
+              "what": "nvll-os-0.3.58.iso is a bootable UEFI image, 9,750,528 bytes (9.3 MB), with SHA-256 8d013fee5f1fd5e70dff36ab2561a1e0736a8694e29ef0d72f492e2b1aec4db9. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.58.iso."
             },
             {
               "name": "Stable update manifest",
@@ -13012,7 +13022,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.57. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.58. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
               "how": "Settings, About."
             },
             {
@@ -13032,7 +13042,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Editor",
-              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.",
+              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally. Editor windows keep up to 8 file tabs at the top: each tab shows the file name, a * when unsaved and a thin purple mark on the active tab, with its own path, text, cursor, selection, scroll, undo history and unsaved flag. Click a tab or its x, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Shift+Ctrl+Tab and Ctrl+S; closing a dirty tab asks Save, Discard or Cancel.",
               "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher."
             },
             {
@@ -13052,8 +13062,13 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Notes",
-              "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory.",
+              "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory. Notes windows keep up to 8 note tabs: open notes from the list into tabs, switch by clicking a tab or Ctrl+Tab/Shift+Ctrl+Tab, Ctrl+T for a new note tab, Ctrl+W to close a tab and Ctrl+S to save. A dirty tab shows * and closing asks Save, Discard or Cancel.",
               "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked."
+            },
+            {
+              "name": "Editor and Notes tabs",
+              "what": "Editor and Notes windows keep up to 8 open files in tabs at the top of the window. Each tab shows the file name, a * when it has unsaved changes, and the active tab has only a thin purple mark. Each tab keeps its own path, text buffer, cursor, selection, scroll, undo/redo history and unsaved flag. Click a tab to switch, click its small x or press Ctrl+W to close it; Ctrl+T opens a new tab (an untitled Editor buffer or a new note), Ctrl+Tab and Shift+Ctrl+Tab move between tabs, and Ctrl+S saves the current tab. Closing a tab with unsaved changes shows a plain confirm: Enter or S saves then closes, D discards and closes, Esc cancels and keeps the tab. Closing the last tab closes the window, still asking when unsaved. In Files, Enter opens a file in a new tab of the existing Editor window when there is room and switches to that tab when the file is already open; a full window or memory cap shows a plain notice. Each tab keeps the 64 KiB per-file text cap, all tabs in one window are capped at 8, and all Editor and Notes tabs share a 24 MiB text memory cap.",
+              "how": "Open files in Editor from Files with Enter, or notes in Notes from the list. Click a tab to switch; click its x or press Ctrl+W to close; press Ctrl+T for a new tab, Ctrl+Tab or Shift+Ctrl+Tab to cycle and Ctrl+S to save the current tab."
             },
             {
               "name": "Compress",
@@ -13229,6 +13244,24 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-18",
+          "version": "0.3.58",
+          "title": "Tabs in Editor and Notes",
+          "summary": "Editor and Notes windows now hold several open files in tabs at the top of the window. Each tab shows its file name, a * when it has unsaved changes and a thin purple mark when active, and each keeps its own path, text buffer, cursor, selection, scroll, undo/redo history and unsaved flag. Click a tab or its small x, or use Ctrl+T for a new tab, Ctrl+W to close, Ctrl+Tab and Shift+Ctrl+Tab to cycle, and Ctrl+S to save the current tab. Closing a tab with unsaved changes asks Save, Discard or Cancel; closing the last tab closes the window. In Files, Enter opens a file in a new tab of the existing Editor window when there is room and switches to it if already open. A window holds at most 8 tabs and all Editor and Notes tabs share a 24 MiB text memory cap, with the 64 KiB per-file cap kept.",
+          "points": [
+            "New pure os/kernel/texttabs.nvl: tt_max_tabs=8, tt_text_size=65536, tt_pool_size=655360, tt_block_size=720896, tt_mem_cap=25165824; tt_limit_reason (0 ok, 1 tab limit, 2 memory), tt_limit_ok, tt_next_tab, tt_prev_tab, tt_close_pick, tt_tab_w, tt_tab_hit, tt_find_open, tt_tab_label and tt_confirm_action",
+            "Each tab owns one 720896-byte heap block (64 KiB text + 640 KiB undo pool); a shared free list and live counter keep all Editor and Notes tabs inside the 24 MiB cap, with up to 8 tabs per window",
+            "Editbuf and notesbuf contexts extended to 96 slots keyed by window uid * 8 + local tab slot, so each tab keeps path/name, text, cursor, selection, scroll, undo/redo history and unsaved flag without copying history when switching or closing",
+            "Editor and Notes windows draw a 34 px tab bar at the top with file name, * for unsaved changes, small x close box and active tab highlight as a thin purple mark only; window title and task bar label show the active tab name",
+            "Mouse click tab to switch and click x to close; keys Ctrl+T new tab (untitled Editor buffer or new note), Ctrl+W close current tab, Ctrl+Tab and Shift+Ctrl+Tab next/previous, Ctrl+S save current tab, Ctrl+N keeps its old meaning",
+            "Unsaved tab close shows a plain modal in the window: Enter/S = Save then close, D = Discard and close, Esc = Cancel and keep the tab; closing the last tab closes the window and still asks when unsaved",
+            "Files Enter opens a file in a new tab of the existing Editor window when there is room and shows a plain notice at the tab or memory limit; opening a file already in a tab switches to that tab",
+            "Notes list Enter/click opens a note in a tab, arrows select only, and Notes Ctrl+N/F5/delete/save behaviour and notices stay intact; Browser tabs, Trash, Wallpaper, Lock screen and the update path were not changed",
+            "Host suite 82 passed, 0 failed, including new 90_texttabs for Editor and Notes add/switch/close, unsaved confirm paths, per-tab undo and cursor/selection, same-file switch, tab and memory limits, labels and last-tab close; QEMU fresh-disk proof at 100% and 150%: opened two Editor files in tabs, edited one, switched and checked text and * stay, closed with confirm Save, reopened after Restart; same for Notes tabs",
+            "ISO 9,750,528 bytes, SHA-256 8d013fee5f1fd5e70dff36ab2561a1e0736a8694e29ef0d72f492e2b1aec4db9"
+          ]
+        },
         {
           "date": "2026-12-18",
           "version": "0.3.57",
@@ -14048,7 +14081,8 @@ window.NVLL_DOCS = {
         "Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.",
         "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97.",
         "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU.",
-        "Trash items live under /trash on the same disk and take disk space until emptied; there is no automatic cleanup or Trash size limit beyond the disk. Restore never overwrites an existing name, and Trash is not encrypted or hidden from Terminal commands."
+        "Trash items live under /trash on the same disk and take disk space until emptied; there is no automatic cleanup or Trash size limit beyond the disk. Restore never overwrites an existing name, and Trash is not encrypted or hidden from Terminal commands.",
+        "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows."
       ]
     }
   ]
