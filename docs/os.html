@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.52.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.53.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.52.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.53.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.52</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.53</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.52</span>
-          <h3>nvll OS 0.3.52 — Multiple desktops</h3>
+          <span class="micro">Latest stable · v0.3.53</span>
+          <h3>nvll OS 0.3.53 — Notices (toasts)</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>fe192c2fef8e071d580e750b48150c1c07a855056a5df87a6f05cf1c9b0b1dbc</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.52.iso" download>Download ISO (9.2 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.52.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>a64c9af3b56cc9b4c11c3fff68b534bafbe28c758a160bafdc80ddf6fba78bb2</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.53.iso" download>Download ISO (9.2 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.53.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.52.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.53.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. Close the About window to see the desktop.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -272,7 +272,7 @@
             <span class="micro">Reference</span>
             <h2 class="section-title" id="functions-title">Every feature and setting</h2>
           </div>
-          <p class="section-lede">68 topics in 7 groups. Each entry says what it does and how to find it.</p>
+          <p class="section-lede">70 topics in 7 groups. Each entry says what it does and how to find it.</p>
         </div>
 
         <nav class="docs-jump" aria-label="Feature groups">
@@ -356,7 +356,7 @@
         <section class="docs-group" id="group-desktop-and-windows">
           <div class="docs-group__head">
             <h3 class="docs-group__name">Desktop and windows</h3>
-            <span class="docs-count">15</span>
+            <span class="docs-count">16</span>
           </div>
           <ul class="docs-fn-list">
           <li class="docs-fn" id="fn-os-9">
@@ -464,80 +464,94 @@
               <div><dt>How</dt><dd>Click a numbered pager button or +, or press Win+Shift+Left (previous), Win+Shift+Right (next) and Win+Shift+Up (new desktop). Win+K then New desktop or Next desktop also works. Existing Win+Left/Right/Up/Down snapping, Win+V clipboard and Win+K palette are unchanged.</dd></div>
             </dl>
           </li>
+          <li class="docs-fn" id="fn-os-24">
+            <h4 class="docs-fn__name">Notices (toasts)</h4>
+            <p class="docs-fn__what">Small monochrome toast panels in the bottom-right corner above the task bar. Up to 3 stack, newest at the bottom, each hides after about 4 seconds and a click dismisses it at once. Each toast has an app icon, a short title and one plain line of text, with purple only as a thin accent bar. Toasts show on the current desktop and do not move focus away from the window you are typing in. They fire for real events only: Update found: 0.3.xx, update download done or failed, update apply done or failed, Saved: &lt;name&gt; for Editor, Notes and Journal, Settings saved, Launcher extension install or remove, and Closed &lt;app&gt; when Task Manager ends a task.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Use the apps and updates as usual; notices appear by themselves. Turn them off in Settings, Display, Show notices.</dd></div>
+            </dl>
+          </li>
           </ul>
         </section>
         <section class="docs-group" id="group-settings">
           <div class="docs-group__head">
             <h3 class="docs-group__name">Settings</h3>
-            <span class="docs-count">10</span>
+            <span class="docs-count">11</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-24">
+          <li class="docs-fn" id="fn-os-25">
             <h4 class="docs-fn__name">Open Settings</h4>
             <p class="docs-fn__what">One window with five sections on the left: Display, Time, Network, Storage and About. The task bar Settings button, the start menu row, the Settings desktop icon, the desktop right-click menu and the tray clock all open it.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Click Settings or press Enter on Settings in the start menu. Up/Down moves between sections, Left/Right changes a value and Enter activates a button.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-25">
+          <li class="docs-fn" id="fn-os-26">
             <h4 class="docs-fn__name">Display scale</h4>
             <p class="docs-fn__what">100% or 150%. 150% scales the whole desktop, including windows, text, desktop icons, start menu and task bar. Going from 150% back to 100% restores each window to its saved rectangle and clamps it to the screen. The scale is saved in /settings.txt as scale=100 or scale=150.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, Display, click 100% or 150%. The shell command scale [100|150] also works.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-26">
+          <li class="docs-fn" id="fn-os-27">
+            <h4 class="docs-fn__name">Show notices</h4>
+            <p class="docs-fn__what">Turns desktop notices (toasts) on or off. The default is on. When on, real events show a toast in the bottom-right corner for about 4 seconds. When off, no toasts appear and existing ones are cleared. The choice is saved in /settings.txt as notices=0 when off; an old file without the key stays on.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Settings, Display, Show notices, click On or Off.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-28">
             <h4 class="docs-fn__name">Time zone</h4>
             <p class="docs-fn__what">Whole-hour presets plus India (+5:30), Nepal (+5:45), Adelaide (+9:30) and Chatham (+12:45). The task bar clock, Settings Time, Journal, Today and Compress use the saved zone. Whole hours are stored in tz= and extra minutes in tz_min= in /settings.txt.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, Time, click a time zone row or use the arrow controls. The footer confirms the saved zone.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-27">
+          <li class="docs-fn" id="fn-os-29">
             <h4 class="docs-fn__name">Daylight saving</h4>
             <p class="docs-fn__what">Named rules: off, Australia (Sydney), Europe (London) and US (New York). The rule adds one hour inside the summer dates for the current year. Settings Time shows the rule and the active UTC offset, for example active now: UTC+11 for Sydney.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, Time, Daylight saving, choose DST with the arrow controls.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-28">
+          <li class="docs-fn" id="fn-os-30">
             <h4 class="docs-fn__name">NTP time sync</h4>
             <p class="docs-fn__what">The system syncs once at start after the network is up, and Settings Time has a Sync time now button. The SNTP client asks pool.ntp.org on UDP port 123 with a 5-second timeout and checks the 48-byte reply. On success it sets the clock, shows time sync ok and saves UTC to the CMOS real-time clock. On failure it shows time sync failed and keeps the current time.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, Time, Sync time now. Connect a network card first.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-29">
+          <li class="docs-fn" id="fn-os-31">
             <h4 class="docs-fn__name">Network DHCP</h4>
             <p class="docs-fn__what">Shows the detected adapter, link state, IP address, gateway and DNS. DHCP is the default mode and saves net=dhcp in /settings.txt. Run DHCP asks the network for an address again.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, Network, click Run DHCP.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-30">
+          <li class="docs-fn" id="fn-os-32">
             <h4 class="docs-fn__name">Network static IP</h4>
             <p class="docs-fn__what">Choose Static to edit Address, Mask, Gateway and DNS. Bad values show plain errors: invalid IP address, invalid subnet mask, invalid gateway, invalid DNS server or gateway is not in the subnet. Save static writes net=static with ip=, mask=, gw= and dns= to /settings.txt. A fresh boot applies the saved static values; bad saved values fall back to DHCP.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, Network, click Static, click a value to edit it, then click Save static.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-31">
+          <li class="docs-fn" id="fn-os-33">
             <h4 class="docs-fn__name">Storage</h4>
             <p class="docs-fn__what">Shows the disk size and model, used and free space, and file count. On a memory disk it warns memory disk: settings are not kept. A real installed disk stores settings in /settings.txt.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, Storage.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-32">
+          <li class="docs-fn" id="fn-os-34">
             <h4 class="docs-fn__name">About</h4>
-            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.51. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
+            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.53. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, About.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-33">
+          <li class="docs-fn" id="fn-os-35">
             <h4 class="docs-fn__name">Saved settings</h4>
-            <p class="docs-fn__what">Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, net, ip, mask, gw and dns.</p>
+            <p class="docs-fn__what">Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, net, ip, mask, gw and dns.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt.</dd></div>
             </dl>
@@ -550,84 +564,84 @@
             <span class="docs-count">12</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-34">
+          <li class="docs-fn" id="fn-os-36">
             <h4 class="docs-fn__name">Files</h4>
             <p class="docs-fn__what">Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete deletes with a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-35">
+          <li class="docs-fn" id="fn-os-37">
             <h4 class="docs-fn__name">Editor</h4>
             <p class="docs-fn__what">Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open a text file from Files, or open Editor from the desktop, start menu or Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-36">
+          <li class="docs-fn" id="fn-os-38">
             <h4 class="docs-fn__name">Terminal</h4>
             <p class="docs-fn__what">Runs the nvll shell commands in a window. It keeps 256 lines of scrollback; Shift+PageUp and Shift+PageDown move through history. Ctrl+C copies the input line, Ctrl+X copies and clears it, and Ctrl+V pastes the shared clipboard and skips CR/LF. Commands include ls, cd, pwd, cat, write, mkdir, rm, format, disks, df, net, dhcp, dns, ping, fetch, https, https12, time, about, scale, install, update check, update download, update apply, update debug and crypto. A raw text shell is the fallback when the display is too small for the desktop.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal from the desktop icon, start menu or Launcher. Type help for the command list.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-37">
+          <li class="docs-fn" id="fn-os-39">
             <h4 class="docs-fn__name">Settings</h4>
             <p class="docs-fn__what">The Settings app described in the Settings section: Display, Time, Network, Storage and About. It also opens from the tray clock, task bar button and desktop menu.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Settings from the desktop icon, start menu, task bar or Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-38">
+          <li class="docs-fn" id="fn-os-40">
             <h4 class="docs-fn__name">Notes</h4>
             <p class="docs-fn__what">Stores plain notes as /notes/&lt;name&gt;.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-39">
+          <li class="docs-fn" id="fn-os-41">
             <h4 class="docs-fn__name">Compress</h4>
             <p class="docs-fn__what">Has a file browser and a ZIP archive viewer. It makes standard stored-method ZIP files with folders and CRC-32. Enter on a .zip opens the viewer. E extracts all entries, X extracts the selected entry to a chosen folder. Bad CRC, unsupported methods and unsafe names such as ../evil.txt are refused with plain messages. Existing files are not overwritten.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Compress from the desktop, start menu or Launcher. Space marks files, C or F2 asks for an archive name, and Enter opens an archive.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-40">
+          <li class="docs-fn" id="fn-os-42">
             <h4 class="docs-fn__name">Read</h4>
             <p class="docs-fn__what">A read-only text viewer. The left library pane browses folders and the right pane shows text wrapped to the window. + and - change text size between 1x, 1.5x and 2x. The wheel and scroll bar move through the file. The footer shows the file name, line and total wrapped lines. Ctrl+A selects all and Ctrl+C copies up to 4096 bytes; Ctrl+X and Ctrl+V show plain read only messages. Text files over 64 KiB are refused with a plain message.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Read from the desktop, start menu or Launcher, or press V on a text file in Files.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-41">
+          <li class="docs-fn" id="fn-os-43">
             <h4 class="docs-fn__name">Player</h4>
             <p class="docs-fn__what">Views PNG and BMP images and plays PCM WAV sound through the AC97 driver. Images are fitted inside the window and can be zoomed and panned. Caps: 1 MiB per image, 1024 pixels per side and 1,048,576 pixels. WAV must be PCM 8-bit or 16-bit, mono or stereo. Other files show open failed: not supported.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Player from the desktop, start menu or Launcher, or press Enter on a .png, .bmp or .wav file in Files.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-42">
+          <li class="docs-fn" id="fn-os-44">
             <h4 class="docs-fn__name">Browser</h4>
             <p class="docs-fn__what">A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS with the same TLS client, certificate checks and nine pinned roots as the updater. The TLS client offers TLS 1.3 with ChaCha20-Poly1305 or AES-128-GCM and TLS 1.2 ECDHE AES-GCM. It follows a few redirects and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 1 MiB of HTML; rendered text stops at 256 KiB and 64 links are kept. A bad certificate shows the plain line page failed: TLS failed. Alt+Left or Backspace on the page goes back; F1 shows help. A tab bar above the address bar shows open tabs with short titles and marks the active tab. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; switching tabs restores the page and scroll. Ctrl+T opens a blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar, and Ctrl+click or middle-click on a link opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Browser from the desktop, start menu or Launcher. Type an address or follow a link in the active tab; use the tab bar, its x buttons or the tab keys to manage tabs.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-43">
+          <li class="docs-fn" id="fn-os-45">
             <h4 class="docs-fn__name">Browser tabs</h4>
             <p class="docs-fn__what">Each Browser window has a tab bar with short tab titles; the active tab is marked. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list, so switching tabs restores the page and scroll. Ctrl+T opens a new blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, and Ctrl+L focuses the address bar. Ctrl+click or middle-click on a link in the links list opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running. Each tab owns one heap block that returns to a Browser free list and is reused when the tab closes.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Click a tab to switch and its x to close it, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab and Ctrl+L. Ctrl+click or middle-click a link in the links list to open it in a new tab.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-44">
+          <li class="docs-fn" id="fn-os-46">
             <h4 class="docs-fn__name">Launcher</h4>
             <p class="docs-fn__what">The nvll Launcher has two tabs, Home and Apps, and stays a single window. Home shows a big clock and full local date from the OS clock, a greeting that changes with the local hour, a Continue where you left off row of the last four opened apps (one click opens one), and four widgets fed by real OS data: Tasks open count and first open items from /tasks.txt when Tasks is installed, the latest Journal entry from /journal when Journal is installed, System version and latest release, and Storage free space and memory. Missing extensions say not installed and an unchecked release says not checked, never fake numbers. Widgets refresh on open, tab switch, F5 and once a second. The Apps tab is one 3-column paged list of all 17 apps with shared icons: 11 built-in apps and all six extensions in the same tab, with a name search box and installed/not installed labels on extension rows. Enter or click opens an installed app or installs a missing extension; the Install/Remove button or Delete removes an extension after confirmation. Arrow keys and Enter work in both tabs, F2 switches tabs, and the footer shows the installed count and page N/2.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Launcher from the desktop icon, start menu or task bar button. Home opens first; press F2 or click Apps for the app list, and F2 again for Home.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-45">
+          <li class="docs-fn" id="fn-os-47">
             <h4 class="docs-fn__name">Task Manager</h4>
             <p class="docs-fn__what">Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. Ctrl+C/X/V work in the search box. At 150% the table uses compact columns so the details panel fits.</p>
             <dl class="docs-fn__meta">
@@ -642,63 +656,63 @@
             <span class="docs-count">9</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-46">
+          <li class="docs-fn" id="fn-os-48">
             <h4 class="docs-fn__name">How extensions work</h4>
             <p class="docs-fn__what">Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Apps tab lists every app and all six extensions in one list, with each extension labelled installed or not installed. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Apps list; the list pages when more apps are installed.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Launcher, press F2 or click Apps, then select the extension row.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-47">
+          <li class="docs-fn" id="fn-os-49">
             <h4 class="docs-fn__name">Install an extension</h4>
             <p class="docs-fn__what">Select an uninstalled extension in the Apps list and press Enter or click it, or choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Apps entry appear. Tasks opens a to-do list, Journal opens daily entries, and so on.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Launcher, Apps tab, select the extension with the arrow keys, then press Enter or click the row or Install.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-48">
+          <li class="docs-fn" id="fn-os-50">
             <h4 class="docs-fn__name">Remove an extension</h4>
             <p class="docs-fn__what">Select an installed extension in the Apps list and choose Remove or press Delete. It asks first. Removing closes its window and removes its desktop icon, start menu row and Apps entry. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Launcher, Apps tab, select the extension, choose Remove or press Delete and confirm with Enter or click Remove.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-49">
+          <li class="docs-fn" id="fn-os-51">
             <h4 class="docs-fn__name">Tasks</h4>
             <p class="docs-fn__what">A simple to-do list stored in /tasks.txt. A or N adds an item, Space or Enter marks it done, Delete asks before removing it, and F5 reloads. When Tasks is not installed, the file stays safe on disk. Tasks survives reboot.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Tasks from Launcher, Extensions, then open it from the desktop, start menu or Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-50">
+          <li class="docs-fn" id="fn-os-52">
             <h4 class="docs-fn__name">Journal</h4>
             <p class="docs-fn__what">Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Entries over 65536 bytes show the plain line entry too large (max 65536 bytes). Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Journal from Launcher, Extensions, then open it and press Ctrl+N to start today's entry.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-51">
+          <li class="docs-fn" id="fn-os-53">
             <h4 class="docs-fn__name">Today</h4>
             <p class="docs-fn__what">A read-only home dashboard. It shows a greeting based on the local hour, the open task count and the latest journal entry. It reads the same files as Tasks and Journal. If one is not installed its section says so. F5 refreshes the view.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Today from Launcher, Extensions, then open it from the desktop, start menu or Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-52">
+          <li class="docs-fn" id="fn-os-54">
             <h4 class="docs-fn__name">Search</h4>
             <p class="docs-fn__what">A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. Ctrl+C/X/V work in the query box. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Search from Launcher, Extensions, then open it, type a word and press Enter.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-53">
+          <li class="docs-fn" id="fn-os-55">
             <h4 class="docs-fn__name">Board</h4>
             <p class="docs-fn__what">A whiteboard drawn with the mouse on a 640x360 canvas. The toolbar holds pen colours (background, white, muted grey and dark purple) and save/load actions. Mouse press, drag and release draw straight segments. Save writes /board.bmp as a real 24-bit BMP; Load reads it back.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Board from Launcher, Extensions, then open it, pick a colour and drag on the canvas.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-54">
+          <li class="docs-fn" id="fn-os-56">
             <h4 class="docs-fn__name">Tables</h4>
             <p class="docs-fn__what">A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. The footer shows a cell view line with the full value of the selected cell and a position counter; Shift+Left and Shift+Right scroll the focused cell in 8-character steps, and Enter/F2 opens a wide edit input across the window. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width; the grid itself does not scroll sideways, but the cell view line and horizontal table scroll of the focused cell show and edit the full value.</p>
             <dl class="docs-fn__meta">
@@ -713,35 +727,35 @@
             <span class="docs-count">5</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-55">
+          <li class="docs-fn" id="fn-os-57">
             <h4 class="docs-fn__name">update check</h4>
             <p class="docs-fn__what">Reads os/stable-os.json over HTTPS and compares the latest version with the running version. It prints the manifest URL, latest version and ISO size, then you have X, latest is Y or up to date. A manifest without a usable 64-hex sha256 is refused with could not read the manifest: the manifest has no 64-hex sha256= line. Connect the network card and run dhcp first if needed.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update check.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-56">
+          <li class="docs-fn" id="fn-os-58">
             <h4 class="docs-fn__name">update download</h4>
             <p class="docs-fn__what">Fetches the latest ISO from the public site into a temporary file on disk, prints progress, computes the SHA-256 of the file on disk and compares it with the manifest. A match prints hash matches the release manifest and saves /nvll-&lt;version&gt;.iso. A mismatch prints update failed: bad hash, deletes the download and leaves the disk unchanged. A bad or missing manifest hash is refused before download.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update download.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-57">
+          <li class="docs-fn" id="fn-os-59">
             <h4 class="docs-fn__name">update apply</h4>
             <p class="docs-fn__what">Hashes the verified image again. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses if no verified image is ready. The update command checks, downloads, verifies and offers to apply in one flow. Run update apply in the same session as update download: the verified-image marker is in RAM only.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update apply in the same session as update download, then reboot. The command update runs the whole flow.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-58">
+          <li class="docs-fn" id="fn-os-60">
             <h4 class="docs-fn__name">Backup and fallback</h4>
             <p class="docs-fn__what">The loader is a small stable stub that checks NVLL.KER against NVLL.SHA before starting the kernel. If the kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG or a temp file remains from a cut-short apply, it starts the old kernel and shows last update incomplete: old version is running. The line is printed on firmware console, COM1 and at the top of the desktop. A clean boot deletes the marker. Rerun update check, update download and update apply to finish.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Read the line at the top of the desktop or on the console. Reboot and run the update again after an incomplete apply.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-59">
+          <li class="docs-fn" id="fn-os-61">
             <h4 class="docs-fn__name">Update messages</h4>
             <p class="docs-fn__what">Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; and the loader lines last update failed: old version is running and last update incomplete: old version is running.</p>
             <dl class="docs-fn__meta">
@@ -756,63 +770,63 @@
             <span class="docs-count">9</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-60">
+          <li class="docs-fn" id="fn-os-62">
             <h4 class="docs-fn__name">Editor and text caps</h4>
             <p class="docs-fn__what">Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard keeps 8 entries of up to 4096 bytes in RAM only, cleared on reboot and never written to disk, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-61">
+          <li class="docs-fn" id="fn-os-63">
             <h4 class="docs-fn__name">Browser tab limits</h4>
             <p class="docs-fn__what">A Browser window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap. Each tab has 1 MiB of HTML, 256 KiB of rendered text and 64 links. Closing a tab returns its block to a Browser free list and new tabs reuse it; the kernel heap high-water mark does not shrink. When the cap is reached a new tab shows the plain line no room for another tab and the system keeps running.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-62">
+          <li class="docs-fn" id="fn-os-64">
             <h4 class="docs-fn__name">Keyboard and input limits</h4>
             <p class="docs-fn__what">The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB. Snapped windows use the desktop above the task bar; at 150% a half is 341x476 logical pixels and a quarter is 341x238, and on small screens snapped sizes clamp to at least 1 px.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-63">
+          <li class="docs-fn" id="fn-os-65">
             <h4 class="docs-fn__name">Network and TLS limits</h4>
             <p class="docs-fn__what">There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses nine pinned roots and speaks TLS 1.3 (ChaCha20-Poly1305 or AES-128-GCM, x25519 or P-256) and TLS 1.2 (ECDHE secp256r1 with AES-128/256-GCM and SHA-256/384). It does not implement TLS 1.3 AES-256-GCM-SHA384, HelloRetryRequest, CBC or RSA key exchange. Certificate chains stop at 16 certificates and 48 KiB, handshake messages at 49,152 bytes and the transcript at 81,920 bytes. The CRL fetcher buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded; the Browser does not fetch CRLs. It does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use an e1000 adapter. Ordinary public HTTPS sites load; unsupported suites, over-limit chains or untrusted roots are refused by name.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-64">
+          <li class="docs-fn" id="fn-os-66">
             <h4 class="docs-fn__name">Tables and display limits</h4>
             <p class="docs-fn__what">Tables uses equal-width columns and clips long cell text at both 100% and 150%; there is no horizontal table scroll. Display resolution is chosen by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered. There is no display or keyboard layout setting.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Shorten long cell text, or use another app for wide data. Use 150% for larger text.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-65">
+          <li class="docs-fn" id="fn-os-67">
             <h4 class="docs-fn__name">Install and storage limits</h4>
             <p class="docs-fn__what">nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. A memory disk is 8 MiB and loses files at reboot. Install rewrites the whole disk with a fixed layout: an 8 MiB FAT16 EFI system partition and nvlfs in the rest. There is no way to keep an old file system across install; only update apply keeps files. The ATA driver is PIO on the primary master, LBA28 only; no AHCI or SATA. Legacy BIOS does not boot the ISO; it is UEFI only.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use a 64 MiB or larger disk on the IDE primary master for installs and updates.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-66">
+          <li class="docs-fn" id="fn-os-68">
             <h4 class="docs-fn__name">Tested and untested paths</h4>
             <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43 and from 0.3.43 to 0.3.50 on installed disks; 0.3.44 to 0.3.49 and older releases were not re-run separately. update apply must run in the same session as update download because the verified-image marker is in RAM only.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-67">
+          <li class="docs-fn" id="fn-os-69">
             <h4 class="docs-fn__name">Task Manager readings</h4>
             <p class="docs-fn__what">Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-68">
+          <li class="docs-fn" id="fn-os-70">
             <h4 class="docs-fn__name">Desktop limits</h4>
             <p class="docs-fn__what">At most 4 desktops can be open at a time. Session restore keeps at most 8 windows even though 12 window slots exist live across all desktops. An empty extra desktop is removed when you switch away from it, so it is not kept as a dead desktop.</p>
             <dl class="docs-fn__meta">
@@ -830,14 +844,33 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.52, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.53, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-53" data-app="os" data-version="0.3.53">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.53</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-18">Dec 18, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Notices (toasts)</h3>
+              <p>Adds notices: small monochrome toasts in the bottom-right corner above the task bar. Up to 3 stack, each hides after about 4 seconds and a click dismisses it at once without moving focus. Each toast has an app icon, a short title and one plain line of text, with purple only as a thin accent bar. Real events fire toasts for update check found, update download and apply done or failed, Editor, Notes and Journal save, Settings saved, Launcher extension install or remove, and Task Manager ending a task (Closed &lt;app&gt;). A default-on Show notices toggle in Settings is saved in /settings.txt.</p>
+              <ul class="timeline__points">
+                <li>Small toast panel bottom-right above the task bar in the monochrome palette; purple only as a thin accent bar; app icon where it fits, short title and one plain text line</li>
+                <li>Up to 3 toasts stack, newest at the bottom; auto-hide after about 4 seconds; click dismisses at once; toasts show on the current desktop and never move focus; inside the screen at 100% and 150%</li>
+                <li>Real events only: Update found: 0.3.xx, update download done or failed with a plain error line, update apply succeeded (Update installed / Restart to use it) or failed, Saved: &lt;name&gt; for Editor, Notes and Journal, Settings saved, Launcher extension installed or removed, and Closed &lt;app&gt; from Task Manager</li>
+                <li>Settings adds Show notices (default on), saved in /settings.txt as notices=0 when off; when off no toasts appear and existing ones clear</li>
+                <li>Pure queue, expiry, click hit test, 100%/150% layout and event helpers in os/kernel/toastrules.nvl; draw in ui.nvl; click, repaint, Settings toggle and saves in desktop.nvl; update events in update.nvl; journal, Launcher and Task Manager events in journalui.nvl, launcherui.nvl and taskmgrui.nvl</li>
+                <li>Host suite 77 passed including new 85_toasts (add, cap at 3, expiry, click dismiss, toggle off, layout 100%/150%, each event and notices=0 in /settings.txt); QEMU proof at 100% and 150%: save toast, update check found, 3 stacked toasts, auto-hide, click dismiss and Show notices off; ISO 9,678,848 bytes, SHA-256 a64c9af3b56cc9b4c11c3fff68b534bafbe28c758a160bafdc80ddf6fba78bb2</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-52" data-app="os" data-version="0.3.52">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.52</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.52</span></div>
               <time datetime="2026-12-18">Dec 18, 2026</time>
             </div>
             <div class="timeline__body">

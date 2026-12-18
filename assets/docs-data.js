@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-18T13:10:32.657Z",
+  "generated": "2026-12-18T13:38:34.175Z",
   "apps": [
     {
       "id": "launcher",
@@ -12652,15 +12652,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.52.",
-      "version": "0.3.52",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.53.",
+      "version": "0.3.53",
       "size": "9.2 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.52.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.53.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. Close the About window to see the desktop.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12919,6 +12919,11 @@ window.NVLL_DOCS = {
               "name": "Multiple desktops",
               "what": "nvll OS has up to 4 virtual desktops at a time, each holding its own windows. The task bar pager shows numbered buttons and + while there is room for another desktop; the current desktop uses the purple selection fill and bar. New desktops start empty. Switching away from an empty extra desktop removes it, adding a desktop while on an empty extra desktop removes that empty desktop first, and desktop 1 is never removed. The Launcher, Start menu and command palette appear on every desktop and open on the current desktop. Alt+Tab, the task switcher overlay and task bar window buttons show only the current desktop. Snapping, clipboard, 12 window slots in total across all desktops and 100%/150% scaling keep working.",
               "how": "Click a numbered pager button or +, or press Win+Shift+Left (previous), Win+Shift+Right (next) and Win+Shift+Up (new desktop). Win+K then New desktop or Next desktop also works. Existing Win+Left/Right/Up/Down snapping, Win+V clipboard and Win+K palette are unchanged."
+            },
+            {
+              "name": "Notices (toasts)",
+              "what": "Small monochrome toast panels in the bottom-right corner above the task bar. Up to 3 stack, newest at the bottom, each hides after about 4 seconds and a click dismisses it at once. Each toast has an app icon, a short title and one plain line of text, with purple only as a thin accent bar. Toasts show on the current desktop and do not move focus away from the window you are typing in. They fire for real events only: Update found: 0.3.xx, update download done or failed, update apply done or failed, Saved: <name> for Editor, Notes and Journal, Settings saved, Launcher extension install or remove, and Closed <app> when Task Manager ends a task.",
+              "how": "Use the apps and updates as usual; notices appear by themselves. Turn them off in Settings, Display, Show notices."
             }
           ]
         },
@@ -12934,6 +12939,11 @@ window.NVLL_DOCS = {
               "name": "Display scale",
               "what": "100% or 150%. 150% scales the whole desktop, including windows, text, desktop icons, start menu and task bar. Going from 150% back to 100% restores each window to its saved rectangle and clamps it to the screen. The scale is saved in /settings.txt as scale=100 or scale=150.",
               "how": "Settings, Display, click 100% or 150%. The shell command scale [100|150] also works."
+            },
+            {
+              "name": "Show notices",
+              "what": "Turns desktop notices (toasts) on or off. The default is on. When on, real events show a toast in the bottom-right corner for about 4 seconds. When off, no toasts appear and existing ones are cleared. The choice is saved in /settings.txt as notices=0 when off; an old file without the key stays on.",
+              "how": "Settings, Display, Show notices, click On or Off."
             },
             {
               "name": "Time zone",
@@ -12967,12 +12977,12 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.51. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.53. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
               "how": "Settings, About."
             },
             {
               "name": "Saved settings",
-              "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, net, ip, mask, gw and dns.",
+              "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, net, ip, mask, gw and dns.",
               "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt."
             }
           ]
@@ -13174,6 +13184,20 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-18",
+          "version": "0.3.53",
+          "title": "Notices (toasts)",
+          "summary": "Adds notices: small monochrome toasts in the bottom-right corner above the task bar. Up to 3 stack, each hides after about 4 seconds and a click dismisses it at once without moving focus. Each toast has an app icon, a short title and one plain line of text, with purple only as a thin accent bar. Real events fire toasts for update check found, update download and apply done or failed, Editor, Notes and Journal save, Settings saved, Launcher extension install or remove, and Task Manager ending a task (Closed <app>). A default-on Show notices toggle in Settings is saved in /settings.txt.",
+          "points": [
+            "Small toast panel bottom-right above the task bar in the monochrome palette; purple only as a thin accent bar; app icon where it fits, short title and one plain text line",
+            "Up to 3 toasts stack, newest at the bottom; auto-hide after about 4 seconds; click dismisses at once; toasts show on the current desktop and never move focus; inside the screen at 100% and 150%",
+            "Real events only: Update found: 0.3.xx, update download done or failed with a plain error line, update apply succeeded (Update installed / Restart to use it) or failed, Saved: <name> for Editor, Notes and Journal, Settings saved, Launcher extension installed or removed, and Closed <app> from Task Manager",
+            "Settings adds Show notices (default on), saved in /settings.txt as notices=0 when off; when off no toasts appear and existing ones clear",
+            "Pure queue, expiry, click hit test, 100%/150% layout and event helpers in os/kernel/toastrules.nvl; draw in ui.nvl; click, repaint, Settings toggle and saves in desktop.nvl; update events in update.nvl; journal, Launcher and Task Manager events in journalui.nvl, launcherui.nvl and taskmgrui.nvl",
+            "Host suite 77 passed including new 85_toasts (add, cap at 3, expiry, click dismiss, toggle off, layout 100%/150%, each event and notices=0 in /settings.txt); QEMU proof at 100% and 150%: save toast, update check found, 3 stacked toasts, auto-hide, click dismiss and Show notices off; ISO 9,678,848 bytes, SHA-256 a64c9af3b56cc9b4c11c3fff68b534bafbe28c758a160bafdc80ddf6fba78bb2"
+          ]
+        },
         {
           "date": "2026-12-18",
           "version": "0.3.52",
