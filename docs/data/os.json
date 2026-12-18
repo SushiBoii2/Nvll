@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.58.",
-  "version": "0.3.58",
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.59.",
+  "version": "0.3.59",
   "size": "9.3 MB",
-  "sizeBytes": 9750528,
+  "sizeBytes": 9754624,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.58.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.59.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -174,6 +174,16 @@
           "Close a tab with unsaved changes and choose Enter or S to save, D to discard or Esc to cancel. Closing the last tab closes the window.",
           "In Notes open notes from the list into tabs and edit or switch between them with the same tab keys and unsaved confirm. A window holds at most 8 tabs and all Editor and Notes tabs share a 24 MiB text memory cap."
         ]
+      },
+      {
+        "anchor": "task-15",
+        "title": "Turn sound blips on or off",
+        "steps": [
+          "Open Settings from the task bar Settings button, the Settings desktop icon, the start menu or the tray clock.",
+          "Press Down to reach Sound, or click Sound in the left list.",
+          "Choose On or Off beside Sound blips, or press Enter or Space with Sound selected.",
+          "Read the footer sound blips saved: on or sound blips saved: off, and check /settings.txt in Terminal for sound=1 or sound=0."
+        ]
       }
     ]
   },
@@ -188,8 +198,8 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.58.iso is a bootable UEFI image, 9,750,528 bytes (9.3 MB), with SHA-256 8d013fee5f1fd5e70dff36ab2561a1e0736a8694e29ef0d72f492e2b1aec4db9. It is not a Windows installer. Do not double-click it in Windows.",
-          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.58.iso."
+          "what": "nvll-os-0.3.59.iso is a bootable UEFI image, 9,754,624 bytes (9.3 MB), with SHA-256 378b03661d22fce3a1025513f22e8267806f08698a914ef56379189644a840f6. It is not a Windows installer. Do not double-click it in Windows.",
+          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.59.iso."
         },
         {
           "name": "Stable update manifest",
@@ -318,7 +328,7 @@
       "items": [
         {
           "name": "Open Settings",
-          "what": "One window with five sections on the left: Display, Time, Network, Storage and About. The task bar Settings button, the start menu row, the Settings desktop icon, the desktop right-click menu and the tray clock all open it.",
+          "what": "One window with seven sections on the left: Display, Time, Network, Storage, About, Lock screen and Sound. The task bar Settings button, the start menu row, the Settings desktop icon, the desktop right-click menu and the tray clock all open it.",
           "how": "Click Settings or press Enter on Settings in the start menu. Up/Down moves between sections, Left/Right changes a value and Enter activates a button."
         },
         {
@@ -373,12 +383,17 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.58. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.59. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
+          "name": "Sound blips",
+          "what": "Settings, Sound has a Sound blips toggle, On or Off, with default On. With On, nvll OS plays short PC speaker tones through the PIT ports 0x43, 0x42 and 0x61: one 523 Hz, 70 ms boot tone when the desktop is ready, a soft 880 Hz, 40 ms click on buttons, menu items and Editor or Notes tab close boxes, a two-note 659 Hz then 880 Hz alert for a notice toast, and a lower 196 Hz, 110 ms error tone for a wrong password, refused action or error message. No tones play on scrolling, typing, the task bar clock, mouse move or window drag. The choice is saved in /settings.txt as sound=1 or sound=0; old settings default to On and invalid values are ignored. When Off no tones play at all, and a missing PC speaker makes no error.",
+          "how": "Settings, Sound, click On or Off beside Sound blips, or press Left/Right then Enter or Space. Read /settings.txt in Terminal for sound=1 or sound=0."
+        },
+        {
           "name": "Saved settings",
-          "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, lock_idle, wallpaper, net, ip, mask, gw and dns. scale accepts 100, 125 or 150; old scale=100 and scale=150 files load, a missing scale defaults to 100 and an invalid value falls back to 100. wallpaper is default, solid, grid, diagonals, rings, stars or custom; default is omitted, old files load as Default, and missing or invalid values fall back to Default. A custom drawing is stored in /wallpaper/wallpaper.bmp; a missing or bad file falls back to Default with a plain line. The lock screen password hash lives in /lock.txt, not in /settings.txt.",
+          "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, sound, lock_idle, wallpaper, net, ip, mask, gw and dns. sound accepts 1 (On, default) or 0 (Off) and old files without it load as On. scale accepts 100, 125 or 150; old scale=100 and scale=150 files load, a missing scale defaults to 100 and an invalid value falls back to 100. wallpaper is default, solid, grid, diagonals, rings, stars or custom; default is omitted, old files load as Default, and missing or invalid values fall back to Default. A custom drawing is stored in /wallpaper/wallpaper.bmp; a missing or bad file falls back to Default with a plain line. The lock screen password hash lives in /lock.txt, not in /settings.txt.",
           "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt."
         }
       ]
@@ -403,7 +418,7 @@
         },
         {
           "name": "Settings",
-          "what": "The Settings app described in the Settings section: Display, Time, Network, Storage and About. It also opens from the tray clock, task bar button and desktop menu.",
+          "what": "The Settings app described in the Settings section: Display, Time, Network, Storage, About, Lock screen and Sound. It also opens from the tray clock, task bar button and desktop menu.",
           "how": "Open Settings from the desktop icon, start menu, task bar or Launcher."
         },
         {
@@ -610,12 +625,28 @@
     "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
     "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.43 to 0.3.50; 0.3.44 to 0.3.49 and older releases were not re-run separately. update apply must run in the same session as update download because the verified-image marker is in RAM only.",
     "Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.",
-    "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97.",
+    "No accounts, no cloud sync, no legacy BIOS boot (UEFI only). Sound is PC speaker blips plus PCM WAV playback through AC97; the blips have no volume control and only one tone plays at a time.",
     "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU.",
     "Trash items live under /trash on the same disk and take disk space until emptied; there is no automatic cleanup or Trash size limit beyond the disk. Restore never overwrites an existing name, and Trash is not encrypted or hidden from Terminal commands.",
     "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows."
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "version": "0.3.59",
+      "title": "Sound blips for boot, clicks and alerts",
+      "summary": "Adds short, quiet PC speaker sound blips for a few real desktop events, with a Sound blips toggle in Settings saved in /settings.txt. A boot tone plays when the desktop is ready; a soft click plays on buttons and menu items; notices use a two-note alert and errors use a lower tone. Sound is off by default only when the user turns it off, and a missing speaker or Off setting carries on with no error.",
+      "points": [
+        "New pure os/kernel/soundrules.nvl: sound kinds boot=0, click=1, alert=2, error=3; notes boot 523 Hz 70 ms, click 880 Hz 40 ms, alert 659 Hz 55 ms + 880 Hz 70 ms (125 ms), error 196 Hz 110 ms; sequence cap 4 notes and 400 ms; frequency limits 20..4000 Hz and length limits 40..120 ms; snd_on default 1 and counters for requests, played, skips and bad input",
+        "New os/kernel/sound.nvl talks to the PC speaker through the PIT ports 0x43, 0x42 and 0x61 with @asm direct port reads and writes: PIT channel 2 divisor math, low/high bytes on 0x42, mode byte 0xB6 on 0x43, speaker gate bits 0/1 on 0x61; tone ends by itself from sound_tick in the desktop loop with no blocking wait and no interrupt handler change, and the speaker is always turned off after a sequence or error",
+        "Events: boot tone after desktop ready; click on start and context menus, task bar buttons, window buttons, Files and Settings controls and Editor or Notes tab close boxes; two-note alert for notice toasts; lower error tone for a wrong lock screen password, error messages and refused or no-room actions; no tones on mouse move, window drag, scrolling, typing keys or the task bar clock",
+        "Settings adds a Sound section as section 6 with a Sound blips On/Off toggle default On, saved as sound=1 or sound=0 in /settings.txt; old settings default On and invalid values are ignored; when Off no tones play and any tone already playing stops",
+        "If the speaker is absent (0x61 reads 0xFF) or sound is off, the OS carries on with no error to the user; COM1 lines spk ready, spk on <freq>, spk off, spk skip <kind> and spk unavailable record speaker activity",
+        "Browser tabs, Trash, Wallpaper, Lock screen behaviour, Editor and Notes tabs and the update path were not changed; toasts gained only an alert/error tone choice and lock screen only an error tone hook",
+        "Host suite 83 passed, 0 failed, including new 91_sound for sequence length math, on/off saved and loaded, no sound when off, limits and skip counters; QEMU fresh-disk proof at 100% and 150% with real QEMU pcspk WAV audio capture (peak 24831, boot about 521 Hz, click and alert tones captured): serial log shows boot 523 Hz, click 880 Hz, alert 659 Hz + 880 Hz, then spk skip 2 and spk skip 1 after Sound blips Off, no spk on after Off, and spk skip 0 on the next boot; screenshots and /settings.txt extracts (sound=0 at scale=100 and scale=150)",
+        "ISO 9,754,624 bytes, SHA-256 378b03661d22fce3a1025513f22e8267806f08698a914ef56379189644a840f6"
+      ]
+    },
     {
       "date": "2026-12-18",
       "version": "0.3.58",
