@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.47.",
-  "version": "0.3.47",
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.48.",
+  "version": "0.3.48",
   "size": "9.2 MB",
-  "sizeBytes": 9635840,
+  "sizeBytes": 9639936,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.47.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.48.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -26,6 +26,8 @@
         "Use Up and Down to pick an app, then press Enter or Space. Files, Editor, Terminal, Settings and other installed apps are in the list.",
         "To open a second window of Files, Editor, Notes, Terminal, Browser or an installed extension, use New window in the start menu or desktop right-click menu, Shift+click its desktop icon, or open it again from Launcher. The task bar gives each window its own button and number (Files 2, Editor 2).",
         "Drag a title bar to move a window. Drag an edge or corner to resize it. Use the title buttons to minimise, maximise or restore, and close.",
+        "Drag a window to the left or right edge to snap it to half the screen, to a corner for a quarter, or to the top edge to maximise. Drag it away from the edge to restore its previous size. A grey and purple outline previews the target before release.",
+        "Press Win+Left or Win+Right to snap the focused window to a half, Win+Up to maximise it (or move a half to the top quarter on that side), Win+Down to restore it or minimise it, and Win+Left/Right then Win+Up/Down for corners.",
         "Right-click empty desktop for New folder, New window, Settings, Display 150%/100% and About."
       ]
     },
@@ -55,6 +57,7 @@
         "steps": [
           "Press F10 to open the start menu. Use Up and Down, then Enter or Space to open the selected row. Esc closes the menu.",
           "Press Alt+Tab to cycle through open windows. Press Alt+F4 to close the focused window.",
+          "Press Win+Left or Win+Right to snap the focused window to a half, Win+Up to maximise it, Win+Down to restore or minimise it, and Win+Left/Right then Win+Up/Down for corners.",
           "Press F6 to move focus to the task bar. Left and Right move between the nvll button and the window buttons. Enter or Space presses the button, and Esc leaves the task bar.",
           "In the start menu, the Display row switches between 150% and 100%.",
           "Press Ctrl+Shift+Esc to open Task Manager or bring it to the front."
@@ -65,7 +68,7 @@
         "anchor": "task-4",
         "steps": [
           "Open Settings from the desktop icon, the start menu, the task bar Settings button or by clicking the tray clock.",
-          "On Display, click 100% or 150%. At 150% a 1024x768 screen becomes a 682x512 logical screen with a 682x480 desktop. Back at 100%, windows return to their saved rectangles.",
+          "On Display, click 100% or 150%. At 150% a 1024x768 screen becomes a 682x512 logical screen with a 682x480 desktop. Back at 100%, windows return to their saved rectangles. Snapped windows use the desktop above the task bar at both scales.",
           "On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time."
         ]
       },
@@ -112,8 +115,8 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.47.iso is a bootable UEFI image, 9,635,840 bytes (9.2 MB), with SHA-256 e282417d47a9d4ff62d8622a880ab4e780a2acbf0b6d2eaf7157ccb346464a89. It is not a Windows installer. Do not double-click it in Windows.",
-          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.47.iso."
+          "what": "nvll-os-0.3.48.iso is a bootable UEFI image, 9,639,936 bytes (9.2 MB), with SHA-256 4ede77eda7c7a770febac4dbea91f8b9543897e10aefd76145407b0a6fb027ba. It is not a Windows installer. Do not double-click it in Windows.",
+          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.48.iso."
         },
         {
           "name": "Stable update manifest",
@@ -133,7 +136,7 @@
         {
           "name": "QEMU settings",
           "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.47.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.48.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
         },
         {
           "name": "Install to a disk",
@@ -167,8 +170,13 @@
         },
         {
           "name": "Move a window",
-          "what": "Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 150% to 100%.",
-          "how": "Press and drag the title bar with the left mouse button."
+          "what": "Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 150% to 100%. Drag to the left or right edge to snap to a half, to a corner for a quarter, or to the top edge to maximise; drag away to restore the previous size.",
+          "how": "Press and drag the title bar with the left mouse button. A grey and purple outline previews the snap target while near an edge."
+        },
+        {
+          "name": "Snap a window",
+          "what": "Drag a window to the left or right edge to snap it to half the screen, to a corner for a quarter, or to the top edge to maximise. Dragging it away from the edge restores its previous size. A grey and purple outline previews the target while near an edge. Win+Left/Right snap halves, Win+Up maximises or moves a half to its top quarter, Win+Down restores a maximised or snapped window and otherwise minimises, and corners use Win+Left/Right then Win+Up/Down. Snapping works for every window kind, keeps 12 slots, Alt+Tab, task bar layout, 100% and 150% scaling, and snapped sizes never overlap the task bar.",
+          "how": "Drag the title bar to an edge or corner, or press Win+Left, Win+Right, Win+Up or Win+Down. For a corner press Win+Left/Right then Win+Up/Down. Drag a snapped window away or press Win+Down to restore it."
         },
         {
           "name": "Resize a window",
@@ -187,8 +195,8 @@
         },
         {
           "name": "Minimise, maximise and close",
-          "what": "Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners.",
-          "how": "Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore."
+          "what": "Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners. Win+Up maximises, Win+Down restores or minimises, and Win+Left/Right snap halves.",
+          "how": "Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore. Use Win+Left/Right/Up/Down for snaps."
         },
         {
           "name": "Alt+Tab and Alt+F4",
@@ -197,7 +205,7 @@
         },
         {
           "name": "Keyboard basics",
-          "what": "The keyboard is PS/2 scan code set 1 with a US English layout only. Typing goes to the focused window. Files, Editor, Terminal, Notes and other text apps take printable keys, Backspace, Delete, Enter, Tab and arrows. F6 focuses the task bar, F10 opens the start menu, and Esc closes menus and dialogs. There is no keyboard layout switch.",
+          "what": "The keyboard is PS/2 scan code set 1 with a US English layout only. Typing goes to the focused window. Files, Editor, Terminal, Notes and other text apps take printable keys, Backspace, Delete, Enter, Tab and arrows. F6 focuses the task bar, F10 opens the start menu, Esc closes menus and dialogs, and Win+Left/Right/Up/Down snap, maximise, restore or minimise the focused window. There is no keyboard layout switch.",
           "how": "Use Tab and arrows in fields, Enter to confirm, Esc to cancel. Use the shortcuts printed in each app footer."
         },
         {
@@ -252,7 +260,7 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.47. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.48. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
@@ -422,7 +430,7 @@
         },
         {
           "name": "Keyboard and input limits",
-          "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB.",
+          "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB. Snapped windows use the desktop above the task bar; at 150% a half is 341x476 logical pixels and a quarter is 341x238, and on small screens snapped sizes clamp to at least 1 px.",
           "how": "Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot."
         },
         {
@@ -442,7 +450,7 @@
         },
         {
           "name": "Tested and untested paths",
-          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44, 0.3.45, 0.3.46 and 0.3.47 did not re-run the update path and older releases were not re-run in this pass.",
+          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44, 0.3.45, 0.3.46, 0.3.47 and 0.3.48 did not re-run the update path and older releases were not re-run in this pass.",
           "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
         },
         {
@@ -467,10 +475,24 @@
     "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
     "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
     "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
-    "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44, 0.3.45, 0.3.46 and 0.3.47 did not re-run the update path and older releases were not re-run separately.",
+    "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44, 0.3.45, 0.3.46, 0.3.47 and 0.3.48 did not re-run the update path and older releases were not re-run separately.",
     "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "version": "0.3.48",
+      "title": "Window snapping",
+      "summary": "Adds window snapping by drag and keyboard. Drag a window to the left or right edge for a half, to a corner for a quarter, or to the top edge to maximise; drag it away to restore its previous size. A grey and purple outline previews the target. Win+Left/Right snap halves, Win+Up maximises or moves a half to its top quarter, Win+Down restores or minimises, and corners use Win+Left/Right then Win+Up/Down. Works for all window kinds and keeps 12 slots, Alt+Tab, task bar layout, 100% and 150% scaling and all 0.3.47 layouts.",
+      "points": [
+        "Pure rules in os/kernel/snaprules.nvl: modes none, left/right halves, four quarters and maximised; desktop partition above the task bar; 24 px edge zones with corners first; keyboard transitions; restore-fit clamping",
+        "Drag snapping in ui.nvl: left/right edge half, corner quarter, top edge maximise, 4 px drag-away restore of the previous rectangle proportionally under the pointer, saved restore rects and snap state per slot",
+        "Grey and purple outline preview while near an edge (2 px purple accent outline with inner grey frame), purple only for focus, selection and cursor",
+        "Win+Left/Right halves, Win+Up maximises or moves a half to its top quarter, Win+Down restores or minimises, corners use Win+Left/Right then Win+Up/Down; Super/Win tracking in kbd.nvl",
+        "Snapped sizes never negative or overlapping the task bar on small screens and at 150%; scale changes recompute snap rects; launcher and app contents unchanged",
+        "QEMU proof on a fresh 0.3.48 disk installed from the ISO at 100% and 150%: before, preview outline, half and quarter snaps, drag restore, Win+Left/Right/Up/Down and maximise/restore/minimise; host suite 72 passed including new 80_snap; ISO 9,639,936 bytes, SHA-256 4ede77eda7c7a770febac4dbea91f8b9543897e10aefd76145407b0a6fb027ba"
+      ]
+    },
     {
       "date": "2026-12-18",
       "version": "0.3.47",
