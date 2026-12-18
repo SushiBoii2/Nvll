@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.54.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.55.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.54.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.55.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.54</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.55</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.54</span>
-          <h3>nvll OS 0.3.54 — Lock screen</h3>
+          <span class="micro">Latest stable · v0.3.55</span>
+          <h3>nvll OS 0.3.55 — 125% display scaling</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>832a7d67d49e84599121011cca63307fa7ce329127736e692edf56a52388b248</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.54.iso" download>Download ISO (9.2 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.54.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>75a19338f670d338810248a71033aa31b0a09e44c75f34086457990e47594fa4</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.55.iso" download>Download ISO (9.2 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.55.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.54.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.55.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. Close the About window to see the desktop.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -193,7 +193,7 @@
             <h4 class="docs-task__title">Change display scale and time</h4>
             <ol class="docs-steps">
               <li>Open Settings from the desktop icon, the start menu, the task bar Settings button or by clicking the tray clock.</li>
-              <li>On Display, click 100% or 150%. At 150% a 1024x768 screen becomes a 682x512 logical screen with a 682x480 desktop. Back at 100%, windows return to their saved rectangles. Snapped windows use the desktop above the task bar at both scales.</li>
+              <li>On Display, click 100%, 125% or 150%. At 125% a 1024x768 screen becomes an 820x615 logical screen with an 820x579 desktop above the task bar; at 150% it becomes a 682x512 logical screen with a 682x476 desktop. Back at 100%, windows return to their saved rectangles; switching between 125% and 150% keeps the saved 100% rectangles. Snapped windows use the desktop above the task bar at every scale.</li>
               <li>On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time.</li>
             </ol>
           </article>
@@ -312,9 +312,9 @@
           </li>
           <li class="docs-fn" id="fn-os-2">
             <h4 class="docs-fn__name">Download the ISO</h4>
-            <p class="docs-fn__what">nvll-os-0.3.54.iso is a bootable UEFI image, 9,693,184 bytes (9.2 MB), with SHA-256 832a7d67d49e84599121011cca63307fa7ce329127736e692edf56a52388b248. It is not a Windows installer. Do not double-click it in Windows.</p>
+            <p class="docs-fn__what">nvll-os-0.3.55.iso is a bootable UEFI image, 9,693,184 bytes (9.2 MB), with SHA-256 75a19338f670d338810248a71033aa31b0a09e44c75f34086457990e47594fa4. It is not a Windows installer. Do not double-click it in Windows.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.54.iso.</dd></div>
+              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.55.iso.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-3">
@@ -354,7 +354,7 @@
           </li>
           <li class="docs-fn" id="fn-os-8">
             <h4 class="docs-fn__name">First boot and display</h4>
-            <p class="docs-fn__what">The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100% or 150%. At 150% a 1024x768 screen is a 682x512 logical screen with a 682x480 desktop.</p>
+            <p class="docs-fn__what">The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100%, 125% or 150%. At 125% a 1024x768 screen is an 820x615 logical screen with an 820x579 desktop above the task bar; at 150% it is a 682x512 logical screen with a 682x476 desktop.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Start the VM and close the About window. Check the resolution in the boot banner and the scale in Settings, Display.</dd></div>
             </dl>
@@ -383,7 +383,7 @@
           </li>
           <li class="docs-fn" id="fn-os-11">
             <h4 class="docs-fn__name">Start menu</h4>
-            <p class="docs-fn__what">Opens from the nvll button. It lists installed apps, a New window row for the focused app, a Display 150%/100% row, a Lock row, and Restart and Shut down rows at the bottom. When all six extensions are installed, the menu fits at 100% and 150%.</p>
+            <p class="docs-fn__what">Opens from the nvll button. It lists installed apps, a New window row for the focused app, a Display 150%/100% row, a Lock row, and Restart and Shut down rows at the bottom. When all six extensions are installed, the menu fits at 100%, 125% and 150%.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it. Lock locks the screen at once. Restart saves the window session and reboots; Shut down flushes text saves, clears the session and powers off.</dd></div>
             </dl>
@@ -404,14 +404,14 @@
           </li>
           <li class="docs-fn" id="fn-os-14">
             <h4 class="docs-fn__name">Move a window</h4>
-            <p class="docs-fn__what">Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 150% to 100%. Drag to the left or right edge to snap to a half, to a corner for a quarter, or to the top edge to maximise; drag away to restore the previous size.</p>
+            <p class="docs-fn__what">Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 125% or 150% to 100%. Drag to the left or right edge to snap to a half, to a corner for a quarter, or to the top edge to maximise; drag away to restore the previous size.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Press and drag the title bar with the left mouse button. A grey and purple outline previews the snap target while near an edge.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-15">
             <h4 class="docs-fn__name">Snap a window</h4>
-            <p class="docs-fn__what">Drag a window to the left or right edge to snap it to half the screen, to a corner for a quarter, or to the top edge to maximise. Dragging it away from the edge restores its previous size. A grey and purple outline previews the target while near an edge. Win+Left/Right snap halves, Win+Up maximises or moves a half to its top quarter, Win+Down restores a maximised or snapped window and otherwise minimises, and corners use Win+Left/Right then Win+Up/Down. Snapping works for every window kind, keeps 12 slots, Alt+Tab, task bar layout, 100% and 150% scaling, and snapped sizes never overlap the task bar.</p>
+            <p class="docs-fn__what">Drag a window to the left or right edge to snap it to half the screen, to a corner for a quarter, or to the top edge to maximise. Dragging it away from the edge restores its previous size. A grey and purple outline previews the target while near an edge. Win+Left/Right snap halves, Win+Up maximises or moves a half to its top quarter, Win+Down restores a maximised or snapped window and otherwise minimises, and corners use Win+Left/Right then Win+Up/Down. Snapping works for every window kind, keeps 12 slots, Alt+Tab, task bar layout, 100%, 125% and 150% scaling, and snapped sizes never overlap the task bar.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Drag the title bar to an edge or corner, or press Win+Left, Win+Right, Win+Up or Win+Down. For a corner press Win+Left/Right then Win+Up/Down. Drag a snapped window away or press Win+Down to restore it.</dd></div>
             </dl>
@@ -460,14 +460,14 @@
           </li>
           <li class="docs-fn" id="fn-os-22">
             <h4 class="docs-fn__name">Mouse basics</h4>
-            <p class="docs-fn__what">The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.</p>
+            <p class="docs-fn__what">The PS/2 mouse pointer is clamped to the screen and works at 100%, 125% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-23">
             <h4 class="docs-fn__name">Multiple desktops</h4>
-            <p class="docs-fn__what">nvll OS has up to 4 virtual desktops at a time, each holding its own windows. The task bar pager shows numbered buttons and + while there is room for another desktop; the current desktop uses the purple selection fill and bar. New desktops start empty. Switching away from an empty extra desktop removes it, adding a desktop while on an empty extra desktop removes that empty desktop first, and desktop 1 is never removed. The Launcher, Start menu and command palette appear on every desktop and open on the current desktop. Alt+Tab, the task switcher overlay and task bar window buttons show only the current desktop. Snapping, clipboard, 12 window slots in total across all desktops and 100%/150% scaling keep working.</p>
+            <p class="docs-fn__what">nvll OS has up to 4 virtual desktops at a time, each holding its own windows. The task bar pager shows numbered buttons and + while there is room for another desktop; the current desktop uses the purple selection fill and bar. New desktops start empty. Switching away from an empty extra desktop removes it, adding a desktop while on an empty extra desktop removes that empty desktop first, and desktop 1 is never removed. The Launcher, Start menu and command palette appear on every desktop and open on the current desktop. Alt+Tab, the task switcher overlay and task bar window buttons show only the current desktop. Snapping, clipboard, 12 window slots in total across all desktops and 100%/125%/150% scaling keep working.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Click a numbered pager button or +, or press Win+Shift+Left (previous), Win+Shift+Right (next) and Win+Shift+Up (new desktop). Win+K then New desktop or Next desktop also works. Existing Win+Left/Right/Up/Down snapping, Win+V clipboard and Win+K palette are unchanged.</dd></div>
             </dl>
@@ -503,9 +503,9 @@
           </li>
           <li class="docs-fn" id="fn-os-27">
             <h4 class="docs-fn__name">Display scale</h4>
-            <p class="docs-fn__what">100% or 150%. 150% scales the whole desktop, including windows, text, desktop icons, start menu and task bar. Going from 150% back to 100% restores each window to its saved rectangle and clamps it to the screen. The scale is saved in /settings.txt as scale=100 or scale=150.</p>
+            <p class="docs-fn__what">100%, 125% or 150%. 125% uses fixed-point 5/4 math and the existing 8x16 bitmap font as sharp whole-pixel cells (10x20 physical pixels per glyph), so text, 1 px borders, icons and hit boxes stay sharp without blurry fractional fonts. The whole desktop scales, including windows, text, desktop icons, start menu and task bar, and the pointer and all hit tests use the same scaled coordinates. At 125% a 1024x768 screen is an 820x615 logical screen with an 820x579 desktop above the task bar. Going back to 100% restores each window to its saved rectangle and clamps it to the screen; switching between 125% and 150% keeps the saved 100% rectangles. The scale is saved in /settings.txt as scale=100, scale=125 or scale=150. Old scale=100 and scale=150 files load; missing scale defaults to 100 and invalid values fall back to 100.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Settings, Display, click 100% or 150%. The shell command scale [100|150] also works.</dd></div>
+              <div><dt>How</dt><dd>Settings, Display, click 100%, 125% or 150%; Left/Right and Enter also cycle 100, 125 and 150. The shell command scale [100|125|150] also works.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-28">
@@ -566,14 +566,14 @@
           </li>
           <li class="docs-fn" id="fn-os-36">
             <h4 class="docs-fn__name">About</h4>
-            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.54. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
+            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.55. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, About.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-37">
             <h4 class="docs-fn__name">Saved settings</h4>
-            <p class="docs-fn__what">Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, lock_idle, net, ip, mask, gw and dns. The lock screen password hash lives in /lock.txt, not in /settings.txt.</p>
+            <p class="docs-fn__what">Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, lock_idle, net, ip, mask, gw and dns. scale accepts 100, 125 or 150; old scale=100 and scale=150 files load, a missing scale defaults to 100 and an invalid value falls back to 100. The lock screen password hash lives in /lock.txt, not in /settings.txt.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt.</dd></div>
             </dl>
@@ -866,14 +866,35 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.54, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.55, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-55" data-app="os" data-version="0.3.55">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.55</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-18">Dec 18, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">125% display scaling</h3>
+              <p>Adds 125% as a third display scale beside 100% and 150%. Settings, Display offers 100%, 125% and 150% and saves scale=125 in /settings.txt; old scale=100 and scale=150 disks load and invalid values fall back to 100. The 125% mapping uses integer fixed-point math and the existing 8x16 bitmap font with whole-pixel nearest-neighbour cells, keeping text, borders, icons and hit boxes sharp with no blurry fractional fonts. The pointer and every hit test share the same scaled coordinates, and the desktop, task bar, start menu, built-in apps, extensions, notices, command palette and lock screen were checked at 125% along with 100% and 150%.</p>
+              <ul class="timeline__points">
+                <li>New pure os/kernel/scalemath.nvl: sc_valid accepts 100/125/150, sc_map(v,pct)=floor(v*pct/100), sc_unmap(p,125)=(p*4+3)/5 maps a physical pixel back to the same logical cell, and sc_logical(1024,125) rounds up to an 820x615 logical screen (820x579 above the task bar); 100% and 150% keep their exact old mapping</li>
+                <li>Glyphs use the existing 8x16 bitmap font as sharp whole-pixel nearest-neighbour cells through sc_map: one glyph cell is 10x20 physical pixels at 125% (12x24 at 150%), with 1 or 2 px cell columns and no fractional font or blur</li>
+                <li>Clicks, drag, wheel, resize handles, scroll bar tracks, task bar, start menu, palette, notices, lock screen, context menus and snap edge bands all use the same logical coordinates via ui_mx/ui_my and fb_blit_rgb's inverse mapping; no dead zones or offset clicks</li>
+                <li>Settings, Display shows 100%, 125% and 150% buttons; 125% is selectable by mouse or Left/Right and Enter, saved as scale=125; ui_set_scale keeps saved 100% rectangles when switching between 125% and 150%; old scale=100 and scale=150 load and invalid values fall back to 100; shell scale accepts 100, 125 or 150</li>
+                <li>Layout checked at 125% across desktop icons, task bar buttons/pager/tray clock, start menu with all six extensions, windows, Files, Editor, Terminal, Settings, Notes, Compress, Read, Player, Browser tabs, Launcher Home and Apps, Task Manager, Tasks, Journal, Today, Search, Board, Tables, notices, command palette and lock screen; 100% and 150% re-checked</li>
+                <li>Tables long text stays readable with the footer cell view and Shift+Left/Right horizontal scroll; at 125% the Launcher button is icon-only and the task bar uses its compact two-letter window labels when buttons are narrow, matching the existing 150% behavior</li>
+                <li>QEMU proof from a fresh 64 MiB disk installed from the final ISO: scale changed to 125% by clicking the Settings button, desktop redrew, Files, Editor, Browser, Launcher and Task Manager opened, Task Manager Performance tab clicked, About dragged with the mouse, Editor saved /scale125.txt through F2 Save As, and a Restart rebooted with Settings still on 125%; disk extraction read scale=125 in /settings.txt and 'scale 125 saved ok' in /scale125.txt</li>
+                <li>Host suite 79 passed including new 87_scale (125% math, invalid fallback, scale=125 settings round trip); ISO 9,693,184 bytes, SHA-256 75a19338f670d338810248a71033aa31b0a09e44c75f34086457990e47594fa4</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-54" data-app="os" data-version="0.3.54">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.54</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.54</span></div>
               <time datetime="2026-12-18">Dec 18, 2026</time>
             </div>
             <div class="timeline__body">

@@ -1,8 +1,8 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.54.",
-  "version": "0.3.54",
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.55.",
+  "version": "0.3.55",
   "size": "9.2 MB",
   "sizeBytes": 9693184,
   "sizeKind": "ISO",
@@ -11,7 +11,7 @@
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.54.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.55.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -69,7 +69,7 @@
         "anchor": "task-4",
         "steps": [
           "Open Settings from the desktop icon, the start menu, the task bar Settings button or by clicking the tray clock.",
-          "On Display, click 100% or 150%. At 150% a 1024x768 screen becomes a 682x512 logical screen with a 682x480 desktop. Back at 100%, windows return to their saved rectangles. Snapped windows use the desktop above the task bar at both scales.",
+          "On Display, click 100%, 125% or 150%. At 125% a 1024x768 screen becomes an 820x615 logical screen with an 820x579 desktop above the task bar; at 150% it becomes a 682x512 logical screen with a 682x476 desktop. Back at 100%, windows return to their saved rectangles; switching between 125% and 150% keeps the saved 100% rectangles. Snapped windows use the desktop above the task bar at every scale.",
           "On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time."
         ]
       },
@@ -167,8 +167,8 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.54.iso is a bootable UEFI image, 9,693,184 bytes (9.2 MB), with SHA-256 832a7d67d49e84599121011cca63307fa7ce329127736e692edf56a52388b248. It is not a Windows installer. Do not double-click it in Windows.",
-          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.54.iso."
+          "what": "nvll-os-0.3.55.iso is a bootable UEFI image, 9,693,184 bytes (9.2 MB), with SHA-256 75a19338f670d338810248a71033aa31b0a09e44c75f34086457990e47594fa4. It is not a Windows installer. Do not double-click it in Windows.",
+          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.55.iso."
         },
         {
           "name": "Stable update manifest",
@@ -197,7 +197,7 @@
         },
         {
           "name": "First boot and display",
-          "what": "The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100% or 150%. At 150% a 1024x768 screen is a 682x512 logical screen with a 682x480 desktop.",
+          "what": "The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100%, 125% or 150%. At 125% a 1024x768 screen is an 820x615 logical screen with an 820x579 desktop above the task bar; at 150% it is a 682x512 logical screen with a 682x476 desktop.",
           "how": "Start the VM and close the About window. Check the resolution in the boot banner and the scale in Settings, Display."
         }
       ]
@@ -217,7 +217,7 @@
         },
         {
           "name": "Start menu",
-          "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, a Display 150%/100% row, a Lock row, and Restart and Shut down rows at the bottom. When all six extensions are installed, the menu fits at 100% and 150%.",
+          "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, a Display 150%/100% row, a Lock row, and Restart and Shut down rows at the bottom. When all six extensions are installed, the menu fits at 100%, 125% and 150%.",
           "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it. Lock locks the screen at once. Restart saves the window session and reboots; Shut down flushes text saves, clears the session and powers off."
         },
         {
@@ -232,12 +232,12 @@
         },
         {
           "name": "Move a window",
-          "what": "Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 150% to 100%. Drag to the left or right edge to snap to a half, to a corner for a quarter, or to the top edge to maximise; drag away to restore the previous size.",
+          "what": "Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 125% or 150% to 100%. Drag to the left or right edge to snap to a half, to a corner for a quarter, or to the top edge to maximise; drag away to restore the previous size.",
           "how": "Press and drag the title bar with the left mouse button. A grey and purple outline previews the snap target while near an edge."
         },
         {
           "name": "Snap a window",
-          "what": "Drag a window to the left or right edge to snap it to half the screen, to a corner for a quarter, or to the top edge to maximise. Dragging it away from the edge restores its previous size. A grey and purple outline previews the target while near an edge. Win+Left/Right snap halves, Win+Up maximises or moves a half to its top quarter, Win+Down restores a maximised or snapped window and otherwise minimises, and corners use Win+Left/Right then Win+Up/Down. Snapping works for every window kind, keeps 12 slots, Alt+Tab, task bar layout, 100% and 150% scaling, and snapped sizes never overlap the task bar.",
+          "what": "Drag a window to the left or right edge to snap it to half the screen, to a corner for a quarter, or to the top edge to maximise. Dragging it away from the edge restores its previous size. A grey and purple outline previews the target while near an edge. Win+Left/Right snap halves, Win+Up maximises or moves a half to its top quarter, Win+Down restores a maximised or snapped window and otherwise minimises, and corners use Win+Left/Right then Win+Up/Down. Snapping works for every window kind, keeps 12 slots, Alt+Tab, task bar layout, 100%, 125% and 150% scaling, and snapped sizes never overlap the task bar.",
           "how": "Drag the title bar to an edge or corner, or press Win+Left, Win+Right, Win+Up or Win+Down. For a corner press Win+Left/Right then Win+Up/Down. Drag a snapped window away or press Win+Down to restore it."
         },
         {
@@ -272,12 +272,12 @@
         },
         {
           "name": "Mouse basics",
-          "what": "The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
+          "what": "The PS/2 mouse pointer is clamped to the screen and works at 100%, 125% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
           "how": "Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing."
         },
         {
           "name": "Multiple desktops",
-          "what": "nvll OS has up to 4 virtual desktops at a time, each holding its own windows. The task bar pager shows numbered buttons and + while there is room for another desktop; the current desktop uses the purple selection fill and bar. New desktops start empty. Switching away from an empty extra desktop removes it, adding a desktop while on an empty extra desktop removes that empty desktop first, and desktop 1 is never removed. The Launcher, Start menu and command palette appear on every desktop and open on the current desktop. Alt+Tab, the task switcher overlay and task bar window buttons show only the current desktop. Snapping, clipboard, 12 window slots in total across all desktops and 100%/150% scaling keep working.",
+          "what": "nvll OS has up to 4 virtual desktops at a time, each holding its own windows. The task bar pager shows numbered buttons and + while there is room for another desktop; the current desktop uses the purple selection fill and bar. New desktops start empty. Switching away from an empty extra desktop removes it, adding a desktop while on an empty extra desktop removes that empty desktop first, and desktop 1 is never removed. The Launcher, Start menu and command palette appear on every desktop and open on the current desktop. Alt+Tab, the task switcher overlay and task bar window buttons show only the current desktop. Snapping, clipboard, 12 window slots in total across all desktops and 100%/125%/150% scaling keep working.",
           "how": "Click a numbered pager button or +, or press Win+Shift+Left (previous), Win+Shift+Right (next) and Win+Shift+Up (new desktop). Win+K then New desktop or Next desktop also works. Existing Win+Left/Right/Up/Down snapping, Win+V clipboard and Win+K palette are unchanged."
         },
         {
@@ -302,8 +302,8 @@
         },
         {
           "name": "Display scale",
-          "what": "100% or 150%. 150% scales the whole desktop, including windows, text, desktop icons, start menu and task bar. Going from 150% back to 100% restores each window to its saved rectangle and clamps it to the screen. The scale is saved in /settings.txt as scale=100 or scale=150.",
-          "how": "Settings, Display, click 100% or 150%. The shell command scale [100|150] also works."
+          "what": "100%, 125% or 150%. 125% uses fixed-point 5/4 math and the existing 8x16 bitmap font as sharp whole-pixel cells (10x20 physical pixels per glyph), so text, 1 px borders, icons and hit boxes stay sharp without blurry fractional fonts. The whole desktop scales, including windows, text, desktop icons, start menu and task bar, and the pointer and all hit tests use the same scaled coordinates. At 125% a 1024x768 screen is an 820x615 logical screen with an 820x579 desktop above the task bar. Going back to 100% restores each window to its saved rectangle and clamps it to the screen; switching between 125% and 150% keeps the saved 100% rectangles. The scale is saved in /settings.txt as scale=100, scale=125 or scale=150. Old scale=100 and scale=150 files load; missing scale defaults to 100 and invalid values fall back to 100.",
+          "how": "Settings, Display, click 100%, 125% or 150%; Left/Right and Enter also cycle 100, 125 and 150. The shell command scale [100|125|150] also works."
         },
         {
           "name": "Show notices",
@@ -347,12 +347,12 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.54. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.55. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
           "name": "Saved settings",
-          "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, lock_idle, net, ip, mask, gw and dns. The lock screen password hash lives in /lock.txt, not in /settings.txt.",
+          "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, lock_idle, net, ip, mask, gw and dns. scale accepts 100, 125 or 150; old scale=100 and scale=150 files load, a missing scale defaults to 100 and an invalid value falls back to 100. The lock screen password hash lives in /lock.txt, not in /settings.txt.",
           "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt."
         }
       ]
@@ -573,6 +573,22 @@
     "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU."
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "version": "0.3.55",
+      "title": "125% display scaling",
+      "summary": "Adds 125% as a third display scale beside 100% and 150%. Settings, Display offers 100%, 125% and 150% and saves scale=125 in /settings.txt; old scale=100 and scale=150 disks load and invalid values fall back to 100. The 125% mapping uses integer fixed-point math and the existing 8x16 bitmap font with whole-pixel nearest-neighbour cells, keeping text, borders, icons and hit boxes sharp with no blurry fractional fonts. The pointer and every hit test share the same scaled coordinates, and the desktop, task bar, start menu, built-in apps, extensions, notices, command palette and lock screen were checked at 125% along with 100% and 150%.",
+      "points": [
+        "New pure os/kernel/scalemath.nvl: sc_valid accepts 100/125/150, sc_map(v,pct)=floor(v*pct/100), sc_unmap(p,125)=(p*4+3)/5 maps a physical pixel back to the same logical cell, and sc_logical(1024,125) rounds up to an 820x615 logical screen (820x579 above the task bar); 100% and 150% keep their exact old mapping",
+        "Glyphs use the existing 8x16 bitmap font as sharp whole-pixel nearest-neighbour cells through sc_map: one glyph cell is 10x20 physical pixels at 125% (12x24 at 150%), with 1 or 2 px cell columns and no fractional font or blur",
+        "Clicks, drag, wheel, resize handles, scroll bar tracks, task bar, start menu, palette, notices, lock screen, context menus and snap edge bands all use the same logical coordinates via ui_mx/ui_my and fb_blit_rgb's inverse mapping; no dead zones or offset clicks",
+        "Settings, Display shows 100%, 125% and 150% buttons; 125% is selectable by mouse or Left/Right and Enter, saved as scale=125; ui_set_scale keeps saved 100% rectangles when switching between 125% and 150%; old scale=100 and scale=150 load and invalid values fall back to 100; shell scale accepts 100, 125 or 150",
+        "Layout checked at 125% across desktop icons, task bar buttons/pager/tray clock, start menu with all six extensions, windows, Files, Editor, Terminal, Settings, Notes, Compress, Read, Player, Browser tabs, Launcher Home and Apps, Task Manager, Tasks, Journal, Today, Search, Board, Tables, notices, command palette and lock screen; 100% and 150% re-checked",
+        "Tables long text stays readable with the footer cell view and Shift+Left/Right horizontal scroll; at 125% the Launcher button is icon-only and the task bar uses its compact two-letter window labels when buttons are narrow, matching the existing 150% behavior",
+        "QEMU proof from a fresh 64 MiB disk installed from the final ISO: scale changed to 125% by clicking the Settings button, desktop redrew, Files, Editor, Browser, Launcher and Task Manager opened, Task Manager Performance tab clicked, About dragged with the mouse, Editor saved /scale125.txt through F2 Save As, and a Restart rebooted with Settings still on 125%; disk extraction read scale=125 in /settings.txt and 'scale 125 saved ok' in /scale125.txt",
+        "Host suite 79 passed including new 87_scale (125% math, invalid fallback, scale=125 settings round trip); ISO 9,693,184 bytes, SHA-256 75a19338f670d338810248a71033aa31b0a09e44c75f34086457990e47594fa4"
+      ]
+    },
     {
       "date": "2026-12-18",
       "version": "0.3.54",
