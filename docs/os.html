@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.56.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.57.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.56.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.57.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.56</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.57</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.56</span>
-          <h3>nvll OS 0.3.56 — Monochrome wallpaper maker</h3>
+          <span class="micro">Latest stable · v0.3.57</span>
+          <h3>nvll OS 0.3.57 — On-disk Trash for deleted files</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>682e4dfcde702f7a7e8ded1526ad7c115db61f1d0e95f25ee9267015b3de2ba3</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.56.iso" download>Download ISO (9.3 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.56.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>2cd764d62092f6dc7968bd9e5f5df11dcf2057ecc548169493e60f35a804e246</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.57.iso" download>Download ISO (9.3 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.57.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.56.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.57.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. Close the About window to see the desktop.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -271,6 +271,15 @@
               <li>Set, change or remove the password in Settings, Lock screen. Only a salted SHA-256 hash is saved in /lock.txt.</li>
             </ol>
           </article>
+          <article class="docs-task" id="task-13">
+            <h4 class="docs-task__title">Delete files to Trash and restore them</h4>
+            <ol class="docs-steps">
+              <li>Open Files and select a file or folder, or mark several with Space. Press Delete or click Delete. The confirm asks Move N item(s) to Trash?; Enter confirms and the items are moved to Trash.</li>
+              <li>The Trash folder is hidden in normal root browsing. Click the Trash button in the Files toolbar to open the Trash view; each row shows the name, size and original path (from /...).</li>
+              <li>Select an item and press Enter or R, or click Restore. The item goes back to its original full path, including nested folders, and folders come back with their contents. If a name exists there now, a plain restore failed error shows and the item stays in Trash.</li>
+              <li>To remove one item for good press Del or click Delete inside Trash; the confirm asks Delete permanently? To clear everything click Empty Trash and confirm once. When nothing is left the view shows Trash is empty.</li>
+            </ol>
+          </article>
           </div>
         </div>
       </section>
@@ -281,7 +290,7 @@
             <span class="micro">Reference</span>
             <h2 class="section-title" id="functions-title">Every feature and setting</h2>
           </div>
-          <p class="section-lede">74 topics in 7 groups. Each entry says what it does and how to find it.</p>
+          <p class="section-lede">75 topics in 7 groups. Each entry says what it does and how to find it.</p>
         </div>
 
         <nav class="docs-jump" aria-label="Feature groups">
@@ -313,9 +322,9 @@
           </li>
           <li class="docs-fn" id="fn-os-2">
             <h4 class="docs-fn__name">Download the ISO</h4>
-            <p class="docs-fn__what">nvll-os-0.3.56.iso is a bootable UEFI image, 9,707,520 bytes (9.3 MB), with SHA-256 682e4dfcde702f7a7e8ded1526ad7c115db61f1d0e95f25ee9267015b3de2ba3. It is not a Windows installer. Do not double-click it in Windows.</p>
+            <p class="docs-fn__what">nvll-os-0.3.57.iso is a bootable UEFI image, 9,734,144 bytes (9.3 MB), with SHA-256 2cd764d62092f6dc7968bd9e5f5df11dcf2057ecc548169493e60f35a804e246. It is not a Windows installer. Do not double-click it in Windows.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.56.iso.</dd></div>
+              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.57.iso.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-3">
@@ -574,7 +583,7 @@
           </li>
           <li class="docs-fn" id="fn-os-37">
             <h4 class="docs-fn__name">About</h4>
-            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.56. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
+            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.57. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, About.</dd></div>
             </dl>
@@ -591,14 +600,14 @@
         <section class="docs-group" id="group-default-apps">
           <div class="docs-group__head">
             <h3 class="docs-group__name">Default apps</h3>
-            <span class="docs-count">13</span>
+            <span class="docs-count">14</span>
           </div>
           <ul class="docs-fn-list">
           <li class="docs-fn" id="fn-os-39">
             <h4 class="docs-fn__name">Files</h4>
-            <p class="docs-fn__what">Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete deletes with a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder.</p>
+            <p class="docs-fn__what">Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete moves the selected or marked items to the on-disk Trash after a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder. The Trash row is hidden in normal root browsing; use the Trash button to open the Trash view.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player.</dd></div>
+              <div><dt>How</dt><dd>Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player. The Trash button in the Files toolbar opens the Trash view.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-40">
@@ -685,6 +694,13 @@
               <div><dt>How</dt><dd>Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab.</dd></div>
             </dl>
           </li>
+          <li class="docs-fn" id="fn-os-52">
+            <h4 class="docs-fn__name">Trash</h4>
+            <p class="docs-fn__what">Deleted files and folders wait in the on-disk Trash at /trash and survive Restart. The Trash view lists each item with its name, size and original path (from /...); the list scrolls. Enter or R restores the selected item to its original full path, and folders come back with their contents. If a file with that name exists now, restore refuses with a plain error and leaves the item in Trash. Del inside Trash asks Delete permanently? and removes the item with a confirm; Empty Trash clears everything after one confirm; an empty view shows Trash is empty. Open in Editor, rename, copy, cut and paste are not offered from Trash. Normal browsing hides /trash so trash files are not opened into apps by accident.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>In Files press Delete or the Delete button and confirm; the item moves to Trash. Click the Trash button to open the Trash view. Enter or R or the Restore button puts an item back; Delete permanently? or the Delete button removes it for good; Empty Trash clears the whole Trash.</dd></div>
+            </dl>
+          </li>
           </ul>
         </section>
         <section class="docs-group" id="group-extensions">
@@ -693,63 +709,63 @@
             <span class="docs-count">9</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-52">
+          <li class="docs-fn" id="fn-os-53">
             <h4 class="docs-fn__name">How extensions work</h4>
             <p class="docs-fn__what">Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Apps tab lists every app and all six extensions in one list, with each extension labelled installed or not installed. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Apps list; the list pages when more apps are installed.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Launcher, press F2 or click Apps, then select the extension row.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-53">
+          <li class="docs-fn" id="fn-os-54">
             <h4 class="docs-fn__name">Install an extension</h4>
             <p class="docs-fn__what">Select an uninstalled extension in the Apps list and press Enter or click it, or choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Apps entry appear. Tasks opens a to-do list, Journal opens daily entries, and so on.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Launcher, Apps tab, select the extension with the arrow keys, then press Enter or click the row or Install.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-54">
+          <li class="docs-fn" id="fn-os-55">
             <h4 class="docs-fn__name">Remove an extension</h4>
             <p class="docs-fn__what">Select an installed extension in the Apps list and choose Remove or press Delete. It asks first. Removing closes its window and removes its desktop icon, start menu row and Apps entry. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Launcher, Apps tab, select the extension, choose Remove or press Delete and confirm with Enter or click Remove.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-55">
+          <li class="docs-fn" id="fn-os-56">
             <h4 class="docs-fn__name">Tasks</h4>
             <p class="docs-fn__what">A simple to-do list stored in /tasks.txt. A or N adds an item, Space or Enter marks it done, Delete asks before removing it, and F5 reloads. When Tasks is not installed, the file stays safe on disk. Tasks survives reboot.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Tasks from Launcher, Extensions, then open it from the desktop, start menu or Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-56">
+          <li class="docs-fn" id="fn-os-57">
             <h4 class="docs-fn__name">Journal</h4>
             <p class="docs-fn__what">Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Entries over 65536 bytes show the plain line entry too large (max 65536 bytes). Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Journal from Launcher, Extensions, then open it and press Ctrl+N to start today's entry.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-57">
+          <li class="docs-fn" id="fn-os-58">
             <h4 class="docs-fn__name">Today</h4>
             <p class="docs-fn__what">A read-only home dashboard. It shows a greeting based on the local hour, the open task count and the latest journal entry. It reads the same files as Tasks and Journal. If one is not installed its section says so. F5 refreshes the view.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Today from Launcher, Extensions, then open it from the desktop, start menu or Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-58">
+          <li class="docs-fn" id="fn-os-59">
             <h4 class="docs-fn__name">Search</h4>
             <p class="docs-fn__what">A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. Ctrl+C/X/V work in the query box. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Search from Launcher, Extensions, then open it, type a word and press Enter.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-59">
+          <li class="docs-fn" id="fn-os-60">
             <h4 class="docs-fn__name">Board</h4>
             <p class="docs-fn__what">A whiteboard drawn with the mouse on a 640x360 canvas. The toolbar holds pen colours (background, white, muted grey and dark purple) and save/load actions. Mouse press, drag and release draw straight segments. Save writes /board.bmp as a real 24-bit BMP; Load reads it back.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Board from Launcher, Extensions, then open it, pick a colour and drag on the canvas.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-60">
+          <li class="docs-fn" id="fn-os-61">
             <h4 class="docs-fn__name">Tables</h4>
             <p class="docs-fn__what">A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. The footer shows a cell view line with the full value of the selected cell and a position counter; Shift+Left and Shift+Right scroll the focused cell in 8-character steps, and Enter/F2 opens a wide edit input across the window. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width; the grid itself does not scroll sideways, but the cell view line and horizontal table scroll of the focused cell show and edit the full value.</p>
             <dl class="docs-fn__meta">
@@ -764,35 +780,35 @@
             <span class="docs-count">5</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-61">
+          <li class="docs-fn" id="fn-os-62">
             <h4 class="docs-fn__name">update check</h4>
             <p class="docs-fn__what">Reads os/stable-os.json over HTTPS and compares the latest version with the running version. It prints the manifest URL, latest version and ISO size, then you have X, latest is Y or up to date. A manifest without a usable 64-hex sha256 is refused with could not read the manifest: the manifest has no 64-hex sha256= line. Connect the network card and run dhcp first if needed.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update check.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-62">
+          <li class="docs-fn" id="fn-os-63">
             <h4 class="docs-fn__name">update download</h4>
             <p class="docs-fn__what">Fetches the latest ISO from the public site into a temporary file on disk, prints progress, computes the SHA-256 of the file on disk and compares it with the manifest. A match prints hash matches the release manifest and saves /nvll-&lt;version&gt;.iso. A mismatch prints update failed: bad hash, deletes the download and leaves the disk unchanged. A bad or missing manifest hash is refused before download.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update download.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-63">
+          <li class="docs-fn" id="fn-os-64">
             <h4 class="docs-fn__name">update apply</h4>
             <p class="docs-fn__what">Hashes the verified image again. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses if no verified image is ready. The update command checks, downloads, verifies and offers to apply in one flow. Run update apply in the same session as update download: the verified-image marker is in RAM only.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update apply in the same session as update download, then reboot. The command update runs the whole flow.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-64">
+          <li class="docs-fn" id="fn-os-65">
             <h4 class="docs-fn__name">Backup and fallback</h4>
             <p class="docs-fn__what">The loader is a small stable stub that checks NVLL.KER against NVLL.SHA before starting the kernel. If the kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG or a temp file remains from a cut-short apply, it starts the old kernel and shows last update incomplete: old version is running. The line is printed on firmware console, COM1 and at the top of the desktop. A clean boot deletes the marker. Rerun update check, update download and update apply to finish.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Read the line at the top of the desktop or on the console. Reboot and run the update again after an incomplete apply.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-65">
+          <li class="docs-fn" id="fn-os-66">
             <h4 class="docs-fn__name">Update messages</h4>
             <p class="docs-fn__what">Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; and the loader lines last update failed: old version is running and last update incomplete: old version is running.</p>
             <dl class="docs-fn__meta">
@@ -807,63 +823,63 @@
             <span class="docs-count">9</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-66">
+          <li class="docs-fn" id="fn-os-67">
             <h4 class="docs-fn__name">Editor and text caps</h4>
             <p class="docs-fn__what">Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard keeps 8 entries of up to 4096 bytes in RAM only, cleared on reboot and never written to disk, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-67">
+          <li class="docs-fn" id="fn-os-68">
             <h4 class="docs-fn__name">Browser tab limits</h4>
             <p class="docs-fn__what">A Browser window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap. Each tab has 1 MiB of HTML, 256 KiB of rendered text and 64 links. Closing a tab returns its block to a Browser free list and new tabs reuse it; the kernel heap high-water mark does not shrink. When the cap is reached a new tab shows the plain line no room for another tab and the system keeps running.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-68">
+          <li class="docs-fn" id="fn-os-69">
             <h4 class="docs-fn__name">Keyboard and input limits</h4>
             <p class="docs-fn__what">The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB. Snapped windows use the desktop above the task bar; at 150% a half is 341x476 logical pixels and a quarter is 341x238, and on small screens snapped sizes clamp to at least 1 px.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-69">
+          <li class="docs-fn" id="fn-os-70">
             <h4 class="docs-fn__name">Network and TLS limits</h4>
             <p class="docs-fn__what">There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses nine pinned roots and speaks TLS 1.3 (ChaCha20-Poly1305 or AES-128-GCM, x25519 or P-256) and TLS 1.2 (ECDHE secp256r1 with AES-128/256-GCM and SHA-256/384). It does not implement TLS 1.3 AES-256-GCM-SHA384, HelloRetryRequest, CBC or RSA key exchange. Certificate chains stop at 16 certificates and 48 KiB, handshake messages at 49,152 bytes and the transcript at 81,920 bytes. The CRL fetcher buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded; the Browser does not fetch CRLs. It does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use an e1000 adapter. Ordinary public HTTPS sites load; unsupported suites, over-limit chains or untrusted roots are refused by name.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-70">
+          <li class="docs-fn" id="fn-os-71">
             <h4 class="docs-fn__name">Tables and display limits</h4>
             <p class="docs-fn__what">Tables uses equal-width columns and clips long cell text at both 100% and 150%; there is no horizontal table scroll. Display resolution is chosen by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered. There is no display or keyboard layout setting.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Shorten long cell text, or use another app for wide data. Use 150% for larger text.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-71">
+          <li class="docs-fn" id="fn-os-72">
             <h4 class="docs-fn__name">Install and storage limits</h4>
             <p class="docs-fn__what">nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. A memory disk is 8 MiB and loses files at reboot. Install rewrites the whole disk with a fixed layout: an 8 MiB FAT16 EFI system partition and nvlfs in the rest. There is no way to keep an old file system across install; only update apply keeps files. The ATA driver is PIO on the primary master, LBA28 only; no AHCI or SATA. Legacy BIOS does not boot the ISO; it is UEFI only.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use a 64 MiB or larger disk on the IDE primary master for installs and updates.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-72">
+          <li class="docs-fn" id="fn-os-73">
             <h4 class="docs-fn__name">Tested and untested paths</h4>
             <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43 and from 0.3.43 to 0.3.50 on installed disks; 0.3.44 to 0.3.49 and older releases were not re-run separately. update apply must run in the same session as update download because the verified-image marker is in RAM only.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-73">
+          <li class="docs-fn" id="fn-os-74">
             <h4 class="docs-fn__name">Task Manager readings</h4>
             <p class="docs-fn__what">Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-74">
+          <li class="docs-fn" id="fn-os-75">
             <h4 class="docs-fn__name">Desktop limits</h4>
             <p class="docs-fn__what">At most 4 desktops can be open at a time. Session restore keeps at most 8 windows even though 12 window slots exist live across all desktops. An empty extra desktop is removed when you switch away from it, so it is not kept as a dead desktop.</p>
             <dl class="docs-fn__meta">
@@ -881,14 +897,34 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.56, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.57, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-57" data-app="os" data-version="0.3.57">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.57</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-18">Dec 18, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">On-disk Trash for deleted files</h3>
+              <p>Adds an on-disk Trash for Files. Delete (Del or the Delete button) moves files and folders to /trash after the confirm instead of erasing them; the whole marked set moves together. Each trash item keeps its name, size, original full path and a copy of the file or folder tree under /trash/t&lt;N&gt;/. A Trash button opens the Trash view with name, size and original path, Enter or R restores to the original path (folders with contents), a name clash refuses with a plain error and leaves the item in Trash, Del asks Delete permanently?, Empty Trash clears everything with one confirm and an empty view shows Trash is empty. Normal browsing hides /trash. If a move fails (disk full or too many entries) the original stays and a plain error is shown.</p>
+              <ul class="timeline__points">
+                <li>On-disk Trash layout: each deleted item is copied to /trash/t&lt;N&gt;/data with /trash/t&lt;N&gt;/meta.txt recording nvll-trash 1, path=, name=, kind= and size=; the source is removed only after the wrapper and metadata are written, so a failure removes the partial wrapper and leaves the original intact</li>
+                <li>Files Delete (Del key, Delete button and confirm dialog Move N item(s) to Trash?) moves the selected item or the whole marked set; folders move with their contents; root browsing filters the trash folder entry out of the normal listing</li>
+                <li>Files toolbar adds Delete and Trash in normal browsing; the Trash view has Files, Restore, Delete and Empty Trash and rows with name, size and the original path line; the list supports scrolling and shows Trash is empty when empty</li>
+                <li>Restore: Enter, R or Restore returns the selected item to its original full path, including nested folders and folder contents; a clash shows restore failed: already exists: &lt;path&gt; and leaves the item in Trash; rename, copy, cut, paste and open in Editor are refused from Trash</li>
+                <li>Permanent delete: Del inside Trash asks Delete permanently? &lt;name&gt; with a confirm; Empty Trash asks once for all items; plain errors for disk full, too many entries (256 inode limit), file too large and disk write failed leave originals safe</li>
+                <li>Pure storage module os/kernel/trash.nvl with host test 89_trash covering move to Trash (file and folder), nested original path, restore with content, clash refusal, permanent delete, empty Trash, disk-full and inode-limit failures keeping the original, and empty Trash message</li>
+                <li>Host suite 81 passed including new 89_trash; QEMU fresh-disk proof at 100% and 150%: created /project/info.txt and /notes.txt, deleted both to Trash, confirmed gone from Files, Restart and items still in Trash, restored /project and read project data, deleted it again, Delete permanently? on notes.txt and Empty Trash to Trash is empty; ISO 9,734,144 bytes, SHA-256 2cd764d62092f6dc7968bd9e5f5df11dcf2057ecc548169493e60f35a804e246</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-56" data-app="os" data-version="0.3.56">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.56</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.56</span></div>
               <time datetime="2026-12-18">Dec 18, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1994,6 +2030,7 @@
             <li>Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.</li>
             <li>No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97.</li>
             <li>The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU.</li>
+            <li>Trash items live under /trash on the same disk and take disk space until emptied; there is no automatic cleanup or Trash size limit beyond the disk. Restore never overwrites an existing name, and Trash is not encrypted or hidden from Terminal commands.</li>
         </ul>
       </section>
 

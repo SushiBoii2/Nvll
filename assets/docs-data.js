@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-18T15:28:56.281Z",
+  "generated": "2026-12-18T16:10:49.357Z",
   "apps": [
     {
       "id": "launcher",
@@ -12652,15 +12652,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.56.",
-      "version": "0.3.56",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.57.",
+      "version": "0.3.57",
       "size": "9.3 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.56.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.57.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. Close the About window to see the desktop.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12803,6 +12803,16 @@ window.NVLL_DOCS = {
               "Set, change or remove the password in Settings, Lock screen. Only a salted SHA-256 hash is saved in /lock.txt."
             ],
             "anchor": "task-12"
+          },
+          {
+            "title": "Delete files to Trash and restore them",
+            "steps": [
+              "Open Files and select a file or folder, or mark several with Space. Press Delete or click Delete. The confirm asks Move N item(s) to Trash?; Enter confirms and the items are moved to Trash.",
+              "The Trash folder is hidden in normal root browsing. Click the Trash button in the Files toolbar to open the Trash view; each row shows the name, size and original path (from /...).",
+              "Select an item and press Enter or R, or click Restore. The item goes back to its original full path, including nested folders, and folders come back with their contents. If a name exists there now, a plain restore failed error shows and the item stays in Trash.",
+              "To remove one item for good press Del or click Delete inside Trash; the confirm asks Delete permanently? To clear everything click Empty Trash and confirm once. When nothing is left the view shows Trash is empty."
+            ],
+            "anchor": "task-13"
           }
         ]
       },
@@ -12817,8 +12827,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.56.iso is a bootable UEFI image, 9,707,520 bytes (9.3 MB), with SHA-256 682e4dfcde702f7a7e8ded1526ad7c115db61f1d0e95f25ee9267015b3de2ba3. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.56.iso."
+              "what": "nvll-os-0.3.57.iso is a bootable UEFI image, 9,734,144 bytes (9.3 MB), with SHA-256 2cd764d62092f6dc7968bd9e5f5df11dcf2057ecc548169493e60f35a804e246. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.57.iso."
             },
             {
               "name": "Stable update manifest",
@@ -13002,7 +13012,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.56. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.57. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
               "how": "Settings, About."
             },
             {
@@ -13017,8 +13027,8 @@ window.NVLL_DOCS = {
           "items": [
             {
               "name": "Files",
-              "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete deletes with a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder.",
-              "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player."
+              "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete moves the selected or marked items to the on-disk Trash after a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder. The Trash row is hidden in normal root browsing; use the Trash button to open the Trash view.",
+              "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player. The Trash button in the Files toolbar opens the Trash view."
             },
             {
               "name": "Editor",
@@ -13079,6 +13089,11 @@ window.NVLL_DOCS = {
               "name": "Task Manager",
               "what": "Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. Ctrl+C/X/V work in the search box. At 150% the table uses compact columns so the details panel fits.",
               "how": "Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab."
+            },
+            {
+              "name": "Trash",
+              "what": "Deleted files and folders wait in the on-disk Trash at /trash and survive Restart. The Trash view lists each item with its name, size and original path (from /...); the list scrolls. Enter or R restores the selected item to its original full path, and folders come back with their contents. If a file with that name exists now, restore refuses with a plain error and leaves the item in Trash. Del inside Trash asks Delete permanently? and removes the item with a confirm; Empty Trash clears everything after one confirm; an empty view shows Trash is empty. Open in Editor, rename, copy, cut and paste are not offered from Trash. Normal browsing hides /trash so trash files are not opened into apps by accident.",
+              "how": "In Files press Delete or the Delete button and confirm; the item moves to Trash. Click the Trash button to open the Trash view. Enter or R or the Restore button puts an item back; Delete permanently? or the Delete button removes it for good; Empty Trash clears the whole Trash."
             }
           ]
         },
@@ -13214,6 +13229,21 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-18",
+          "version": "0.3.57",
+          "title": "On-disk Trash for deleted files",
+          "summary": "Adds an on-disk Trash for Files. Delete (Del or the Delete button) moves files and folders to /trash after the confirm instead of erasing them; the whole marked set moves together. Each trash item keeps its name, size, original full path and a copy of the file or folder tree under /trash/t<N>/. A Trash button opens the Trash view with name, size and original path, Enter or R restores to the original path (folders with contents), a name clash refuses with a plain error and leaves the item in Trash, Del asks Delete permanently?, Empty Trash clears everything with one confirm and an empty view shows Trash is empty. Normal browsing hides /trash. If a move fails (disk full or too many entries) the original stays and a plain error is shown.",
+          "points": [
+            "On-disk Trash layout: each deleted item is copied to /trash/t<N>/data with /trash/t<N>/meta.txt recording nvll-trash 1, path=, name=, kind= and size=; the source is removed only after the wrapper and metadata are written, so a failure removes the partial wrapper and leaves the original intact",
+            "Files Delete (Del key, Delete button and confirm dialog Move N item(s) to Trash?) moves the selected item or the whole marked set; folders move with their contents; root browsing filters the trash folder entry out of the normal listing",
+            "Files toolbar adds Delete and Trash in normal browsing; the Trash view has Files, Restore, Delete and Empty Trash and rows with name, size and the original path line; the list supports scrolling and shows Trash is empty when empty",
+            "Restore: Enter, R or Restore returns the selected item to its original full path, including nested folders and folder contents; a clash shows restore failed: already exists: <path> and leaves the item in Trash; rename, copy, cut, paste and open in Editor are refused from Trash",
+            "Permanent delete: Del inside Trash asks Delete permanently? <name> with a confirm; Empty Trash asks once for all items; plain errors for disk full, too many entries (256 inode limit), file too large and disk write failed leave originals safe",
+            "Pure storage module os/kernel/trash.nvl with host test 89_trash covering move to Trash (file and folder), nested original path, restore with content, clash refusal, permanent delete, empty Trash, disk-full and inode-limit failures keeping the original, and empty Trash message",
+            "Host suite 81 passed including new 89_trash; QEMU fresh-disk proof at 100% and 150%: created /project/info.txt and /notes.txt, deleted both to Trash, confirmed gone from Files, Restart and items still in Trash, restored /project and read project data, deleted it again, Delete permanently? on notes.txt and Empty Trash to Trash is empty; ISO 9,734,144 bytes, SHA-256 2cd764d62092f6dc7968bd9e5f5df11dcf2057ecc548169493e60f35a804e246"
+          ]
+        },
         {
           "date": "2026-12-18",
           "version": "0.3.56",
@@ -14017,7 +14047,8 @@ window.NVLL_DOCS = {
         "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.43 to 0.3.50; 0.3.44 to 0.3.49 and older releases were not re-run separately. update apply must run in the same session as update download because the verified-image marker is in RAM only.",
         "Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.",
         "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97.",
-        "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU."
+        "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU.",
+        "Trash items live under /trash on the same disk and take disk space until emptied; there is no automatic cleanup or Trash size limit beyond the disk. Restore never overwrites an existing name, and Trash is not encrypted or hidden from Terminal commands."
       ]
     }
   ]
