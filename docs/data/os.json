@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.51.",
-  "version": "0.3.51",
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.52.",
+  "version": "0.3.52",
   "size": "9.2 MB",
-  "sizeBytes": 9668608,
+  "sizeBytes": 9674752,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.51.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.52.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -28,6 +28,7 @@
         "Drag a title bar to move a window. Drag an edge or corner to resize it. Use the title buttons to minimise, maximise or restore, and close.",
         "Drag a window to the left or right edge to snap it to half the screen, to a corner for a quarter, or to the top edge to maximise. Drag it away from the edge to restore its previous size. A grey and purple outline previews the target before release.",
         "Press Win+Left or Win+Right to snap the focused window to a half, Win+Up to maximise it (or move a half to the top quarter on that side), Win+Down to restore it or minimise it, and Win+Left/Right then Win+Up/Down for corners.",
+        "Press Win+Shift+Left or Win+Shift+Right to switch desktop and Win+Shift+Up to add a desktop. The task bar pager shows numbered desktops and +; the current desktop has the purple selection. Each desktop keeps its own windows, and switching away from an empty extra desktop removes it.",
         "Right-click empty desktop for New folder, New window, Settings, Display 150%/100% and About."
       ]
     },
@@ -131,6 +132,18 @@
           "With empty text the list shows recent apps first and then the first few apps. Type part of an app or extension name to filter; uninstalled extensions do not appear.",
           "Window actions (Maximize, Snap left, Snap right, Minimize, Close) act on the focused window and show No focused window when no window has focus. System actions include Settings, Task Manager, Restart and Shut down. Click a row to run it."
         ]
+      },
+      {
+        "title": "Use multiple desktops",
+        "anchor": "task-11",
+        "steps": [
+          "Click + in the task bar pager, or press Win+Shift+Up, to add an empty desktop. Up to 4 desktops can be open at once.",
+          "Open apps on the new desktop. Each desktop keeps its own windows, positions, sizes, snapped or maximised state, task bar buttons and Alt+Tab list.",
+          "Click a numbered pager button, or press Win+Shift+Left or Win+Shift+Right, to switch desktop. The current desktop has the purple selection fill and bar.",
+          "Switch away from an empty extra desktop and it is removed automatically; desktop 1 is never removed. Adding a desktop while on an empty extra desktop removes that empty desktop first.",
+          "Use Win+K and run New desktop or Next desktop from the command palette. New desktop is disabled with 4 desktops open at the cap; Next desktop is disabled with Only one desktop when there is one desktop.",
+          "Restart saves the desktops and their windows in /session.txt (nvll-session 2). On the next boot the desktops and windows return; older nvll-session 1 files load as a single desktop, and a corrupt file gives a clean boot."
+        ]
       }
     ]
   },
@@ -200,12 +213,12 @@
         },
         {
           "name": "Command palette",
-          "what": "Win+K opens a centered monochrome command palette with one text field and a list. Typing filters case-insensitively by substring on command names, best match first, and the selected row stays in view. Commands cover every OS app and installed extension, window actions on the focused window (Maximize, Snap left, Snap right, Minimize, Close), and system actions (Settings, Task Manager, Restart, Shut down). Uninstalled extensions are hidden; window actions show No focused window when no window has focus. Empty text shows recent apps then the first few apps.",
+          "what": "Win+K opens a centered monochrome command palette with one text field and a list. Typing filters case-insensitively by substring on command names, best match first, and the selected row stays in view. Commands cover every OS app and installed extension, window actions on the focused window (Maximize, Snap left, Snap right, Minimize, Close), and system actions (Settings, Task Manager, Restart, Shut down, New desktop, Next desktop). New desktop is disabled with 4 desktops open at the cap and Next desktop is disabled with Only one desktop when there is one desktop. Uninstalled extensions are hidden; window actions show No focused window when no window has focus. Empty text shows recent apps then the first few apps.",
           "how": "Press Win+K, type to filter, use Up/Down, Enter to run and Esc to close. Click a row to run it. Purple marks focus, cursor and selection."
         },
         {
           "name": "Power menu and session restore",
-          "what": "Restart and Shut down are the last two rows of the Start menu. Restart flushes pending Editor, Notes and Journal saves, writes the open window layout to /session.txt (at most 8 windows: kind, app, position, size, snapped or maximised state and which window has focus), then reboots. On the next boot those windows reopen in the same places, clamped to the current screen above the task bar, with the saved focus; the Launcher and unknown or not-installed apps are skipped. Shut down flushes saves, removes /session.txt and powers off, so the next boot shows only Files and About. A missing or corrupt /session.txt gives a clean boot.",
+          "what": "Restart and Shut down are the last two rows of the Start menu. Restart flushes pending Editor, Notes and Journal saves, writes the open desktops and window layout to /session.txt (nvll-session 2: desktop lines and at most 8 windows with desktop, kind, app, position, size, snapped or maximised state and focus), then reboots. On the next boot the desktops and those windows reopen in the same places, clamped to the current screen above the task bar, with the saved focus; the Launcher and unknown or not-installed apps are skipped. Shut down flushes saves, removes /session.txt and powers off, so the next boot shows only Files and About. A missing or corrupt /session.txt gives a clean boot.",
           "how": "Press F10, move to Restart or Shut down with Up/Down and press Enter, or click the row. Esc closes the menu."
         },
         {
@@ -252,6 +265,11 @@
           "name": "Mouse basics",
           "what": "The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
           "how": "Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing."
+        },
+        {
+          "name": "Multiple desktops",
+          "what": "nvll OS has up to 4 virtual desktops at a time, each holding its own windows. The task bar pager shows numbered buttons and + while there is room for another desktop; the current desktop uses the purple selection fill and bar. New desktops start empty. Switching away from an empty extra desktop removes it, adding a desktop while on an empty extra desktop removes that empty desktop first, and desktop 1 is never removed. The Launcher, Start menu and command palette appear on every desktop and open on the current desktop. Alt+Tab, the task switcher overlay and task bar window buttons show only the current desktop. Snapping, clipboard, 12 window slots in total across all desktops and 100%/150% scaling keep working.",
+          "how": "Click a numbered pager button or +, or press Win+Shift+Left (previous), Win+Shift+Right (next) and Win+Shift+Up (new desktop). Win+K then New desktop or Next desktop also works. Existing Win+Left/Right/Up/Down snapping, Win+V clipboard and Win+K palette are unchanged."
         }
       ]
     },
@@ -497,6 +515,11 @@
           "name": "Task Manager readings",
           "what": "Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.",
           "how": "Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out."
+        },
+        {
+          "name": "Desktop limits",
+          "what": "At most 4 desktops can be open at a time. Session restore keeps at most 8 windows even though 12 window slots exist live across all desktops. An empty extra desktop is removed when you switch away from it, so it is not kept as a dead desktop.",
+          "how": "Switch away from an empty extra desktop to remove it; desktop 1 stays. Close windows to free slots before opening more."
         }
       ]
     }
@@ -520,6 +543,22 @@
     "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "version": "0.3.52",
+      "title": "Multiple desktops",
+      "summary": "Adds up to 4 virtual desktops, each with its own windows. The task bar pager shows numbered buttons and + with the current desktop in purple; Win+Shift+Left/Right switch desktop and Win+Shift+Up adds one. New desktops start empty and switching away from an empty extra desktop removes it. The Launcher, Start menu and command palette appear on every desktop and open on the current desktop; the palette adds New desktop and Next desktop. Alt+Tab and task bar window buttons show only the current desktop. Windows keep position, size, snapped or maximised state on their own desktop, 12 slots are shared across all desktops, and session restore saves desktops with their windows in nvll-session 2 while version 1 files still load as a single desktop.",
+      "points": [
+        "Up to 4 virtual desktops with per-desktop windows; task bar pager with numbered buttons and +, purple selection fill and bar on the current desktop, click to switch or add",
+        "Win+Shift+Left previous desktop, Win+Shift+Right next desktop, Win+Shift+Up new desktop; existing Win+Left/Right/Up/Down snapping, Win+V clipboard and Win+K palette unchanged",
+        "Command palette adds New desktop and Next desktop; New desktop disabled with 4 desktops open at the cap, Next desktop disabled with Only one desktop when there is one desktop",
+        "New desktops start empty; switching away from an empty extra desktop removes it, adding while on an empty extra desktop removes that empty desktop first, desktop 1 is never removed",
+        "Launcher, Start menu and command palette appear on every desktop and open on the current desktop; Alt+Tab, switcher overlay and task bar window buttons show only current desktop windows; windows keep position, size, snapped or maximised state on their own desktop; 12 slots total across desktops; 100% and 150% scaling kept",
+        "Session format nvll-session 2 adds desktop lines and a desktop index per window; version 1 files load as a single desktop; corrupt files give a clean boot; Restart restores desktops with their windows and Shut down stays clean",
+        "Pure rules in os/kernel/desktoprules.nvl; session v2 in sessionrules.nvl; pager and per-desktop filtering in ui.nvl; shortcuts, clicks, palette actions and session save/load in desktop.nvl; key codes 0x307/0x308/0x309 in kbd.nvl",
+        "Host suite 76 passed including new 84_desktops and updated 82_session/83_palette; QEMU proof at 100% and 150%: pager, two desktops with different windows, switch back, empty-desktop removal, Alt+Tab per desktop, palette desktop entries, pager clicks and restart restore across two desktops; ISO 9,674,752 bytes, SHA-256 fe192c2fef8e071d580e750b48150c1c07a855056a5df87a6f05cf1c9b0b1dbc"
+      ]
+    },
     {
       "date": "2026-12-18",
       "version": "0.3.51",
