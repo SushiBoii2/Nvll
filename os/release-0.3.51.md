@@ -41,7 +41,7 @@ extensions, window actions and system actions from one text field.
   disabled window commands with no focus, navigation and scroll.
 * Build: `.nvl` code lines 41,469; kernel 4,235,776 bytes compressed 843,174
   bytes; ISO 9,668,608 bytes with SHA-256
-  `6db76f2ecd9a63bcb1aeb52fa1efb44407d37aedd853db3b4bcf712e89929d34`.
+  `6db76f2ecd9a63ceb1aeb52fa1efb44407d37aedd853db3b4bcf712e89929d34`.
 * Fresh 64 MiB disk installed from the final ISO with `install yes`, then
   booted with no disc in QEMU at 100% and 150%.
 * 100% evidence: palette open with the default app list, filtered list for

@@ -145,7 +145,7 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.51.iso is a bootable UEFI image, 9,668,608 bytes (9.2 MB), with SHA-256 6db76f2ecd9a63bcb1aeb52fa1efb44407d37aedd853db3b4bcf712e89929d34. It is not a Windows installer. Do not double-click it in Windows.",
+          "what": "nvll-os-0.3.51.iso is a bootable UEFI image, 9,668,608 bytes (9.2 MB), with SHA-256 6db76f2ecd9a63ceb1aeb52fa1efb44407d37aedd853db3b4bcf712e89929d34. It is not a Windows installer. Do not double-click it in Windows.",
           "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.51.iso."
         },
         {
@@ -531,7 +531,7 @@
         "Empty text shows up to five apps, recent apps first then the first few apps",
         "Commands cover every OS app and every installed extension (opens it like the Apps tab), window actions on the focused window (Maximize, Snap left, Snap right, Minimize, Close) and system actions (Settings, Task Manager, Restart, Shut down); uninstalled extensions are hidden and window actions show No focused window when no window has focus",
         "Pure rules in os/kernel/paletterules.nvl; Win+K mapped to 0x306 in kbd.nvl; overlay, text field, clicks and actions in desktop.nvl; drawn last by ui.nvl",
-        "QEMU proof on a fresh 0.3.51 disk at 100% and 150%: palette open, filtered list, Editor and Notes run, Snap window left, click row runs Editor, Esc closes with nothing done, and window actions disabled with No focused window when all windows are closed; host suite 75 passed including new 83_palette; ISO 9,668,608 bytes, SHA-256 6db76f2ecd9a63bcb1aeb52fa1efb44407d37aedd853db3b4bcf712e89929d34"
+        "QEMU proof on a fresh 0.3.51 disk at 100% and 150%: palette open, filtered list, Editor and Notes run, Snap window left, click row runs Editor, Esc closes with nothing done, and window actions disabled with No focused window when all windows are closed; host suite 75 passed including new 83_palette; ISO 9,668,608 bytes, SHA-256 6db76f2ecd9a63ceb1aeb52fa1efb44407d37aedd853db3b4bcf712e89929d34"
       ]
     },
     {
