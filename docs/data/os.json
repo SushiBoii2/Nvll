@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.55.",
-  "version": "0.3.55",
-  "size": "9.2 MB",
-  "sizeBytes": 9693184,
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.56.",
+  "version": "0.3.56",
+  "size": "9.3 MB",
+  "sizeBytes": 9707520,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.55.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.56.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -29,7 +29,7 @@
         "Drag a window to the left or right edge to snap it to half the screen, to a corner for a quarter, or to the top edge to maximise. Drag it away from the edge to restore its previous size. A grey and purple outline previews the target before release.",
         "Press Win+Left or Win+Right to snap the focused window to a half, Win+Up to maximise it (or move a half to the top quarter on that side), Win+Down to restore it or minimise it, and Win+Left/Right then Win+Up/Down for corners.",
         "Press Win+Shift+Left or Win+Shift+Right to switch desktop and Win+Shift+Up to add a desktop. The task bar pager shows numbered desktops and +; the current desktop has the purple selection. Each desktop keeps its own windows, and switching away from an empty extra desktop removes it.",
-        "Right-click empty desktop for New folder, New window, Settings, Display 150%/100% and About."
+        "Right-click empty desktop for New folder, New window, Settings, Display 150%/100%, Wallpaper and About."
       ]
     },
     "tasks": [
@@ -65,12 +65,13 @@
         ]
       },
       {
-        "title": "Change display scale and time",
+        "title": "Change display scale, wallpaper and time",
         "anchor": "task-4",
         "steps": [
           "Open Settings from the desktop icon, the start menu, the task bar Settings button or by clicking the tray clock.",
           "On Display, click 100%, 125% or 150%. At 125% a 1024x768 screen becomes an 820x615 logical screen with an 820x579 desktop above the task bar; at 150% it becomes a 682x512 logical screen with a 682x476 desktop. Back at 100%, windows return to their saved rectangles; switching between 125% and 150% keeps the saved 100% rectangles. Snapped windows use the desktop above the task bar at every scale.",
-          "On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time."
+          "On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time.",
+          "On Display, click Wallpaper, or open nvll Wallpaper from the Start menu, the desktop right-click menu or Win+K Wallpaper. Pick Default, Solid, Grid, Diagonals, Rings or Stars, or draw your own in grey and click Apply. The choice and custom drawing save to /settings.txt and /wallpaper/wallpaper.bmp and stay after reboot."
         ]
       },
       {
@@ -167,8 +168,8 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.55.iso is a bootable UEFI image, 9,693,184 bytes (9.2 MB), with SHA-256 75a19338f670d338810248a71033aa31b0a09e44c75f34086457990e47594fa4. It is not a Windows installer. Do not double-click it in Windows.",
-          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.55.iso."
+          "what": "nvll-os-0.3.56.iso is a bootable UEFI image, 9,707,520 bytes (9.3 MB), with SHA-256 682e4dfcde702f7a7e8ded1526ad7c115db61f1d0e95f25ee9267015b3de2ba3. It is not a Windows installer. Do not double-click it in Windows.",
+          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.56.iso."
         },
         {
           "name": "Stable update manifest",
@@ -207,7 +208,7 @@
       "items": [
         {
           "name": "Desktop",
-          "what": "A monochrome desktop with fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, New window, Settings, Display 150%/100% and About.",
+          "what": "A monochrome desktop with a wallpaper behind the icons and windows (near-black dots by default), fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, New window, Settings, Display 150%/100%, Wallpaper and About.",
           "how": "Click an icon to select it and double-click or press Enter to open it. Right-click an icon for Open and New window. Right-click empty desktop for the desktop menu."
         },
         {
@@ -217,12 +218,12 @@
         },
         {
           "name": "Start menu",
-          "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, a Display 150%/100% row, a Lock row, and Restart and Shut down rows at the bottom. When all six extensions are installed, the menu fits at 100%, 125% and 150%.",
+          "what": "Opens from the nvll button. It lists installed apps including nvll Wallpaper, a New window row for the focused app, a Display 150%/100% row, a Lock row, and Restart and Shut down rows at the bottom. When all six extensions are installed, the menu fits at 100%, 125% and 150%.",
           "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it. Lock locks the screen at once. Restart saves the window session and reboots; Shut down flushes text saves, clears the session and powers off."
         },
         {
           "name": "Command palette",
-          "what": "Win+K opens a centered monochrome command palette with one text field and a list. Typing filters case-insensitively by substring on command names, best match first, and the selected row stays in view. Commands cover every OS app and installed extension, window actions on the focused window (Maximize, Snap left, Snap right, Minimize, Close), and system actions (Settings, Task Manager, Lock, Restart, Shut down, New desktop, Next desktop). New desktop is disabled with 4 desktops open at the cap and Next desktop is disabled with Only one desktop when there is one desktop. Uninstalled extensions are hidden; window actions show No focused window when no window has focus. Empty text shows recent apps then the first few apps.",
+          "what": "Win+K opens a centered monochrome command palette with one text field and a list. Typing filters case-insensitively by substring on command names, best match first, and the selected row stays in view. Commands cover every OS app and installed extension (including the Wallpaper command), window actions on the focused window (Maximize, Snap left, Snap right, Minimize, Close), and system actions (Settings, Task Manager, Lock, Restart, Shut down, New desktop, Next desktop). New desktop is disabled with 4 desktops open at the cap and Next desktop is disabled with Only one desktop when there is one desktop. Uninstalled extensions are hidden; window actions show No focused window when no window has focus. Empty text shows recent apps then the first few apps.",
           "how": "Press Win+K, type to filter, use Up/Down, Enter to run and Esc to close. Click a row to run it. Purple marks focus, cursor and selection."
         },
         {
@@ -306,6 +307,11 @@
           "how": "Settings, Display, click 100%, 125% or 150%; Left/Right and Enter also cycle 100, 125 and 150. The shell command scale [100|125|150] also works."
         },
         {
+          "name": "Wallpaper",
+          "what": "Settings, Display has a Wallpaper button that opens nvll Wallpaper (window kind 19), also in the Start menu, the desktop right-click menu and the command palette. Built-in wallpapers are Default (near-black dots), Solid near-black, Grid, Diagonals, Rings and Stars, all drawn in code in the monochrome grey palette. The maker has a 320x240 canvas for the mouse pen and eraser, three pen sizes, six grey steps from near-black to mid grey only, no colours or purple, generator buttons for dots, grid, stripes and rings, Undo (6 steps, Ctrl+Z), Clear with a confirm and an Apply button. Apply saves a custom drawing as a 320x240 BMP in /wallpaper/wallpaper.bmp and the chosen mode as wallpaper= in /settings.txt (default, solid, grid, diagonals, rings, stars or custom); the default is omitted from the file. A missing, empty, oversized or invalid wallpaper file falls back to Default with a plain line; for example a deleted /wallpaper/wallpaper.bmp shows wallpaper file missing: using Default. Save errors are plain: disk write failed, file is too large, or could not save settings: disk write failed. The desktop cache is built once per wallpaper change, so the desktop redraws at 100%, 125% and 150% without flicker when windows move.",
+          "how": "Open Settings, Display and click Wallpaper, press F10 and pick Wallpaper in the Start menu, right-click empty desktop and pick Wallpaper, or press Win+K and run Wallpaper. Pick a built-in tile, or draw on the left canvas and click Apply. The footer shows the saved path or the plain error line."
+        },
+        {
           "name": "Show notices",
           "what": "Turns desktop notices (toasts) on or off. The default is on. When on, real events show a toast in the bottom-right corner for about 4 seconds. When off, no toasts appear and existing ones are cleared. The choice is saved in /settings.txt as notices=0 when off; an old file without the key stays on.",
           "how": "Settings, Display, Show notices, click On or Off."
@@ -347,12 +353,12 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.55. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.56. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
           "name": "Saved settings",
-          "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, lock_idle, net, ip, mask, gw and dns. scale accepts 100, 125 or 150; old scale=100 and scale=150 files load, a missing scale defaults to 100 and an invalid value falls back to 100. The lock screen password hash lives in /lock.txt, not in /settings.txt.",
+          "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, lock_idle, wallpaper, net, ip, mask, gw and dns. scale accepts 100, 125 or 150; old scale=100 and scale=150 files load, a missing scale defaults to 100 and an invalid value falls back to 100. wallpaper is default, solid, grid, diagonals, rings, stars or custom; default is omitted, old files load as Default, and missing or invalid values fall back to Default. A custom drawing is stored in /wallpaper/wallpaper.bmp; a missing or bad file falls back to Default with a plain line. The lock screen password hash lives in /lock.txt, not in /settings.txt.",
           "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt."
         }
       ]
@@ -379,6 +385,11 @@
           "name": "Settings",
           "what": "The Settings app described in the Settings section: Display, Time, Network, Storage and About. It also opens from the tray clock, task bar button and desktop menu.",
           "how": "Open Settings from the desktop icon, start menu, task bar or Launcher."
+        },
+        {
+          "name": "nvll Wallpaper",
+          "what": "A single core window, like Settings, for choosing or making the desktop wallpaper. The top row picks Default, Solid, Grid, Diagonals, Rings or Stars; each is monochrome and draws behind desktop icons and windows. The maker canvas takes the mouse pen and eraser with S, M and L sizes and six grey swatches (near-black to mid grey, no colours). Generate fills the canvas with Dots, Grid, Stripes or Rings; Undo (or Ctrl+Z) steps back up to 6 changes; Clear asks first and Enter clears, Esc cancels. Apply shows the preview on the desktop, saves /wallpaper/wallpaper.bmp and writes wallpaper=custom to /settings.txt. Drags are tracked in canvas coordinates at 100%, 125% and 150%.",
+          "how": "Open from Settings, Display, Wallpaper; the Start menu Wallpaper row; the desktop right-click Wallpaper row; or Win+K then Wallpaper. Draw with the left mouse button, pick tools and greys on the right, then click Apply."
         },
         {
           "name": "Notes",
@@ -573,6 +584,22 @@
     "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU."
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "version": "0.3.56",
+      "title": "Monochrome wallpaper maker",
+      "summary": "Adds nvll Wallpaper (window kind 19): built-in Default dots, Solid near-black, Grid, Diagonals, Rings and Stars wallpapers plus a 320x240 mouse maker with pen, eraser, three sizes, six near-black-to-mid-grey swatches, no colours or purple, dots/grid/stripes/rings generators, Clear with confirm, Undo and Apply. The choice saves in /settings.txt as wallpaper= and a custom drawing saves as a 320x240 BMP in /wallpaper/wallpaper.bmp; both stay after Restart. The desktop redraws from a packed-pixel cache at 100%, 125% and 150% with icons and windows readable on top. Missing or bad wallpaper files fall back to Default with a plain line.",
+      "points": [
+        "New core app nvll Wallpaper (window kind 19), a single window like Settings, opened from Settings, Display, Wallpaper; the Start menu; the desktop right-click menu; and Win+K Wallpaper",
+        "Built-in monochrome wallpapers drawn in code behind desktop icons and windows: Default (near-black dots), Solid near-black, fine Grid, Diagonals, soft Rings and sparse Stars",
+        "Maker: 320x240 mouse pen and eraser canvas, S/M/L sizes, 6 grey swatches from near-black to mid grey (no colours, no purple in the wallpaper), Dots/Grid/Stripes/Rings generators, Undo (6 steps, Ctrl+Z), Clear with a confirm, and preview/Apply",
+        "Saving: custom drawings save as a standard 320x240 BMP in /wallpaper/wallpaper.bmp and the mode saves as wallpaper= in /settings.txt (default omitted; old files load as Default; invalid values fall back to Default); a missing or bad file falls back to Default with a plain line",
+        "Plain save errors: disk write failed, file is too large, and could not save settings: disk write failed; the desktop keeps the last good wallpaper",
+        "Packed-pixel desktop cache rebuilt only when the wallpaper changes, so the desktop redraws at 100%, 125% and 150% without per-frame scaling or flicker on window move; icons, windows and menus stay readable on top",
+        "Pure rules and BMP wrappers in os/kernel/wallpaperrules.nvl; cache, disk, undo and window in wallpaperui.nvl; packed blit in fb.nvl; settings and dispatch in settings.nvl, ui.nvl and desktop.nvl; icon, palette, task manager and session lists updated",
+        "Host suite 80 passed including new 88_wallpaper (modes, greys, drawing, generators, BMP round trip and errors, settings round trip, invalid fallback); QEMU fresh-disk proof: open from Settings, built-in Grid, drawn and applied custom, saved file on top, Restart restored the same custom wallpaper at 100%, with 125% and 150% checks and missing-file fallback; ISO 9,707,520 bytes, SHA-256 682e4dfcde702f7a7e8ded1526ad7c115db61f1d0e95f25ee9267015b3de2ba3"
+      ]
+    },
     {
       "date": "2026-12-18",
       "version": "0.3.55",
