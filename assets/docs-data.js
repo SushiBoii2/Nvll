@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-18T18:03:30.119Z",
+  "generated": "2026-12-18T18:48:35.107Z",
   "apps": [
     {
       "id": "launcher",
@@ -12652,15 +12652,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.59.",
-      "version": "0.3.59",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.60.",
+      "version": "0.3.60",
       "size": "9.3 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.59.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.60.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. Close the About window to see the desktop.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12833,6 +12833,16 @@ window.NVLL_DOCS = {
               "Read the footer sound blips saved: on or sound blips saved: off, and check /settings.txt in Terminal for sound=1 or sound=0."
             ],
             "anchor": "task-15"
+          },
+          {
+            "title": "Read boot, window open and memory speed numbers",
+            "steps": [
+              "Open Settings, About: Last boot: N ms, Used memory: N KiB of N KiB and Free memory: N KiB come from the PIT clock and the real heap allocator; an unmeasured value says not available.",
+              "Open Task Manager and press Ctrl+Tab to Performance: the small Speed block above the four curves shows last boot ms, the slowest recent window open ms with the app name, and used, free and total memory in KiB. F5 Refresh rewrites /speed.txt and shows refreshed.",
+              "Open a few apps, then return to Task Manager and press F5: the slowest open value updates to the slowest of the last 8 window opens.",
+              "Open /speed.txt in Files (type speed to select it and press V for Read) to see plain lines boot_ms=, mem_total_kib=, mem_used_kib=, mem_free_kib=, slowest_open_ms= and slowest_app=; Files can also open it in Editor."
+            ],
+            "anchor": "task-16"
           }
         ]
       },
@@ -13032,7 +13042,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.59. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.60. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
               "how": "Settings, About."
             },
             {
@@ -13247,8 +13257,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Task Manager readings",
-              "what": "Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.",
-              "how": "Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out."
+              "what": "Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. The Performance page also has a small Speed block above the curves: last boot ms, slowest recent window open ms with the app name (max of the last 8 opens) and used/free/total heap in KiB. F5 refresh also rewrites /speed.txt.",
+              "how": "Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out. In Settings About read Last boot, Used memory and Free memory; open /speed.txt in Files to see boot_ms=, mem_total_kib=, mem_used_kib=, mem_free_kib=, slowest_open_ms= and slowest_app=."
             },
             {
               "name": "Desktop limits",
@@ -13259,6 +13269,24 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-18",
+          "version": "0.3.60",
+          "title": "Speed numbers for boot, window opens and memory",
+          "summary": "Adds self-measured speed numbers: boot time from early kernel start to the first desktop frame, window open time per normal app with the slowest recent value, and used and free heap in KiB from the real allocator. Settings About, Task Manager Performance and a plain /speed.txt file show them.",
+          "points": [
+            "New pure os/kernel/speedrules.nvl: PIT ticks to whole milliseconds rounded nearest (1193182 ticks/s), spd_elapsed_ms, app kinds 1..19 with names, boot state, last open ms per app, recent ring of 8 opens for slowest recent, /speed.txt builder and parser with not available for unmeasured values",
+            "New os/kernel/speed.nvl: boot timing from timer_init in kernel_main to after the first desktop ui_draw with task bar; speed_poll keeps PIT wraps counted through init; new windows timed from ui_open to draw_window after app_draw by stable window uid; boot welcome and restored windows not counted; no timer interrupt change",
+            "Settings About adds Last boot: N ms, Used memory: N KiB of N KiB and Free memory: N KiB; UEFI line moved down, version 0.3.60; unmeasured lines say not available",
+            "Task Manager Performance adds a small Speed block above the curves: last boot ms, slowest recent window open ms with app name, used, free and total heap KiB; the four curves stay; F5 refresh also rewrites /speed.txt and shows refreshed",
+            "Writes /speed.txt in root: boot_ms=, mem_total_kib=, mem_used_kib=, mem_free_kib=, slowest_open_ms=, slowest_app=; plain not available before a value is measured; Files can open it",
+            "Memory is real allocator heap numbers: total heap_size KiB, used ceil(heap_used KiB), free floor((heap_size-heap_used) KiB) so used+free=total exactly; kernel loaded size was left out",
+            "Unchanged: sound, Browser tabs, Trash, Wallpaper, Lock screen, Editor and Notes text tabs and the update path",
+            "Host suite 84 passed, 0 failed, including new 92_speed for ms conversion, app names, slowest and ring tracking, /speed.txt build and parse round trip, unmeasured and bad values; QEMU fresh-disk proof at 100% and 150%: boot ms, Settings About lines, Task Manager Performance Speed block, opened apps showed slowest update; after Restart, Files opened /speed.txt in Read with the new boot time",
+            "Measured in QEMU: 100% first boot 155 ms, Browser 54, Task Manager 51, Settings 63, Launcher 99 ms; second boot 187 ms, Terminal 54, Files 63, Read 78 ms. 150% first boot 161 ms, Browser 51, Task Manager 55, Settings 58, Launcher 71, Editor 72 ms; second boot 229 ms, Terminal 96, Files 67, Read 72 ms; heap used 7049 KiB of 65536 KiB, free 58487 KiB",
+            "ISO 9,760,768 bytes, SHA-256 2c32dd03a41bc4737bcd42797a2443680dcb86b0c508c126bdd73e7f3eeee3c7"
+          ]
+        },
         {
           "date": "2026-12-18",
           "version": "0.3.59",
