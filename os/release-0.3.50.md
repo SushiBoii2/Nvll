@@ -56,8 +56,9 @@ window layout across a restart.
 
 ## Limits left
 
-* The update path was not re-run on 0.3.50; the latest proven path is 0.3.41
-  to 0.3.43.
+* The update path is proven from 0.3.43 to 0.3.50. `update apply` must run in
+  the same session as `update download` because the verified-image marker is
+  in RAM only.
 * Restored Editor, Notes and Journal windows open empty: window layout and
   state are restored, not file contents.
 * At most 8 windows are saved; the Launcher is never restored.
