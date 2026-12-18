@@ -2,9 +2,9 @@
   "id": "journal",
   "name": "nvll Journal",
   "shortDescription": "One page per day with a mood pick, quick capture line, notes, search across all days and a calendar. Saved as plain Markdown files.",
-  "version": "1.0.3",
+  "version": "1.0.2",
   "size": "66.3 MB",
-  "sizeBytes": 69516714,
+  "sizeBytes": 69498504,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/journal",
@@ -190,17 +190,6 @@
     "Quick capture lines cannot be edited or removed in the window; edit the Markdown file to change them."
   ],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.0.3",
-      "title": "Shared icon, window memory and theme support.",
-      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
-      "points": [
-        "Shared monochrome app icon",
-        "Window size, position and monitor memory",
-        "Follows built-in themes and accent hue"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.0.2",

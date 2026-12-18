@@ -2,9 +2,9 @@
   "id": "terminal",
   "name": "nvll Terminal",
   "shortDescription": "A local tabbed terminal with split panes, shell profiles, folder launch and scrollback, built on a ConPTY session.",
-  "version": "1.0.3",
+  "version": "1.0.2",
   "size": "66.3 MB",
-  "sizeBytes": 69531779,
+  "sizeBytes": 69514116,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/terminal",
@@ -294,17 +294,6 @@
     "No text selection or copy, search, tab rename or reorder, more than two panes per tab, or settings window."
   ],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.0.3",
-      "title": "Shared prompt icon, tiny tab icons and window memory.",
-      "summary": "nvll Terminal shows the shared prompt glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.",
-      "points": [
-        "Shared Prompt icon and tab glyph",
-        "Window size, position and monitor memory",
-        "Follows built-in themes and accent hue"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.0.2",

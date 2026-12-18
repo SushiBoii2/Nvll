@@ -1,10 +1,10 @@
 {
   "id": "settings",
   "name": "nvll Settings",
-  "shortDescription": "One settings window for the whole shelf. Choose a built-in theme and accent hue with live preview, Continue where you left off, autostart rules, update channel and shortcuts. Every nvll app reads the same shelf.json.",
-  "version": "1.1.0",
+  "shortDescription": "One settings window for the whole shelf. Choose theme, accent, autostart rules, update channel and shortcuts, and see portable mode status. Every nvll app reads the same shelf.json.",
+  "version": "1.0.2",
   "size": "66.3 MB",
-  "sizeBytes": 69517037,
+  "sizeBytes": 69495402,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/settings",
@@ -56,14 +56,6 @@
           "Look at the Portable mode panel. Off means data lives in %LOCALAPPDATA%\\nvll. On shows the folder that holds the shelf.",
           "To turn it on, copy the apps and data into one folder, add an empty nvll-portable.flag file at its top, and start the apps from that folder. Or set NVLL_PORTABLE_ROOT to the folder."
         ]
-      },
-      {
-        "title": "Turn Continue where you left off on or off",
-        "steps": [
-          "Open nvll Settings and find Continue where you left off.",
-          "Tick it to make nvll Launcher offer to reopen last time's apps and Browser tabs on start. Untick it to start clean on Home.",
-          "Click Save settings. You can also change the same option in the launcher Settings card."
-        ]
       }
     ]
   },
@@ -73,13 +65,13 @@
       "items": [
         {
           "name": "Theme",
-          "what": "System follows Windows. Light and Dark force that look. Ink dark is near-black, Slate dark is blue-grey and Paper light is warm off-white. High contrast uses black, white and yellow. Every theme keeps text and panels readable.",
-          "how": "Click a Theme button, look at the live preview, then click Save settings."
+          "what": "System follows the Windows light or dark setting. Light, Dark and High contrast force that theme for every nvll app that reads shelf.json.",
+          "how": "Click a Theme button and click Save settings."
         },
         {
           "name": "Accent",
-          "what": "Violet, Blue, Green, Amber or Purple, or a custom hue from the slider. This sets the single accent colour used for focus, selection and the cursor, with NvAccentText kept readable in each theme.",
-          "how": "Click an Accent button or move the Hue slider, then click Save settings."
+          "what": "Violet, Blue, Green, Amber or Purple. Sets NvAccent, NvAccentHover, NvAccentText and NvPrivate in each app. Controls keep dark text or white text for contrast.",
+          "how": "Click an Accent button and click Save settings."
         },
         {
           "name": "Update channel",
@@ -90,21 +82,6 @@
           "name": "User theme file",
           "what": "One text file at <shelf data>\theme.txt holds a user theme. Lines such as theme=contrast and accent=purple override shelf.json.",
           "how": "Create theme.txt in the shelf data folder, write theme= and accent= lines, then start any nvll app."
-        },
-        {
-          "name": "Accent hue and live preview",
-          "what": "The Hue slider picks a custom accent colour from 0 to 359 degrees. The preview card updates at once with panels, a primary button, an accent swatch, accent text and a progress bar.",
-          "how": "Move the Accent hue slider. The preview and all open nvll windows update before you save."
-        },
-        {
-          "name": "Reset to nvll default",
-          "what": "Restores the nvll look: near-black and grey panels with the dark purple #4A2B6B accent and #A585CB accent text.",
-          "how": "Click Reset to nvll default, then click Save settings."
-        },
-        {
-          "name": "Continue where you left off",
-          "what": "On by default. When on, nvll Launcher offers to reopen the apps and Browser tabs from last time on start. Off starts on Home with no offer.",
-          "how": "Tick or untick Continue where you left off, then click Save settings."
         }
       ]
     },
@@ -146,19 +123,6 @@
     "Local plugin hooks and user themes never use the network."
   ],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.1.0",
-      "title": "Built-in themes and accent hue editor.",
-      "summary": "nvll Settings adds Ink dark, Slate dark and Paper light themes, a hue slider for the single accent colour, a live preview card, and a reset to the nvll default near-black, grey and purple pair. It also lets you turn Continue where you left off on or off.",
-      "points": [
-        "Ink dark, Slate dark and Paper light",
-        "Accent hue picker with live preview",
-        "Reset to nvll default",
-        "Continue where you left off switch",
-        "High contrast stays readable"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.0.2",

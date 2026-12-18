@@ -2,9 +2,9 @@
   "id": "search",
   "name": "nvll Search",
   "shortDescription": "One search box across the shelf. Finds a file, a note, a bookmark, an open tab and a setting, and opens the result. Opens from the launcher or with Ctrl+Alt+F.",
-  "version": "1.0.2",
+  "version": "1.0.1",
   "size": "66.3 MB",
-  "sizeBytes": 69521262,
+  "sizeBytes": 69503415,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/search",
@@ -134,17 +134,6 @@
     "Notes locked with the vault password are listed by their title only."
   ],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.0.2",
-      "title": "Shared icon, window memory and theme support.",
-      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
-      "points": [
-        "Shared monochrome app icon",
-        "Window size, position and monitor memory",
-        "Follows built-in themes and accent hue"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.0.1",

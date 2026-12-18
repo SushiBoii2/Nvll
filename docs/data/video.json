@@ -2,9 +2,9 @@
   "id": "video",
   "name": "nvll Video",
   "shortDescription": "A timeline video editor for Windows with video, audio and text tracks, masks, keyframes, an audio waveform under the timeline and H.264 MP4 export.",
-  "version": "1.4.4",
+  "version": "1.4.3",
   "size": "66.4 MB",
-  "sizeBytes": 69672472,
+  "sizeBytes": 69654208,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/video",
@@ -848,18 +848,6 @@
     "Dropping audio on an extra audio track (A2 and up) sends it to A1 instead. Audio dropped on an overlay video track stays on that video track and is not mixed as sound. Video dropped on an extra audio track stays on that audio track and has no picture. Drag audio from the bin and use Add at playhead to place sound on A2 and up."
   ],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.4.4",
-      "title": "Project play state on the launcher Home card.",
-      "summary": "nvll Video publishes its open project and play state to the Home now playing card and responds to Play and Pause from the launcher. It reopens at its last size, position and monitor and uses the shared film icon.",
-      "points": [
-        "Now playing card and play or pause",
-        "Shared Film icon",
-        "Window size, position and monitor memory",
-        "Follows built-in themes and accent hue"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.4.3",

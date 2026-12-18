@@ -1,7 +1,7 @@
 {
-  "version": "0.3.45",
-  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.45.iso",
-  "notes": "ui-refresh",
+  "version": "0.3.46",
+  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.46.iso",
+  "notes": "shared-app-icons",
   "size": 9623552,
-  "sha256": "112c78ede01433772566783d52f7ceb11369b90d40a61f85ec08b4838000fef1"
+  "sha256": "f20c8c4d13bada8381fd59c818753eaf493d9976323929309a6b55dcca9c4167"
 }

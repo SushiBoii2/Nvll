@@ -2,9 +2,9 @@
   "id": "board",
   "name": "nvll Board",
   "shortDescription": "A local visual board of notes, files, images and web links with connections, pan and zoom, a dot-grid Map view and saved positions as a JSON file.",
-  "version": "1.1.3",
+  "version": "1.1.2",
   "size": "66.3 MB",
-  "sizeBytes": 69531730,
+  "sizeBytes": 69514099,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/board",
@@ -362,17 +362,6 @@
     "File and image cards link to absolute paths and do not embed the file contents."
   ],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.1.3",
-      "title": "Shared icon, window memory and theme support.",
-      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
-      "points": [
-        "Shared monochrome app icon",
-        "Window size, position and monitor memory",
-        "Follows built-in themes and accent hue"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.1.2",

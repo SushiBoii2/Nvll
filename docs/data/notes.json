@@ -2,9 +2,9 @@
   "id": "notes",
   "name": "nvll Notes",
   "shortDescription": "Markdown notes as plain .md files, with live preview, folders, tags, pinning, search, quick capture, history, a note-link graph, vault ZIP export and password-locked notes.",
-  "version": "1.2.8",
-  "size": "66.4 MB",
-  "sizeBytes": 69585346,
+  "version": "1.2.7",
+  "size": "66.3 MB",
+  "sizeBytes": 69568161,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/notes",
@@ -682,17 +682,6 @@
     "Move note to the Recycle Bin: the Delete button tooltip says this, but the app does not use the Windows Recycle Bin. NoteStore.Delete with SHFileOperation exists in the code and is never called; Delete moves the note to a temporary holding folder for a 12-second Undo instead."
   ],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.2.8",
-      "title": "Shared icon, window memory and theme support.",
-      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
-      "points": [
-        "Shared monochrome app icon",
-        "Window size, position and monitor memory",
-        "Follows built-in themes and accent hue"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.2.7",

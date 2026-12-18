@@ -9,7 +9,7 @@
   var LAUNCHER_MANIFEST_URL = "apps/launcher.json";
   var HEX64 = /^[a-f0-9]{64}$/;
   var VERSION = /^\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.-]+)?$/;
-  var FALLBACK_FILE = "nvll-launcher-0.8.0-x64-setup.exe";
+  var FALLBACK_FILE = "nvll-browser-1.4.1-x64-setup.exe";
   var ARM_MANIFEST_URL = "releases/stable-arm64.json";
   var ARM_FALLBACK_FILE = "nvll-browser-1.3.0-arm64-setup.exe";
   var TYPE_LABELS = {

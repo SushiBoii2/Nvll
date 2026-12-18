@@ -2,9 +2,9 @@
   "id": "tables",
   "name": "nvll Tables",
   "shortDescription": "A CSV and TSV table editor with sort, filter, find, editable cells, rows and columns, and simple formulas. Saves back to the same file after an overwrite warning.",
-  "version": "1.0.3",
+  "version": "1.0.2",
   "size": "66.3 MB",
-  "sizeBytes": 69525055,
+  "sizeBytes": 69507085,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/tables",
@@ -261,17 +261,6 @@
     "Very large files are drawn as one control per cell, so files with many thousands of rows will be slow to open."
   ],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.0.3",
-      "title": "Shared icon, window memory and theme support.",
-      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
-      "points": [
-        "Shared monochrome app icon",
-        "Window size, position and monitor memory",
-        "Follows built-in themes and accent hue"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.0.2",

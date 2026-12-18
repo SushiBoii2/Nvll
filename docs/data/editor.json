@@ -2,9 +2,9 @@
   "id": "editor",
   "name": "nvll Editor",
   "shortDescription": "Code and text editor with a file tree, tabs, find and replace, project-wide search with a diff preview, build, run and test task buttons, syntax highlighting and a PowerShell terminal.",
-  "version": "1.2.7",
+  "version": "1.2.6",
   "size": "66.4 MB",
-  "sizeBytes": 69598581,
+  "sizeBytes": 69580149,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/editor",
@@ -502,17 +502,6 @@
   ],
   "notIncluded": [],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.2.7",
-      "title": "Shared pencil icon, tiny tab icons and window memory.",
-      "summary": "nvll Editor shows the shared pencil glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.",
-      "points": [
-        "Shared Pencil icon and tab glyph",
-        "Window size, position and monitor memory",
-        "Follows built-in themes and accent hue"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.2.6",

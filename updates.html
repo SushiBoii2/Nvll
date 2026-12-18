@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="One combined timeline of every nvll app update, newest first. Each app also keeps its own dated history on its documentation page.">
-  <meta name="theme-color" content="#0B0B0C">
+  <meta name="description" content="One combined timeline of every nvll app update, newest first, with a link to the nvll OS documentation and release timeline. Each app also keeps its own dated history on its documentation page.">
+  <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/updates.html">
-  <title>nvll updates — every app release</title>
+  <title>nvll updates — app releases and nvll OS docs</title>
   <script>
     try {
       var saved = localStorage.getItem("nvll-theme");
@@ -39,6 +39,7 @@
         <a href="index.html#os">nvll OS</a>
         <a href="index.html#apps">Apps</a>
         <a href="docs/index.html">Documentation</a>
+        <a href="docs/os.html">OS docs</a>
         <a href="index.html#features">Features</a>
         <a class="nav__active" href="updates.html" aria-current="page">Updates</a>
         <a href="index.html#privacy">Privacy</a>
@@ -63,13 +64,26 @@
         <p class="eyebrow">
           <span>nvll updates</span>
           <span class="eyebrow__dot" aria-hidden="true"></span>
-          <span>108 releases · 20 apps</span>
+          <span>79 releases · 19 apps</span>
         </p>
         <h1 class="docs-title" id="updates-title">Updates</h1>
-        <p class="docs-lede">Every release for every nvll app, newest first. Each app also keeps its own dated history on its documentation page.</p>
+        <p class="docs-lede">Every release for every nvll app, newest first. Each app also keeps its own dated history on its documentation page. The nvll OS timeline is on the nvll OS docs page.</p>
         <p class="fine">Pick an app name to open its documentation and full history. Older installers stay online.</p>
       </div>
     </section>
+
+    <!-- os-docs-callout:start -->
+    <section class="section updates-section" id="os-updates" aria-labelledby="os-updates-title">
+      <div class="shell">
+        <div class="callout">
+          <span class="micro">nvll OS</span>
+          <h2 class="updates-os-title" id="os-updates-title">nvll OS documentation and timeline</h2>
+          <p>nvll OS has its own release notes and a full timeline from 0.1.0 to 0.3.46, newest first. Read how to install it, use the desktop, change settings, handle safe updates and see the known limits.</p>
+          <p class="fine updates-os-links"><a class="btn btn--sm" href="docs/os.html">Open nvll OS docs</a> <a class="link-btn" href="docs/os.html#history">Jump to the OS timeline</a> <a class="link-btn" href="os/stable-os.json">stable-os.json</a> <a class="link-btn" href="os/nvll-os-0.3.46.iso">Latest ISO (9.2 MB)</a></p>
+        </div>
+      </div>
+    </section>
+    <!-- os-docs-callout:end -->
 
     <section class="section updates-section" aria-labelledby="all-updates-title">
       <div class="shell">
@@ -82,504 +96,10 @@
         </div>
 
         <ol class="timeline updates-timeline">
-          <li class="timeline__item" id="update-browser-1-5-0" data-app="browser" data-version="1.5.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/browser.html#history-1-5-0">nvll Browser</a>
-              <div class="timeline__version"><span>v1.5.0</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-18">Dec 18, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Back as its own download, with the refreshed look.</h3>
-              <p>nvll Browser is a separate shelf app again, with its own release. It keeps the full feature set and the refreshed near-black and grey look, and opens a saved site from nvll Sites in a clean frame with no browser bars.</p>
-              <ul class="timeline__points">
-                <li>Separate downloadable app on the nvll Launcher shelf</li>
-                <li>Refreshed near-black and grey look with purple focus and selection</li>
-                <li>Tabs, workspaces, split view, notes panel, downloads, vault and private windows</li>
-                <li>Quiet mode, gestures, shortcuts, history, bookmarks and session restore</li>
-                <li>Clean site frame with Back to Sites for nvll Sites</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-sites-1-2-0" data-app="sites" data-version="1.2.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/sites.html#history-1-2-0">nvll Sites</a>
-              <div class="timeline__version"><span>v1.2.0</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-18">Dec 18, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Opens saved sites in nvll Browser.</h3>
-              <p>A saved site tile now opens the site in nvll Browser, the downloadable shelf app, in a clean frame. It no longer relies on a browser inside nvll Launcher.</p>
-              <ul class="timeline__points">
-                <li>Site tiles open nvll Browser in a clean frame</li>
-                <li>Clean frame bar with site name, Offline copy badge and Back to Sites</li>
-                <li>Offline copies open in nvll Browser with an Offline copy badge</li>
-                <li>nvll Browser installs from the nvll Launcher shelf like other apps</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-launcher-0-8-0" data-app="launcher" data-version="0.8.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/launcher.html#history-0-8-0">nvll Launcher</a>
-              <div class="timeline__version"><span>v0.8.0</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-18">Dec 18, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Home and Apps tabs, one app list, and nvll Browser as a download.</h3>
-              <p>nvll Launcher is a shell with two tabs: Home with the clock, date, greeting, widgets and Continue where you left off, and Apps with one list of all 19 shelf apps. nvll Browser is a normal downloadable app again with its full feature set and its own version, and nvll Sites opens saved sites in nvll Browser in a clean frame. The separate shelf groups are gone.</p>
-              <ul class="timeline__points">
-                <li>Two tabs only: Home and Apps</li>
-                <li>One Apps list with all 19 shelf apps, including nvll Browser</li>
-                <li>nvll Browser is a downloadable shelf app again (v1.5.0)</li>
-                <li>nvll Sites 1.2.0 opens saved sites in nvll Browser in a clean frame</li>
-                <li>No separate shelf groups or computer-only headings</li>
-                <li>Android app keeps its own tabs: Home, Browser and Apps</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-browser-1-4-4" data-app="browser" data-version="1.4.4">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/browser.html#history-1-4-4">nvll Browser</a>
-              <div class="timeline__version"><span>v1.4.4</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and tab restore.</h3>
-              <p>nvll Browser uses the shared browser glyph in its window, tab and tray, reopens at its last size, position and monitor, and accepts --restore-last to bring back the previous tabs. It follows the shared themes and accent hue.</p>
-              <ul class="timeline__points">
-                <li>Shared Browser globe icon</li>
-                <li>Reopens at saved size and position</li>
-                <li>Restores tabs with --restore-last</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-video-1-4-4" data-app="video" data-version="1.4.4">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/video.html#history-1-4-4">nvll Video</a>
-              <div class="timeline__version"><span>v1.4.4</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Project play state on the launcher Home card.</h3>
-              <p>nvll Video publishes its open project and play state to the Home now playing card and responds to Play and Pause from the launcher. It reopens at its last size, position and monitor and uses the shared film icon.</p>
-              <ul class="timeline__points">
-                <li>Now playing card and play or pause</li>
-                <li>Shared Film icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-files-1-2-8" data-app="files" data-version="1.2.8">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/files.html#history-1-2-8">nvll Files</a>
-              <div class="timeline__version"><span>v1.2.8</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared folder icon, tiny tab icons and window memory.</h3>
-              <p>nvll Files shows the shared folder glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.</p>
-              <ul class="timeline__points">
-                <li>Shared Folder icon and tab glyph</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-notes-1-2-8" data-app="notes" data-version="1.2.8">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/notes.html#history-1-2-8">nvll Notes</a>
-              <div class="timeline__version"><span>v1.2.8</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-editor-1-2-7" data-app="editor" data-version="1.2.7">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/editor.html#history-1-2-7">nvll Editor</a>
-              <div class="timeline__version"><span>v1.2.7</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared pencil icon, tiny tab icons and window memory.</h3>
-              <p>nvll Editor shows the shared pencil glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.</p>
-              <ul class="timeline__points">
-                <li>Shared Pencil icon and tab glyph</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-board-1-1-3" data-app="board" data-version="1.1.3">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/board.html#history-1-1-3">nvll Board</a>
-              <div class="timeline__version"><span>v1.1.3</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-phone-1-1-0" data-app="phone" data-version="1.1.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/phone.html#history-1-1-0">nvll Phone</a>
-              <div class="timeline__version"><span>v1.1.0</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Bluetooth phone link and chosen data share.</h3>
-              <p>nvll Phone pairs over Bluetooth Classic RFCOMM or the existing Wi-Fi QR fallback. A What to share list sends only ticked settings and app data, refuses the rest with a plain reason, and shows connection state and a transfer log. The Android app has Home, Browser and Apps tabs; its Browser tab keeps a built-in browser and Apps is one list.</p>
-              <ul class="timeline__points">
-                <li>Bluetooth Classic RFCOMM link with Windows Bluetooth sockets</li>
-                <li>Paired phone list and connection state</li>
-                <li>What to share with Settings and six app data tick boxes</li>
-                <li>Refusals: not selected, not needed for this app, unsupported data</li>
-                <li>Transfer log of sent, received and refused items</li>
-                <li>Wi-Fi QR local web shelf kept working</li>
-                <li>Android app tabs: Home, Browser and Apps with one app list</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-settings-1-1-0" data-app="settings" data-version="1.1.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/settings.html#history-1-1-0">nvll Settings</a>
-              <div class="timeline__version"><span>v1.1.0</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Built-in themes and accent hue editor.</h3>
-              <p>nvll Settings adds Ink dark, Slate dark and Paper light themes, a hue slider for the single accent colour, a live preview card, and a reset to the nvll default near-black, grey and purple pair. It also lets you turn Continue where you left off on or off.</p>
-              <ul class="timeline__points">
-                <li>Ink dark, Slate dark and Paper light</li>
-                <li>Accent hue picker with live preview</li>
-                <li>Reset to nvll default</li>
-                <li>Continue where you left off switch</li>
-                <li>High contrast stays readable</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-sites-1-1-0" data-app="sites" data-version="1.1.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/sites.html#history-1-1-0">nvll Sites</a>
-              <div class="timeline__version"><span>v1.1.0</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Keep saved sites offline.</h3>
-              <p>Each saved site tile has a Keep offline button. It saves the page title, text and links locally, shows an Offline copy mark on the tile and opens with an Offline copy badge when the PC has no network.</p>
-              <ul class="timeline__points">
-                <li>Keep offline and Remove offline buttons on each site tile</li>
-                <li>Offline copy mark on kept tiles</li>
-                <li>Offline copy badge in nvll Browser with no network</li>
-                <li>Live open when online</li>
-                <li>Offline list with size and Remove in launcher Settings</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-compress-1-0-3" data-app="compress" data-version="1.0.3">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/compress.html#history-1-0-3">nvll Compress</a>
-              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-home-1-0-3" data-app="home" data-version="1.0.3">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/home.html#history-1-0-3">nvll Home</a>
-              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-journal-1-0-3" data-app="journal" data-version="1.0.3">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/journal.html#history-1-0-3">nvll Journal</a>
-              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-phone-1-0-3" data-app="phone" data-version="1.0.3">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/phone.html#history-1-0-3">nvll Phone</a>
-              <div class="timeline__version"><span>v1.0.3</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-player-1-0-3" data-app="player" data-version="1.0.3">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/player.html#history-1-0-3">nvll Player</a>
-              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Now playing on the launcher Home card.</h3>
-              <p>nvll Player publishes its current file and play state to the shared Home widget and accepts Play, Pause, Previous and Next commands from the launcher. It reopens at its last size, position and monitor and uses the shared play-triangle icon.</p>
-              <ul class="timeline__points">
-                <li>Now playing card and controls</li>
-                <li>Shared Play triangle icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-read-1-0-3" data-app="read" data-version="1.0.3">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/read.html#history-1-0-3">nvll Read</a>
-              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-tables-1-0-3" data-app="tables" data-version="1.0.3">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/tables.html#history-1-0-3">nvll Tables</a>
-              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-tasks-1-0-3" data-app="tasks" data-version="1.0.3">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/tasks.html#history-1-0-3">nvll Tasks</a>
-              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-terminal-1-0-3" data-app="terminal" data-version="1.0.3">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/terminal.html#history-1-0-3">nvll Terminal</a>
-              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared prompt icon, tiny tab icons and window memory.</h3>
-              <p>nvll Terminal shows the shared prompt glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.</p>
-              <ul class="timeline__points">
-                <li>Shared Prompt icon and tab glyph</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-search-1-0-2" data-app="search" data-version="1.0.2">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/search.html#history-1-0-2">nvll Search</a>
-              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-today-1-0-1" data-app="today" data-version="1.0.1">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/today.html#history-1-0-1">nvll Today</a>
-              <div class="timeline__version"><span>v1.0.1</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
-              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
-              <ul class="timeline__points">
-                <li>Shared monochrome app icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-sites-1-0-0" data-app="sites" data-version="1.0.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/sites.html#history-1-0-0">nvll Sites</a>
-              <div class="timeline__version"><span>v1.0.0</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">The first Sites shelf.</h3>
-              <p>nvll Sites saves a list of sites as tiles and opens each one in nvll Browser in a clean frame.</p>
-              <ul class="timeline__points">
-                <li>Saved site tiles</li>
-                <li>Add a site with name, URL and glyph</li>
-                <li>Clean frame with Back to Sites</li>
-                <li>One sites.json file</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-launcher-0-7-0" data-app="launcher" data-version="0.7.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/launcher.html#history-0-7-0">nvll Launcher</a>
-              <div class="timeline__version"><span>v0.7.0</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Full look refresh across the launcher, browser and Sites.</h3>
-              <p>A cleaner look with near-black and grey surfaces, one type scale, softer corners, clearer buttons and hover states, tidy empty states and more even spacing. Home, Apps, nvll Browser, Settings, Sites, clipboard history, profiles, backups and the tray menu all use the same refreshed controls. Dark, Light, ink and High contrast themes stay readable, and purple marks focus, selection and the cursor only.</p>
-              <ul class="timeline__points">
-                <li>Refreshed near-black and grey palette for Dark, Light and ink themes</li>
-                <li>One type scale, softer corners and even spacing on Home and Apps</li>
-                <li>Clearer buttons, hover states, focus rings and checkboxes</li>
-                <li>Refreshed Settings panel, clipboard history, profiles and tray menu</li>
-                <li>Matching browser pages, new tab and nvll Sites look</li>
-                <li>Settings panel fits the default window again</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-launcher-0-6-0" data-app="launcher" data-version="0.6.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/launcher.html#history-0-6-0">nvll Launcher</a>
-              <div class="timeline__version"><span>v0.6.0</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Data meter, offline shelf and local profiles.</h3>
-              <p>Settings gains Data and storage with a bar and Clear button for each app folder and saved site, an Offline shelf list with size and Remove, and local profiles with one-click switching. A kept page or saved site opens in nvll Browser with an Offline copy badge when there is no network.</p>
-              <ul class="timeline__points">
-                <li>Data and storage meter with total, bars and confirmed Clear for apps and saved sites</li>
-                <li>Keep offline for nvll Browser pages and nvll Sites tiles</li>
-                <li>Offline copy badge and live open when online</li>
-                <li>Offline shelf list with size and Remove</li>
-                <li>Local profiles with one-click switch from the avatar button and tray menu</li>
-                <li>Existing data becomes the Default profile on upgrade</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-launcher-0-5-0" data-app="launcher" data-version="0.5.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/launcher.html#history-0-5-0">nvll Launcher</a>
-              <div class="timeline__version"><span>v0.5.0</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Clipboard history, backups, Go back and crash rescue.</h3>
-              <p>The launcher gains a local clipboard history panel, dated backups with restore, Go back rollback that keeps the last two versions, and crash rescue for the launcher, nvll Browser and apps.</p>
-              <ul class="timeline__points">
-                <li>Clipboard history with pin, search, copy again and clear all</li>
-                <li>Backups in Settings with daily automatic backup, keep 7 and confirmed restore</li>
-                <li>Go back keeps the last two app versions and app data</li>
-                <li>Crash notes with version, time and last activity</li>
-                <li>nvll closed unexpectedly card with Continue and Dismiss</li>
-                <li>Full nvll Browser feature set carried into nvll Browser 1.5.0</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-launcher-0-4-0" data-app="launcher" data-version="0.4.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/launcher.html#history-0-4-0">nvll Launcher</a>
-              <div class="timeline__version"><span>v0.4.0</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Browser merged into the launcher (corrected in 0.8.0).</h3>
-              <p>For a short time nvll Browser ran inside nvll Launcher and the shelf used two groups. Version 0.8.0 corrects this: nvll Browser is a separate downloadable app again and Apps is one list.</p>
-              <ul class="timeline__points">
-                <li>Temporary merge of nvll Browser into nvll Launcher</li>
-                <li>Temporary two-group shelf</li>
-                <li>nvll Sites app and clean site frame</li>
-                <li>Corrected in 0.8.0</li>
-              </ul>
-            </div>
-          </li>
-          <li class="timeline__item" id="update-launcher-0-3-0" data-app="launcher" data-version="0.3.0">
-            <div class="timeline__meta">
-              <a class="timeline__app" href="docs/launcher.html#history-0-3-0">nvll Launcher</a>
-              <div class="timeline__version"><span>v0.3.0</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Home view, Continue where you left off and shared icons.</h3>
-              <p>nvll Launcher opens on a starter Home page with a clock, greeting and live cards for now playing, tasks and downloads. It offers to reopen last session's apps and nvll Browser tabs, remembers each window's size and monitor, and uses the shared monochrome icon for every app.</p>
-              <ul class="timeline__points">
-                <li>Home starter page and live widgets</li>
-                <li>Continue where you left off</li>
-                <li>18 shared monochrome icons</li>
-                <li>Themes and accent hue in nvll Settings</li>
-                <li>Window size, position and monitor memory</li>
-              </ul>
-            </div>
-          </li>
           <li class="timeline__item" id="update-browser-1-4-3" data-app="browser" data-version="1.4.3">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/browser.html#history-1-4-3">nvll Browser</a>
-              <div class="timeline__version"><span>v1.4.3</span></div>
+              <div class="timeline__version"><span>v1.4.3</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -598,7 +118,7 @@
           <li class="timeline__item" id="update-video-1-4-3" data-app="video" data-version="1.4.3">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/video.html#history-1-4-3">nvll Video</a>
-              <div class="timeline__version"><span>v1.4.3</span></div>
+              <div class="timeline__version"><span>v1.4.3</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -697,7 +217,7 @@
           <li class="timeline__item" id="update-files-1-2-7" data-app="files" data-version="1.2.7">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/files.html#history-1-2-7">nvll Files</a>
-              <div class="timeline__version"><span>v1.2.7</span></div>
+              <div class="timeline__version"><span>v1.2.7</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -716,7 +236,7 @@
           <li class="timeline__item" id="update-notes-1-2-7" data-app="notes" data-version="1.2.7">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/notes.html#history-1-2-7">nvll Notes</a>
-              <div class="timeline__version"><span>v1.2.7</span></div>
+              <div class="timeline__version"><span>v1.2.7</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -735,7 +255,7 @@
           <li class="timeline__item" id="update-editor-1-2-6" data-app="editor" data-version="1.2.6">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/editor.html#history-1-2-6">nvll Editor</a>
-              <div class="timeline__version"><span>v1.2.6</span></div>
+              <div class="timeline__version"><span>v1.2.6</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -899,7 +419,7 @@
           <li class="timeline__item" id="update-board-1-1-2" data-app="board" data-version="1.1.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/board.html#history-1-1-2">nvll Board</a>
-              <div class="timeline__version"><span>v1.1.2</span></div>
+              <div class="timeline__version"><span>v1.1.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -950,7 +470,7 @@
           <li class="timeline__item" id="update-compress-1-0-2" data-app="compress" data-version="1.0.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/compress.html#history-1-0-2">nvll Compress</a>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -969,7 +489,7 @@
           <li class="timeline__item" id="update-home-1-0-2" data-app="home" data-version="1.0.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/home.html#history-1-0-2">nvll Home</a>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -988,7 +508,7 @@
           <li class="timeline__item" id="update-journal-1-0-2" data-app="journal" data-version="1.0.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/journal.html#history-1-0-2">nvll Journal</a>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1007,7 +527,7 @@
           <li class="timeline__item" id="update-phone-1-0-2" data-app="phone" data-version="1.0.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/phone.html#history-1-0-2">nvll Phone</a>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1023,7 +543,7 @@
           <li class="timeline__item" id="update-player-1-0-2" data-app="player" data-version="1.0.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/player.html#history-1-0-2">nvll Player</a>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1042,7 +562,7 @@
           <li class="timeline__item" id="update-read-1-0-2" data-app="read" data-version="1.0.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/read.html#history-1-0-2">nvll Read</a>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1061,7 +581,7 @@
           <li class="timeline__item" id="update-settings-1-0-2" data-app="settings" data-version="1.0.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/settings.html#history-1-0-2">nvll Settings</a>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1077,7 +597,7 @@
           <li class="timeline__item" id="update-tables-1-0-2" data-app="tables" data-version="1.0.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/tables.html#history-1-0-2">nvll Tables</a>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1096,7 +616,7 @@
           <li class="timeline__item" id="update-tasks-1-0-2" data-app="tasks" data-version="1.0.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/tasks.html#history-1-0-2">nvll Tasks</a>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1115,7 +635,7 @@
           <li class="timeline__item" id="update-terminal-1-0-2" data-app="terminal" data-version="1.0.2">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/terminal.html#history-1-0-2">nvll Terminal</a>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1230,7 +750,7 @@
           <li class="timeline__item" id="update-search-1-0-1" data-app="search" data-version="1.0.1">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/search.html#history-1-0-1">nvll Search</a>
-              <div class="timeline__version"><span>v1.0.1</span></div>
+              <div class="timeline__version"><span>v1.0.1</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1510,7 +1030,7 @@
           <li class="timeline__item" id="update-today-1-0-0" data-app="today" data-version="1.0.0">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/today.html#history-1-0-0">nvll Today</a>
-              <div class="timeline__version"><span>v1.0.0</span></div>
+              <div class="timeline__version"><span>v1.0.0</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1527,7 +1047,7 @@
           <li class="timeline__item" id="update-launcher-0-2-9" data-app="launcher" data-version="0.2.9">
             <div class="timeline__meta">
               <a class="timeline__app" href="docs/launcher.html#history-0-2-9">nvll Launcher</a>
-              <div class="timeline__version"><span>v0.2.9</span></div>
+              <div class="timeline__version"><span>v0.2.9</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -1892,6 +1412,7 @@
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="docs/index.html">Documentation</a></li>
+            <li><a href="docs/os.html">nvll OS docs</a></li>
             <li><a href="updates.html">All updates</a></li>
             <li><a href="index.html#privacy">Privacy</a></li>
           </ul>
@@ -1900,7 +1421,7 @@
         <div class="footer-col">
           <h3>Apps</h3>
           <ul>
-            <li><a href="docs/sites.html">nvll Sites</a></li>
+            <li><a href="docs/browser.html">nvll Browser</a></li>
             <li><a href="docs/files.html">nvll Files</a></li>
             <li><a href="docs/notes.html">nvll Notes</a></li>
             <li><a href="docs/index.html">All apps</a></li>

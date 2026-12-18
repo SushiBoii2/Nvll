@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking. Version 1.0.3, 66.3 MB ZIP. Every function and a short guide.">
-  <meta name="theme-color" content="#0B0B0C">
+  <meta name="description" content="A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking. Version 1.0.2, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/player.html">
   <title>nvll Player documentation — nvll</title>
@@ -39,6 +39,7 @@
         <a href="../index.html#os">nvll OS</a>
         <a href="../index.html#apps">Apps</a>
         <a class="nav__active" href="index.html" aria-current="page">Documentation</a>
+        <a href="os.html">OS docs</a>
         <a href="../index.html#features">Features</a>
         <a href="../updates.html">Updates</a>
         <a href="../index.html#privacy">Privacy</a>
@@ -61,15 +62,12 @@
     <section class="docs-hero">
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Player</span></p>
-        <div class="docs-hero__titlerow">
-          <span class="docs-hero__icon"><span class="app-icon app-icon--xl" style="--icon: url('../assets/app-icons/nvll-player.svg')" aria-hidden="true"></span></span>
-          <h1 class="docs-title">nvll Player</h1>
-        </div>
+        <h1 class="docs-title">nvll Player</h1>
         <p class="docs-lede">A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="player" data-doc-field="version">1.0.3</dd>
+            <dd data-doc-app="player" data-doc-field="version">1.0.2</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -92,11 +90,11 @@
           <circle cx="10.5" cy="10.5" r="6.5"/>
           <path d="m15.5 15.5 5 5"/>
         </svg>
-        <label class="sr-only" for="docs-search-input">Search apps and functions</label>
-        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps and functions" autocomplete="off" spellcheck="false" data-docs-search>
+        <label class="sr-only" for="docs-search-input">Search apps, OS and functions</label>
+        <input id="docs-search-input" class="docs-search__input" type="search" placeholder="Search apps, OS and functions" autocomplete="off" spellcheck="false" data-docs-search>
         <button class="docs-search__clear" type="button" data-docs-clear hidden>Clear</button>
       </div>
-      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps and functions.</p>
+      <p class="docs-search__status fine" role="status" aria-live="polite" data-docs-status>Type to filter apps, OS and functions.</p>
       <div class="docs-results" data-docs-results hidden>
         <ul class="docs-results__list" data-docs-results-list></ul>
       </div>
@@ -459,27 +457,10 @@
         </div>
 
         <ol class="timeline docs-history">
-          <li class="timeline__item" id="history-1-0-3" data-app="player" data-version="1.0.3">
-            <div class="timeline__meta">
-              <span class="timeline__app">nvll Player</span>
-              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
-              <time datetime="2026-12-17">Dec 17, 2026</time>
-            </div>
-            <div class="timeline__body">
-              <h3 class="timeline__title">Now playing on the launcher Home card.</h3>
-              <p>nvll Player publishes its current file and play state to the shared Home widget and accepts Play, Pause, Previous and Next commands from the launcher. It reopens at its last size, position and monitor and uses the shared play-triangle icon.</p>
-              <ul class="timeline__points">
-                <li>Now playing card and controls</li>
-                <li>Shared Play triangle icon</li>
-                <li>Window size, position and monitor memory</li>
-                <li>Follows built-in themes and accent hue</li>
-              </ul>
-            </div>
-          </li>
           <li class="timeline__item" id="history-1-0-2" data-app="player" data-version="1.0.2">
             <div class="timeline__meta">
               <span class="timeline__app">nvll Player</span>
-              <div class="timeline__version"><span>v1.0.2</span></div>
+              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -544,7 +525,7 @@
         </ul>
       </section>
       <nav class="docs-appnav" aria-label="Other apps">
-        <a class="docs-appnav__link" href="video.html">← nvll Video</a>
+        <a class="docs-appnav__link" href="tasks.html">← nvll Tasks</a>
         <a class="docs-appnav__link docs-appnav__link--all" href="index.html">All apps</a>
         <a class="docs-appnav__link" href="terminal.html">nvll Terminal →</a>
       </nav>
@@ -563,13 +544,14 @@
           <h3>Docs</h3>
           <ul>
             <li><a href="index.html">All apps</a></li>
+            <li><a href="os.html">nvll OS</a></li>
             <li><a href="launcher.html">nvll Launcher</a></li>
             <li><a href="browser.html">nvll Browser</a></li>
             <li><a href="files.html">nvll Files</a></li>
             <li><a href="notes.html">nvll Notes</a></li>
             <li><a href="editor.html">nvll Editor</a></li>
-            <li><a href="tasks.html">nvll Tasks</a></li>
             <li><a href="video.html">nvll Video</a></li>
+            <li><a href="tasks.html">nvll Tasks</a></li>
             <li><a href="player.html">nvll Player</a></li>
             <li><a href="terminal.html">nvll Terminal</a></li>
             <li><a href="read.html">nvll Read</a></li>
@@ -582,7 +564,6 @@
             <li><a href="today.html">nvll Today</a></li>
             <li><a href="journal.html">nvll Journal</a></li>
             <li><a href="phone.html">nvll Phone</a></li>
-            <li><a href="sites.html">nvll Sites</a></li>
           </ul>
         </div>
 

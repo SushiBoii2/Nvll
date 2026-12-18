@@ -1,38 +1,38 @@
 {
   "channel": "stable",
-  "version": "1.5.0",
-  "releaseDate": "2026-12-17T22:49:08.9656709+00:00",
+  "version": "1.4.1",
+  "releaseDate": "2026-12-16T04:02:37.0790232+00:00",
   "minSupportedVersion": "1.0.0",
   "architecture": "x64",
   "installer": {
-    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-browser-1.5.0-x64-setup.exe",
-    "fileName": "nvll-browser-1.5.0-x64-setup.exe",
-    "size": 73787904,
-    "sha256": "5180e1055548010c62c3d48c4f7e5ede81f6c929fb457a51c36b063c37da2f0a"
+    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-browser-1.4.1-x64-setup.exe",
+    "fileName": "nvll-browser-1.4.1-x64-setup.exe",
+    "size": 73730560,
+    "sha256": "5381182cacc7d197d960a2c54e9c1575da3853828d76a67e467f889fec154e99"
   },
   "releaseNotes": [
     {
       "type": "new",
-      "text": "nvll Browser is a separate downloadable app again. Install it from the nvll Launcher shelf with Get, then choose Open. It keeps the full browser feature set in its own window."
+      "text": "A tab left idle for the set time now drops its page when it sleeps and reloads when you pick it. Settings, Performance, Sleep a tab after accepts any whole number from 1 to 240 minutes; the default stays 10 minutes and the on/off switch is unchanged."
     },
     {
-      "type": "new",
-      "text": "nvll Sites opens a saved site in nvll Browser in a clean frame. A slim bar shows the site name and glyph, an Offline copy badge when the offline copy is used, a Back to Sites button and the window buttons."
+      "type": "improved",
+      "text": "Setting Sleep a tab after to 1 minute lets you see idle tab sleep without changing any other option."
     },
     {
-      "type": "new",
-      "text": "The near-black and grey look from nvll Launcher 0.7.0 now ships in nvll Browser, with one type scale, softer corners, clearer buttons and hover states and tidy empty states across the frame, toolbars, command bar and built-in pages."
+      "type": "fixed",
+      "text": "The per-site shield switch now applies only to pages on that site. Pausing one site no longer lets its trackers load on other sites."
     }
   ],
   "releaseNotesUrl": "https://sushiboii2.github.io/Nvll/#release-notes",
   "signature": {
     "algorithm": "RSA-PSS-SHA256",
     "keyId": "nvll-release-1",
-    "value": "bMP/i1N50Cwm4bPOvrfDXAyPWRQaSBy6wNh7\u002B51zgsLd2wn4UJvr1EmSPfZcjDFtCJgJPI/7ulB3Bg5ymMVUBHVA\u002Bn1JHr\u002BMbUH2QXiZin/gqLgLUVA4vM7KpF5CyW4iPLPmI0c9oAnu\u002BOQyAD\u002BD3L2pOgW1JPhSkL6d8wjJ4bGkM/coVX9fO3hGD3\u002Br30Mj/jFrrlgyGiCRBAs0m\u002BkdZpTw\u002BXK3NnfM\u002BXTNFnx3GBqaZaATZt/2TzM7/QZgiPzipuBrv5\u002BOgOjhPUvd937AYo0I6k9ciKr7pGkkjQUxjZlgnQ9jOMWyCDfsr5cDHylruiVJRuVuVUNwmboC65\u002BENoMHE2ZNZ/Th0utuYtWdfFJp5c/4RZvQAlJUpYfQ6UFPFzrjTIwOkBgkWIXxKBaswQSbm8/uOjeDvzLTzvPtqric8dwqX68ZYRNsWcDwzgv\u002B5g8Reo6xQSAc4J4agu8cahEELIIHwzu2i/ILjWlW3Vu5SZ5evNSe66CTHlz4\u002BIU9"
+    "value": "fOkakF4mJe1NsqG/5pvoPR8rjlaD7H7TExVMUwI5Hr0mgGHOSzIFMCz\u002BnNv/dqfuc3\u002BAoi0GGM5UkbOcqoAhXzogJeipd7Nep/363J/I1ImvmuVB6Dclr0cPEf90jCxc5tpeC/h/2MlDu0cBOx4GVhIXZd0j\u002BkYuCm3gjTfQxiVKsEUjMjruOgcq\u002BO03abyQgUpcx4EYifdfTbBjU3LKhsX1nj3XhpeFi299/MPZFqODvlNPjyFdLy9YsUz3k0qlPiD/k\u002B1VOR4fJNpHnY9GHhEDC3JIJQIjpLXLAk9lcQOtQBuBYnPq5jUhBxK4ve0VcIpytyz2i4\u002BaLAncppAKVw39Bsla5LmiH83NHa/cJw0F21O7X/E5RkiIgoLE1yu20zP3d5PvtM6e9sE7kMWvZtNZyMoCq6Ken\u002BmVKwrC\u002Ba0B7NeIpapwZHfqsZ3kxn8dVnf6Ap\u002B1e\u002BFMfYFCw708gNV0Pl5qqIefAT4aXzu4yLQQZWipr2pRRO2Su76O6x9b"
   },
   "architectureSignature": {
     "algorithm": "RSA-PSS-SHA256",
     "keyId": "nvll-release-1",
-    "value": "Xcz5NDzIoMSuIJlKxg\u002B3Awubu4yUvGGcZ0tIASbDU/pEIaP4iHDJiZO8NMwApAXDmNAmoKACuBiLDpv06fBrvpi3RSUGpjvc6w6MO3oAOIA9b9SmtvT47lfq8fNsBux8rRpAaN3W\u002B0\u002B\u002BnntoL9XU5n\u002BgqVkf1qv2VK8tCSzAHLoBS61WazNlM/ldoX\u002BUc6wfmaGbaclpHIWZ6G0lN4JNPh0G8LS5PADc5H/75jbC5Uli5UKUvCFlEysGeXLwE6\u002Bcw\u002Bg8uIl7LN4TSD7cu08/ufF5Q10UKLKQHw8fi2mHVR8biBwZUZfc2sP9haFRjP1c7deBozW4xyrXplxtrN4jl866bIPso7NeZjA2ErLe8fSX8/wfTJcpBCekQv19FdvOi8pH3nIN9pKpQ97uWIPCXzmtnF1brXAv3AxUEHUIWqR83Azo6JsdY\u002BlJ1\u002BagIMkZnnYFmTwH2bn4/dCxCkcOA5jFiYVOoiHi6uwD1e4XHpGTP5yKtNL1zFZRh/1eCe61"
+    "value": "amy93m9fufcVuQ2UthuBbr1LmPmzqZArNYfvXHJNqDle/j6DyAORbWhCcyQ20ssv7s/Z8vFP1X4UY3PUOlcDWHBkux7h4hZ32eWq9i4BAFJoYFTZCduHzjDgIoBwqA6qGGRqQMlLzVs9LqE06xh0/oWAvsoTCxVDzc/a3QyeZeYbeKMkLED5pQQU2o8deRwpj\u002B2xwezQx2aVoj0lO9OEXV0\u002B4Q3e0mm3Npyy9Fw0VtNL/ca1bLoAH\u002BOJbG\u002Br6GElQRGE2BZlPOP5IOMtqQzUiPdpzAGg6D2ofQ\u002BkxLRndVWfU/3phkvE5MsCH82NRZNw558CDG7iWRjPEQGf7YZzBHTfPT1EXRNeHNLWf4A4ZrZMVcQGit3CxikHuYRbe4ZPdWSaa0/g7FQ89Neki2NBOxZFZgm2dxDNBeCMPPGnrOd7ILMzMLJ23Ysy9m9r/9gqa5K25ns8VuulnX4re3a\u002B1jHWEuX4NdG8kjZkcvfkHXWIji7Kzi65RIB5KzvhoRoO"
   }
 }

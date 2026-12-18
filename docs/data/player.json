@@ -2,9 +2,9 @@
   "id": "player",
   "name": "nvll Player",
   "shortDescription": "A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking.",
-  "version": "1.0.3",
+  "version": "1.0.2",
   "size": "66.3 MB",
-  "sizeBytes": 69517201,
+  "sizeBytes": 69498356,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/player",
@@ -251,18 +251,6 @@
     "Codec support depends on Windows Media Foundation. A listed file type may not play if the needed codec is not installed."
   ],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.0.3",
-      "title": "Now playing on the launcher Home card.",
-      "summary": "nvll Player publishes its current file and play state to the shared Home widget and accepts Play, Pause, Previous and Next commands from the launcher. It reopens at its last size, position and monitor and uses the shared play-triangle icon.",
-      "points": [
-        "Now playing card and controls",
-        "Shared Play triangle icon",
-        "Window size, position and monitor memory",
-        "Follows built-in themes and accent hue"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.0.2",

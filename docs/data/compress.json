@@ -2,9 +2,9 @@
   "id": "compress",
   "name": "nvll Compress",
   "shortDescription": "Zip and unzip with a progress bar. Open an archive like a folder, browse inside, extract one file or all, and make a ZIP from picked files or a folder using built-in code.",
-  "version": "1.0.3",
+  "version": "1.0.2",
   "size": "66.3 MB",
-  "sizeBytes": 69518676,
+  "sizeBytes": 69500178,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/compress",
@@ -182,17 +182,6 @@
     "Zip jobs overwrite an existing ZIP with the same name without asking."
   ],
   "history": [
-    {
-      "date": "2026-12-17",
-      "version": "1.0.3",
-      "title": "Shared icon, window memory and theme support.",
-      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
-      "points": [
-        "Shared monochrome app icon",
-        "Window size, position and monitor memory",
-        "Follows built-in themes and accent hue"
-      ]
-    },
     {
       "date": "2026-12-16",
       "version": "1.0.2",
