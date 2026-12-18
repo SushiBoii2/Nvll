@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-18T19:15:18.269Z",
+  "generated": "2026-12-18T20:01:10.671Z",
   "apps": [
     {
       "id": "launcher",
@@ -12652,15 +12652,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.61.",
-      "version": "0.3.61",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.62.",
+      "version": "0.3.62",
       "size": "9.3 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.61.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.62.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. Close the About window to see the desktop.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12854,6 +12854,17 @@ window.NVLL_DOCS = {
               "Start a clean Editor or Notes window with no * tabs and close it: it closes at once with no prompt. The tab close button and Ctrl+W keep their single-tab Save, Discard and Cancel prompt."
             ],
             "anchor": "task-17"
+          },
+          {
+            "title": "Find words in Editor or Notes",
+            "steps": [
+              "Open a text file in Editor or a note in Notes and press Ctrl+F. One Find bar opens at the bottom with one text box, a result line and Next and Close buttons.",
+              "Type search words. The active tab is searched as you type, case-insensitive for plain letters, and the result line shows 1 of 4, 2 of 4 and so on, No matches, or Type to find when the box is empty. The current match is selected in purple and scrolled into view.",
+              "Press Enter, F3 or Next to move to the next match; it wraps from the last match to 1 of 4. Press Shift+Enter or Shift+F3 to go to the previous match; it wraps from the first match to the last.",
+              "Press Esc or click Close: the bar closes and focus returns to the text at the current match, with the selection kept. Press Ctrl+F again to focus the bar with the last search words kept; Ctrl+F while the bar already has focus does not open a second bar.",
+              "Switch tabs: each tab remembers its own search words and current match, and the bar only acts on the active tab. Find does not mark the file dirty or change undo history or saved bytes; F2, Ctrl+S and Ctrl+Shift+S Save As still work."
+            ],
+            "anchor": "task-18"
           }
         ]
       },
@@ -13053,7 +13064,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.61. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.62. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
               "how": "Settings, About."
             },
             {
@@ -13078,7 +13089,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Editor",
-              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally. Editor windows keep up to 8 file tabs at the top: each tab shows the file name, a * when unsaved and a thin purple mark on the active tab, with its own path, text, cursor, selection, scroll, undo history and unsaved flag. Click a tab or its x, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Shift+Ctrl+Tab and Ctrl+S; closing a dirty tab asks Save, Discard or Cancel. Closing the whole Editor window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
+              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, Ctrl+Shift+S opens Save As, F3 finds the next match in the Find bar, F4 or Ctrl+N opens a new buffer. Ctrl+F opens the Find bar at the bottom of the window: type words to search the active tab as you type, case-insensitive for plain letters; Enter, F3 or Next goes to the next match with wrap, Shift+Enter or Shift+F3 goes to the previous match, and the current match is selected and scrolled into view. Esc or Close closes the bar and returns to the text at the current match; Ctrl+F again focuses the bar with the last words kept. Empty search words show Type to find and no matches show No matches; Find is read-only and each tab keeps its own words and match index. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally. Editor windows keep up to 8 file tabs at the top: each tab shows the file name, a * when unsaved and a thin purple mark on the active tab, with its own path, text, cursor, selection, scroll, undo history and unsaved flag. Click a tab or its x, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Shift+Ctrl+Tab and Ctrl+S; closing a dirty tab asks Save, Discard or Cancel. Closing the whole Editor window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
               "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher."
             },
             {
@@ -13098,7 +13109,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Notes",
-              "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory. Notes windows keep up to 8 note tabs: open notes from the list into tabs, switch by clicking a tab or Ctrl+Tab/Shift+Ctrl+Tab, Ctrl+T for a new note tab, Ctrl+W to close a tab and Ctrl+S to save. A dirty tab shows * and closing asks Save, Discard or Cancel. Closing the whole Notes window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
+              "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+F opens the same Find bar as Editor (type to search the active note, Enter/F3 next, Shift+Enter/Shift+F3 previous, Esc/Close back to the text), Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory. Notes windows keep up to 8 note tabs: open notes from the list into tabs, switch by clicking a tab or Ctrl+Tab/Shift+Ctrl+Tab, Ctrl+T for a new note tab, Ctrl+W to close a tab and Ctrl+S to save. A dirty tab shows * and closing asks Save, Discard or Cancel. Closing the whole Notes window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
               "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked."
             },
             {
@@ -13280,6 +13291,21 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-18",
+          "version": "0.3.62",
+          "title": "Find words in Editor and Notes",
+          "summary": "Adds a plain Find bar to Editor and Notes. Ctrl+F opens one text box with a result line and Next/Close buttons; typing searches the active tab case-insensitively and selects the current match, Enter/F3 wraps forward, Shift+Enter/Shift+F3 wraps backward, and Esc closes back to the text. Find is read-only and each tab remembers its own words and match.",
+          "points": [
+            "New pure os/kernel/textfind.nvl: case-insensitive plain-letter matching, non-overlapping match count and positions with bounds checked before compare so a match on the last byte is safe, wrap next/previous rules, result text Type to find / No matches / N of M, shared bar geometry and hit test, and per-tab storage slots 0..95 Editor and 96..191 Notes",
+            "Editor and Notes share fin_draw and the same Find code: Ctrl+F opens the bar at the bottom above the footer, typing searches the active tab, the current match uses the existing purple selection and scrolls into view, Enter/F3/Next moves next with wrap and Shift+Enter/Shift+F3 moves previous; Esc or Close returns focus to the text at the current match and Ctrl+F focuses the bar with last words and never opens a second bar",
+            "Each tab remembers its own search words and current match; the bar only acts on the active tab; works with unsaved edits, tabs and the 64 KiB limit; empty query shows Type to find and no selection change; a no-match search changes no selection; a query change resets to the first match",
+            "Find is read-only: it does not change the dirty flag, undo history or saved bytes; Ctrl+T/W/Tab, Ctrl+S, Ctrl+Z/Y, Ctrl+C/V/X, clipboard, sounds and notices keep working; F3 is Find Next and F4 stays New file, while Editor Save As moved from F3 to Ctrl+Shift+S (Ctrl+S and F2 save are unchanged)",
+            "Host suite 86 passed, 0 failed, including new 94_find for case-insensitive positions at byte 0 and the last byte, overlapping not counted, wrap with 1/many/no matches, no-match selection unchanged, read-only dirty/undo/bytes, 64 KiB last-byte selection and per-tab words/index",
+            "QEMU proof at 100% and 150% on Editor and Notes: Ctrl+F, type words, see 1 of 4 and 1 of 3, see wrap forward and backward with Enter and Shift+Enter, Esc closes and keeps the purple selection, Ctrl+F again keeps words and does not add a second bar, Next/Close clicks work, F2 save works and Ctrl+Shift+S opens Save As; disk extracts match before/after bytes",
+            "ISO 9,773,056 bytes, SHA-256 aa568f3e45aaf43794642f3aad270b699159ac7c71ba4401097c9fc88bbdfb85"
+          ]
+        },
         {
           "date": "2026-12-18",
           "version": "0.3.61",
