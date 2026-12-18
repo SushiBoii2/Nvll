@@ -1,6 +1,6 @@
 {
     "schema":  1,
-    "generated":  "2026-12-16T16:24:44.8623622Z",
+    "generated":  "2026-12-17T22:48:29.4878185Z",
     "packs":  [
                   {
                       "id":  "nvll-media-tools",
@@ -19,14 +19,14 @@
                  {
                      "id":  "nvll-browser",
                      "name":  "nvll Browser",
-                     "description":  "A quiet, private Windows browser. Tabs that sleep and reload when picked, a per-site shield, trackers blocked by default, read aloud, a keyboard command bar and a monochrome interface.",
-                     "version":  "1.4.3",
+                     "description":  "A quiet, private Windows browser. Tabs that sleep and reload when picked, a per-site shield, trackers blocked by default, workspaces, split view, a notes panel, downloads and a vault, read aloud, a keyboard command bar, gestures, quiet mode, session restore and a monochrome interface. Opens saved sites from nvll Sites in a clean frame.",
+                     "version":  "1.5.0",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-browser-1.4.3-x64.zip",
-                                                   "size":  73676688,
-                                                   "sha256":  "000e7e72640a70636d06503af96149e83a7550d52b71f6526a2a7eb062b53d59"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-browser-1.5.0-x64.zip",
+                                                   "size":  73724445,
+                                                   "sha256":  "c53175d7d125c91e60ea725bb0c17884ca5e89537fdc1013fdb12f2d3f448eb3"
                                                }
                                    },
                      "entry":  "nvll-browser.exe"
@@ -35,13 +35,13 @@
                      "id":  "nvll-files",
                      "name":  "nvll Files",
                      "description":  "A fast, quiet file explorer for Windows. Tabs, split panes, search, previews, a disk map treemap and the Recycle Bin, in the same monochrome style.",
-                     "version":  "1.2.7",
+                     "version":  "1.2.8",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-files-1.2.7-x64.zip",
-                                                   "size":  69570359,
-                                                   "sha256":  "ef2e640471364fec3050c3f29da4fb9a27a0a188deb054af7118759ac7670e1f"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-files-1.2.8-x64.zip",
+                                                   "size":  69589756,
+                                                   "sha256":  "616420c08d584cd39c4b3de4b94c1975227b8b6a14f0d87585fdba08219a794a"
                                                }
                                    },
                      "entry":  "nvll-files.exe"
@@ -49,14 +49,14 @@
                  {
                      "id":  "nvll-settings",
                      "name":  "nvll Settings",
-                     "description":  "One settings window for the whole shelf. Choose theme, accent, autostart rules, update channel and shortcuts, and see the portable mode status.",
-                     "version":  "1.0.2",
+                     "description":  "One settings window for the whole shelf. Choose a built-in theme (Ink dark, Slate dark, Paper light, High contrast), an accent colour or hue with live preview, autostart rules, update channel, shortcuts and Continue where you left off.",
+                     "version":  "1.1.0",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-settings-1.0.2-x64.zip",
-                                                   "size":  69495402,
-                                                   "sha256":  "879d266598f036fbd7b3adebd3a26be92385e0b17f868aada7476f5cc7553905"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-settings-1.1.0-x64.zip",
+                                                   "size":  69517037,
+                                                   "sha256":  "7c8207f730f5778266accf4d0c6b6a6a0683c5710cd4180ec298baf2b94b43b6"
                                                }
                                    },
                      "entry":  "nvll-settings.exe"
@@ -65,13 +65,13 @@
                      "id":  "nvll-search",
                      "name":  "nvll Search",
                      "description":  "One search box across the shelf. Finds files, notes, bookmarks, open tabs and settings, and opens the result. Opens from the launcher or with Ctrl+Alt+F.",
-                     "version":  "1.0.1",
+                     "version":  "1.0.2",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-search-1.0.1-x64.zip",
-                                                   "size":  69503415,
-                                                   "sha256":  "7f17521d8449e1f2e56305cc246ef59da54bf8335331b295f1e70a6004d092b3"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-search-1.0.2-x64.zip",
+                                                   "size":  69521262,
+                                                   "sha256":  "467625cf8074deb2a853567f6ba43910ccb5d6fa9ed2a32680cc20970f909184"
                                                }
                                    },
                      "entry":  "nvll-search.exe"
@@ -80,13 +80,13 @@
                      "id":  "nvll-notes",
                      "name":  "nvll Notes",
                      "description":  "Quiet Markdown notes on plain files. Live preview, folders, tags, pinning, search as you type, quick capture, a note link graph, version history, a full vault ZIP export and password-locked notes.",
-                     "version":  "1.2.7",
+                     "version":  "1.2.8",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-notes-1.2.7-x64.zip",
-                                                   "size":  69568161,
-                                                   "sha256":  "1274acb45507f62fe5a41030d3090eca228a83f54bf14cf161ff147e4aa2d69f"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-notes-1.2.8-x64.zip",
+                                                   "size":  69585346,
+                                                   "sha256":  "25353194ccc6cab66060f9e5c2e33f2d31bb06d45b87fbedbea4eb02ad0d691e"
                                                }
                                    },
                      "entry":  "nvll-notes.exe"
@@ -95,13 +95,13 @@
                      "id":  "nvll-editor",
                      "name":  "nvll Editor",
                      "description":  "A quiet code editor with a file tree, tabs, syntax highlighting, find and replace, project-wide search with a diff preview before writing, build, run and test task buttons, go to line, bracket matching, a command palette and a real PowerShell terminal.",
-                     "version":  "1.2.6",
+                     "version":  "1.2.7",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-editor-1.2.6-x64.zip",
-                                                   "size":  69580149,
-                                                   "sha256":  "093207bcfe030e2cb17fa4a9cf778be8f6f7d03d3d76e9458b68da6a0fc065e6"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-editor-1.2.7-x64.zip",
+                                                   "size":  69598581,
+                                                   "sha256":  "0812c71f5b8e1d66f242a8fa53494476fc5e24eac356ba852fed9f034f9dcc75"
                                                }
                                    },
                      "entry":  "nvll-editor.exe"
@@ -110,13 +110,13 @@
                      "id":  "nvll-video",
                      "name":  "nvll Video",
                      "description":  "A multi-track video editor with video, audio and text tracks, drag and drop clips, trim, split and duplicate, snapping, a proxy preview with sound, an audio waveform under the timeline, per-clip volume and fades, text overlays, autosave and real H.264 MP4 export up to 4K.",
-                     "version":  "1.4.3",
+                     "version":  "1.4.4",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-video-1.4.3-x64.zip",
-                                                   "size":  69654208,
-                                                   "sha256":  "b9137feaad346a3d3c6b5541c63e429c927b44456ca4d34a555b6c3d3692d583"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-video-1.4.4-x64.zip",
+                                                   "size":  69672472,
+                                                   "sha256":  "9e21d4d09b7dc1c552e09713c51b1dc87bb7559064a1d7d19cde957249290429"
                                                }
                                    },
                      "entry":  "nvll-video.exe",
@@ -128,13 +128,13 @@
                      "id":  "nvll-tasks",
                      "name":  "nvll Tasks",
                      "description":  "A plain text to-do list. Add, edit and tick off tasks, type a date like tomorrow for a due date, and see today, upcoming and undated tasks.",
-                     "version":  "1.0.2",
+                     "version":  "1.0.3",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-tasks-1.0.2-x64.zip",
-                                                   "size":  69501051,
-                                                   "sha256":  "f2c679829deedfe7d470a7ea2c94bcd4622e281dd524bde1e4e0e292852cc750"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-tasks-1.0.3-x64.zip",
+                                                   "size":  69519444,
+                                                   "sha256":  "22c86dc32b5625d1d439e484928bbd06fb00fb544098cc787ad18a6da2cb85c3"
                                                }
                                    },
                      "entry":  "nvll-tasks.exe"
@@ -143,13 +143,13 @@
                      "id":  "nvll-player",
                      "name":  "nvll Player",
                      "description":  "A simple local audio and video player. Pick a folder, play from its playlist, seek and change volume, and resume where each file stopped.",
-                     "version":  "1.0.2",
+                     "version":  "1.0.3",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-player-1.0.2-x64.zip",
-                                                   "size":  69498356,
-                                                   "sha256":  "53126dd33ae23ddb9b225de562f71b733a3e2b89635a4dd1805febcd79dcb38c"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-player-1.0.3-x64.zip",
+                                                   "size":  69517201,
+                                                   "sha256":  "4701d447d9ef6a157511830a7943c73a46429eb56ffcfd51ca82278467c265b2"
                                                }
                                    },
                      "entry":  "nvll-player.exe"
@@ -158,13 +158,13 @@
                      "id":  "nvll-terminal",
                      "name":  "nvll Terminal",
                      "description":  "A real Windows terminal with tabs, split panes, profiles and the nvll dark theme. Opens in the folder picked in nvll Files.",
-                     "version":  "1.0.2",
+                     "version":  "1.0.3",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-terminal-1.0.2-x64.zip",
-                                                   "size":  69514116,
-                                                   "sha256":  "afdf1182004847f51748a4b015eb1d5de4e82ed7096870365eb86b7286263386"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-terminal-1.0.3-x64.zip",
+                                                   "size":  69531779,
+                                                   "sha256":  "91e158818ee554ae3009270feb164ea331dd65a1c3f0b96d391c3cdf7db352ee"
                                                }
                                    },
                      "entry":  "nvll-terminal.exe"
@@ -173,13 +173,13 @@
                      "id":  "nvll-read",
                      "name":  "nvll Read",
                      "description":  "An offline PDF and EPUB reader with page view, zoom, contents, bookmarks and highlights saved to nvll Notes with a link back to the page.",
-                     "version":  "1.0.2",
+                     "version":  "1.0.3",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-read-1.0.2-x64.zip",
-                                                   "size":  69522818,
-                                                   "sha256":  "4577af108a243f2c6d61d42c8fc8671027efa5fb05f2750af5c81064f2426939"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-read-1.0.3-x64.zip",
+                                                   "size":  69540442,
+                                                   "sha256":  "5391034f6b462822e7b05735ed75006fe953078cc5028451e2fbea0932b168fa"
                                                }
                                    },
                      "entry":  "nvll-read.exe"
@@ -188,13 +188,13 @@
                      "id":  "nvll-board",
                      "name":  "nvll Board",
                      "description":  "A local canvas for notes, files, images and web links. Drag items, connect them with lines, zoom and pan, use Map view with a dot grid, and reopen saved boards.",
-                     "version":  "1.1.2",
+                     "version":  "1.1.3",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-board-1.1.2-x64.zip",
-                                                   "size":  69514099,
-                                                   "sha256":  "0b13efca6788b080a86d56a8840cbbb8aa40e4073cbaa694849024bc98b36d53"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-board-1.1.3-x64.zip",
+                                                   "size":  69531730,
+                                                   "sha256":  "a8244a1bde8b64270ee5c6fd61877b03166bfa157de8fe0b90b972fcff54a8dc"
                                                }
                                    },
                      "entry":  "nvll-board.exe"
@@ -203,13 +203,13 @@
                      "id":  "nvll-tables",
                      "name":  "nvll Tables",
                      "description":  "A CSV and TSV table editor. Sort by a column, filter rows, find text, edit cells, add and remove rows and columns, and use simple formulas.",
-                     "version":  "1.0.2",
+                     "version":  "1.0.3",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-tables-1.0.2-x64.zip",
-                                                   "size":  69507085,
-                                                   "sha256":  "04e66c312961af7daa209f01835ac84a1b201e19b51a9c9c742f42749095516e"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-tables-1.0.3-x64.zip",
+                                                   "size":  69525055,
+                                                   "sha256":  "b1001acc28e17f7aafac4af4bef6c8d20d0c335449a4f5dc69d301ddf65db29f"
                                                }
                                    },
                      "entry":  "nvll-tables.exe"
@@ -218,13 +218,13 @@
                      "id":  "nvll-compress",
                      "name":  "nvll Compress",
                      "description":  "Zip and unzip with a progress bar. Browse an archive like a folder, extract one file or all, and make a ZIP from picked files or a folder.",
-                     "version":  "1.0.2",
+                     "version":  "1.0.3",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-compress-1.0.2-x64.zip",
-                                                   "size":  69500178,
-                                                   "sha256":  "f39a28b4429c039988caecc7779500367107cff8aa1ca93672f790539432d9bd"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-compress-1.0.3-x64.zip",
+                                                   "size":  69518676,
+                                                   "sha256":  "fdfda6a3d0da78086c94b2905b16711a94476ffddfbd46a3f0462eccf8755187"
                                                }
                                    },
                      "entry":  "nvll-compress.exe"
@@ -233,13 +233,13 @@
                      "id":  "nvll-home",
                      "name":  "nvll Home",
                      "description":  "A local start page with today\u0027s date, Open Tasks, recent files, pinned Notes and one search across Tasks, Notes, Files and Board.",
-                     "version":  "1.0.2",
+                     "version":  "1.0.3",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-home-1.0.2-x64.zip",
-                                                   "size":  69502431,
-                                                   "sha256":  "0843a0500903d32ecb3324235f2c9c7c1f9f24b02b8f382ba4874bc24a121cf9"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-home-1.0.3-x64.zip",
+                                                   "size":  69520370,
+                                                   "sha256":  "6a6518559337cd7d45a878e090df7a999a897ba6a00ff5f89f0aff3e94cfd43f"
                                                }
                                    },
                      "entry":  "nvll-home.exe"
@@ -248,13 +248,13 @@
                      "id":  "nvll-journal",
                      "name":  "nvll Journal",
                      "description":  "One plain Markdown page per day with a mood pick, quick capture line, notes, search across all days and a calendar to jump to a day.",
-                     "version":  "1.0.2",
+                     "version":  "1.0.3",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-journal-1.0.2-x64.zip",
-                                                   "size":  69498504,
-                                                   "sha256":  "d26799b5b7a9925a72f1aaae3af47432e89b83da45c0664011c61ddbaa227766"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-journal-1.0.3-x64.zip",
+                                                   "size":  69516714,
+                                                   "sha256":  "8d55efd22af1aa98551471e8e6cbd29d5e436cd51274a9a058e812468aeff291"
                                                }
                                    },
                      "entry":  "nvll-journal.exe"
@@ -263,13 +263,13 @@
                      "id":  "nvll-today",
                      "name":  "nvll Today",
                      "description":  "A local timeline of today\u0027s activity in every nvll app, a wrapped review of a month or a year from the same data, and one trash with restore for files and notes.",
-                     "version":  "1.0.0",
+                     "version":  "1.0.1",
                      "minLauncher":  "0.1.0",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-today-1.0.0-x64.zip",
-                                                   "size":  69496422,
-                                                   "sha256":  "6a3879cd58ffdd8d3f1aa8d4889973941b922f246c1d23cc31bee8ef0349639e"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-today-1.0.1-x64.zip",
+                                                   "size":  69514586,
+                                                   "sha256":  "9621bfd0906c436f39d5ae50b306d0c12d888427b34f60e6ca487f1211347512"
                                                }
                                    },
                      "entry":  "nvll-today.exe"
@@ -277,17 +277,32 @@
                  {
                      "id":  "nvll-phone",
                      "name":  "nvll Phone",
-                     "description":  "Phone companion in the phone browser over the local network, with Files, Notes, Browser and Transfer and a QR code on A6 for file and link handoff. No account and no cloud.",
-                     "version":  "1.0.2",
+                     "description":  "Phone link for the nvll app on Android. Pairs over Bluetooth Classic RFCOMM or the Wi-Fi QR fallback. A clear What to share list sends only ticked settings and app data, refuses the rest with a plain reason, shows connection state and a transfer log, and keeps the local web shelf.",
+                     "version":  "1.1.0",
                      "minLauncher":  "0.2.9",
                      "downloads":  {
                                        "x64":  {
-                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-phone-1.0.2-x64.zip",
-                                                   "size":  69510054,
-                                                   "sha256":  "ba83a605cff4b4c45cf10562ceadcc2719c96bff34892610d3b4307b4e38a7e6"
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-phone-1.1.0-x64.zip",
+                                                   "size":  69553864,
+                                                   "sha256":  "cffe9128947d7d66d82a5745c7c33023d296fa437b0524ece9a22a2c741588a5"
                                                }
                                    },
                      "entry":  "nvll-phone.exe"
+                 },
+                 {
+                     "id":  "nvll-sites",
+                     "name":  "nvll Sites",
+                     "description":  "A shelf of saved sites. Add a name, address and optional letter or glyph, then click a tile to open the site in nvll Browser in a clean frame. Keep offline saves text, links and the title for use with no network.",
+                     "version":  "1.2.0",
+                     "minLauncher":  "0.4.0",
+                     "downloads":  {
+                                       "x64":  {
+                                                   "url":  "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-sites-1.2.0-x64.zip",
+                                                   "size":  69526099,
+                                                   "sha256":  "0b0a3e23ecf39f230adc81295c93cea790efb3ce0149b6e443c80d06818e595d"
+                                               }
+                                   },
+                     "entry":  "nvll-sites.exe"
                  }
              ]
 }

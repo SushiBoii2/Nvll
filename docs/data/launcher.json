@@ -1,10 +1,10 @@
 {
   "id": "launcher",
   "name": "nvll Launcher",
-  "shortDescription": "A small Windows shelf that installs nvll apps on request and keeps them updated.",
-  "version": "0.2.9",
-  "size": "66.4 MB",
-  "sizeBytes": 69634560,
+  "shortDescription": "The nvll app shelf for Windows, with a refreshed near-black and grey look. Two tabs: Home with the clock, date, greeting, widgets and Continue where you left off, and Apps with one list of all 19 shelf apps including nvll Browser. Local profiles, offline shelf, Data and storage meter, clipboard history, backups, Go back rollback, crash rescue, themes and shared monochrome icons.",
+  "version": "0.8.0",
+  "size": "69.4 MB",
+  "sizeBytes": 72791040,
   "sizeKind": "installer",
   "platform": "Windows x64",
   "source": "launcher/Nvll.Launcher",
@@ -12,20 +12,40 @@
     "firstStart": [
       "Run the setup file. Keep the default install folder, or choose Browse to pick another folder.",
       "Untick Create a desktop shortcut or Launch nvll Launcher after installation if you do not want them.",
-      "Choose Install. When the setup shows Installed. The shelf is ready, choose Close.",
-      "Start nvll Launcher from the Start menu if the setup did not start it. The shelf lists the apps from the nvll site.",
-      "No app is installed at first. Choose Get on an app that you want."
+      "Choose Install. When the setup shows Installed. The launcher is ready, choose Close.",
+      "Start nvll Launcher from the Start menu if the setup did not start it. It opens on Home with the clock, date and greeting.",
+      "Choose Apps at the top to see the shelf. No app is installed at first. nvll Browser is a normal shelf app: choose Get on its tile to install it."
     ],
     "basicJob": {
       "title": "Install and open an app from the shelf",
       "steps": [
-        "Find the app tile on the shelf. Type in Search apps to filter the list if you need to.",
+        "Choose Apps at the top of the launcher. One list shows every app on the shelf, including nvll Browser.",
+        "Find the app tile in the list. Type in Search apps to filter it if you need to.",
         "Choose Get on the tile. The tile shows a progress bar and the current step.",
         "Wait for the status line to say that the app is installed. The tile now shows the installed version and an Open button.",
-        "Choose Open. The app starts from its own folder."
+        "Choose Open. The app starts from its own folder as its own window."
       ]
     },
     "tasks": [
+      {
+        "title": "Use the Home widgets and Continue where you left off",
+        "steps": [
+          "Open nvll Launcher. It opens on Home with the clock, date and greeting, and cards below for Clock, Tasks, Downloads and now playing. Choose Apps at the top for the one list of shelf apps.",
+          "Open nvll Player with a file or nvll Video with a project to make the Now playing card appear. Click Play or Pause on the card.",
+          "Add tasks in nvll Tasks and start a download in nvll Browser to see the Tasks and Downloads cards update.",
+          "Leave apps open, close the launcher and start it again. Choose Continue where you left off on the banner to reopen those apps.",
+          "Choose Settings on Home to turn Continue where you left off off, or choose Open theme settings to change theme and accent hue in nvll Settings."
+        ]
+      },
+      {
+        "title": "Install nvll Browser and open a saved site in a clean frame",
+        "steps": [
+          "Choose Apps at the top of nvll Launcher. One list shows every shelf app, including nvll Browser.",
+          "Choose Get on the nvll Browser tile, wait for the install, then choose Open. nvll Browser opens in its own window with its full feature set.",
+          "Open nvll Sites and click a saved site tile. The site opens in nvll Browser in a clean frame with no browser bars and a small bar with the site name.",
+          "Choose Back to Sites in the small bar to return to nvll Sites."
+        ]
+      },
       {
         "title": "Update an app",
         "steps": [
@@ -75,17 +95,138 @@
           "Find the Open with row and choose Remove.",
           "Read the status line in Settings. Then choose Done."
         ]
+      },
+      {
+        "title": "Use clipboard history",
+        "steps": [
+          "Copy text in the launcher, nvll Browser or a nvll app. nvll keeps the last 20 copied text items in a local file.",
+          "Choose the clipboard button in the title bar or press Ctrl+Shift+V to open Clipboard history.",
+          "Type in the search box to filter the list. Choose Copy on an item to put it back on the clipboard.",
+          "Choose Pin to keep an item at the top. Choose Clear all to empty the history.",
+          "Passwords from the vault and password fields are never recorded."
+        ]
+      },
+      {
+        "title": "Back up and restore the shelf",
+        "steps": [
+          "Choose the gear button to open Settings and find the Backups section.",
+          "Read what is included: settings, themes and icon choice, shortcuts and saved tab workspaces, sites, notes, tasks, bookmarks, history, reading list, session, downloads and vault data when it can be copied safely.",
+          "Choose Back up now. nvll writes one dated zip in %LOCALAPPDATA%\\nvll\\profiles\\<profile-id>\\data\\backups and keeps the last 7 backups. It also takes one automatic backup each day.",
+          "Choose Restore, pick a backup from the list and read the confirm. Choose Yes, restore to write the files back. Current data is saved to a safety backup first."
+        ]
+      },
+      {
+        "title": "Go back to an older version of an app",
+        "steps": [
+          "Open Settings and look at Installed apps and Go back. Each app row shows its version and how many kept copies exist.",
+          "nvll keeps the last two versions of each installed app. When an older kept copy exists, the row has a Go back button.",
+          "Close the app if it is open. Choose Go back, read the confirm and choose Go back now.",
+          "The older version becomes the active copy and the app data stays as it is."
+        ]
+      },
+      {
+        "title": "Recover after nvll closes unexpectedly",
+        "steps": [
+          "If the launcher, nvll Browser or another app stops by itself, nvll writes a short local crash note with the version, time and last activity.",
+          "Start nvll Launcher again. A card says nvll closed unexpectedly and asks Reopen what you had.",
+          "Choose Continue to reopen the apps that were open, or Dismiss to start fresh.",
+          "In nvll Browser, choose Restore session on its restore bar to reopen the browser tabs. If a page stops, nvll Browser writes a page crash note and reloads the page."
+        ]
+      },
+      {
+        "title": "See what uses disk space and clear it",
+        "steps": [
+          "Choose the gear button to open Settings and find Data and storage.",
+          "Read the total line. It shows all nvll data, saved site data, and the number of app folders and saved sites.",
+          "Each row shows an app data folder or a saved site, its size and a small bar. Choose Clear to remove its data.",
+          "Read the confirm. It names the exact folder or site. Choose Clear now to continue, or Cancel to keep everything.",
+          "Clear app data deletes the files in the named folder only. Clear site data deletes cookies, local site data and any offline copy for that site only."
+        ]
+      },
+      {
+        "title": "Keep a page or a saved site offline",
+        "steps": [
+          "Open a page in nvll Browser, choose the reading list button, then choose Keep this page offline. Or open nvll Sites and choose Keep offline on a saved site tile.",
+          "nvll saves the title, text and links locally. Distant images, scripts and logins are not saved.",
+          "With no network, open the page in nvll Browser or click the saved site tile. The site opens in nvll Browser in a clean frame with an Offline copy badge. When online, it opens live.",
+          "Open Settings and find Offline shelf to see each offline item with its size. Choose Remove to delete one."
+        ]
+      },
+      {
+        "title": "Add profiles and switch in one click",
+        "steps": [
+          "Choose the gear button to open Settings and find Profiles.",
+          "Type a name such as Guest in New profile name and choose Add profile. Each profile gets its own folder under the nvll data folder.",
+          "Choose Switch on a profile row, or click the avatar button in the title bar and choose a profile. The tray menu also lists the profiles. The launcher reloads with the chosen profile.",
+          "Each profile has its own settings, theme, apps list, tabs and saved workspaces, notes, tasks, sites, clipboard history, history, bookmarks and vault.",
+          "Existing nvll data becomes the Default profile when you upgrade. Profiles have no passwords. This is not security against someone on the same Windows account."
+        ]
       }
     ]
   },
   "groups": [
     {
+      "name": "Home and Apps tabs",
+      "items": [
+        {
+          "name": "Two tabs: Home and Apps",
+          "what": "The title bar has two tabs: Home and Apps. Home shows the clock, date, greeting and widgets. Apps shows the shelf with every app. There is no Browser tab in the launcher on Windows; nvll Browser is a normal downloadable app on the shelf.",
+          "how": "Choose Home or Apps at the top of the launcher window. nvll Launcher opens on Home."
+        },
+        {
+          "name": "One list of all apps",
+          "what": "The Apps tab shows one grid of every app on the shelf, including nvll Browser, nvll Notes, nvll Files, nvll Editor, nvll Terminal, nvll Compress, nvll Home, nvll Today, nvll Search, nvll Sites, nvll Phone and nvll Video. There is no separate group or heading for computer-only apps.",
+          "how": "Choose Apps at the top, then scroll the grid or type in Search apps."
+        },
+        {
+          "name": "Install nvll Browser from the shelf",
+          "what": "nvll Browser is a normal app on the shelf, with its own version and release. Choose Get on its tile to download and install it, then choose Open. nvll Sites opens saved sites in nvll Browser.",
+          "how": "Open Apps, find nvll Browser and choose Get. When it is installed, choose Open."
+        }
+      ]
+    },
+    {
+      "name": "Home and restore",
+      "items": [
+        {
+          "name": "Home view",
+          "what": "The launcher opens on Home. It shows a large clock and date, a greeting line, and a widgets strip with the clock card, today's open Tasks, nvll Browser download progress and a now playing card when nvll Player or nvll Video is open.",
+          "how": "Start nvll Launcher. It opens on Home. Choose Home or Apps at the top to switch tabs."
+        },
+        {
+          "name": "Now playing controls",
+          "what": "When nvll Player or nvll Video is open, the card shows the current file or project, Play or Pause, and Previous and Next for a Player playlist.",
+          "how": "Open a file in nvll Player or a project in nvll Video, then click Play or Pause on the Home card."
+        },
+        {
+          "name": "Tasks and downloads cards",
+          "what": "The Tasks card counts open tasks for today and earlier from nvll Tasks. The Downloads card shows active nvll Browser downloads with a progress bar and percentage.",
+          "how": "Read the cards on Home, or choose Open Tasks to start nvll Tasks."
+        },
+        {
+          "name": "Continue where you left off",
+          "what": "On start, the launcher offers to reopen the apps that were open last time. A crash still keeps the last session and marks it as unexpected. nvll Browser keeps its own session restore for its tabs. The setting is on by default.",
+          "how": "Choose Continue where you left off on the banner, or Dismiss to ignore it. Turn the setting off in the launcher Settings card or in nvll Settings."
+        },
+        {
+          "name": "Shared app icons",
+          "what": "Every app tile, Home quick app and the tray icon use the shared 16x16 monochrome glyph from shared/icons/nvll-app-icons.json.",
+          "how": "Look at the app tiles in the Apps view, the quick app tiles on Home, and the notification area tray icon."
+        },
+        {
+          "name": "Window size, position and monitor",
+          "what": "Each app window, including the launcher, reopens at the size and position it last had on the same monitor. If that monitor is gone, the window moves to the main screen.",
+          "how": "Move or resize an app window, close it, then open it again."
+        }
+      ]
+    },
+    {
       "name": "Shelf and window",
       "items": [
         {
           "name": "Shelf grid",
-          "what": "Shows one tile for each app in the nvll catalogue, sorted by name. The grid uses three columns on a wide window, two on a narrower window and one on a small window.",
-          "how": "Open the launcher window. Resize the window to change the number of columns."
+          "what": "The Apps tab shows one list of all 19 shelf apps, including nvll Browser, Notes, Files, Editor, Terminal, Compress, Home, Today, Search, Sites, Phone and the rest. Nothing is under a separate group, and every app installs the same way.",
+          "how": "Open nvll Launcher and choose Apps at the top."
         },
         {
           "name": "Search apps",
@@ -383,7 +524,7 @@
         },
         {
           "name": "Data folders",
-          "what": "Launcher settings are in %LOCALAPPDATA%\\nvll\\launcher, installed apps in %LOCALAPPDATA%\\nvll\\apps, shared packs in %LOCALAPPDATA%\\nvll\\packs and logs in %LOCALAPPDATA%\\nvll\\logs.",
+          "what": "nvll keeps profile data in %LOCALAPPDATA%\\nvll\\profiles\\<profile-id>\\data. For the Default profile this is %LOCALAPPDATA%\\nvll\\profiles\\default\\data, with launcher settings in launcher, installed apps in apps, shared packs in packs and logs in logs. The profile registry is %LOCALAPPDATA%\\nvll\\profiles.json.",
           "how": "Open the folders in File Explorer."
         }
       ]
@@ -402,10 +543,161 @@
           "how": "Set the variables before you start nvll Launcher."
         }
       ]
+    },
+    {
+      "name": "Clipboard history, backups and crash rescue",
+      "items": [
+        {
+          "name": "Clipboard history",
+          "what": "A launcher panel that keeps the last 20 copied text items from nvll copy actions, including text copied in nvll Browser, in a local file. Items can be pinned, searched, copied again and cleared. Vault passwords and password fields are never recorded.",
+          "how": "Choose the clipboard button in the title bar, or press Ctrl+Shift+V."
+        },
+        {
+          "name": "Backups",
+          "what": "Settings saves a dated zip of settings, themes and icon choice, shortcuts, saved tab workspaces, sites, notes, tasks, bookmarks, history, reading list, session, downloads, and vault.dat or logins.dat when they can be copied safely. nvll keeps the last 7 backups and takes one automatic backup each day. Restore lists the backups and asks first.",
+          "how": "Open Settings, find Backups, choose Back up now or Restore."
+        },
+        {
+          "name": "Go back rollback",
+          "what": "nvll keeps the last two versions of each installed app. Settings shows every app with its version and kept copy count. Go back asks first, switches to the older kept copy and keeps app data.",
+          "how": "Open Settings, find Installed apps and Go back, then choose Go back on an app that has an older kept copy."
+        },
+        {
+          "name": "Crash rescue",
+          "what": "A short crash note keeps the version, time and last activity when the launcher, nvll Browser or another app stops. The next launcher start shows a nvll closed unexpectedly card with Continue and Dismiss. Continue reopens the apps that were open last time. nvll Browser also writes a page crash note and offers its own restore bar for tabs.",
+          "how": "Start nvll Launcher after a stop, then choose Continue or Dismiss on the card. In nvll Browser, choose Restore session on the bar."
+        }
+      ]
+    },
+    {
+      "name": "Profiles, offline shelf and data meter",
+      "items": [
+        {
+          "name": "Local profiles",
+          "what": "nvll keeps two or more local profiles on one PC, for example Sushi and Guest. Each profile has its own folder with its own settings, theme, apps list, tabs and saved workspaces, notes, tasks, sites, clipboard history, history, bookmarks and vault. The first existing data becomes the Default profile on upgrade without loss.",
+          "how": "Settings → Profiles → type a name in New profile name → Add profile."
+        },
+        {
+          "name": "Switch profile",
+          "what": "The launcher reloads the chosen profile in one click, without a Windows account. The avatar button in the title bar opens a small profile list. The tray menu also lists the profiles. Profiles have no passwords and are not security against someone on the same Windows account.",
+          "how": "Click the profile avatar button and choose a profile, or right-click the tray icon and choose a profile."
+        },
+        {
+          "name": "Profile folders",
+          "what": "Profiles sit in separate folders under the nvll data folder. The registry is %LOCALAPPDATA%\\nvll\\profiles.json. Profile data is in %LOCALAPPDATA%\\nvll\\profiles\\<profile-id>\\data, with apps, browser, sites, notes, tasks and the other app data for that profile.",
+          "how": "Open %LOCALAPPDATA%\\nvll\\profiles in File Explorer."
+        },
+        {
+          "name": "Keep a page or saved site offline",
+          "what": "Mark a browser page or a site in nvll Sites as Keep offline. nvll saves the title, text and links locally under the browser offline folder. Distant images, scripts and logins are not saved.",
+          "how": "nvll Browser reading list button → Keep this page offline, or nvll Sites tile → Keep offline."
+        },
+        {
+          "name": "Offline copy badge and online pages",
+          "what": "With no network, a kept page opens in nvll Browser with a small Offline copy badge. A saved site from nvll Sites opens in nvll Browser in a clean frame with the Offline copy badge. It also opens the offline copy if the live page fails to connect. When online, the page opens live.",
+          "how": "Open the kept page in nvll Browser, or click a saved site tile in nvll Sites, with no network and then with a network."
+        },
+        {
+          "name": "Offline shelf list",
+          "what": "Settings lists each offline item with its title, address, size and a Remove button. Remove deletes the saved copy and its folder.",
+          "how": "Settings → Offline shelf → Remove on an item."
+        },
+        {
+          "name": "Data and storage meter",
+          "what": "Settings shows how much disk each app data folder uses and how much each saved site uses for cache, site data and any offline copy. It shows a simple total, a small bar for each row and a Clear button for each app folder and saved site. Clear asks to confirm and names the exact folder or site before anything is removed.",
+          "how": "Settings → Data and storage → read the rows, then choose Clear on a row."
+        },
+        {
+          "name": "Clear app or site data",
+          "what": "Clear app data deletes only the contents of the named app data folder. Clear site data deletes cookies, local site data and any offline copy for that one saved site. Other folders and sites stay.",
+          "how": "Settings → Data and storage → Clear → read the confirm → Clear now or Cancel."
+        }
+      ]
     }
   ],
   "notIncluded": [],
   "history": [
+    {
+      "date": "2026-12-18",
+      "version": "0.8.0",
+      "title": "Home and Apps tabs, one app list, and nvll Browser as a download.",
+      "summary": "nvll Launcher is a shell with two tabs: Home with the clock, date, greeting, widgets and Continue where you left off, and Apps with one list of all 19 shelf apps. nvll Browser is a normal downloadable app again with its full feature set and its own version, and nvll Sites opens saved sites in nvll Browser in a clean frame. The separate shelf groups are gone.",
+      "points": [
+        "Two tabs only: Home and Apps",
+        "One Apps list with all 19 shelf apps, including nvll Browser",
+        "nvll Browser is a downloadable shelf app again (v1.5.0)",
+        "nvll Sites 1.2.0 opens saved sites in nvll Browser in a clean frame",
+        "No separate shelf groups or computer-only headings",
+        "Android app keeps its own tabs: Home, Browser and Apps"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "version": "0.7.0",
+      "title": "Full look refresh across the launcher, browser and Sites.",
+      "summary": "A cleaner look with near-black and grey surfaces, one type scale, softer corners, clearer buttons and hover states, tidy empty states and more even spacing. Home, Apps, nvll Browser, Settings, Sites, clipboard history, profiles, backups and the tray menu all use the same refreshed controls. Dark, Light, ink and High contrast themes stay readable, and purple marks focus, selection and the cursor only.",
+      "points": [
+        "Refreshed near-black and grey palette for Dark, Light and ink themes",
+        "One type scale, softer corners and even spacing on Home and Apps",
+        "Clearer buttons, hover states, focus rings and checkboxes",
+        "Refreshed Settings panel, clipboard history, profiles and tray menu",
+        "Matching browser pages, new tab and nvll Sites look",
+        "Settings panel fits the default window again"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "version": "0.6.0",
+      "title": "Data meter, offline shelf and local profiles.",
+      "summary": "Settings gains Data and storage with a bar and Clear button for each app folder and saved site, an Offline shelf list with size and Remove, and local profiles with one-click switching. A kept page or saved site opens in nvll Browser with an Offline copy badge when there is no network.",
+      "points": [
+        "Data and storage meter with total, bars and confirmed Clear for apps and saved sites",
+        "Keep offline for nvll Browser pages and nvll Sites tiles",
+        "Offline copy badge and live open when online",
+        "Offline shelf list with size and Remove",
+        "Local profiles with one-click switch from the avatar button and tray menu",
+        "Existing data becomes the Default profile on upgrade"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "version": "0.5.0",
+      "title": "Clipboard history, backups, Go back and crash rescue.",
+      "summary": "The launcher gains a local clipboard history panel, dated backups with restore, Go back rollback that keeps the last two versions, and crash rescue for the launcher, nvll Browser and apps.",
+      "points": [
+        "Clipboard history with pin, search, copy again and clear all",
+        "Backups in Settings with daily automatic backup, keep 7 and confirmed restore",
+        "Go back keeps the last two app versions and app data",
+        "Crash notes with version, time and last activity",
+        "nvll closed unexpectedly card with Continue and Dismiss",
+        "Full nvll Browser feature set carried into nvll Browser 1.5.0"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "version": "0.4.0",
+      "title": "Browser merged into the launcher (corrected in 0.8.0).",
+      "summary": "For a short time nvll Browser ran inside nvll Launcher and the shelf used two groups. Version 0.8.0 corrects this: nvll Browser is a separate downloadable app again and Apps is one list.",
+      "points": [
+        "Temporary merge of nvll Browser into nvll Launcher",
+        "Temporary two-group shelf",
+        "nvll Sites app and clean site frame",
+        "Corrected in 0.8.0"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "version": "0.3.0",
+      "title": "Home view, Continue where you left off and shared icons.",
+      "summary": "nvll Launcher opens on a starter Home page with a clock, greeting and live cards for now playing, tasks and downloads. It offers to reopen last session's apps and nvll Browser tabs, remembers each window's size and monitor, and uses the shared monochrome icon for every app.",
+      "points": [
+        "Home starter page and live widgets",
+        "Continue where you left off",
+        "18 shared monochrome icons",
+        "Themes and accent hue in nvll Settings",
+        "Window size, position and monitor memory"
+      ]
+    },
     {
       "date": "2026-12-16",
       "version": "0.2.9",

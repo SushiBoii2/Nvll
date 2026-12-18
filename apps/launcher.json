@@ -1,38 +1,42 @@
 {
   "channel": "stable",
-  "version": "0.2.9",
-  "releaseDate": "2026-12-16T16:05:22.425666+00:00",
+  "version": "0.8.0",
+  "releaseDate": "2026-12-17T22:57:19.6581728+00:00",
   "minSupportedVersion": "0.1.0",
   "architecture": "x64",
   "installer": {
-    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-launcher-0.2.9-x64-setup.exe",
-    "fileName": "nvll-launcher-0.2.9-x64-setup.exe",
-    "size": 69634560,
-    "sha256": "d5a4458cb44453e8e6ee7b2013939128e41b6adc8713a81cd8a7b83fe7188103"
+    "url": "https://github.com/SushiBoii2/Nvll/releases/download/nvll-1.1.0/nvll-launcher-0.8.0-x64-setup.exe",
+    "fileName": "nvll-launcher-0.8.0-x64-setup.exe",
+    "size": 72791040,
+    "sha256": "fb3e7e180f50f54a16efe375e9c654df50cf4ab4d094a0f09f7468e34891d7bc"
   },
   "releaseNotes": [
     {
       "type": "new",
-      "text": "The launcher now follows High contrast and the theme.txt user theme, writes local events for plugin hooks, and saves a local crash note on failure."
+      "text": "nvll Launcher now has two tabs: Home and Apps. Home shows the clock, date, greeting, widgets and Continue where you left off. Apps shows all apps in one list."
     },
     {
       "type": "new",
-      "text": "Autostart rules start chosen apps with the launcher and close them after the idle sleep time set in nvll Settings."
+      "text": "nvll Browser is a normal downloadable app on the shelf again. Install it with Get, then choose Open. It keeps the full browser features, including tabs, workspaces, split view, the notes panel, downloads, the vault, gestures, shortcuts, quiet mode, history, bookmarks, private windows and session restore."
     },
     {
-      "type": "fix",
-      "text": "The launcher keeps its data, apps and packs inside the portable folder when nvll-portable.flag is present."
+      "type": "change",
+      "text": "The two shelf groups are gone. There is no Windows apps or Computer only heading. Every shelf app installs and opens the same way."
+    },
+    {
+      "type": "change",
+      "text": "nvll Sites 1.2.0 opens a saved site in nvll Browser in a clean frame with a Back to Sites button. The rest of the launcher stays launcher-wide: themes, profiles, backups, Go back, crash rescue, the data and storage meter, the offline shelf, clipboard history, nvll Phone and nvll Sites."
     }
   ],
   "releaseNotesUrl": "https://sushiboii2.github.io/Nvll/#release-notes",
   "signature": {
     "algorithm": "RSA-PSS-SHA256",
     "keyId": "nvll-release-1",
-    "value": "hQyjR7RqSez8inOWYY84MANVOBwgiXG\u002Bd4uCYa\u002B6BqZ3V50fAZYPBAndOpXzJ96Re1gBa6eKsZufq/WULFXCv69t8oDpGkhSM3Gf30qiP5t3yDiGYGxXjRY1xWYIGRLcY\u002BkeeyMLHxF\u002BiUX7gKcBk3DCdcGzq4OBIpXBTVAIViFuyJWOpG4vscfsBuw8FJGG6sewyvhe0qFKCp4d\u002BOFFznbYRp/8DEOtbu1IZqj3OrSbc5S\u002BhRwSk3mEkH1wSu\u002B8RR9Ea70BLBcs9C9A5EtWhknazyUrsy0czv3yWTJ67A/WxY70\u002BoowKZK5NZGVRb7xr3nxI\u002BiBNrSlUKyUCcGd6CIDFEb9xM7T2BibLV\u002BOoiQOv\u002BGqQJzDl4RhSCMY3UjiLJ9FMSttI7dyqDmTaQCqkqwHUIyInV1Xz07cMnSpJAr41IRqkTdGcF2dK4c5vcTnicPUP882GqL1/ZJ81GUHefhojMlRx1O6/XyLpZh4Gq8xJ5nverTv4GtCSVqkB0Kq"
+    "value": "T\u002BCNgATq9QMKPLziD6sbaim8Xj5OiryNs2LAhuncy8sbhTN5JqbDSEMnJbBMhn7M\u002Bmf51eVbCs8xV2AlRDWiJsvunygWrE\u002Bc5RNHvDgLbDgzaJSxbe4fGa4kt4LFqO\u002BfIbMc08ovX5mI7aqgHYLW9tkrIZOW9CzcICUmKiOqiYdpW1LkdAN4s7I2rMpOLaPk0nyN31HQdX8UzMI2KAeIarXSKLFe5t1MgvBchODZ7nPe30a\u002BKKrotOAAtM812s1gaS/dmbxVjNZh2x55mPThsXVpzBLa24DPpOHC2QCIuCiaGAqUDMiYvxwarv6IQaer1OtUJiriCRdm6DbG4KeTMXUdkK1n/ry5IptMdgDWEVhlT3VRXJQWqRkkbXbB\u002BCZ1Nw/P1Jsj4QZYCP7hxbVuCPFP9nQ9Lrz2Baz5k81LcAJ\u002BR/Tsyg/MP504TWJIZe8mje6yhXcjd4opkqpEAOm5q4mlLMgegoQHiGXcgY8uldBamDITdjYlXjRyzeiXmXsa"
   },
   "architectureSignature": {
     "algorithm": "RSA-PSS-SHA256",
     "keyId": "nvll-release-1",
-    "value": "asxa/yxLVHaZMldFK0WNeJubpN1/sJOFzEoljB7Tx4rxTbwmsSsX2Y3zBNRzif2W5DPQSowmx3\u002B3MQipRsl/8LwoZS3z4Bz7uELp7lfVigJDqeTEtULdX\u002B/pA3\u002BDLxgj1PfV8ZneuTM5cMSmiUBvCImSm396N7R6dsLwQyIZopXiYukxCaT3tIX9zdY7llyJzIGHXNUsx9aS7setSKx4\u002B9GmFz9V9xYYaXwGZq\u002B35cvw/sZ0EIyYuPl\u002B9W0CU0zK41kIcUSgtmp3VjnKKI4\u002BYbHMiyHj1MnRLUMaR1Gh6m2GkTm4D4vFzJKihfjoUYiTiJpDfF/1m96zxxt8S1wAyFqsFlAS7dM\u002BK3XBnI2ZAW6PyseCUwAjzIjuVfXO8KVOowApoowj6x4q\u002B5GR0Qbzcm8LQ4VLFRKPQMngOf83ZgCKvGYlxRzop71UjTbKNLp\u002BRHtJw5R5tTARRFFJeoWxTm8sXnzrfcW\u002B8Hg9Y1Xl9G2yJ4kn7fIycRxwO8NF4Kd8"
+    "value": "fzLY9qTpyBQeYEwv3EBsDCU4X4JLAhbEQBm20rnc6YbZ0SatDm8iZU/E\u002BmOmaMAEIA\u002BDi9Of29bfJfOIJwrGAv4MQahUTerNhL94bQqtwP8ys3m\u002ByaANFQnpU8Iwb19H3gOzwI5Kx1ntLJhauCv5tQEdgJ67ki\u002BFj4EmQDfkMnf9LrptV68ptW8n992zsEzH0929/A0h\u002BnUyS2R7t4jzAPZg4rWLeldf2fRML2Xn8FTxrDeACL1YDVFS9T5TFcXMwR31Oxo6bcr\u002BPSoeEscOEQbwHzkQoMdT0OdpjKR9qBIOVr8WuwDlBtFFJXD9/bZcOiC25nCiwro4kTaVWlByhXa1QIoSlrVUMFMjsIDu/Kdz\u002B18gxleB5\u002BYTxGOtrEmDw\u002BIMsdVQAR0CgumhaYTgbcqgeTgMbhSuYxF6bddJG04TZ/j9LJH\u002BubliBzX/IIhfsEyNpMhViE2cOD6qLvDpMpCBoj9N2YcXEcA71xk2SMDNgVN\u002BMQ/eObUb5oVGO0bJ"
   }
 }

@@ -2,9 +2,9 @@
   "id": "read",
   "name": "nvll Read",
   "shortDescription": "A local PDF and EPUB reader with page navigation, zoom, contents, bookmarks and highlights saved to nvll Notes.",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "size": "66.3 MB",
-  "sizeBytes": 69522818,
+  "sizeBytes": 69540442,
   "sizeKind": "ZIP",
   "platform": "Windows x64",
   "source": "apps/read",
@@ -308,6 +308,17 @@
     "No search inside a book, no editing, no text-to-speech, no EPUB CSS layout, and no reopening of the last book at start. The app does not open itself from a PDF or EPUB file association unless you pass the file on the command line."
   ],
   "history": [
+    {
+      "date": "2026-12-17",
+      "version": "1.0.3",
+      "title": "Shared icon, window memory and theme support.",
+      "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+      "points": [
+        "Shared monochrome app icon",
+        "Window size, position and monitor memory",
+        "Follows built-in themes and accent hue"
+      ]
+    },
     {
       "date": "2026-12-16",
       "version": "1.0.2",

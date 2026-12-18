@@ -1,20 +1,20 @@
 {
   "id": "browser",
   "name": "nvll Browser",
-  "shortDescription": "A Windows browser around Microsoft Edge WebView2 with tabs, bookmarks, private windows and local data.",
-  "version": "1.4.3",
+  "shortDescription": "A quiet, private Windows browser with a refreshed near-black and grey look. Tabs, workspaces, split view, a notes panel, downloads, vault, gestures, shortcuts, quiet mode, history, bookmarks, private windows, session restore, built-in pages and a clean site frame for nvll Sites.",
+  "version": "1.5.0",
   "size": "70.3 MB",
-  "sizeBytes": 73676688,
+  "sizeBytes": 73724445,
   "sizeKind": "ZIP",
-  "platform": "Windows x64 and ARM64",
-  "source": "src/Nvll.Browser, src/Nvll.Core and web/",
+  "platform": "Windows x64",
+  "source": "src/Nvll.Browser",
   "guide": {
     "firstStart": [
-      "Open nvll Browser from the Start menu or from the nvll Launcher shelf.",
+      "Install nvll Browser from the nvll Launcher shelf by choosing Get on its tile, or unpack the release ZIP and open nvll-browser.exe.",
       "The start page opens with a search box, shortcut tiles and your recent pages.",
       "Type an address or search words in the address bar and press Enter.",
       "The three-dot menu holds the main tools. Press Ctrl+, to open Settings.",
-      "nvll keeps its data in your local app data folder, normally %LOCALAPPDATA%\\nvll."
+      "nvll Browser keeps its data in your local app data folder, normally %LOCALAPPDATA%\\nvll, in the browser folder of the current profile."
     ],
     "basicJob": {
       "title": "Open a site, bookmark it and find it again",
@@ -92,6 +92,24 @@
           "Press Enter to run the selected result. A tab result switches to that tab, a bookmark or page loads in a new tab, and a setting opens its section in Settings.",
           "Type an address or search words that are not in the list and press Enter on Open to navigate or search with the default engine.",
           "Press Esc or Ctrl+K to close the command bar without running anything. It works with the keyboard only."
+        ]
+      },
+      {
+        "title": "Save a workspace, split the view and keep a note beside the page",
+        "steps": [
+          "Open the tabs you want to keep, then open the tab menu and choose Save the current tabs as a workspace. Name it and choose Save.",
+          "Open the workspace from the same menu to bring those tabs back in one click. Manage workspaces opens the saved list.",
+          "Choose Split view in the tab menu to show two pages side by side. Use the split view controls to switch pages or close the split.",
+          "Open the notes panel from the notes button to keep a note beside the page, then save the note or export your notes.",
+          "Change your shortcuts and mouse gestures in Settings → Shortcuts & gestures. Turn on Quiet mode from the toolbar or with its shortcut to hide the browser bars."
+        ]
+      },
+      {
+        "title": "Open a saved site from nvll Sites in a clean frame",
+        "steps": [
+          "Open nvll Sites and click a saved site tile.",
+          "nvll Browser opens the site in a clean frame with no browser bars. A small bar at the top shows the site name.",
+          "Choose Back to Sites in the bar to return to nvll Sites. With no network, an Offline copy badge shows when the kept copy is used."
         ]
       }
     ]
@@ -230,6 +248,21 @@
           "name": "Focus timer options",
           "what": "Play a sound when time ends plays a Windows sound at the end. Block these sites while the timer runs shows a This site is paused for focus page for the listed sites while the timer runs and is not paused. One site per line; subdomains are included; up to 20 sites.",
           "how": "Focus timer popup → option boxes and site list."
+        }
+      ]
+    },
+    {
+      "name": "Saved sites and clean frame",
+      "items": [
+        {
+          "name": "Open a saved site from nvll Sites",
+          "what": "A saved site tile in nvll Sites opens the site in nvll Browser in a clean frame with no browser bars. A small bar at the top shows the site name and a Back to Sites button, plus an Offline copy badge when the kept copy is used. nvll Browser opens as its own window.",
+          "how": "In nvll Sites, click a site tile. In nvll Browser, choose Back to Sites in the top bar to return to nvll Sites."
+        },
+        {
+          "name": "Offline saved sites",
+          "what": "With no network, a tile with a kept copy opens in nvll Browser in the clean frame with an Offline copy badge. The kept copy also opens if the live page fails to connect. When online, the site opens live. Choose Keep offline in nvll Sites to save the title, text and links locally.",
+          "how": "Choose Keep offline on a site tile in nvll Sites, then click the tile with no network."
         }
       ]
     },
@@ -952,7 +985,7 @@
         },
         {
           "name": "Download and install an update",
-          "what": "Download update saves the installer and checks it against the signed SHA-256. Install and restart starts the updater, closes nvll and restarts it. The updater runs the new build's self-test and restores the previous version if the start fails. Works only in the installed copy. A copy installed by nvll Launcher shows nvll Launcher handles updates and hides these controls.",
+          "what": "Download update saves the installer and checks it against the signed SHA-256. Install and restart starts the updater, closes nvll and restarts it. The updater runs the new build's self-test and restores the previous version if the start fails. Works only in the installed copy. A copy installed from the nvll Launcher shelf shows that nvll Launcher handles updates and hides these controls; use Update on the nvll Browser tile.",
           "how": "Settings → Updates → Download update, then Install and restart."
         },
         {
@@ -973,7 +1006,7 @@
         },
         {
           "name": "Update manifests by architecture",
-          "what": "x64 reads releases/stable.json (currently 1.4.1) and ARM64 reads releases/stable-arm64.json (currently 1.3.0). A manifest for the other architecture is rejected.",
+          "what": "x64 reads releases/stable.json (currently 1.5.0) and ARM64 reads releases/stable-arm64.json (currently 1.3.0). A manifest for the other architecture is rejected.",
           "how": "Automatic."
         },
         {
@@ -983,7 +1016,7 @@
         },
         {
           "name": "About nvll Browser page",
-          "what": "Shows the version, Windows architecture, rendering engine, OS, install folder and profile and data path. It shows a note when nvll Launcher installed this copy. Buttons open the nvll website, release notes, the data folder and the logs folder.",
+          "what": "Shows the version, Windows architecture, rendering engine, OS, install folder and profile and data path. It shows a note when this copy was installed from the nvll Launcher shelf. Buttons open the nvll website, release notes, the data folder and the logs folder.",
           "how": "Type nvll://about in the address bar."
         },
         {
@@ -1157,6 +1190,31 @@
     "The Reload tooltip and tab menu show Ctrl+R, but Ctrl+R is not bound in the code. Reload is F5 by default (configurable in Settings → Shortcuts & gestures). The docs state F5 and note the mismatch."
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "version": "1.5.0",
+      "title": "Back as its own download, with the refreshed look.",
+      "summary": "nvll Browser is a separate shelf app again, with its own release. It keeps the full feature set and the refreshed near-black and grey look, and opens a saved site from nvll Sites in a clean frame with no browser bars.",
+      "points": [
+        "Separate downloadable app on the nvll Launcher shelf",
+        "Refreshed near-black and grey look with purple focus and selection",
+        "Tabs, workspaces, split view, notes panel, downloads, vault and private windows",
+        "Quiet mode, gestures, shortcuts, history, bookmarks and session restore",
+        "Clean site frame with Back to Sites for nvll Sites"
+      ]
+    },
+    {
+      "date": "2026-12-17",
+      "version": "1.4.4",
+      "title": "Shared icon, window memory and tab restore.",
+      "summary": "nvll Browser uses the shared browser glyph in its window, tab and tray, reopens at its last size, position and monitor, and accepts --restore-last to bring back the previous tabs. It follows the shared themes and accent hue.",
+      "points": [
+        "Shared Browser globe icon",
+        "Reopens at saved size and position",
+        "Restores tabs with --restore-last",
+        "Follows built-in themes and accent hue"
+      ]
+    },
     {
       "date": "2026-12-16",
       "version": "1.4.3",

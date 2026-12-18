@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="A local start page with today's date, Open Tasks, recent files, pinned Notes and one search box that finds across Tasks, Notes, Files and Board. Version 1.0.2, 66.3 MB ZIP. Every function and a short guide.">
-  <meta name="theme-color" content="#0F0F10">
+  <meta name="description" content="A local start page with today's date, Open Tasks, recent files, pinned Notes and one search box that finds across Tasks, Notes, Files and Board. Version 1.0.3, 66.3 MB ZIP. Every function and a short guide.">
+  <meta name="theme-color" content="#0B0B0C">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/home.html">
   <title>nvll Home documentation — nvll</title>
@@ -62,12 +62,15 @@
     <section class="docs-hero">
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll Home</span></p>
-        <h1 class="docs-title">nvll Home</h1>
+        <div class="docs-hero__titlerow">
+          <span class="docs-hero__icon"><span class="app-icon app-icon--xl" style="--icon: url('../assets/app-icons/nvll-home.svg')" aria-hidden="true"></span></span>
+          <h1 class="docs-title">nvll Home</h1>
+        </div>
         <p class="docs-lede">A local start page with today's date, Open Tasks, recent files, pinned Notes and one search box that finds across Tasks, Notes, Files and Board.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="home" data-doc-field="version">1.0.2</dd>
+            <dd data-doc-app="home" data-doc-field="version">1.0.3</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -366,10 +369,26 @@
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-1-0-3" data-app="home" data-version="1.0.3">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll Home</span>
+              <div class="timeline__version"><span>v1.0.3</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-17">Dec 17, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Shared icon, window memory and theme support.</h3>
+              <p>This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.</p>
+              <ul class="timeline__points">
+                <li>Shared monochrome app icon</li>
+                <li>Window size, position and monitor memory</li>
+                <li>Follows built-in themes and accent hue</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-1-0-2" data-app="home" data-version="1.0.2">
             <div class="timeline__meta">
               <span class="timeline__app">nvll Home</span>
-              <div class="timeline__version"><span>v1.0.2</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v1.0.2</span></div>
               <time datetime="2026-12-16">Dec 16, 2026</time>
             </div>
             <div class="timeline__body">
@@ -460,8 +479,8 @@
             <li><a href="files.html">nvll Files</a></li>
             <li><a href="notes.html">nvll Notes</a></li>
             <li><a href="editor.html">nvll Editor</a></li>
-            <li><a href="video.html">nvll Video</a></li>
             <li><a href="tasks.html">nvll Tasks</a></li>
+            <li><a href="video.html">nvll Video</a></li>
             <li><a href="player.html">nvll Player</a></li>
             <li><a href="terminal.html">nvll Terminal</a></li>
             <li><a href="read.html">nvll Read</a></li>
@@ -474,6 +493,7 @@
             <li><a href="today.html">nvll Today</a></li>
             <li><a href="journal.html">nvll Journal</a></li>
             <li><a href="phone.html">nvll Phone</a></li>
+            <li><a href="sites.html">nvll Sites</a></li>
           </ul>
         </div>
 

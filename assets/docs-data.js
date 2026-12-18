@@ -1,12 +1,1383 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-18T09:35:37.647Z",
+  "generated": "2026-12-18T09:49:43.066Z",
   "apps": [
+    {
+      "id": "os",
+      "name": "nvll OS",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.46.",
+      "version": "0.3.46",
+      "size": "9.2 MB",
+      "sizeKind": "ISO",
+      "platform": "x86-64 UEFI",
+      "href": "os.html",
+      "guide": {
+        "firstStart": [
+          "Download nvll-os-0.3.46.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
+          "Start the virtual machine. Close the About window to see the desktop.",
+          "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
+          "Detach the ISO from the optical drive and boot the virtual machine again. It now starts from the disk and keeps files across reboots."
+        ],
+        "basicJob": {
+          "title": "Boot the desktop and open an app",
+          "steps": [
+            "Start nvll OS from the ISO or from an installed disk. The desktop opens with the target 1024x768 display when the firmware lists it.",
+            "Close the About window. The desktop has icons, the task bar along the bottom and the nvll button at the left.",
+            "Click the nvll button or press F10 to open the start menu.",
+            "Use Up and Down to pick an app, then press Enter or Space. Files, Editor, Terminal, Settings and other installed apps are in the list.",
+            "To open a second window of Files, Editor, Notes, Terminal, Browser or an installed extension, use New window in the start menu or desktop right-click menu, Shift+click its desktop icon, or open it again from Launcher. The task bar gives each window its own button and number (Files 2, Editor 2).",
+            "Drag a title bar to move a window. Drag an edge or corner to resize it. Use the title buttons to minimise, maximise or restore, and close.",
+            "Right-click empty desktop for New folder, New window, Settings, Display 150%/100% and About."
+          ]
+        },
+        "tasks": [
+          {
+            "title": "Get the ISO and read the update manifest",
+            "steps": [
+              "Open the nvll OS section of this site, or open docs/os.html and use the Download ISO link.",
+              "Compare the SHA-256 of the file with the value printed on the site and in os/stable-os.json.",
+              "The updater reads https://sushiboii2.github.io/Nvll/os/stable-os.json over HTTPS to find the latest version, size, URL and SHA-256."
+            ],
+            "anchor": "task-1"
+          },
+          {
+            "title": "Install nvll OS to a disk",
+            "steps": [
+              "Add a 64 MB or larger disk to the virtual machine as the IDE primary master, and boot the ISO.",
+              "Open Terminal, type install and read the disk name and size it shows.",
+              "Type install yes. The installer writes a GPT, an EFI system partition and an nvlfs file system, and rewrites the whole disk.",
+              "Shut down the virtual machine, detach the ISO and start again. The disk boots on its own and keeps files and updates."
+            ],
+            "anchor": "task-2"
+          },
+          {
+            "title": "Use the desktop from the keyboard",
+            "steps": [
+              "Press F10 to open the start menu. Use Up and Down, then Enter or Space to open the selected row. Esc closes the menu.",
+              "Press Alt+Tab to cycle through open windows. Press Alt+F4 to close the focused window.",
+              "Press F6 to move focus to the task bar. Left and Right move between the nvll button and the window buttons. Enter or Space presses the button, and Esc leaves the task bar.",
+              "In the start menu, the Display row switches between 150% and 100%.",
+              "Press Ctrl+Shift+Esc to open Task Manager or bring it to the front."
+            ],
+            "anchor": "task-3"
+          },
+          {
+            "title": "Change display scale and time",
+            "steps": [
+              "Open Settings from the desktop icon, the start menu, the task bar Settings button or by clicking the tray clock.",
+              "On Display, click 100% or 150%. At 150% a 1024x768 screen becomes a 682x512 logical screen with a 682x480 desktop. Back at 100%, windows return to their saved rectangles.",
+              "On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time."
+            ],
+            "anchor": "task-4"
+          },
+          {
+            "title": "Install or remove an extension",
+            "steps": [
+              "Open nvll Launcher from its desktop icon, start menu row or task bar button.",
+              "Press F2 or click the Extensions tab. Up and Down select an optional app.",
+              "Press Enter or click Install on the selected extension, for example nvll Tasks. Its name is saved in /extensions.txt and its icon, start menu row and Launcher cell appear.",
+              "To remove it, select it on the Extensions page and choose Remove. Removing asks first, closes its window and removes its icons, but keeps its files on disk."
+            ],
+            "anchor": "task-5"
+          },
+          {
+            "title": "Check for and apply an update",
+            "steps": [
+              "Connect the network card (Intel PRO/1000 MT Desktop in VirtualBox, or e1000 in QEMU). Open Terminal and run update check. It prints your version and the latest version on the public site.",
+              "Run update download. It fetches the ISO and compares its SHA-256 with stable-os.json. A bad or missing hash is refused with a plain message.",
+              "Run update apply. It hashes the image again, writes a backup, writes and verifies the new kernel, swaps it in and leaves user files untouched.",
+              "Reboot to finish. If the apply was cut short or the new kernel fails its check, the loader starts the old kernel and shows a plain fallback line at the top of the desktop."
+            ],
+            "anchor": "task-6"
+          },
+          {
+            "title": "Inspect an app and end it with Task Manager",
+            "steps": [
+              "Press Ctrl+Shift+Esc, or open Task Manager from its desktop icon, Start menu, Launcher or task bar button.",
+              "On Processes, click a column header to sort, click the search box or press / or Ctrl+F and type to filter, and click a row to see its details.",
+              "Click End task or press Delete on the selected app, then confirm with Enter or End task. Every window of that app closes; Esc or Cancel keeps them.",
+              "Open Performance to watch the CPU, heap memory, disk and network curves from real kernel counters, and About for the version, processor, memory totals, uptime and the read list."
+            ],
+            "anchor": "task-7"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "name": "Get nvll OS and install",
+          "anchor": "group-get-nvll-os-and-install",
+          "items": [
+            {
+              "name": "What nvll OS is",
+              "what": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, nvlfs file system, shell, memory allocator, network stack and updater. Almost all of it is written in .nvl, the system's own language. The source is closed. It boots on UEFI only, not on legacy BIOS.",
+              "how": "Read this page, then download the ISO from the nvll OS section of the site or from the download block above.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-1"
+            },
+            {
+              "name": "Download the ISO",
+              "what": "nvll-os-0.3.46.iso is a bootable UEFI image, 9,623,552 bytes (9.2 MB), with SHA-256 f20c8c4d13bada8381fd59c818753eaf493d9976323929309a6b55dcca9c4167. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.46.iso.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-2"
+            },
+            {
+              "name": "Stable update manifest",
+              "what": "os/stable-os.json on the public site is the manifest the updater reads. It holds the latest version, ISO URL, file size, SHA-256 and a short notes token.",
+              "how": "Open https://sushiboii2.github.io/Nvll/os/stable-os.json or run update check in Terminal.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-3"
+            },
+            {
+              "name": "Virtual machine settings",
+              "what": "Use a 64-bit x86 virtual machine with UEFI firmware (EFI), 256 MB RAM or more, and a 64 MB or larger disk on the IDE primary master for installs. Put the ISO in the optical drive. QEMU with OVMF is the tested path. The VirtualBox steps are written down and the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB, but the current builds are not tested here on VirtualBox.",
+              "how": "Create a new VM, enable EFI, add 256 MB RAM, attach the ISO to the optical drive and start it.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-4"
+            },
+            {
+              "name": "VirtualBox network adapter",
+              "what": "In VirtualBox, set Adapter 1 to NAT and Adapter Type to Intel PRO/1000 MT Desktop. That is the e1000 card the tested driver takes. The default PCnet-FAST III is detected, but its receive path stalls after one frame.",
+              "how": "Settings, Network, Adapter 1: tick Enable Network Adapter, attach to NAT, choose Intel PRO/1000 MT Desktop.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-5"
+            },
+            {
+              "name": "QEMU settings",
+              "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.46.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-6"
+            },
+            {
+              "name": "Install to a disk",
+              "what": "The install command writes a GPT, a FAT16 EFI system partition of 8 MiB and nvlfs in the rest of the disk. It rewrites every sector of the disk it names, so the disk must be blank or safe to erase. A disk smaller than about 6 MiB is refused. Files survive updates, but install does not keep an old file system.",
+              "how": "Open Terminal, type install, read the disk name and size, then type install yes. Shut down, detach the ISO, and boot the disk again.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-7"
+            },
+            {
+              "name": "First boot and display",
+              "what": "The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100% or 150%. At 150% a 1024x768 screen is a 682x512 logical screen with a 682x480 desktop.",
+              "how": "Start the VM and close the About window. Check the resolution in the boot banner and the scale in Settings, Display.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-8"
+            }
+          ]
+        },
+        {
+          "name": "Desktop and windows",
+          "anchor": "group-desktop-and-windows",
+          "items": [
+            {
+              "name": "Desktop",
+              "what": "A monochrome desktop with fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, New window, Settings, Display 150%/100% and About.",
+              "how": "Click an icon to select it and double-click or press Enter to open it. Right-click an icon for Open and New window. Right-click empty desktop for the desktop menu.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-9"
+            },
+            {
+              "name": "Task bar",
+              "what": "Shows the nvll mark, one button for each open window, and a tray with local time and date, network dot and Settings button. Each button names its window; same-app windows are numbered (Files 1, Files 2, Editor 1: ...) and use compact labels such as Fi2 or Te1 when the button is narrow. Click a window button to focus and raise its window. Click the focused window's button again to minimise it. Click a minimised window's button to restore it. The clock opens Settings on Time.",
+              "how": "Use the task bar buttons with the mouse, or press F6 to focus the task bar and Left/Right plus Enter or Space.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-10"
+            },
+            {
+              "name": "Start menu",
+              "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, and a Display 150%/100% row. When all six extensions are installed, the menu fits at 150% too.",
+              "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-11"
+            },
+            {
+              "name": "Move a window",
+              "what": "Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 150% to 100%.",
+              "how": "Press and drag the title bar with the left mouse button.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-12"
+            },
+            {
+              "name": "Resize a window",
+              "what": "Drag any edge or corner to resize. The smallest window is 200x140, and the window is clamped to the desktop.",
+              "how": "Press and drag an edge or corner with the left mouse button.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-13"
+            },
+            {
+              "name": "Focus and raise a window",
+              "what": "Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are 12 window slots; Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once, each with its own state, while About, Settings, Compress, Read, Player and Launcher stay single-window. When all 12 slots are full, a new window shows the plain line no room for another window and the system keeps running.",
+              "how": "Click the window or its task bar button. Press Alt+Tab to cycle through visible windows.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-14"
+            },
+            {
+              "name": "Several windows of one app",
+              "what": "Files, Editor, Notes, Terminal, Browser and the extensions Tasks, Journal, Today, Search, Board and Tables can each have several windows at once. Each window keeps its own state: folder and marks in Files, text, cursor, unsaved mark and undo in Editor, open note in Notes, cwd, history and scrollback in Terminal, page, scroll and history in Browser, and each extension its own view. Closing one window does not disturb the others, and saving one Editor never overwrites another unsaved text.",
+              "how": "Use New window in the start menu or desktop right-click menu, right-click an icon and choose New window, Shift+click or double-click its desktop icon, or open the app again from Launcher. The task bar gives each window a numbered button.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-15"
+            },
+            {
+              "name": "Minimise, maximise and close",
+              "what": "Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners.",
+              "how": "Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-16"
+            },
+            {
+              "name": "Alt+Tab and Alt+F4",
+              "what": "Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window.",
+              "how": "Press Alt+Tab or Alt+F4 from the desktop or any focused window.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-17"
+            },
+            {
+              "name": "Keyboard basics",
+              "what": "The keyboard is PS/2 scan code set 1 with a US English layout only. Typing goes to the focused window. Files, Editor, Terminal, Notes and other text apps take printable keys, Backspace, Delete, Enter, Tab and arrows. F6 focuses the task bar, F10 opens the start menu, and Esc closes menus and dialogs. There is no keyboard layout switch.",
+              "how": "Use Tab and arrows in fields, Enter to confirm, Esc to cancel. Use the shortcuts printed in each app footer.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-18"
+            },
+            {
+              "name": "Mouse basics",
+              "what": "The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
+              "how": "Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-19"
+            }
+          ]
+        },
+        {
+          "name": "Settings",
+          "anchor": "group-settings",
+          "items": [
+            {
+              "name": "Open Settings",
+              "what": "One window with five sections on the left: Display, Time, Network, Storage and About. The task bar Settings button, the start menu row, the Settings desktop icon, the desktop right-click menu and the tray clock all open it.",
+              "how": "Click Settings or press Enter on Settings in the start menu. Up/Down moves between sections, Left/Right changes a value and Enter activates a button.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-20"
+            },
+            {
+              "name": "Display scale",
+              "what": "100% or 150%. 150% scales the whole desktop, including windows, text, desktop icons, start menu and task bar. Going from 150% back to 100% restores each window to its saved rectangle and clamps it to the screen. The scale is saved in /settings.txt as scale=100 or scale=150.",
+              "how": "Settings, Display, click 100% or 150%. The shell command scale [100|150] also works.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-21"
+            },
+            {
+              "name": "Time zone",
+              "what": "Whole-hour presets plus India (+5:30), Nepal (+5:45), Adelaide (+9:30) and Chatham (+12:45). The task bar clock, Settings Time, Journal, Today and Compress use the saved zone. Whole hours are stored in tz= and extra minutes in tz_min= in /settings.txt.",
+              "how": "Settings, Time, click a time zone row or use the arrow controls. The footer confirms the saved zone.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-22"
+            },
+            {
+              "name": "Daylight saving",
+              "what": "Named rules: off, Australia (Sydney), Europe (London) and US (New York). The rule adds one hour inside the summer dates for the current year. Settings Time shows the rule and the active UTC offset, for example active now: UTC+11 for Sydney.",
+              "how": "Settings, Time, Daylight saving, choose DST with the arrow controls.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-23"
+            },
+            {
+              "name": "NTP time sync",
+              "what": "The system syncs once at start after the network is up, and Settings Time has a Sync time now button. The SNTP client asks pool.ntp.org on UDP port 123 with a 5-second timeout and checks the 48-byte reply. On success it sets the clock, shows time sync ok and saves UTC to the CMOS real-time clock. On failure it shows time sync failed and keeps the current time.",
+              "how": "Settings, Time, Sync time now. Connect a network card first.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-24"
+            },
+            {
+              "name": "Network DHCP",
+              "what": "Shows the detected adapter, link state, IP address, gateway and DNS. DHCP is the default mode and saves net=dhcp in /settings.txt. Run DHCP asks the network for an address again.",
+              "how": "Settings, Network, click Run DHCP.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-25"
+            },
+            {
+              "name": "Network static IP",
+              "what": "Choose Static to edit Address, Mask, Gateway and DNS. Bad values show plain errors: invalid IP address, invalid subnet mask, invalid gateway, invalid DNS server or gateway is not in the subnet. Save static writes net=static with ip=, mask=, gw= and dns= to /settings.txt. A fresh boot applies the saved static values; bad saved values fall back to DHCP.",
+              "how": "Settings, Network, click Static, click a value to edit it, then click Save static.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-26"
+            },
+            {
+              "name": "Storage",
+              "what": "Shows the disk size and model, used and free space, and file count. On a memory disk it warns memory disk: settings are not kept. A real installed disk stores settings in /settings.txt.",
+              "how": "Settings, Storage.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-27"
+            },
+            {
+              "name": "About",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.46. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "how": "Settings, About.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-28"
+            },
+            {
+              "name": "Saved settings",
+              "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, net, ip, mask, gw and dns.",
+              "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-29"
+            }
+          ]
+        },
+        {
+          "name": "Default apps",
+          "anchor": "group-default-apps",
+          "items": [
+            {
+              "name": "Files",
+              "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete deletes with a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder.",
+              "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-30"
+            },
+            {
+              "name": "Editor",
+              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use a 4096-byte shared clipboard; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.",
+              "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-31"
+            },
+            {
+              "name": "Terminal",
+              "what": "Runs the nvll shell commands in a window. It keeps 256 lines of scrollback; Shift+PageUp and Shift+PageDown move through history. Ctrl+V pastes the shared clipboard and skips CR/LF. Commands include ls, cd, pwd, cat, write, mkdir, rm, format, disks, df, net, dhcp, dns, ping, fetch, https, https12, time, about, scale, install, update check, update download, update apply, update debug and crypto. A raw text shell is the fallback when the display is too small for the desktop.",
+              "how": "Open Terminal from the desktop icon, start menu or Launcher. Type help for the command list.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-32"
+            },
+            {
+              "name": "Settings",
+              "what": "The Settings app described in the Settings section: Display, Time, Network, Storage and About. It also opens from the tray clock, task bar button and desktop menu.",
+              "how": "Open Settings from the desktop icon, start menu, task bar or Launcher.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-33"
+            },
+            {
+              "name": "Notes",
+              "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory.",
+              "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-34"
+            },
+            {
+              "name": "Compress",
+              "what": "Has a file browser and a ZIP archive viewer. It makes standard stored-method ZIP files with folders and CRC-32. Enter on a .zip opens the viewer. E extracts all entries, X extracts the selected entry to a chosen folder. Bad CRC, unsupported methods and unsafe names such as ../evil.txt are refused with plain messages. Existing files are not overwritten.",
+              "how": "Open Compress from the desktop, start menu or Launcher. Space marks files, C or F2 asks for an archive name, and Enter opens an archive.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-35"
+            },
+            {
+              "name": "Read",
+              "what": "A read-only text viewer. The left library pane browses folders and the right pane shows text wrapped to the window. + and - change text size between 1x, 1.5x and 2x. The wheel and scroll bar move through the file. The footer shows the file name, line and total wrapped lines. Text files over 64 KiB are refused with a plain message.",
+              "how": "Open Read from the desktop, start menu or Launcher, or press V on a text file in Files.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-36"
+            },
+            {
+              "name": "Player",
+              "what": "Views PNG and BMP images and plays PCM WAV sound through the AC97 driver. Images are fitted inside the window and can be zoomed and panned. Caps: 1 MiB per image, 1024 pixels per side and 1,048,576 pixels. WAV must be PCM 8-bit or 16-bit, mono or stereo. Other files show open failed: not supported.",
+              "how": "Open Player from the desktop, start menu or Launcher, or press Enter on a .png, .bmp or .wav file in Files.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-37"
+            },
+            {
+              "name": "Browser",
+              "what": "A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS with the same TLS client, certificate checks and nine pinned roots as the updater. The TLS client offers TLS 1.3 with ChaCha20-Poly1305 or AES-128-GCM and TLS 1.2 ECDHE AES-GCM. It follows a few redirects and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 1 MiB of HTML; rendered text stops at 256 KiB and 64 links are kept. A bad certificate shows the plain line page failed: TLS failed. Alt+Left or Backspace on the page goes back; F1 shows help. A tab bar above the address bar shows open tabs with short titles and marks the active tab. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; switching tabs restores the page and scroll. Ctrl+T opens a blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar, and Ctrl+click or middle-click on a link opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running.",
+              "how": "Open Browser from the desktop, start menu or Launcher. Type an address or follow a link in the active tab; use the tab bar, its x buttons or the tab keys to manage tabs.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-38"
+            },
+            {
+              "name": "Browser tabs",
+              "what": "Each Browser window has a tab bar with short tab titles; the active tab is marked. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list, so switching tabs restores the page and scroll. Ctrl+T opens a new blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, and Ctrl+L focuses the address bar. Ctrl+click or middle-click on a link in the links list opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running. Each tab owns one heap block that returns to a Browser free list and is reused when the tab closes.",
+              "how": "Click a tab to switch and its x to close it, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab and Ctrl+L. Ctrl+click or middle-click a link in the links list to open it in a new tab.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-39"
+            },
+            {
+              "name": "Launcher",
+              "what": "Shows a 3-column grid of installed apps with a search box. Click or Enter opens an app; arrow keys move the selection. The search box filters as you type; F5 or Esc clears it. The footer shows how many apps are installed. F2 or the Extensions tab opens the Extensions page. The grid pages when more apps are installed.",
+              "how": "Open Launcher from the desktop icon, start menu or task bar button. Press F2 for Extensions.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-40"
+            },
+            {
+              "name": "Task Manager",
+              "what": "Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. At 150% the table uses compact columns so the details panel fits.",
+              "how": "Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-41"
+            }
+          ]
+        },
+        {
+          "name": "Extensions",
+          "anchor": "group-extensions",
+          "items": [
+            {
+              "name": "How extensions work",
+              "what": "Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Extensions page lists them all. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Launcher grid. The Launcher grid pages when all six are installed.",
+              "how": "Open Launcher, then press F2 or click Extensions.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-42"
+            },
+            {
+              "name": "Install an extension",
+              "what": "Select an optional app on the Extensions page and choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Launcher cell appear. Tasks opens a to-do list, Journal opens daily entries, and so on.",
+              "how": "Launcher, Extensions page, select the extension with Up/Down, then press Enter or click Install.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-43"
+            },
+            {
+              "name": "Remove an extension",
+              "what": "Select an installed extension on the Extensions page and choose Remove. It asks first. Removing closes its window and removes its desktop icon, start menu row and Launcher cell. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.",
+              "how": "Launcher, Extensions page, select the extension, choose Remove and confirm with Enter or click Remove.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-44"
+            },
+            {
+              "name": "Tasks",
+              "what": "A simple to-do list stored in /tasks.txt. A or N adds an item, Space or Enter marks it done, Delete asks before removing it, and F5 reloads. When Tasks is not installed, the file stays safe on disk. Tasks survives reboot.",
+              "how": "Install Tasks from Launcher, Extensions, then open it from the desktop, start menu or Launcher.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-45"
+            },
+            {
+              "name": "Journal",
+              "what": "Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Entries over 65536 bytes show the plain line entry too large (max 65536 bytes). Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.",
+              "how": "Install Journal from Launcher, Extensions, then open it and press Ctrl+N to start today's entry.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-46"
+            },
+            {
+              "name": "Today",
+              "what": "A read-only home dashboard. It shows a greeting based on the local hour, the open task count and the latest journal entry. It reads the same files as Tasks and Journal. If one is not installed its section says so. F5 refreshes the view.",
+              "how": "Install Today from Launcher, Extensions, then open it from the desktop, start menu or Launcher.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-47"
+            },
+            {
+              "name": "Search",
+              "what": "A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.",
+              "how": "Install Search from Launcher, Extensions, then open it, type a word and press Enter.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-48"
+            },
+            {
+              "name": "Board",
+              "what": "A whiteboard drawn with the mouse on a 640x360 canvas. The toolbar holds pen colours (background, white, muted grey and dark purple) and save/load actions. Mouse press, drag and release draw straight segments. Save writes /board.bmp as a real 24-bit BMP; Load reads it back.",
+              "how": "Install Board from Launcher, Extensions, then open it, pick a colour and drag on the canvas.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-49"
+            },
+            {
+              "name": "Tables",
+              "what": "A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. The footer shows a cell view line with the full value of the selected cell and a position counter; Shift+Left and Shift+Right scroll the focused cell in 8-character steps, and Enter/F2 opens a wide edit input across the window. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width; the grid itself does not scroll sideways, but the cell view line and horizontal table scroll of the focused cell show and edit the full value.",
+              "how": "Install Tables from Launcher, Extensions, then open a .csv file from its file list.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-50"
+            }
+          ]
+        },
+        {
+          "name": "Safe updates",
+          "anchor": "group-safe-updates",
+          "items": [
+            {
+              "name": "update check",
+              "what": "Reads os/stable-os.json over HTTPS and compares the latest version with the running version. It prints the manifest URL, latest version and ISO size, then you have X, latest is Y or up to date. A manifest without a usable 64-hex sha256 is refused with could not read the manifest: the manifest has no 64-hex sha256= line. Connect the network card and run dhcp first if needed.",
+              "how": "Open Terminal and type update check.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-51"
+            },
+            {
+              "name": "update download",
+              "what": "Fetches the latest ISO from the public site into a temporary file on disk, prints progress, computes the SHA-256 of the file on disk and compares it with the manifest. A match prints hash matches the release manifest and saves /nvll-<version>.iso. A mismatch prints update failed: bad hash, deletes the download and leaves the disk unchanged. A bad or missing manifest hash is refused before download.",
+              "how": "Open Terminal and type update download.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-52"
+            },
+            {
+              "name": "update apply",
+              "what": "Hashes the verified image again. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses if no verified image is ready. The update command checks, downloads, verifies and offers to apply in one flow.",
+              "how": "Open Terminal and type update apply, then reboot. The command update runs the whole flow.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-53"
+            },
+            {
+              "name": "Backup and fallback",
+              "what": "The loader is a small stable stub that checks NVLL.KER against NVLL.SHA before starting the kernel. If the kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG or a temp file remains from a cut-short apply, it starts the old kernel and shows last update incomplete: old version is running. The line is printed on firmware console, COM1 and at the top of the desktop. A clean boot deletes the marker. Rerun update check, update download and update apply to finish.",
+              "how": "Read the line at the top of the desktop or on the console. Reboot and run the update again after an incomplete apply.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-54"
+            },
+            {
+              "name": "Update messages",
+              "what": "Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; and the loader lines last update failed: old version is running and last update incomplete: old version is running.",
+              "how": "Read the Terminal output or the line at the top of the desktop.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-55"
+            }
+          ]
+        },
+        {
+          "name": "Known limits",
+          "anchor": "group-known-limits",
+          "items": [
+            {
+              "name": "Editor and text caps",
+              "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
+              "how": "Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-56"
+            },
+            {
+              "name": "Browser tab limits",
+              "what": "A Browser window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap. Each tab has 1 MiB of HTML, 256 KiB of rendered text and 64 links. Closing a tab returns its block to a Browser free list and new tabs reuse it; the kernel heap high-water mark does not shrink. When the cap is reached a new tab shows the plain line no room for another tab and the system keeps running.",
+              "how": "Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-57"
+            },
+            {
+              "name": "Keyboard and input limits",
+              "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB.",
+              "how": "Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-58"
+            },
+            {
+              "name": "Network and TLS limits",
+              "what": "There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses nine pinned roots and speaks TLS 1.3 (ChaCha20-Poly1305 or AES-128-GCM, x25519 or P-256) and TLS 1.2 (ECDHE secp256r1 with AES-128/256-GCM and SHA-256/384). It does not implement TLS 1.3 AES-256-GCM-SHA384, HelloRetryRequest, CBC or RSA key exchange. Certificate chains stop at 16 certificates and 48 KiB, handshake messages at 49,152 bytes and the transcript at 81,920 bytes. The CRL fetcher buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded; the Browser does not fetch CRLs. It does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.",
+              "how": "Use an e1000 adapter. Ordinary public HTTPS sites load; unsupported suites, over-limit chains or untrusted roots are refused by name.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-59"
+            },
+            {
+              "name": "Tables and display limits",
+              "what": "Tables uses equal-width columns and clips long cell text at both 100% and 150%; there is no horizontal table scroll. Display resolution is chosen by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered. There is no display or keyboard layout setting.",
+              "how": "Shorten long cell text, or use another app for wide data. Use 150% for larger text.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-60"
+            },
+            {
+              "name": "Install and storage limits",
+              "what": "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. A memory disk is 8 MiB and loses files at reboot. Install rewrites the whole disk with a fixed layout: an 8 MiB FAT16 EFI system partition and nvlfs in the rest. There is no way to keep an old file system across install; only update apply keeps files. The ATA driver is PIO on the primary master, LBA28 only; no AHCI or SATA. Legacy BIOS does not boot the ISO; it is UEFI only.",
+              "how": "Use a 64 MiB or larger disk on the IDE primary master for installs and updates.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-61"
+            },
+            {
+              "name": "Tested and untested paths",
+              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44, 0.3.45 and 0.3.46 did not re-run the update path and older releases were not re-run in this pass.",
+              "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-62"
+            },
+            {
+              "name": "Task Manager readings",
+              "what": "Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.",
+              "how": "Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-os-63"
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-17",
+          "version": "0.3.46",
+          "title": "Shared app icons",
+          "summary": "Adopts the shared nvll Launcher monochrome icon set inside nvll OS, offline. The 18 shared 16x16 icons from apps/nvll-app-icons.json are copied into the OS and drawn by one small routine in ink #EDEDEF or muted #9A9C9F. They appear on desktop icons, Start menu rows, task bar buttons, window title bars, the Launcher app grid and extension list, the Alt+Tab task switcher and Task Manager process rows and details. Task Manager gets its own custom 16x16 bar graph glyph; purple stays limited to focus, selection and cursor. Every app function, layout and 0.3.45 fix is kept.",
+          "points": [
+            "Shared icon JSON (schema 1, grid 16, 18 icons) copied offline to os/kernel/nvll-app-icons.json; tools/genappicons.py builds os/kernel/appicons.nvl with 304 bit rows and a --check mode",
+            "One routine app_icon_draw(kind, x, y, rgb, scale) draws the icons in ink #EDEDEF or muted #9A9C9F on desktop icons, Start menu rows, task bar Launcher/window/tray buttons, window title bars, the Launcher app grid and extension list, the Alt+Tab task switcher overlay, and Task Manager process rows and details",
+            "Task Manager-only custom 16x16 bar graph glyph (four bars at columns 3, 7, 11 and 14, rows 4 to 13, label Bar graph); About has no shared entry and uses the shared nvll-launcher App grid icon",
+            "0.3.45 layout fixes kept and task bar adjusted for icons: Launcher button 92 px, window buttons from 188 px, tray Settings 92 px, Task Manager compact columns at 150% retuned to 124/54/42/34/50/50/50/50 px so the icon and full Task Manager name fit",
+            "QEMU proof on a fresh 0.3.46 disk at 100% and 150% covering desktop, Start menu, Launcher apps and extensions, Files, Notes, Tasks, Board, Task Manager Processes/Performance/About and the Alt+Tab switcher; host suite 70 passed including new 78_appicons; ISO 9,623,552 bytes, SHA-256 f20c8c4d13bada8381fd59c818753eaf493d9976323929309a6b55dcca9c4167"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.45",
+          "title": "UI refresh",
+          "summary": "Refreshes the nvll OS interface to match the refreshed nvll Launcher 0.7.0 and site: flat panels, thin 1 px borders, clean title bars and a shared palette of #0F0F10 background, #191A1B panels, #222325 raised controls, #2E2F32 borders, #EDEDEF text and #9A9C9F muted text. Purple is used only for focus, selection, cursor and small active markers. The desktop, task bar, Start menu, window chrome, uiw.nvl widgets and every built-in app, extension and Task Manager move to the new style, with layout glitches fixed at 100% and 150%.",
+          "points": [
+            "Shared palette and flat style across desktop, task bar, Start menu, window chrome, menus, uiw.nvl widgets and every built-in app, extension and Task Manager; purple only for focus, selection, cursor and small active markers",
+            "Layout fixes: Task Manager compact table at 150%, clipped About and footer text, Start menu fit at 150%, and wallpaper watermark overlap with three icon columns; Read and Player library selection syncs to the opened path",
+            "Board drawing palette changed from purple to neutral greys (0x6B6D70 dark, 0xC9CACC light); test 63_board updated to match",
+            "QEMU proof on a fresh 0.3.45 disk at 100% and 150%: desktop, Start menu, Launcher apps and extensions, Files, Editor, Read, Player, Compress, Notes, Settings, Task Manager (Processes, Performance, About), Tasks, About, Journal, Today, Search, Board, Tables and Browser loaded; install and extension setup",
+            "Host suite 69 passed, including 64_palette and updated 63_board; ISO 9,623,552 bytes, SHA-256 112c78ede01433772566783d52f7ceb11369b90d40a61f85ec08b4838000fef1"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.44",
+          "title": "Task Manager",
+          "summary": "Adds nvll Task Manager, a built-in app with Processes, Performance and About pages, an overview strip of small live monochrome curves and a status bar. It shows real per-app CPU ticks as recent percent, heap bytes, 512-byte disk read/write counters, network frame bytes and window count; unmeasured values are left out. Sortable columns, search, details and End task with confirmation close every window of an app. A desktop icon, Start menu entry, Launcher cell, task bar button and Ctrl+Shift+Esc open or focus it.",
+          "points": [
+            "Built-in Task Manager window (kind 18): Processes, Performance, About, overview strip, status bar; desktop icon, Start menu, Launcher, task bar and Ctrl+Shift+Esc open or focus",
+            "Real readings only: CPU ticks around app calls shown as percent over a 1 s sample, heap bytes charged through kmalloc, 512-byte disk read/write sectors, network frame bytes and window counts; no estimates or unmeasured values",
+            "Processes table with sortable columns (Process, CPU, Mem, Disk R/W, Net TX/RX, Win), search, details view, and End task confirm that closes every window of that app (proven with two Files windows)",
+            "Performance page with monochrome CPU curve, memory bar, disk and network curves and real peaks; About shows OS version, one 8254-timed processor, usable RAM/heap, uptime and what is read or left out",
+            "QEMU proof on a fresh 0.3.44 disk at 100% and 150%, including compact table layout at 150% and task bar focus; host suite 69 passed including 77_taskmgr"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.43",
+          "title": "Browser tabs",
+          "summary": "Adds tabs to the nvll Browser. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab, Ctrl+L, Ctrl+click and middle-click work, with up to 8 tabs per window and 16 tabs in total within 24 MiB.",
+          "points": [
+            "Tab bar with short titles, active tab mark, click to switch and click x to close; closing the last tab opens a fresh blank tab",
+            "Each tab keeps address, loaded page, scroll, back/forward history and link list; back, forward, reload and link following act on the active tab only",
+            "Ctrl+T new tab, Ctrl+W close tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar; Ctrl+click or middle-click a link opens it in a new tab",
+            "Cap 8 tabs per window and 16 tabs in total within 24 MiB; full shows the plain line no room for another tab; closed tab blocks return to a free list",
+            "QEMU proof on a fresh 0.3.43 disk at 100% and 150%: two tabs with scroll restore, link follow and back, close tab and last tab, Ctrl+click new tab, real HTTPS in a tab; update path 0.3.41 to 0.3.43 keeps files",
+            "Fresh 0.3.43 disk; host suite 68 passed including 76_browsertabs"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.42",
+          "title": "Several windows of the same app",
+          "summary": "Allows several windows of Files, Editor, Notes, Terminal, Browser and all six extensions at once, each with its own state. Adds New window in the start menu, desktop right-click menu and icon menu, Shift+click and Launcher new-window opens, numbered task bar labels, compact labels when narrow, and the plain no-room notice when all 12 slots are full.",
+          "points": [
+            "Up to 12 windows; Files, Editor, Notes, Terminal, Browser and Tasks, Journal, Today, Search, Board, Tables each keep per-window state",
+            "New window in the start menu, desktop right-click menu and icon menu; Shift+click a desktop icon; Launcher opens a new window",
+            "Task bar labels same-app windows (Files 1, Files 2; compact labels when narrow); Alt+Tab, focus, move, resize, minimise, maximise and close work per window",
+            "All 12 slots full shows the plain no room for another window notice and the system keeps running; 100% and 150% checked",
+            "QEMU proof: two each of Files, Editor, Notes, Terminal and Browser keep state and close independently; 12 extension windows open; reboot keeps saved files at 100% and 150%",
+            "Fresh 0.3.42 disk; host suite 67 passed including 75_winctx"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.41",
+          "title": "Tables cell view, Notes drag select and Journal 64 KiB",
+          "summary": "Polishes three limits: Tables shows and edits the full focused cell with a footer view line, Shift+Left/Right horizontal scroll and a wide edit input; Notes supports mouse-drag selection with cut/copy/paste; Journal raises its buffer from 6144 bytes to 65536 bytes (64 KiB).",
+          "points": [
+            "Tables footer cell view line shows the full selected cell and position counter",
+            "Shift+Left/Right scrolls the focused cell in 8-character steps; Enter/F2 opens a wide edit input",
+            "Tables arrows, edit, add/delete row, sort and Ctrl+S kept; checked at 100% and 150%",
+            "Notes click-and-drag selection with Ctrl+C/X/V; checked at 100% and 150%",
+            "Journal 64 KiB buffer with plain over-limit error; checked at 100% and 150%",
+            "QEMU update path proven from 0.3.39 to 0.3.41: check, download, hash match, apply, reboot, user file kept"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.40",
+          "title": "Public HTTPS TLS fixes and Browser page cap",
+          "summary": "Fixes TLS so ordinary public HTTPS sites load in the Browser: adds AES-128-GCM, P-256 key shares, TLS 1.2 SHA-384/AES-GCM and new pinned roots, and raises Browser HTML to 1 MiB.",
+          "points": [
+            "example.com loads via pinned SSL.com TLS ECC Root CA 2022",
+            "bing.com loads with TLS 1.3 AES-128-GCM and P-256; www.bing.com verifies via DigiCert Global Root G3",
+            "TLS 1.2 ECDHE AES-GCM SHA-256/384 and NewSessionTicket transcript",
+            "Chains up to 16 certificates and 48 KiB; 30,658-byte chain proof",
+            "github.com loads with a lazy 1 MiB Browser HTML buffer",
+            "Bad certificate refused with a plain line; HTTP still loads",
+            "Fresh disk QEMU proof: example.com, wikipedia.org plus link, github.com, bing.com"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.39",
+          "title": "Editor and Notes 64 KiB text limit",
+          "summary": "Raises the nvll Editor and Notes text limit from 6144 bytes to 65536 bytes (64 KiB), matching Read. Large files scroll, edit, undo and save, with plain errors above the cap.",
+          "points": [
+            "Editor and Notes open, edit and save files up to 64 KiB",
+            "Editor Save As writes a large file copy",
+            "Wheel, scroll bar, drag select, clipboard and undo work on large files",
+            "Plain error for files over 65536 bytes and paste that would pass it",
+            "Notes keeps the 64 KiB limit under /notes",
+            "100% and 150% scale checked in QEMU"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.38",
+          "title": "150% scale layout pass and Files checks",
+          "summary": "Fixes desktop icons, the start menu and task bar buttons at 150%. Re-checks Files and Editor mouse behaviour at 100% and 150%.",
+          "points": [
+            "Desktop icon grid wraps at 150%",
+            "Start menu fits with all six extensions",
+            "Task bar buttons stop before the tray",
+            "Files Shift range and Ctrl+click checked",
+            "Mouse wheel checked in Files and Editor"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.37",
+          "title": "Time zones, daylight saving, NTP sync and static IP",
+          "summary": "Adds half and quarter-hour time zones, named daylight saving rules, NTP time sync with a CMOS write and static IPv4 settings.",
+          "points": [
+            "Half and quarter-hour time zones",
+            "DST rules for Sydney, London and New York",
+            "NTP sync via pool.ntp.org",
+            "DHCP and static IPv4 settings",
+            "Settings saved atomically"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.36",
+          "title": "Verified app paths, Terminal scrollback and Editor word select",
+          "summary": "Re-checks the shared-widget app paths and fixes the New folder key and Terminal paste. Adds Terminal scrollback and double-click word select in Editor.",
+          "points": [
+            "Terminal keeps 256 lines of scrollback",
+            "Shift+PageUp and Shift+PageDown in Terminal",
+            "Double-click selects a word in Editor",
+            "Plain N makes a new folder in Files",
+            "Terminal paste skips CR/LF",
+            "Files copy, cut and paste re-checked"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.35",
+          "title": "Safe updates with rollback",
+          "summary": "Splits the loader and compressed kernel, backs up the old kernel before apply and rolls back with plain messages when an update fails or is cut short.",
+          "points": [
+            "Stable UEFI loader stub",
+            "Kernel stored compressed as NVLL.KER",
+            "Backups NVLL.OLD, NVLLO.SHA and BOOTX64.OLD",
+            "Temp write NVLL.NEW, hash check and swap",
+            "FAT16 EFI partition",
+            "Fallback messages for incomplete or failed updates"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.34",
+          "title": "One toolkit for the older four apps",
+          "summary": "Moves Files, Editor, Terminal and Settings onto the shared uiw.nvl toolkit so every app has the same look and widgets.",
+          "points": [
+            "Files, Editor, Terminal and Settings use uiw.nvl",
+            "Shared list rows, path bar, scroll bars and buttons",
+            "Shared input line, Save As, Rename and delete dialogs",
+            "Existing features and keys kept"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.33",
+          "title": "nvll Tables",
+          "summary": "Adds the sixth extension, a CSV spreadsheet editor with a file list, grid editing, row add and delete, sorting and save.",
+          "points": [
+            "Sixth extension: nvll Tables",
+            "Open, edit and save CSV in a grid",
+            "Add and delete rows, sort by column",
+            "Quoted fields and plain error lines",
+            "Limits: 64 KiB, 128 rows, 8 columns"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.32",
+          "title": "Neutral restyle",
+          "summary": "Restyles the whole desktop to the nvll Launcher neutral palette. Purple stays only as a small accent for focus, selection and the cursor.",
+          "points": [
+            "Black, white and grey palette",
+            "Purple only for focus, selection and cursor",
+            "All apps restyled to match Launcher",
+            "Board canvas keeps its colours"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.31",
+          "title": "nvll Board",
+          "summary": "Adds the fifth extension, a mouse whiteboard with pen colours, a 640x360 canvas, BMP save and load, and a paged Launcher grid.",
+          "points": [
+            "Fifth extension: nvll Board",
+            "640x360 canvas with pen colours",
+            "Save and load /board.bmp",
+            "Launcher grid pages when full"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.30",
+          "title": "nvll Search",
+          "summary": "Adds the fourth extension, a read-only text search over user folders with path and line results and a 200-result cap.",
+          "points": [
+            "Fourth extension: nvll Search",
+            "Case-insensitive plain-text search",
+            "Results sorted by path and line",
+            "Enter opens a result in Read",
+            "Cap of 200 results"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.29",
+          "title": "nvll Today",
+          "summary": "Adds the third extension, a read-only dashboard with a greeting, open task count and latest journal entry.",
+          "points": [
+            "Third extension: nvll Today",
+            "Greeting by local hour",
+            "Open task count and latest journal entry",
+            "Reads Tasks and Journal files",
+            "F5 refreshes the view"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.28",
+          "title": "nvll Journal",
+          "summary": "Adds the second extension, a daily journal with one plain-text entry per day and its own editing buffer.",
+          "points": [
+            "Second extension: nvll Journal",
+            "One entry per day in /journal/YYYY-MM-DD.txt",
+            "Undo, selection and shared clipboard",
+            "Ctrl+N creates today's entry",
+            "Removing Journal keeps entries"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.27",
+          "title": "nvll Launcher, extensions and nvll Tasks",
+          "summary": "Adds nvll Launcher with an app grid and search, an extension mechanism saved in /extensions.txt, and the first extension nvll Tasks.",
+          "points": [
+            "Launcher app grid and search",
+            "Extensions page installs and removes optional apps",
+            "/extensions.txt stores installed names",
+            "First extension: nvll Tasks",
+            "Removing an extension keeps its files"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.26",
+          "title": "nvll Browser",
+          "summary": "Adds a small text web browser with an address bar, HTTP and HTTPS fetch, readable HTML text and numbered links.",
+          "points": [
+            "Text web browser with address bar",
+            "HTTP and HTTPS fetch with redirects",
+            "HTML stripped to readable text",
+            "Numbered links under the page",
+            "Wheel and scroll bar; Back returns",
+            "256 KiB page cap"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.25",
+          "title": "nvll Player",
+          "summary": "Adds an image viewer for PNG and BMP and a WAV player with AC97 sound.",
+          "points": [
+            "Image viewer for PNG and BMP",
+            "WAV player with AC97 sound",
+            "Fit, zoom and pan images",
+            "Caps: 1 MiB image, 1024 pixels per side",
+            "Enter on .png, .bmp or .wav opens Player"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.24",
+          "title": "nvll Read",
+          "summary": "Adds a read-only text viewer with a library pane, wrapped text, three text sizes and a 64 KiB cap.",
+          "points": [
+            "Read-only text viewer",
+            "Library pane and wrapped text",
+            "1x, 1.5x and 2x text size",
+            "Wheel, scroll bar and line footer",
+            "64 KiB file cap"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.23",
+          "title": "nvll Compress and standard ZIP",
+          "summary": "Adds nvll Compress with a file browser and archive viewer, plus a stored-method ZIP writer and reader with CRC-32.",
+          "points": [
+            "Compress window: browser and archive viewer",
+            "Stored ZIP writer with folders and CRC-32",
+            "Extract all or one entry",
+            "Bad CRC, unsupported method and unsafe names refused",
+            "PC-made ZIPs open and extract"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.22",
+          "title": "Shared UI toolkit and nvll Notes",
+          "summary": "Adds the shared uiw.nvl widget toolkit and nvll Notes with plain-text notes under /notes.",
+          "points": [
+            "uiw.nvl shared widgets and palette",
+            "New Notes app with /notes/<name>.txt",
+            "6144-byte notes buffer with undo and clipboard",
+            "Notes save, new and delete",
+            "Toolkit used by later apps"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.21",
+          "title": "Online update and atomic settings",
+          "summary": "Proves update download and apply from the public site, refuses bad or missing hashes and saves /settings.txt atomically.",
+          "points": [
+            "update download from the public site",
+            "update apply writes the verified EFI partition",
+            "Bad or missing manifest hash refused",
+            "Settings saved via /settings.tmp and /settings.old",
+            "0.3.20 to 0.3.21 update proof"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.20",
+          "title": "Files copy, move, multi-select and mouse wheel",
+          "summary": "Adds marked sets, copy, cut, paste and recursive folder delete to Files, plus mouse wheel and scroll bars.",
+          "points": [
+            "Marked set with Space, Shift and Ctrl+click",
+            "Copy, cut and paste files and folders",
+            "Recursive folder delete and rollback",
+            "Name clash and self-copy refusal",
+            "Mouse wheel and scroll bars in Files and Editor"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.19",
+          "title": "Editor and Files basics",
+          "summary": "Adds undo, selection, clipboard and mouse placement to Editor, nested folders and 256-entry folders to Files, and fixes middle click.",
+          "points": [
+            "Editor undo/redo, selection and clipboard",
+            "Ctrl shortcuts and mouse placement",
+            "Nested folders in Files",
+            "256-entry folders and 256 inodes on new disks",
+            "Middle click no longer opens context menus"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.18",
+          "title": "Settings and desktop polish",
+          "summary": "Adds the Settings window, saved display scale and time zone, tray clock, desktop icons and Files scrolling.",
+          "points": [
+            "Settings window: Display, Time, Network, Storage, About",
+            "Display scale and time zone saved in /settings.txt",
+            "Tray local clock, network dot and Settings button",
+            "Desktop menu adds Settings and About",
+            "Files scrolls long folders with a position count"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.17",
+          "title": "Files and Editor",
+          "summary": "Gives Files and Editor real file work with plain errors, dialogs, keyboard editing and Save As.",
+          "points": [
+            "Editor editing keys, Save As and New",
+            "Files rename, delete and new folder dialogs",
+            "Plain error messages",
+            "Files list with names, sizes and path bar",
+            "Editor scrolls long lines and marks unsaved changes"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.16",
+          "title": "Keyboard and desktop basics",
+          "summary": "Adds keyboard focus, Alt+Tab, Alt+F4, F6 task bar, F10 start menu, four open apps, a desktop menu and the task bar clock.",
+          "points": [
+            "Keyboard focus and purple focus frame",
+            "Alt+Tab, Alt+F4, F6 task bar and F10 start menu",
+            "Files, Editor, About and Terminal open together",
+            "Desktop right-click menu and New folder",
+            "Task bar CMOS clock in UTC",
+            "Files type-ahead",
+            "150% back to 100% restores windows"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "0.3.15",
+          "title": "Window manager",
+          "summary": "Adds the window manager, move and resize, minimise and maximise, start menu apps, 1024x768 mode and fixes for PRF and call stack issues.",
+          "points": [
+            "Move, resize, minimise, maximise and restore",
+            "Six window slots with focus and task bar buttons",
+            "Start menu with app list and Display switch",
+            "1024x768 GOP mode and 150% scaling",
+            "PRF buffer overflow and call-space fixes"
+          ]
+        },
+        {
+          "date": "2026-12-14",
+          "version": "0.3.14",
+          "title": "TLS 1.2 handshake",
+          "summary": "Fixes the PRF buffer overflow so TLS 1.2 completes, and adds the sixth certificate anchor.",
+          "points": [
+            "TLS 1.2 ECDHE ChaCha20-Poly1305 handshake works",
+            "DigiCert TLS RSA4096 Root G5 added",
+            "PRF buffer overflow fixed",
+            "https12 forces TLS 1.2 for proof",
+            "github.com fetched over TLS 1.2"
+          ]
+        },
+        {
+          "date": "2026-12-14",
+          "version": "0.3.13",
+          "title": "Network security holes closed or named",
+          "summary": "Extends RSA to 8192 bits and SHA-384/512, adds CRL checking, refuses P-521 by name and writes TLS 1.2.",
+          "points": [
+            "RSA keys up to 8192 bits",
+            "RSA with SHA-384 and SHA-512",
+            "CRL fetch, verify and revoked serial refusal",
+            "ECDSA P-521 refused by name",
+            "TLS 1.2 written but disabled in this build"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.12",
+          "title": "File system and console reliability",
+          "summary": "Records why file appends fail, writes what fits, reports short writes and stops the console from dropping keys.",
+          "points": [
+            "fs_append records reason codes for fsdiag",
+            "Partial append writes what fits",
+            "write reports a short write",
+            "Terminal and shell lines up to 250 characters",
+            "Keyboard queue holds 256 keys"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.11",
+          "title": "Update from the public site",
+          "summary": "Adds RSA verification to the TLS client so the updater can read the public site over HTTPS.",
+          "points": [
+            "RSA PKCS#1 v1.5 and RSA-PSS verification",
+            "ISRG Root X1 added to the root list",
+            "TLS record carry fixed for large downloads",
+            "Updater reads stable-os.json on the public site",
+            "0.3.9 update check to 0.3.10 served from the site"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.10",
+          "title": "Version order fix",
+          "summary": "Compares versions as numbers so 0.3.10 is newer than 0.3.9, and publishes fixed release images.",
+          "points": [
+            "Versions compared as numbers",
+            "0.3.10 is newer than 0.3.9",
+            "Release images rebuilt with the fix",
+            "Target image for the 0.3.9 update proof"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.9",
+          "title": "Download recovery and disk update",
+          "summary": "Adds a TCP retransmit timer, stall watchdog, Range resume and proves update apply on an installed disk.",
+          "points": [
+            "TCP retransmit timer and stall watchdog",
+            "Range resume after six seconds of silence",
+            "update apply version compare fixed",
+            "0.3.9 to 0.3.10 update and reboot proven",
+            "fs_rename keeps the leaf name"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.8",
+          "title": "Update target release",
+          "summary": "Version marker used as the 0.3.7 update target while the disk install and update path were tested.",
+          "points": [
+            "Version 0.3.7 updates to",
+            "Manifest points at the 0.3.8 image",
+            "Version bump only"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.7",
+          "title": "Install to disk",
+          "summary": "Adds install to a GPT disk with an EFI system partition and nvlfs, and update apply that keeps files.",
+          "points": [
+            "install writes GPT, EFI partition and nvlfs",
+            "install yes confirmation",
+            "Boots from disk without the ISO",
+            "update apply writes the EFI partition",
+            "ATAPI disc reader copies the boot image"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.6",
+          "title": "Update target release",
+          "summary": "Version marker used as the 0.3.5 update target. One source builds 0.3.4, 0.3.5 and 0.3.6.",
+          "points": [
+            "Version 0.3.5 updates to",
+            "One source builds 0.3.4, 0.3.5 and 0.3.6",
+            "Range header fixes"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.5",
+          "title": "Update target and range fixes",
+          "summary": "Version marker for the 0.3.4 update plus Content-Range and header case fixes on the download path.",
+          "points": [
+            "Version 0.3.4 updates to",
+            "Content-Range read in any case",
+            "Header names matched in any case",
+            "Range number parsed"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.4",
+          "title": "The download finishes",
+          "summary": "Fixes the TLS record guard and download resume so a full ISO download completes and hashes correctly.",
+          "points": [
+            "Download resumes at the last byte with Range",
+            "Content-Length is authoritative",
+            "32 KiB range version removed",
+            "update debug diagnostics",
+            "COM1 key input for headless tests",
+            "9 MiB file test for double indirect blocks"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.3",
+          "title": "Big files and the updater",
+          "summary": "Adds nvlfs version 2 with indirect blocks and the update check, download and apply commands.",
+          "points": [
+            "nvlfs version 2 with indirect blocks",
+            "Files up to the disk size (64 MiB cap)",
+            "update check, update download and update apply",
+            "Manifest and .part rename on success",
+            "TCP send and receive fixes"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.2",
+          "title": "HTTPS with certificate checks",
+          "summary": "Adds a hand-written TLS 1.3 client, HTTPS with certificate chain, host name and date checks, and four pins.",
+          "points": [
+            "Hand-written TLS 1.3 client",
+            "X25519, HKDF and ChaCha20-Poly1305",
+            "Certificate chain, host name and date checks",
+            "Four pinned roots",
+            "https command and fetch over HTTPS"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.1",
+          "title": "Compiler fix and crypto floor",
+          "summary": "Fixes the small-aggregate compiler fault and adds the crypto primitives with test vectors on the real machine.",
+          "points": [
+            "Small-aggregate compiler fix",
+            "SHA-256, X25519, ChaCha20-Poly1305 and P-256 verification",
+            "RDRAND with a clock fallback",
+            "crypto command runs test vectors"
+          ]
+        },
+        {
+          "date": "2026-12-12",
+          "version": "0.3.0",
+          "title": "Networking",
+          "summary": "Adds PCI scanning, Intel e1000 and PCnet drivers, IPv4, DHCP, DNS and a TCP client with shell commands.",
+          "points": [
+            "PCI bus scan",
+            "Intel e1000 and PCnet-FAST III drivers",
+            "ARP, IPv4, ICMP and UDP",
+            "DHCP client and DNS A records",
+            "TCP client and network shell commands"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "version": "0.2.0",
+          "title": "Desktop, storage and apps",
+          "summary": "Adds the desktop with windows and task bar, ATA storage and nvlfs, and the Files, Editor, About and Terminal apps.",
+          "points": [
+            "Desktop with windows, task bar and start menu",
+            "PS/2 mouse pointer",
+            "ATA PIO storage and nvlfs file system",
+            "8 MiB memory disk fallback",
+            "Files, Editor, About and Terminal apps"
+          ]
+        },
+        {
+          "date": "2026-12-11",
+          "version": "0.1.0",
+          "title": "First public release",
+          "summary": "The first bootable nvll OS ISO with its own UEFI loader, .nvl kernel, shell, paging and heap.",
+          "points": [
+            "Own UEFI loader, kernel and shell in .nvl",
+            "PS/2 keyboard, timer and line editor",
+            "Paging, heap and memory map",
+            "Bootable UEFI ISO for QEMU",
+            "SHA-256 published with the release"
+          ]
+        }
+      ],
+      "notIncluded": [
+        "VirtualBox steps are written down but not tested here for the current builds; QEMU with OVMF is the tested path. The owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB.",
+        "The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.",
+        "There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.",
+        "The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.",
+        "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links per tab, holds at most 8 tabs per window and 16 tabs in total within 24 MiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
+        "TLS gaps: nine pinned roots; no TLS 1.3 AES-256-GCM-SHA384 or HelloRetryRequest; TLS 1.2 is secp256r1 only with no CBC or RSA key exchange; chains stop at 16 certificates and 48 KiB; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. A CRL fetch buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message.",
+        "The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. The Browser does not fetch CRLs; the shell CRL fetcher buffers 16 KiB and 64 serials and uses HTTP.",
+        "Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.",
+        "The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window and the system keeps running. Desktop icons are fixed in place. A middle click does nothing.",
+        "Display resolution is fixed by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered.",
+        "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
+        "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
+        "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
+        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44, 0.3.45 and 0.3.46 did not re-run the update path and older releases were not re-run separately.",
+        "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
+      ]
+    },
     {
       "id": "launcher",
       "name": "nvll Launcher",
-      "shortDescription": "A small Windows shelf that installs nvll apps on request and keeps them updated.",
-      "version": "0.2.9",
-      "size": "66.4 MB",
+      "shortDescription": "The nvll app shelf for Windows, with a refreshed near-black and grey look. Two tabs: Home with the clock, date, greeting, widgets and Continue where you left off, and Apps with one list of all 19 shelf apps including nvll Browser. Local profiles, offline shelf, Data and storage meter, clipboard history, backups, Go back rollback, crash rescue, themes and shared monochrome icons.",
+      "version": "0.8.0",
+      "size": "69.4 MB",
       "sizeKind": "installer",
       "platform": "Windows x64",
       "href": "launcher.html",
@@ -14,20 +1385,42 @@ window.NVLL_DOCS = {
         "firstStart": [
           "Run the setup file. Keep the default install folder, or choose Browse to pick another folder.",
           "Untick Create a desktop shortcut or Launch nvll Launcher after installation if you do not want them.",
-          "Choose Install. When the setup shows Installed. The shelf is ready, choose Close.",
-          "Start nvll Launcher from the Start menu if the setup did not start it. The shelf lists the apps from the nvll site.",
-          "No app is installed at first. Choose Get on an app that you want."
+          "Choose Install. When the setup shows Installed. The launcher is ready, choose Close.",
+          "Start nvll Launcher from the Start menu if the setup did not start it. It opens on Home with the clock, date and greeting.",
+          "Choose Apps at the top to see the shelf. No app is installed at first. nvll Browser is a normal shelf app: choose Get on its tile to install it."
         ],
         "basicJob": {
           "title": "Install and open an app from the shelf",
           "steps": [
-            "Find the app tile on the shelf. Type in Search apps to filter the list if you need to.",
+            "Choose Apps at the top of the launcher. One list shows every app on the shelf, including nvll Browser.",
+            "Find the app tile in the list. Type in Search apps to filter it if you need to.",
             "Choose Get on the tile. The tile shows a progress bar and the current step.",
             "Wait for the status line to say that the app is installed. The tile now shows the installed version and an Open button.",
-            "Choose Open. The app starts from its own folder."
+            "Choose Open. The app starts from its own folder as its own window."
           ]
         },
         "tasks": [
+          {
+            "title": "Use the Home widgets and Continue where you left off",
+            "steps": [
+              "Open nvll Launcher. It opens on Home with the clock, date and greeting, and cards below for Clock, Tasks, Downloads and now playing. Choose Apps at the top for the one list of shelf apps.",
+              "Open nvll Player with a file or nvll Video with a project to make the Now playing card appear. Click Play or Pause on the card.",
+              "Add tasks in nvll Tasks and start a download in nvll Browser to see the Tasks and Downloads cards update.",
+              "Leave apps open, close the launcher and start it again. Choose Continue where you left off on the banner to reopen those apps.",
+              "Choose Settings on Home to turn Continue where you left off off, or choose Open theme settings to change theme and accent hue in nvll Settings."
+            ],
+            "anchor": "task-1"
+          },
+          {
+            "title": "Install nvll Browser and open a saved site in a clean frame",
+            "steps": [
+              "Choose Apps at the top of nvll Launcher. One list shows every shelf app, including nvll Browser.",
+              "Choose Get on the nvll Browser tile, wait for the install, then choose Open. nvll Browser opens in its own window with its full feature set.",
+              "Open nvll Sites and click a saved site tile. The site opens in nvll Browser in a clean frame with no browser bars and a small bar with the site name.",
+              "Choose Back to Sites in the small bar to return to nvll Sites."
+            ],
+            "anchor": "task-2"
+          },
           {
             "title": "Update an app",
             "steps": [
@@ -36,7 +1429,7 @@ window.NVLL_DOCS = {
               "Choose Update, then the version number on the tile. The tile shows download and unpack progress.",
               "Choose Open when the update finishes."
             ],
-            "anchor": "task-1"
+            "anchor": "task-3"
           },
           {
             "title": "Remove an app from this PC",
@@ -45,7 +1438,7 @@ window.NVLL_DOCS = {
               "Choose Remove again to confirm, or choose Keep to cancel. Only the folder for this app is deleted.",
               "If the app used a shared pack and no other app uses it, choose Remove pack in the banner that appears, or choose Keep to keep the pack."
             ],
-            "anchor": "task-2"
+            "anchor": "task-4"
           },
           {
             "title": "Check for updates at a different time",
@@ -54,7 +1447,7 @@ window.NVLL_DOCS = {
               "To turn the hourly check on or off, choose the gear button, then tick or untick Check for updates on launch and every hour.",
               "Choose Done. The launcher still loads the shelf when it starts, and Check now still works when the setting is off."
             ],
-            "anchor": "task-3"
+            "anchor": "task-5"
           },
           {
             "title": "Use the tray icon and quit",
@@ -64,7 +1457,7 @@ window.NVLL_DOCS = {
               "Right-click the tray icon to open the tray menu. It has Open nvll Launcher, Check for updates now and Quit nvll Launcher.",
               "Choose Quit nvll Launcher from the tray menu, or from Settings, to stop the launcher completely."
             ],
-            "anchor": "task-4"
+            "anchor": "task-6"
           },
           {
             "title": "Update nvll Launcher itself",
@@ -73,7 +1466,7 @@ window.NVLL_DOCS = {
               "Choose the Update button on the bar. The launcher downloads the setup file and checks its size and SHA-256.",
               "When the check passes, the setup closes the old copy and starts the new one. Your installed apps stay in place."
             ],
-            "anchor": "task-5"
+            "anchor": "task-7"
           },
           {
             "title": "Remove nvll Editor from the Open with list",
@@ -82,23 +1475,189 @@ window.NVLL_DOCS = {
               "Find the Open with row and choose Remove.",
               "Read the status line in Settings. Then choose Done."
             ],
-            "anchor": "task-6"
+            "anchor": "task-8"
+          },
+          {
+            "title": "Use clipboard history",
+            "steps": [
+              "Copy text in the launcher, nvll Browser or a nvll app. nvll keeps the last 20 copied text items in a local file.",
+              "Choose the clipboard button in the title bar or press Ctrl+Shift+V to open Clipboard history.",
+              "Type in the search box to filter the list. Choose Copy on an item to put it back on the clipboard.",
+              "Choose Pin to keep an item at the top. Choose Clear all to empty the history.",
+              "Passwords from the vault and password fields are never recorded."
+            ],
+            "anchor": "task-9"
+          },
+          {
+            "title": "Back up and restore the shelf",
+            "steps": [
+              "Choose the gear button to open Settings and find the Backups section.",
+              "Read what is included: settings, themes and icon choice, shortcuts and saved tab workspaces, sites, notes, tasks, bookmarks, history, reading list, session, downloads and vault data when it can be copied safely.",
+              "Choose Back up now. nvll writes one dated zip in %LOCALAPPDATA%\\nvll\\profiles\\<profile-id>\\data\\backups and keeps the last 7 backups. It also takes one automatic backup each day.",
+              "Choose Restore, pick a backup from the list and read the confirm. Choose Yes, restore to write the files back. Current data is saved to a safety backup first."
+            ],
+            "anchor": "task-10"
+          },
+          {
+            "title": "Go back to an older version of an app",
+            "steps": [
+              "Open Settings and look at Installed apps and Go back. Each app row shows its version and how many kept copies exist.",
+              "nvll keeps the last two versions of each installed app. When an older kept copy exists, the row has a Go back button.",
+              "Close the app if it is open. Choose Go back, read the confirm and choose Go back now.",
+              "The older version becomes the active copy and the app data stays as it is."
+            ],
+            "anchor": "task-11"
+          },
+          {
+            "title": "Recover after nvll closes unexpectedly",
+            "steps": [
+              "If the launcher, nvll Browser or another app stops by itself, nvll writes a short local crash note with the version, time and last activity.",
+              "Start nvll Launcher again. A card says nvll closed unexpectedly and asks Reopen what you had.",
+              "Choose Continue to reopen the apps that were open, or Dismiss to start fresh.",
+              "In nvll Browser, choose Restore session on its restore bar to reopen the browser tabs. If a page stops, nvll Browser writes a page crash note and reloads the page."
+            ],
+            "anchor": "task-12"
+          },
+          {
+            "title": "See what uses disk space and clear it",
+            "steps": [
+              "Choose the gear button to open Settings and find Data and storage.",
+              "Read the total line. It shows all nvll data, saved site data, and the number of app folders and saved sites.",
+              "Each row shows an app data folder or a saved site, its size and a small bar. Choose Clear to remove its data.",
+              "Read the confirm. It names the exact folder or site. Choose Clear now to continue, or Cancel to keep everything.",
+              "Clear app data deletes the files in the named folder only. Clear site data deletes cookies, local site data and any offline copy for that site only."
+            ],
+            "anchor": "task-13"
+          },
+          {
+            "title": "Keep a page or a saved site offline",
+            "steps": [
+              "Open a page in nvll Browser, choose the reading list button, then choose Keep this page offline. Or open nvll Sites and choose Keep offline on a saved site tile.",
+              "nvll saves the title, text and links locally. Distant images, scripts and logins are not saved.",
+              "With no network, open the page in nvll Browser or click the saved site tile. The site opens in nvll Browser in a clean frame with an Offline copy badge. When online, it opens live.",
+              "Open Settings and find Offline shelf to see each offline item with its size. Choose Remove to delete one."
+            ],
+            "anchor": "task-14"
+          },
+          {
+            "title": "Add profiles and switch in one click",
+            "steps": [
+              "Choose the gear button to open Settings and find Profiles.",
+              "Type a name such as Guest in New profile name and choose Add profile. Each profile gets its own folder under the nvll data folder.",
+              "Choose Switch on a profile row, or click the avatar button in the title bar and choose a profile. The tray menu also lists the profiles. The launcher reloads with the chosen profile.",
+              "Each profile has its own settings, theme, apps list, tabs and saved workspaces, notes, tasks, sites, clipboard history, history, bookmarks and vault.",
+              "Existing nvll data becomes the Default profile when you upgrade. Profiles have no passwords. This is not security against someone on the same Windows account."
+            ],
+            "anchor": "task-15"
           }
         ]
       },
       "groups": [
+        {
+          "name": "Home and Apps tabs",
+          "anchor": "group-home-and-apps-tabs",
+          "items": [
+            {
+              "name": "Two tabs: Home and Apps",
+              "what": "The title bar has two tabs: Home and Apps. Home shows the clock, date, greeting and widgets. Apps shows the shelf with every app. There is no Browser tab in the launcher on Windows; nvll Browser is a normal downloadable app on the shelf.",
+              "how": "Choose Home or Apps at the top of the launcher window. nvll Launcher opens on Home.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-1"
+            },
+            {
+              "name": "One list of all apps",
+              "what": "The Apps tab shows one grid of every app on the shelf, including nvll Browser, nvll Notes, nvll Files, nvll Editor, nvll Terminal, nvll Compress, nvll Home, nvll Today, nvll Search, nvll Sites, nvll Phone and nvll Video. There is no separate group or heading for computer-only apps.",
+              "how": "Choose Apps at the top, then scroll the grid or type in Search apps.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-2"
+            },
+            {
+              "name": "Install nvll Browser from the shelf",
+              "what": "nvll Browser is a normal app on the shelf, with its own version and release. Choose Get on its tile to download and install it, then choose Open. nvll Sites opens saved sites in nvll Browser.",
+              "how": "Open Apps, find nvll Browser and choose Get. When it is installed, choose Open.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-3"
+            }
+          ]
+        },
+        {
+          "name": "Home and restore",
+          "anchor": "group-home-and-restore",
+          "items": [
+            {
+              "name": "Home view",
+              "what": "The launcher opens on Home. It shows a large clock and date, a greeting line, and a widgets strip with the clock card, today's open Tasks, nvll Browser download progress and a now playing card when nvll Player or nvll Video is open.",
+              "how": "Start nvll Launcher. It opens on Home. Choose Home or Apps at the top to switch tabs.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-4"
+            },
+            {
+              "name": "Now playing controls",
+              "what": "When nvll Player or nvll Video is open, the card shows the current file or project, Play or Pause, and Previous and Next for a Player playlist.",
+              "how": "Open a file in nvll Player or a project in nvll Video, then click Play or Pause on the Home card.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-5"
+            },
+            {
+              "name": "Tasks and downloads cards",
+              "what": "The Tasks card counts open tasks for today and earlier from nvll Tasks. The Downloads card shows active nvll Browser downloads with a progress bar and percentage.",
+              "how": "Read the cards on Home, or choose Open Tasks to start nvll Tasks.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-6"
+            },
+            {
+              "name": "Continue where you left off",
+              "what": "On start, the launcher offers to reopen the apps that were open last time. A crash still keeps the last session and marks it as unexpected. nvll Browser keeps its own session restore for its tabs. The setting is on by default.",
+              "how": "Choose Continue where you left off on the banner, or Dismiss to ignore it. Turn the setting off in the launcher Settings card or in nvll Settings.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-7"
+            },
+            {
+              "name": "Shared app icons",
+              "what": "Every app tile, Home quick app and the tray icon use the shared 16x16 monochrome glyph from shared/icons/nvll-app-icons.json.",
+              "how": "Look at the app tiles in the Apps view, the quick app tiles on Home, and the notification area tray icon.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-8"
+            },
+            {
+              "name": "Window size, position and monitor",
+              "what": "Each app window, including the launcher, reopens at the size and position it last had on the same monitor. If that monitor is gone, the window moves to the main screen.",
+              "how": "Move or resize an app window, close it, then open it again.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-9"
+            }
+          ]
+        },
         {
           "name": "Shelf and window",
           "anchor": "group-shelf-and-window",
           "items": [
             {
               "name": "Shelf grid",
-              "what": "Shows one tile for each app in the nvll catalogue, sorted by name. The grid uses three columns on a wide window, two on a narrower window and one on a small window.",
-              "how": "Open the launcher window. Resize the window to change the number of columns.",
+              "what": "The Apps tab shows one list of all 19 shelf apps, including nvll Browser, Notes, Files, Editor, Terminal, Compress, Home, Today, Search, Sites, Phone and the rest. Nothing is under a separate group, and every app installs the same way.",
+              "how": "Open nvll Launcher and choose Apps at the top.",
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-1"
+              "anchor": "fn-launcher-10"
             },
             {
               "name": "Search apps",
@@ -107,7 +1666,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-2"
+              "anchor": "fn-launcher-11"
             },
             {
               "name": "Clear search",
@@ -116,7 +1675,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-3"
+              "anchor": "fn-launcher-12"
             },
             {
               "name": "Tile details",
@@ -125,7 +1684,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-4"
+              "anchor": "fn-launcher-13"
             },
             {
               "name": "Shelf summary",
@@ -134,7 +1693,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-5"
+              "anchor": "fn-launcher-14"
             },
             {
               "name": "Check now",
@@ -143,7 +1702,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-6"
+              "anchor": "fn-launcher-15"
             },
             {
               "name": "Move the window",
@@ -152,7 +1711,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-7"
+              "anchor": "fn-launcher-16"
             },
             {
               "name": "Maximize or restore the window",
@@ -161,7 +1720,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-8"
+              "anchor": "fn-launcher-17"
             },
             {
               "name": "Minimize",
@@ -170,7 +1729,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-9"
+              "anchor": "fn-launcher-18"
             },
             {
               "name": "Close to the tray",
@@ -179,7 +1738,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-10"
+              "anchor": "fn-launcher-19"
             },
             {
               "name": "One instance",
@@ -188,7 +1747,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-11"
+              "anchor": "fn-launcher-20"
             },
             {
               "name": "Start in the tray",
@@ -197,7 +1756,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-12"
+              "anchor": "fn-launcher-21"
             }
           ]
         },
@@ -212,7 +1771,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-13"
+              "anchor": "fn-launcher-22"
             },
             {
               "name": "Empty shelf",
@@ -221,7 +1780,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-14"
+              "anchor": "fn-launcher-23"
             },
             {
               "name": "No apps match",
@@ -230,7 +1789,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-15"
+              "anchor": "fn-launcher-24"
             },
             {
               "name": "The shelf could not load",
@@ -239,7 +1798,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-16"
+              "anchor": "fn-launcher-25"
             },
             {
               "name": "Check failed with tiles shown",
@@ -248,7 +1807,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-17"
+              "anchor": "fn-launcher-26"
             }
           ]
         },
@@ -263,7 +1822,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-18"
+              "anchor": "fn-launcher-27"
             },
             {
               "name": "Update",
@@ -272,7 +1831,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-19"
+              "anchor": "fn-launcher-28"
             },
             {
               "name": "Open",
@@ -281,7 +1840,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-20"
+              "anchor": "fn-launcher-29"
             },
             {
               "name": "Remove",
@@ -290,7 +1849,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-21"
+              "anchor": "fn-launcher-30"
             },
             {
               "name": "Try again",
@@ -299,7 +1858,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-22"
+              "anchor": "fn-launcher-31"
             },
             {
               "name": "Get pack",
@@ -308,7 +1867,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-23"
+              "anchor": "fn-launcher-32"
             },
             {
               "name": "Shared pack offer",
@@ -317,7 +1876,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-24"
+              "anchor": "fn-launcher-33"
             },
             {
               "name": "Tile right-click menu",
@@ -326,7 +1885,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-25"
+              "anchor": "fn-launcher-34"
             },
             {
               "name": "Reveal folder in Explorer",
@@ -335,7 +1894,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-26"
+              "anchor": "fn-launcher-35"
             },
             {
               "name": "Copy version",
@@ -344,7 +1903,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-27"
+              "anchor": "fn-launcher-36"
             }
           ]
         },
@@ -359,7 +1918,7 @@ window.NVLL_DOCS = {
               "setting": "Check for updates on launch and every hour",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-28"
+              "anchor": "fn-launcher-37"
             },
             {
               "name": "Update notification",
@@ -368,7 +1927,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-29"
+              "anchor": "fn-launcher-38"
             },
             {
               "name": "Launcher update bar",
@@ -377,7 +1936,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-30"
+              "anchor": "fn-launcher-39"
             }
           ]
         },
@@ -392,7 +1951,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-31"
+              "anchor": "fn-launcher-40"
             },
             {
               "name": "Open from the tray",
@@ -401,7 +1960,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-32"
+              "anchor": "fn-launcher-41"
             },
             {
               "name": "Check for updates now",
@@ -410,7 +1969,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-33"
+              "anchor": "fn-launcher-42"
             },
             {
               "name": "Quit from the tray",
@@ -419,7 +1978,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-34"
+              "anchor": "fn-launcher-43"
             },
             {
               "name": "Tray menu keys",
@@ -428,7 +1987,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-35"
+              "anchor": "fn-launcher-44"
             }
           ]
         },
@@ -443,7 +2002,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-36"
+              "anchor": "fn-launcher-45"
             },
             {
               "name": "Check for updates on launch and every hour",
@@ -452,7 +2011,7 @@ window.NVLL_DOCS = {
               "setting": "Check for updates on launch and every hour",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-37"
+              "anchor": "fn-launcher-46"
             },
             {
               "name": "Start with Windows, in the tray",
@@ -461,7 +2020,7 @@ window.NVLL_DOCS = {
               "setting": "Start with Windows, in the tray",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-38"
+              "anchor": "fn-launcher-47"
             },
             {
               "name": "Theme",
@@ -470,7 +2029,7 @@ window.NVLL_DOCS = {
               "setting": "Theme",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-39"
+              "anchor": "fn-launcher-48"
             },
             {
               "name": "Remove Open with entries",
@@ -479,7 +2038,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-40"
+              "anchor": "fn-launcher-49"
             },
             {
               "name": "Quit nvll Launcher",
@@ -488,7 +2047,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-41"
+              "anchor": "fn-launcher-50"
             },
             {
               "name": "Close Settings",
@@ -497,7 +2056,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-42"
+              "anchor": "fn-launcher-51"
             }
           ]
         },
@@ -512,7 +2071,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-43"
+              "anchor": "fn-launcher-52"
             },
             {
               "name": "Focus the search box with a slash",
@@ -521,7 +2080,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-44"
+              "anchor": "fn-launcher-53"
             },
             {
               "name": "Escape",
@@ -530,7 +2089,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-45"
+              "anchor": "fn-launcher-54"
             }
           ]
         },
@@ -545,7 +2104,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-46"
+              "anchor": "fn-launcher-55"
             },
             {
               "name": "Install folder",
@@ -554,7 +2113,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-47"
+              "anchor": "fn-launcher-56"
             },
             {
               "name": "Create a desktop shortcut",
@@ -563,7 +2122,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-48"
+              "anchor": "fn-launcher-57"
             },
             {
               "name": "Launch nvll Launcher after installation",
@@ -572,7 +2131,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-49"
+              "anchor": "fn-launcher-58"
             },
             {
               "name": "Silent install options",
@@ -581,7 +2140,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-50"
+              "anchor": "fn-launcher-59"
             },
             {
               "name": "Remove nvll Launcher",
@@ -590,7 +2149,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-51"
+              "anchor": "fn-launcher-60"
             },
             {
               "name": "Also remove launcher settings",
@@ -599,16 +2158,16 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-52"
+              "anchor": "fn-launcher-61"
             },
             {
               "name": "Data folders",
-              "what": "Launcher settings are in %LOCALAPPDATA%\\nvll\\launcher, installed apps in %LOCALAPPDATA%\\nvll\\apps, shared packs in %LOCALAPPDATA%\\nvll\\packs and logs in %LOCALAPPDATA%\\nvll\\logs.",
+              "what": "nvll keeps profile data in %LOCALAPPDATA%\\nvll\\profiles\\<profile-id>\\data. For the Default profile this is %LOCALAPPDATA%\\nvll\\profiles\\default\\data, with launcher settings in launcher, installed apps in apps, shared packs in packs and logs in logs. The profile registry is %LOCALAPPDATA%\\nvll\\profiles.json.",
               "how": "Open the folders in File Explorer.",
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-53"
+              "anchor": "fn-launcher-62"
             }
           ]
         },
@@ -623,7 +2182,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-54"
+              "anchor": "fn-launcher-63"
             },
             {
               "name": "NVLL_LAUNCHER_DATA_DIR, NVLL_LAUNCHER_APPS_DIR and NVLL_LAUNCHER_PACKS_DIR",
@@ -632,12 +2191,213 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-launcher-55"
+              "anchor": "fn-launcher-64"
+            }
+          ]
+        },
+        {
+          "name": "Clipboard history, backups and crash rescue",
+          "anchor": "group-clipboard-history-backups-and-crash-rescue",
+          "items": [
+            {
+              "name": "Clipboard history",
+              "what": "A launcher panel that keeps the last 20 copied text items from nvll copy actions, including text copied in nvll Browser, in a local file. Items can be pinned, searched, copied again and cleared. Vault passwords and password fields are never recorded.",
+              "how": "Choose the clipboard button in the title bar, or press Ctrl+Shift+V.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-65"
+            },
+            {
+              "name": "Backups",
+              "what": "Settings saves a dated zip of settings, themes and icon choice, shortcuts, saved tab workspaces, sites, notes, tasks, bookmarks, history, reading list, session, downloads, and vault.dat or logins.dat when they can be copied safely. nvll keeps the last 7 backups and takes one automatic backup each day. Restore lists the backups and asks first.",
+              "how": "Open Settings, find Backups, choose Back up now or Restore.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-66"
+            },
+            {
+              "name": "Go back rollback",
+              "what": "nvll keeps the last two versions of each installed app. Settings shows every app with its version and kept copy count. Go back asks first, switches to the older kept copy and keeps app data.",
+              "how": "Open Settings, find Installed apps and Go back, then choose Go back on an app that has an older kept copy.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-67"
+            },
+            {
+              "name": "Crash rescue",
+              "what": "A short crash note keeps the version, time and last activity when the launcher, nvll Browser or another app stops. The next launcher start shows a nvll closed unexpectedly card with Continue and Dismiss. Continue reopens the apps that were open last time. nvll Browser also writes a page crash note and offers its own restore bar for tabs.",
+              "how": "Start nvll Launcher after a stop, then choose Continue or Dismiss on the card. In nvll Browser, choose Restore session on the bar.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-68"
+            }
+          ]
+        },
+        {
+          "name": "Profiles, offline shelf and data meter",
+          "anchor": "group-profiles-offline-shelf-and-data-meter",
+          "items": [
+            {
+              "name": "Local profiles",
+              "what": "nvll keeps two or more local profiles on one PC, for example Sushi and Guest. Each profile has its own folder with its own settings, theme, apps list, tabs and saved workspaces, notes, tasks, sites, clipboard history, history, bookmarks and vault. The first existing data becomes the Default profile on upgrade without loss.",
+              "how": "Settings → Profiles → type a name in New profile name → Add profile.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-69"
+            },
+            {
+              "name": "Switch profile",
+              "what": "The launcher reloads the chosen profile in one click, without a Windows account. The avatar button in the title bar opens a small profile list. The tray menu also lists the profiles. Profiles have no passwords and are not security against someone on the same Windows account.",
+              "how": "Click the profile avatar button and choose a profile, or right-click the tray icon and choose a profile.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-70"
+            },
+            {
+              "name": "Profile folders",
+              "what": "Profiles sit in separate folders under the nvll data folder. The registry is %LOCALAPPDATA%\\nvll\\profiles.json. Profile data is in %LOCALAPPDATA%\\nvll\\profiles\\<profile-id>\\data, with apps, browser, sites, notes, tasks and the other app data for that profile.",
+              "how": "Open %LOCALAPPDATA%\\nvll\\profiles in File Explorer.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-71"
+            },
+            {
+              "name": "Keep a page or saved site offline",
+              "what": "Mark a browser page or a site in nvll Sites as Keep offline. nvll saves the title, text and links locally under the browser offline folder. Distant images, scripts and logins are not saved.",
+              "how": "nvll Browser reading list button → Keep this page offline, or nvll Sites tile → Keep offline.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-72"
+            },
+            {
+              "name": "Offline copy badge and online pages",
+              "what": "With no network, a kept page opens in nvll Browser with a small Offline copy badge. A saved site from nvll Sites opens in nvll Browser in a clean frame with the Offline copy badge. It also opens the offline copy if the live page fails to connect. When online, the page opens live.",
+              "how": "Open the kept page in nvll Browser, or click a saved site tile in nvll Sites, with no network and then with a network.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-73"
+            },
+            {
+              "name": "Offline shelf list",
+              "what": "Settings lists each offline item with its title, address, size and a Remove button. Remove deletes the saved copy and its folder.",
+              "how": "Settings → Offline shelf → Remove on an item.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-74"
+            },
+            {
+              "name": "Data and storage meter",
+              "what": "Settings shows how much disk each app data folder uses and how much each saved site uses for cache, site data and any offline copy. It shows a simple total, a small bar for each row and a Clear button for each app folder and saved site. Clear asks to confirm and names the exact folder or site before anything is removed.",
+              "how": "Settings → Data and storage → read the rows, then choose Clear on a row.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-75"
+            },
+            {
+              "name": "Clear app or site data",
+              "what": "Clear app data deletes only the contents of the named app data folder. Clear site data deletes cookies, local site data and any offline copy for that one saved site. Other folders and sites stay.",
+              "how": "Settings → Data and storage → Clear → read the confirm → Clear now or Cancel.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-launcher-76"
             }
           ]
         }
       ],
       "history": [
+        {
+          "date": "2026-12-18",
+          "version": "0.8.0",
+          "title": "Home and Apps tabs, one app list, and nvll Browser as a download.",
+          "summary": "nvll Launcher is a shell with two tabs: Home with the clock, date, greeting, widgets and Continue where you left off, and Apps with one list of all 19 shelf apps. nvll Browser is a normal downloadable app again with its full feature set and its own version, and nvll Sites opens saved sites in nvll Browser in a clean frame. The separate shelf groups are gone.",
+          "points": [
+            "Two tabs only: Home and Apps",
+            "One Apps list with all 19 shelf apps, including nvll Browser",
+            "nvll Browser is a downloadable shelf app again (v1.5.0)",
+            "nvll Sites 1.2.0 opens saved sites in nvll Browser in a clean frame",
+            "No separate shelf groups or computer-only headings",
+            "Android app keeps its own tabs: Home, Browser and Apps"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.7.0",
+          "title": "Full look refresh across the launcher, browser and Sites.",
+          "summary": "A cleaner look with near-black and grey surfaces, one type scale, softer corners, clearer buttons and hover states, tidy empty states and more even spacing. Home, Apps, nvll Browser, Settings, Sites, clipboard history, profiles, backups and the tray menu all use the same refreshed controls. Dark, Light, ink and High contrast themes stay readable, and purple marks focus, selection and the cursor only.",
+          "points": [
+            "Refreshed near-black and grey palette for Dark, Light and ink themes",
+            "One type scale, softer corners and even spacing on Home and Apps",
+            "Clearer buttons, hover states, focus rings and checkboxes",
+            "Refreshed Settings panel, clipboard history, profiles and tray menu",
+            "Matching browser pages, new tab and nvll Sites look",
+            "Settings panel fits the default window again"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.6.0",
+          "title": "Data meter, offline shelf and local profiles.",
+          "summary": "Settings gains Data and storage with a bar and Clear button for each app folder and saved site, an Offline shelf list with size and Remove, and local profiles with one-click switching. A kept page or saved site opens in nvll Browser with an Offline copy badge when there is no network.",
+          "points": [
+            "Data and storage meter with total, bars and confirmed Clear for apps and saved sites",
+            "Keep offline for nvll Browser pages and nvll Sites tiles",
+            "Offline copy badge and live open when online",
+            "Offline shelf list with size and Remove",
+            "Local profiles with one-click switch from the avatar button and tray menu",
+            "Existing data becomes the Default profile on upgrade"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.5.0",
+          "title": "Clipboard history, backups, Go back and crash rescue.",
+          "summary": "The launcher gains a local clipboard history panel, dated backups with restore, Go back rollback that keeps the last two versions, and crash rescue for the launcher, nvll Browser and apps.",
+          "points": [
+            "Clipboard history with pin, search, copy again and clear all",
+            "Backups in Settings with daily automatic backup, keep 7 and confirmed restore",
+            "Go back keeps the last two app versions and app data",
+            "Crash notes with version, time and last activity",
+            "nvll closed unexpectedly card with Continue and Dismiss",
+            "Full nvll Browser feature set carried into nvll Browser 1.5.0"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.4.0",
+          "title": "Browser merged into the launcher (corrected in 0.8.0).",
+          "summary": "For a short time nvll Browser ran inside nvll Launcher and the shelf used two groups. Version 0.8.0 corrects this: nvll Browser is a separate downloadable app again and Apps is one list.",
+          "points": [
+            "Temporary merge of nvll Browser into nvll Launcher",
+            "Temporary two-group shelf",
+            "nvll Sites app and clean site frame",
+            "Corrected in 0.8.0"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "0.3.0",
+          "title": "Home view, Continue where you left off and shared icons.",
+          "summary": "nvll Launcher opens on a starter Home page with a clock, greeting and live cards for now playing, tasks and downloads. It offers to reopen last session's apps and nvll Browser tabs, remembers each window's size and monitor, and uses the shared monochrome icon for every app.",
+          "points": [
+            "Home starter page and live widgets",
+            "Continue where you left off",
+            "18 shared monochrome icons",
+            "Themes and accent hue in nvll Settings",
+            "Window size, position and monitor memory"
+          ]
+        },
         {
           "date": "2026-12-16",
           "version": "0.2.9",
@@ -698,19 +2458,19 @@ window.NVLL_DOCS = {
     {
       "id": "browser",
       "name": "nvll Browser",
-      "shortDescription": "A Windows browser around Microsoft Edge WebView2 with tabs, bookmarks, private windows and local data.",
-      "version": "1.4.3",
+      "shortDescription": "A quiet, private Windows browser with a refreshed near-black and grey look. Tabs, workspaces, split view, a notes panel, downloads, vault, gestures, shortcuts, quiet mode, history, bookmarks, private windows, session restore, built-in pages and a clean site frame for nvll Sites.",
+      "version": "1.5.0",
       "size": "70.3 MB",
       "sizeKind": "ZIP",
-      "platform": "Windows x64 and ARM64",
+      "platform": "Windows x64",
       "href": "browser.html",
       "guide": {
         "firstStart": [
-          "Open nvll Browser from the Start menu or from the nvll Launcher shelf.",
+          "Install nvll Browser from the nvll Launcher shelf by choosing Get on its tile, or unpack the release ZIP and open nvll-browser.exe.",
           "The start page opens with a search box, shortcut tiles and your recent pages.",
           "Type an address or search words in the address bar and press Enter.",
           "The three-dot menu holds the main tools. Press Ctrl+, to open Settings.",
-          "nvll keeps its data in your local app data folder, normally %LOCALAPPDATA%\\nvll."
+          "nvll Browser keeps its data in your local app data folder, normally %LOCALAPPDATA%\\nvll, in the browser folder of the current profile."
         ],
         "basicJob": {
           "title": "Open a site, bookmark it and find it again",
@@ -796,6 +2556,26 @@ window.NVLL_DOCS = {
               "Press Esc or Ctrl+K to close the command bar without running anything. It works with the keyboard only."
             ],
             "anchor": "task-7"
+          },
+          {
+            "title": "Save a workspace, split the view and keep a note beside the page",
+            "steps": [
+              "Open the tabs you want to keep, then open the tab menu and choose Save the current tabs as a workspace. Name it and choose Save.",
+              "Open the workspace from the same menu to bring those tabs back in one click. Manage workspaces opens the saved list.",
+              "Choose Split view in the tab menu to show two pages side by side. Use the split view controls to switch pages or close the split.",
+              "Open the notes panel from the notes button to keep a note beside the page, then save the note or export your notes.",
+              "Change your shortcuts and mouse gestures in Settings → Shortcuts & gestures. Turn on Quiet mode from the toolbar or with its shortcut to hide the browser bars."
+            ],
+            "anchor": "task-8"
+          },
+          {
+            "title": "Open a saved site from nvll Sites in a clean frame",
+            "steps": [
+              "Open nvll Sites and click a saved site tile.",
+              "nvll Browser opens the site in a clean frame with no browser bars. A small bar at the top shows the site name.",
+              "Choose Back to Sites in the bar to return to nvll Sites. With no network, an Offline copy badge shows when the kept copy is used."
+            ],
+            "anchor": "task-9"
           }
         ]
       },
@@ -1041,6 +2821,30 @@ window.NVLL_DOCS = {
           ]
         },
         {
+          "name": "Saved sites and clean frame",
+          "anchor": "group-saved-sites-and-clean-frame",
+          "items": [
+            {
+              "name": "Open a saved site from nvll Sites",
+              "what": "A saved site tile in nvll Sites opens the site in nvll Browser in a clean frame with no browser bars. A small bar at the top shows the site name and a Back to Sites button, plus an Offline copy badge when the kept copy is used. nvll Browser opens as its own window.",
+              "how": "In nvll Sites, click a site tile. In nvll Browser, choose Back to Sites in the top bar to return to nvll Sites.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-browser-27"
+            },
+            {
+              "name": "Offline saved sites",
+              "what": "With no network, a tile with a kept copy opens in nvll Browser in the clean frame with an Offline copy badge. The kept copy also opens if the live page fails to connect. When online, the site opens live. Choose Keep offline in nvll Sites to save the title, text and links locally.",
+              "how": "Choose Keep offline on a site tile in nvll Sites, then click the tile with no network.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-browser-28"
+            }
+          ]
+        },
+        {
           "name": "Navigation and address bar",
           "anchor": "group-navigation-and-address-bar",
           "items": [
@@ -1051,7 +2855,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-27"
+              "anchor": "fn-browser-29"
             },
             {
               "name": "Back and Forward",
@@ -1060,7 +2864,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-28"
+              "anchor": "fn-browser-30"
             },
             {
               "name": "Reload",
@@ -1069,7 +2873,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "The toolbar tooltip and the tab menu show Ctrl+R, but Ctrl+R is not bound. The Reload action is F5 by default.",
-              "anchor": "fn-browser-29"
+              "anchor": "fn-browser-31"
             },
             {
               "name": "Stop loading",
@@ -1078,7 +2882,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-30"
+              "anchor": "fn-browser-32"
             },
             {
               "name": "Start page (Home)",
@@ -1087,7 +2891,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-31"
+              "anchor": "fn-browser-33"
             },
             {
               "name": "Address suggestions",
@@ -1096,7 +2900,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-32"
+              "anchor": "fn-browser-34"
             },
             {
               "name": "Connection status icon",
@@ -1105,7 +2909,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-33"
+              "anchor": "fn-browser-35"
             },
             {
               "name": "Find in page",
@@ -1114,7 +2918,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-34"
+              "anchor": "fn-browser-36"
             },
             {
               "name": "Page zoom",
@@ -1123,7 +2927,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-35"
+              "anchor": "fn-browser-37"
             },
             {
               "name": "Print",
@@ -1132,7 +2936,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-36"
+              "anchor": "fn-browser-38"
             },
             {
               "name": "Quiet mode",
@@ -1141,7 +2945,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-37"
+              "anchor": "fn-browser-39"
             },
             {
               "name": "View source",
@@ -1150,7 +2954,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-38"
+              "anchor": "fn-browser-40"
             },
             {
               "name": "Copy link",
@@ -1159,7 +2963,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-39"
+              "anchor": "fn-browser-41"
             },
             {
               "name": "nvll internal addresses",
@@ -1168,7 +2972,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-40"
+              "anchor": "fn-browser-42"
             },
             {
               "name": "Open a .onion address",
@@ -1177,7 +2981,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-41"
+              "anchor": "fn-browser-43"
             }
           ]
         },
@@ -1192,7 +2996,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-42"
+              "anchor": "fn-browser-44"
             },
             {
               "name": "Remove a bookmark",
@@ -1201,7 +3005,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-43"
+              "anchor": "fn-browser-45"
             },
             {
               "name": "Bookmarks bar",
@@ -1210,7 +3014,7 @@ window.NVLL_DOCS = {
               "setting": "Show the bookmarks bar",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-44"
+              "anchor": "fn-browser-46"
             },
             {
               "name": "Bookmarks panel",
@@ -1219,7 +3023,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-45"
+              "anchor": "fn-browser-47"
             },
             {
               "name": "Add page from the bookmarks panel",
@@ -1228,7 +3032,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-46"
+              "anchor": "fn-browser-48"
             },
             {
               "name": "New folder in the bookmarks panel",
@@ -1237,7 +3041,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-47"
+              "anchor": "fn-browser-49"
             },
             {
               "name": "Edit a bookmark or folder",
@@ -1246,7 +3050,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-48"
+              "anchor": "fn-browser-50"
             },
             {
               "name": "Delete a bookmark or folder",
@@ -1255,7 +3059,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-49"
+              "anchor": "fn-browser-51"
             },
             {
               "name": "Manage bookmarks page",
@@ -1264,7 +3068,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-50"
+              "anchor": "fn-browser-52"
             },
             {
               "name": "Add a bookmark on the Bookmarks page",
@@ -1273,7 +3077,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-51"
+              "anchor": "fn-browser-53"
             },
             {
               "name": "Create a folder on the Bookmarks page",
@@ -1282,7 +3086,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-52"
+              "anchor": "fn-browser-54"
             },
             {
               "name": "Search bookmarks",
@@ -1291,7 +3095,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-53"
+              "anchor": "fn-browser-55"
             },
             {
               "name": "Open, edit and move bookmarks on the page",
@@ -1300,7 +3104,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-54"
+              "anchor": "fn-browser-56"
             },
             {
               "name": "Import bookmarks from a file",
@@ -1309,7 +3113,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-55"
+              "anchor": "fn-browser-57"
             },
             {
               "name": "Import Chrome or Edge data",
@@ -1318,7 +3122,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-56"
+              "anchor": "fn-browser-58"
             },
             {
               "name": "Export bookmarks",
@@ -1327,7 +3131,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-57"
+              "anchor": "fn-browser-59"
             }
           ]
         },
@@ -1342,7 +3146,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-58"
+              "anchor": "fn-browser-60"
             },
             {
               "name": "History in Settings",
@@ -1351,7 +3155,7 @@ window.NVLL_DOCS = {
               "setting": "Keep history for",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-59"
+              "anchor": "fn-browser-61"
             },
             {
               "name": "What history keeps",
@@ -1360,7 +3164,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-60"
+              "anchor": "fn-browser-62"
             }
           ]
         },
@@ -1375,7 +3179,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-61"
+              "anchor": "fn-browser-63"
             },
             {
               "name": "Downloads page",
@@ -1384,7 +3188,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-62"
+              "anchor": "fn-browser-64"
             },
             {
               "name": "Pause and resume a download",
@@ -1393,7 +3197,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-63"
+              "anchor": "fn-browser-65"
             },
             {
               "name": "Cancel or remove a download",
@@ -1402,7 +3206,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-64"
+              "anchor": "fn-browser-66"
             },
             {
               "name": "Clear finished downloads",
@@ -1411,7 +3215,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-65"
+              "anchor": "fn-browser-67"
             },
             {
               "name": "Download folder",
@@ -1420,7 +3224,7 @@ window.NVLL_DOCS = {
               "setting": "Download folder",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-66"
+              "anchor": "fn-browser-68"
             },
             {
               "name": "Ask where to save",
@@ -1429,7 +3233,7 @@ window.NVLL_DOCS = {
               "setting": "Ask where to save",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-67"
+              "anchor": "fn-browser-69"
             },
             {
               "name": "Private downloads",
@@ -1438,7 +3242,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-68"
+              "anchor": "fn-browser-70"
             },
             {
               "name": "Recent downloads in Settings",
@@ -1447,7 +3251,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-69"
+              "anchor": "fn-browser-71"
             },
             {
               "name": "Downloaded files are not run",
@@ -1456,7 +3260,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-70"
+              "anchor": "fn-browser-72"
             }
           ]
         },
@@ -1471,7 +3275,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-71"
+              "anchor": "fn-browser-73"
             },
             {
               "name": "Unlock and lock the vault",
@@ -1480,7 +3284,7 @@ window.NVLL_DOCS = {
               "setting": "Lock the vault after",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-72"
+              "anchor": "fn-browser-74"
             },
             {
               "name": "Add a login",
@@ -1489,7 +3293,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-73"
+              "anchor": "fn-browser-75"
             },
             {
               "name": "Edit a login",
@@ -1498,7 +3302,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-74"
+              "anchor": "fn-browser-76"
             },
             {
               "name": "Remove a login",
@@ -1507,7 +3311,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-75"
+              "anchor": "fn-browser-77"
             },
             {
               "name": "Search logins",
@@ -1516,7 +3320,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-76"
+              "anchor": "fn-browser-78"
             },
             {
               "name": "Fill a login from the vault",
@@ -1525,7 +3329,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-77"
+              "anchor": "fn-browser-79"
             },
             {
               "name": "Copy a password",
@@ -1534,7 +3338,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-78"
+              "anchor": "fn-browser-80"
             },
             {
               "name": "Fill a login on a web page",
@@ -1543,7 +3347,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-79"
+              "anchor": "fn-browser-81"
             },
             {
               "name": "Save a login from a web page",
@@ -1552,7 +3356,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-80"
+              "anchor": "fn-browser-82"
             },
             {
               "name": "Password status in Settings",
@@ -1561,7 +3365,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-81"
+              "anchor": "fn-browser-83"
             }
           ]
         },
@@ -1576,7 +3380,7 @@ window.NVLL_DOCS = {
               "setting": "Content blocking",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-82"
+              "anchor": "fn-browser-84"
             },
             {
               "name": "Shield button",
@@ -1585,7 +3389,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-83"
+              "anchor": "fn-browser-85"
             },
             {
               "name": "Pause or resume blocking for one site",
@@ -1594,7 +3398,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-84"
+              "anchor": "fn-browser-86"
             },
             {
               "name": "Update filter lists",
@@ -1603,7 +3407,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-85"
+              "anchor": "fn-browser-87"
             },
             {
               "name": "Blocked this session",
@@ -1612,7 +3416,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-86"
+              "anchor": "fn-browser-88"
             },
             {
               "name": "Send Do Not Track",
@@ -1621,7 +3425,7 @@ window.NVLL_DOCS = {
               "setting": "Send Do Not Track",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-87"
+              "anchor": "fn-browser-89"
             },
             {
               "name": "Fingerprint protection",
@@ -1630,7 +3434,7 @@ window.NVLL_DOCS = {
               "setting": "Fingerprint protection",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-88"
+              "anchor": "fn-browser-90"
             },
             {
               "name": "Clear cookies on exit",
@@ -1639,7 +3443,7 @@ window.NVLL_DOCS = {
               "setting": "Clear cookies on exit",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-89"
+              "anchor": "fn-browser-91"
             },
             {
               "name": "Cookies and site data button",
@@ -1648,7 +3452,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-90"
+              "anchor": "fn-browser-92"
             },
             {
               "name": "Clear cookies for this site",
@@ -1657,7 +3461,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-91"
+              "anchor": "fn-browser-93"
             },
             {
               "name": "Clear-on-close sites",
@@ -1666,7 +3470,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-92"
+              "anchor": "fn-browser-94"
             },
             {
               "name": "Clear browsing data",
@@ -1675,7 +3479,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-93"
+              "anchor": "fn-browser-95"
             },
             {
               "name": "Block popups",
@@ -1684,7 +3488,7 @@ window.NVLL_DOCS = {
               "setting": "Block popups",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-94"
+              "anchor": "fn-browser-96"
             },
             {
               "name": "HTTPS and certificate errors",
@@ -1693,7 +3497,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-95"
+              "anchor": "fn-browser-97"
             },
             {
               "name": "Website permissions",
@@ -1702,7 +3506,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-96"
+              "anchor": "fn-browser-98"
             },
             {
               "name": "Manage website permissions",
@@ -1711,7 +3515,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-97"
+              "anchor": "fn-browser-99"
             },
             {
               "name": "Onion mode",
@@ -1720,7 +3524,7 @@ window.NVLL_DOCS = {
               "setting": "Turn on Onion mode",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-98"
+              "anchor": "fn-browser-100"
             },
             {
               "name": "Tor proxy address and check",
@@ -1729,7 +3533,7 @@ window.NVLL_DOCS = {
               "setting": "Tor proxy",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-99"
+              "anchor": "fn-browser-101"
             },
             {
               "name": "Onion VPN hops",
@@ -1738,7 +3542,7 @@ window.NVLL_DOCS = {
               "setting": "VPN hops",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-100"
+              "anchor": "fn-browser-102"
             },
             {
               "name": "Onion restart bar",
@@ -1747,7 +3551,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-101"
+              "anchor": "fn-browser-103"
             }
           ]
         },
@@ -1762,7 +3566,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-102"
+              "anchor": "fn-browser-104"
             },
             {
               "name": "Reading list panel",
@@ -1771,7 +3575,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-103"
+              "anchor": "fn-browser-105"
             },
             {
               "name": "Save the whole page",
@@ -1780,7 +3584,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-104"
+              "anchor": "fn-browser-106"
             },
             {
               "name": "Saved page bar",
@@ -1789,7 +3593,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-105"
+              "anchor": "fn-browser-107"
             },
             {
               "name": "Read aloud",
@@ -1798,7 +3602,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-106"
+              "anchor": "fn-browser-108"
             },
             {
               "name": "Read aloud controls",
@@ -1807,7 +3611,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-107"
+              "anchor": "fn-browser-109"
             },
             {
               "name": "Notes panel",
@@ -1816,7 +3620,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-108"
+              "anchor": "fn-browser-110"
             },
             {
               "name": "Highlight selection and add a note",
@@ -1825,7 +3629,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-109"
+              "anchor": "fn-browser-111"
             },
             {
               "name": "Edit or delete a note",
@@ -1834,7 +3638,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-110"
+              "anchor": "fn-browser-112"
             },
             {
               "name": "Export notes",
@@ -1843,7 +3647,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-111"
+              "anchor": "fn-browser-113"
             },
             {
               "name": "Take a screenshot",
@@ -1852,7 +3656,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-112"
+              "anchor": "fn-browser-114"
             },
             {
               "name": "Custom CSS for this site",
@@ -1861,7 +3665,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-113"
+              "anchor": "fn-browser-115"
             }
           ]
         },
@@ -1876,7 +3680,7 @@ window.NVLL_DOCS = {
               "setting": "Theme",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-114"
+              "anchor": "fn-browser-116"
             },
             {
               "name": "Dark tone",
@@ -1885,7 +3689,7 @@ window.NVLL_DOCS = {
               "setting": "Dark tone",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-115"
+              "anchor": "fn-browser-117"
             },
             {
               "name": "Density",
@@ -1894,7 +3698,7 @@ window.NVLL_DOCS = {
               "setting": "Density",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-116"
+              "anchor": "fn-browser-118"
             },
             {
               "name": "Interface animations",
@@ -1903,7 +3707,7 @@ window.NVLL_DOCS = {
               "setting": "Interface animations",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-117"
+              "anchor": "fn-browser-119"
             },
             {
               "name": "Show the bookmarks bar",
@@ -1912,7 +3716,7 @@ window.NVLL_DOCS = {
               "setting": "Show the bookmarks bar",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-118"
+              "anchor": "fn-browser-120"
             },
             {
               "name": "Vertical tabs",
@@ -1921,7 +3725,7 @@ window.NVLL_DOCS = {
               "setting": "Vertical tabs",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-119"
+              "anchor": "fn-browser-121"
             },
             {
               "name": "Tab sounds",
@@ -1930,7 +3734,7 @@ window.NVLL_DOCS = {
               "setting": "Tab sounds",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-120"
+              "anchor": "fn-browser-122"
             }
           ]
         },
@@ -1945,7 +3749,7 @@ window.NVLL_DOCS = {
               "setting": "Default engine",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-121"
+              "anchor": "fn-browser-123"
             },
             {
               "name": "Add a custom search engine",
@@ -1954,7 +3758,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-122"
+              "anchor": "fn-browser-124"
             },
             {
               "name": "Remove a custom search engine",
@@ -1963,7 +3767,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-123"
+              "anchor": "fn-browser-125"
             },
             {
               "name": "New tab address",
@@ -1972,7 +3776,7 @@ window.NVLL_DOCS = {
               "setting": "New tab address",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-124"
+              "anchor": "fn-browser-126"
             },
             {
               "name": "Startup behaviour",
@@ -1981,7 +3785,7 @@ window.NVLL_DOCS = {
               "setting": "At startup",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-125"
+              "anchor": "fn-browser-127"
             },
             {
               "name": "Tabs to restore",
@@ -1990,7 +3794,7 @@ window.NVLL_DOCS = {
               "setting": "Tabs to restore",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-126"
+              "anchor": "fn-browser-128"
             },
             {
               "name": "Startup pages",
@@ -1999,7 +3803,7 @@ window.NVLL_DOCS = {
               "setting": "Startup pages",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-127"
+              "anchor": "fn-browser-129"
             },
             {
               "name": "Start page (new tab page)",
@@ -2008,7 +3812,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-128"
+              "anchor": "fn-browser-130"
             },
             {
               "name": "Shortcut tiles",
@@ -2017,7 +3821,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-129"
+              "anchor": "fn-browser-131"
             },
             {
               "name": "Clock",
@@ -2026,7 +3830,7 @@ window.NVLL_DOCS = {
               "setting": "Clock, 24-hour clock, Seconds on the clock",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-130"
+              "anchor": "fn-browser-132"
             },
             {
               "name": "Weather",
@@ -2035,7 +3839,7 @@ window.NVLL_DOCS = {
               "setting": "Weather, Weather place",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-131"
+              "anchor": "fn-browser-133"
             },
             {
               "name": "Recently visited on the start page",
@@ -2044,7 +3848,7 @@ window.NVLL_DOCS = {
               "setting": "Recently visited",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-132"
+              "anchor": "fn-browser-134"
             },
             {
               "name": "Bookmarks on the start page",
@@ -2053,7 +3857,7 @@ window.NVLL_DOCS = {
               "setting": "Bookmarks",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-133"
+              "anchor": "fn-browser-135"
             },
             {
               "name": "Start page background",
@@ -2062,7 +3866,7 @@ window.NVLL_DOCS = {
               "setting": "Background",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-134"
+              "anchor": "fn-browser-136"
             }
           ]
         },
@@ -2077,7 +3881,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-135"
+              "anchor": "fn-browser-137"
             },
             {
               "name": "Tabs by memory popup",
@@ -2086,7 +3890,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-136"
+              "anchor": "fn-browser-138"
             },
             {
               "name": "Performance page",
@@ -2095,7 +3899,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-137"
+              "anchor": "fn-browser-139"
             },
             {
               "name": "Performance section in Settings",
@@ -2104,7 +3908,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-138"
+              "anchor": "fn-browser-140"
             },
             {
               "name": "Sleep inactive tabs",
@@ -2113,7 +3917,7 @@ window.NVLL_DOCS = {
               "setting": "Sleep inactive tabs",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-139"
+              "anchor": "fn-browser-141"
             },
             {
               "name": "Sleep delay",
@@ -2122,7 +3926,7 @@ window.NVLL_DOCS = {
               "setting": "Sleep a tab after",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-140"
+              "anchor": "fn-browser-142"
             },
             {
               "name": "Never sleep these sites",
@@ -2131,7 +3935,7 @@ window.NVLL_DOCS = {
               "setting": "Never sleep these sites",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-141"
+              "anchor": "fn-browser-143"
             },
             {
               "name": "Sleep early when memory is tight",
@@ -2140,7 +3944,7 @@ window.NVLL_DOCS = {
               "setting": "Sleep early when memory is tight",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-142"
+              "anchor": "fn-browser-144"
             },
             {
               "name": "Sleep background tabs now",
@@ -2149,7 +3953,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-143"
+              "anchor": "fn-browser-145"
             },
             {
               "name": "Disk cache limit",
@@ -2158,7 +3962,7 @@ window.NVLL_DOCS = {
               "setting": "Disk cache limit",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-144"
+              "anchor": "fn-browser-146"
             },
             {
               "name": "Hardware acceleration",
@@ -2167,7 +3971,7 @@ window.NVLL_DOCS = {
               "setting": "Hardware acceleration",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-145"
+              "anchor": "fn-browser-147"
             },
             {
               "name": "Clear cache",
@@ -2176,7 +3980,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-146"
+              "anchor": "fn-browser-148"
             },
             {
               "name": "Crash recovery",
@@ -2185,7 +3989,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-147"
+              "anchor": "fn-browser-149"
             }
           ]
         },
@@ -2200,7 +4004,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-148"
+              "anchor": "fn-browser-150"
             },
             {
               "name": "Automatic update checks",
@@ -2209,7 +4013,7 @@ window.NVLL_DOCS = {
               "setting": "Check automatically",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-149"
+              "anchor": "fn-browser-151"
             },
             {
               "name": "Download updates automatically",
@@ -2218,7 +4022,7 @@ window.NVLL_DOCS = {
               "setting": "Download automatically",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-150"
+              "anchor": "fn-browser-152"
             },
             {
               "name": "Update bar",
@@ -2227,16 +4031,16 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-151"
+              "anchor": "fn-browser-153"
             },
             {
               "name": "Download and install an update",
-              "what": "Download update saves the installer and checks it against the signed SHA-256. Install and restart starts the updater, closes nvll and restarts it. The updater runs the new build's self-test and restores the previous version if the start fails. Works only in the installed copy. A copy installed by nvll Launcher shows nvll Launcher handles updates and hides these controls.",
+              "what": "Download update saves the installer and checks it against the signed SHA-256. Install and restart starts the updater, closes nvll and restarts it. The updater runs the new build's self-test and restores the previous version if the start fails. Works only in the installed copy. A copy installed from the nvll Launcher shelf shows that nvll Launcher handles updates and hides these controls; use Update on the nvll Browser tile.",
               "how": "Settings → Updates → Download update, then Install and restart.",
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-152"
+              "anchor": "fn-browser-154"
             },
             {
               "name": "Remind me later",
@@ -2245,7 +4049,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-153"
+              "anchor": "fn-browser-155"
             },
             {
               "name": "Update endpoint",
@@ -2254,7 +4058,7 @@ window.NVLL_DOCS = {
               "setting": "Advanced: update endpoint",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-154"
+              "anchor": "fn-browser-156"
             },
             {
               "name": "Release channel",
@@ -2263,16 +4067,16 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-155"
+              "anchor": "fn-browser-157"
             },
             {
               "name": "Update manifests by architecture",
-              "what": "x64 reads releases/stable.json (currently 1.4.1) and ARM64 reads releases/stable-arm64.json (currently 1.3.0). A manifest for the other architecture is rejected.",
+              "what": "x64 reads releases/stable.json (currently 1.5.0) and ARM64 reads releases/stable-arm64.json (currently 1.3.0). A manifest for the other architecture is rejected.",
               "how": "Automatic.",
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-156"
+              "anchor": "fn-browser-158"
             },
             {
               "name": "Release notes for an update",
@@ -2281,16 +4085,16 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-157"
+              "anchor": "fn-browser-159"
             },
             {
               "name": "About nvll Browser page",
-              "what": "Shows the version, Windows architecture, rendering engine, OS, install folder and profile and data path. It shows a note when nvll Launcher installed this copy. Buttons open the nvll website, release notes, the data folder and the logs folder.",
+              "what": "Shows the version, Windows architecture, rendering engine, OS, install folder and profile and data path. It shows a note when this copy was installed from the nvll Launcher shelf. Buttons open the nvll website, release notes, the data folder and the logs folder.",
               "how": "Type nvll://about in the address bar.",
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-158"
+              "anchor": "fn-browser-160"
             },
             {
               "name": "About page in Settings",
@@ -2299,7 +4103,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-159"
+              "anchor": "fn-browser-161"
             },
             {
               "name": "Set as default browser",
@@ -2308,7 +4112,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-160"
+              "anchor": "fn-browser-162"
             },
             {
               "name": "Open data folder and logs",
@@ -2317,7 +4121,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-161"
+              "anchor": "fn-browser-163"
             }
           ]
         },
@@ -2332,7 +4136,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-162"
+              "anchor": "fn-browser-164"
             },
             {
               "name": "Page shortcuts",
@@ -2341,7 +4145,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-163"
+              "anchor": "fn-browser-165"
             },
             {
               "name": "Bookmarks manager shortcut label",
@@ -2350,7 +4154,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "Label mismatch in the Settings shortcut table: Ctrl+Shift+B opens the bookmarks panel, not the bookmarks manager page.",
-              "anchor": "fn-browser-164"
+              "anchor": "fn-browser-166"
             },
             {
               "name": "New private tab label",
@@ -2359,7 +4163,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "Label mismatch in the Settings shortcut table: Ctrl+Shift+N opens a new private window; there is no private-tab action in a normal window.",
-              "anchor": "fn-browser-165"
+              "anchor": "fn-browser-167"
             },
             {
               "name": "Change a keyboard shortcut",
@@ -2368,7 +4172,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-166"
+              "anchor": "fn-browser-168"
             },
             {
               "name": "Change a mouse gesture",
@@ -2377,7 +4181,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-167"
+              "anchor": "fn-browser-169"
             },
             {
               "name": "Reset shortcuts and gestures",
@@ -2386,7 +4190,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-168"
+              "anchor": "fn-browser-170"
             },
             {
               "name": "Default mouse gestures",
@@ -2395,7 +4199,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-169"
+              "anchor": "fn-browser-171"
             },
             {
               "name": "Tab right-click menu",
@@ -2404,7 +4208,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-170"
+              "anchor": "fn-browser-172"
             },
             {
               "name": "Page right-click menu",
@@ -2413,7 +4217,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-171"
+              "anchor": "fn-browser-173"
             },
             {
               "name": "Window and mouse actions",
@@ -2422,7 +4226,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-172"
+              "anchor": "fn-browser-174"
             }
           ]
         },
@@ -2437,7 +4241,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-173"
+              "anchor": "fn-browser-175"
             },
             {
               "name": "nvll:// addresses",
@@ -2446,7 +4250,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-174"
+              "anchor": "fn-browser-176"
             },
             {
               "name": "Open nvll with a web address",
@@ -2455,7 +4259,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-175"
+              "anchor": "fn-browser-177"
             },
             {
               "name": "Portable data folder",
@@ -2464,7 +4268,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-176"
+              "anchor": "fn-browser-178"
             },
             {
               "name": "Where nvll keeps data",
@@ -2473,7 +4277,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-177"
+              "anchor": "fn-browser-179"
             }
           ]
         },
@@ -2488,7 +4292,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-178"
+              "anchor": "fn-browser-180"
             },
             {
               "name": "Search commands",
@@ -2497,7 +4301,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-179"
+              "anchor": "fn-browser-181"
             },
             {
               "name": "Move through results",
@@ -2506,7 +4310,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-180"
+              "anchor": "fn-browser-182"
             },
             {
               "name": "Run a result",
@@ -2515,7 +4319,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-181"
+              "anchor": "fn-browser-183"
             },
             {
               "name": "Find a tab",
@@ -2524,7 +4328,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-182"
+              "anchor": "fn-browser-184"
             },
             {
               "name": "Find a bookmark",
@@ -2533,7 +4337,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-183"
+              "anchor": "fn-browser-185"
             },
             {
               "name": "Find a setting",
@@ -2542,7 +4346,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-184"
+              "anchor": "fn-browser-186"
             },
             {
               "name": "Find a page",
@@ -2551,7 +4355,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-185"
+              "anchor": "fn-browser-187"
             },
             {
               "name": "Open typed address or search",
@@ -2560,7 +4364,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-186"
+              "anchor": "fn-browser-188"
             },
             {
               "name": "Close the command bar",
@@ -2569,12 +4373,37 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-browser-187"
+              "anchor": "fn-browser-189"
             }
           ]
         }
       ],
       "history": [
+        {
+          "date": "2026-12-18",
+          "version": "1.5.0",
+          "title": "Back as its own download, with the refreshed look.",
+          "summary": "nvll Browser is a separate shelf app again, with its own release. It keeps the full feature set and the refreshed near-black and grey look, and opens a saved site from nvll Sites in a clean frame with no browser bars.",
+          "points": [
+            "Separate downloadable app on the nvll Launcher shelf",
+            "Refreshed near-black and grey look with purple focus and selection",
+            "Tabs, workspaces, split view, notes panel, downloads, vault and private windows",
+            "Quiet mode, gestures, shortcuts, history, bookmarks and session restore",
+            "Clean site frame with Back to Sites for nvll Sites"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "1.4.4",
+          "title": "Shared icon, window memory and tab restore.",
+          "summary": "nvll Browser uses the shared browser glyph in its window, tab and tray, reopens at its last size, position and monitor, and accepts --restore-last to bring back the previous tabs. It follows the shared themes and accent hue.",
+          "points": [
+            "Shared Browser globe icon",
+            "Reopens at saved size and position",
+            "Restores tabs with --restore-last",
+            "Follows built-in themes and accent hue"
+          ]
+        },
         {
           "date": "2026-12-16",
           "version": "1.4.3",
@@ -2710,8 +4539,8 @@ window.NVLL_DOCS = {
       "id": "files",
       "name": "nvll Files",
       "shortDescription": "Windows file manager with tabs, split panes, search, previews, a disk map and a Recycle Bin.",
-      "version": "1.2.7",
-      "size": "66.3 MB",
+      "version": "1.2.8",
+      "size": "66.4 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
       "href": "files.html",
@@ -3521,6 +5350,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.2.8",
+          "title": "Shared folder icon, tiny tab icons and window memory.",
+          "summary": "nvll Files shows the shared folder glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.",
+          "points": [
+            "Shared Folder icon and tab glyph",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.2.7",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -3591,8 +5431,8 @@ window.NVLL_DOCS = {
       "id": "notes",
       "name": "nvll Notes",
       "shortDescription": "Markdown notes as plain .md files, with live preview, folders, tags, pinning, search, quick capture, history, a note-link graph, vault ZIP export and password-locked notes.",
-      "version": "1.2.7",
-      "size": "66.3 MB",
+      "version": "1.2.8",
+      "size": "66.4 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
       "href": "notes.html",
@@ -4665,6 +6505,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.2.8",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.2.7",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -4747,7 +6598,7 @@ window.NVLL_DOCS = {
       "id": "editor",
       "name": "nvll Editor",
       "shortDescription": "Code and text editor with a file tree, tabs, find and replace, project-wide search with a diff preview, build, run and test task buttons, syntax highlighting and a PowerShell terminal.",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "size": "66.4 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -5515,6 +7366,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.2.7",
+          "title": "Shared pencil icon, tiny tab icons and window memory.",
+          "summary": "nvll Editor shows the shared pencil glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.",
+          "points": [
+            "Shared Pencil icon and tab glyph",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.2.6",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -5582,10 +7444,559 @@ window.NVLL_DOCS = {
       "notIncluded": []
     },
     {
+      "id": "tasks",
+      "name": "nvll Tasks",
+      "shortDescription": "A plain-text task list with typed due dates, sectioned into Today, Upcoming and None, saved to tasks.txt.",
+      "version": "1.0.3",
+      "size": "66.3 MB",
+      "sizeKind": "ZIP",
+      "platform": "Windows x64",
+      "href": "tasks.html",
+      "guide": {
+        "firstStart": [
+          "Install nvll Tasks from the nvll Launcher shelf, or unpack the release ZIP and open nvll-tasks.exe.",
+          "The window opens with a New task box at the top and an empty list below. The bottom-left status line reads Plain text file · 0 tasks.",
+          "Tasks are stored as plain text in %LOCALAPPDATA%\\nvll\\tasks\\tasks.txt. The full path is shown at the bottom right of the window.",
+          "The task box has focus at start. Type a task and press Enter, or click Add."
+        ],
+        "basicJob": {
+          "title": "Add a task with a due date",
+          "steps": [
+            "Click the New task box and type “Pay rent tomorrow”. Press Enter, or click Add.",
+            "nvll Tasks takes “tomorrow” out of the task text and uses it as the due date. The row shows “Pay rent” in the UPCOMING section with the label Tomorrow.",
+            "Click the checkbox at the left of the row. The row becomes strikethrough, the checkbox stays ticked, and the status line counts it as done.",
+            "Click Edit, or double-click the row, to change the text or due date. Click Save or press Enter to keep the change; click Cancel or press Esc to close without changing it.",
+            "To remove a task, click Delete on its row. The task is removed and tasks.txt is saved at once."
+          ]
+        },
+        "tasks": [
+          {
+            "title": "Reschedule or edit a task",
+            "steps": [
+              "Click Edit on the task row, or double-click the row.",
+              "The Edit task window opens with Task and Due date boxes. The task text is selected.",
+              "Change the text, the due date, or both. The Due date box accepts typed dates such as tomorrow, next friday or 2026-12-20.",
+              "Click Save or press Enter. Click Cancel or press Esc to leave the task unchanged.",
+              "If the task text itself contains a date, that date sets the due date and the Due date box is ignored."
+            ],
+            "anchor": "task-1"
+          },
+          {
+            "title": "Tick or untick a task",
+            "steps": [
+              "Click the checkbox at the left of the row.",
+              "The task is saved at once. When ticked, the text gets a strikethrough and the status line updates the open and done counts.",
+              "Click the checkbox again to mark it open."
+            ],
+            "anchor": "task-2"
+          },
+          {
+            "title": "See what is due today and what is overdue",
+            "steps": [
+              "Look at the TODAY section. It holds tasks with a due date of today or earlier, and tasks with no date are under NONE.",
+              "An open task with a due date earlier than today shows its due label in the warning colour, with the exact date in the tooltip.",
+              "Tasks with a future date are in UPCOMING, sorted by date, then open before done, then text.",
+              "Each section header shows its item count, for example TODAY · 2."
+            ],
+            "anchor": "task-3"
+          },
+          {
+            "title": "Use tasks.txt in another app or back it up",
+            "steps": [
+              "Open %LOCALAPPDATA%\\nvll\\tasks\\tasks.txt in any text editor. Each line is one task.",
+              "An open task starts with [ ] and a finished task starts with [x], followed by the task text.",
+              "A due date is written at the end as due:YYYY-MM-DD, for example [ ] Pay rent due:2026-12-17.",
+              "Back up or copy the file to keep your tasks. The app reads tasks.txt when it starts; changes made outside the app show after you close and open nvll Tasks again."
+            ],
+            "anchor": "task-4"
+          }
+        ]
+      },
+      "groups": [
+        {
+          "name": "Add tasks",
+          "anchor": "group-add-tasks",
+          "items": [
+            {
+              "name": "New task box",
+              "what": "Takes the text for a new task. A hint shows “Add a task… try “Pay rent tomorrow”” while the box is empty.",
+              "how": "Click the New task box at the top of the window, or press Ctrl+N to focus it and select its text.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-1"
+            },
+            {
+              "name": "Add a task",
+              "what": "Adds the text as an open task, clears the box, saves tasks.txt and puts the cursor back in the task box. Empty text is ignored.",
+              "how": "Type a task in the New task box and click Add.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-2"
+            },
+            {
+              "name": "Add a task with Enter",
+              "what": "Adds the task the same as the Add button.",
+              "how": "Press Enter in the New task box.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-3"
+            },
+            {
+              "name": "Add a task with a typed date",
+              "what": "Pulls a date out of the task text, uses it as the due date, and keeps the rest as the task title. The date can sit anywhere in the text after a space, and you can put “on” before it.",
+              "how": "Type the date in the task, for example “Pay rent tomorrow” or “Dentist next friday”, then press Enter or click Add.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-4"
+            },
+            {
+              "name": "Focus the task box",
+              "what": "Moves focus to the New task box and selects any text in it.",
+              "how": "Press Ctrl+N anywhere in the window.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-5"
+            }
+          ]
+        },
+        {
+          "name": "Task list and sections",
+          "anchor": "group-task-list-and-sections",
+          "items": [
+            {
+              "name": "TODAY section",
+              "what": "Shows tasks due today or earlier, including overdue tasks. Rows are sorted by due date, then open before done, then text.",
+              "how": "Task list, TODAY section. Its header shows the count.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-6"
+            },
+            {
+              "name": "UPCOMING section",
+              "what": "Shows tasks due after today, sorted by due date, then open before done, then text.",
+              "how": "Task list, UPCOMING section. Its header shows the count.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-7"
+            },
+            {
+              "name": "NONE section",
+              "what": "Shows tasks with no due date, in the order they were added. Its header shows the count.",
+              "how": "Task list, NONE section.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-8"
+            },
+            {
+              "name": "Empty section message",
+              "what": "Shows “Nothing here.” in an empty TODAY or UPCOMING section, and “No tasks without a date.” in an empty NONE section.",
+              "how": "Open the app when a section has no tasks.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-9"
+            },
+            {
+              "name": "Empty list",
+              "what": "Shows “No tasks yet.” and a short hint when tasks.txt has no tasks. The status line shows Plain text file · 0 tasks.",
+              "how": "Start with no tasks, or delete every task.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-10"
+            },
+            {
+              "name": "Task row",
+              "what": "Shows a checkbox, the task text, the due label, an Edit button and a Delete button. Hovering highlights the row; a done task has strikethrough text in muted colour.",
+              "how": "Each task in the list shows as one row.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-11"
+            },
+            {
+              "name": "Due label",
+              "what": "Shows Today, Tomorrow, Yesterday, a short date such as Dec 20 for dates in the same year, or yyyy-mm-dd for other years. The tooltip shows the exact yyyy-mm-dd date. An open task in the past shows the label in the warning colour.",
+              "how": "Task row, between the task text and the Edit button.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-12"
+            },
+            {
+              "name": "Status line",
+              "what": "Shows the plain-text note, the number of open tasks and the number of done tasks, for example Plain text file · 2 open · 1 done. It also shows save errors or other messages.",
+              "how": "Bottom left of the window.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-13"
+            },
+            {
+              "name": "File path label",
+              "what": "Shows the full path to tasks.txt and shows it as a tooltip when hovered.",
+              "how": "Bottom right of the window.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-14"
+            }
+          ]
+        },
+        {
+          "name": "Edit, tick and delete tasks",
+          "anchor": "group-edit-tick-and-delete-tasks",
+          "items": [
+            {
+              "name": "Edit a task",
+              "what": "Opens the Edit task window with Task and Due date boxes.",
+              "how": "Click Edit on the task row, or double-click the task row.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-15"
+            },
+            {
+              "name": "Task text box",
+              "what": "Holds the task title. A date typed here is pulled out as the due date when you save. A blank title shows “Enter a task.” and keeps the dialog open.",
+              "how": "Edit task window, Task box.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-16"
+            },
+            {
+              "name": "Due date box",
+              "what": "Holds the due date. It accepts typed dates such as tomorrow, next friday or 2026-12-20. Leave it empty for no due date. A date in the Task text box wins over this box.",
+              "how": "Edit task window, Due date box.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-17"
+            },
+            {
+              "name": "Save an edit",
+              "what": "Updates the task text and due date, saves tasks.txt and redraws the list.",
+              "how": "Click Save or press Enter in the Edit task window.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-18"
+            },
+            {
+              "name": "Cancel an edit",
+              "what": "Closes the Edit task window without changing the task.",
+              "how": "Click Cancel or press Esc in the Edit task window.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-19"
+            },
+            {
+              "name": "Tick off a task",
+              "what": "Marks the task done, draws a strikethrough, saves tasks.txt and redraws the list. Done tasks stay in their section.",
+              "how": "Click the checkbox at the left of the task row.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-20"
+            },
+            {
+              "name": "Untick a task",
+              "what": "Marks a done task open again, removes the strikethrough, saves and redraws.",
+              "how": "Click the ticked checkbox at the left of the task row.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-21"
+            },
+            {
+              "name": "Delete a task",
+              "what": "Removes the task from the list and saves tasks.txt at once. There is no confirmation dialog and no undo.",
+              "how": "Click Delete on the task row.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-22"
+            }
+          ]
+        },
+        {
+          "name": "Typed dates",
+          "anchor": "group-typed-dates",
+          "items": [
+            {
+              "name": "Today, tomorrow and yesterday",
+              "what": "Sets the due date to today, the next day or the previous day.",
+              "how": "Type today, tomorrow or yesterday in the task, for example “Call Alex tomorrow”.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-23"
+            },
+            {
+              "name": "Weekday names",
+              "what": "Sets the next matching weekday. A bare weekday skips today when today is that weekday. “next” also moves to the same weekday next week; “this” keeps today when today is that weekday.",
+              "how": "Type monday to sunday, optionally with this or next, for example “Gym next monday”.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-24"
+            },
+            {
+              "name": "In N days or weeks",
+              "what": "Adds N days or N weeks to today.",
+              "how": "Type in 3 days or in 2 weeks, for example “Review in 2 weeks”.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-25"
+            },
+            {
+              "name": "Next week",
+              "what": "Sets the due date to 7 days from today.",
+              "how": "Type next week in the task.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-26"
+            },
+            {
+              "name": "ISO date",
+              "what": "Sets a date from year, month and day.",
+              "how": "Type a date like 2026-12-20 in the task or in the Due date box.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-27"
+            },
+            {
+              "name": "Slash date",
+              "what": "Reads month/day with an optional year, for example 12/20 or 12/20/2026. A two-digit year gets 2000 added. With no year, a date already past rolls to next year.",
+              "how": "Type the date with slashes in the task or in the Due date box.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-28"
+            },
+            {
+              "name": "Month name and day",
+              "what": "Reads a month name and day, with optional ordinal endings and an optional year, for example Dec 20, December 20th or Dec 20, 2027. With no year, a date already past rolls to next year.",
+              "how": "Type the date in the task or in the Due date box.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-29"
+            },
+            {
+              "name": "Day and month name",
+              "what": "Reads a day and month name, with optional ordinal endings and an optional year, for example 20 Dec or 20th December 2027. With no year, a date already past rolls to next year.",
+              "how": "Type the date in the task or in the Due date box.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-30"
+            },
+            {
+              "name": "Optional “on”",
+              "what": "Lets you write “on” before the date without “on” becoming part of the task title.",
+              "how": "Type a date such as “Call Alex on friday”.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-31"
+            },
+            {
+              "name": "Date removed from task text",
+              "what": "One date is taken out of the task text and becomes the due date. Extra spaces and leading separators are cleaned up. If no date matches, the whole input stays as the task text and the task has no due date.",
+              "how": "Add a date to the task text and press Enter.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-32"
+            }
+          ]
+        },
+        {
+          "name": "Plain text file and data",
+          "anchor": "group-plain-text-file-and-data",
+          "items": [
+            {
+              "name": "tasks.txt format",
+              "what": "One task per line in UTF-8 text. An open task starts with [ ] and a finished task starts with [x] (or [X]). A due date is written at the end as due:YYYY-MM-DD. For example: [ ] Pay rent due:2026-12-17 or [x] Call Alex.",
+              "how": "Open %LOCALAPPDATA%\\nvll\\tasks\\tasks.txt in any text editor.",
+              "setting": "tasks.txt",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-33"
+            },
+            {
+              "name": "Load tasks",
+              "what": "Reads tasks.txt at start. Lines that do not match the checkbox format or have empty text are skipped. The app does not watch tasks.txt for changes while it is open.",
+              "how": "Start nvll Tasks. To pick up outside edits, close and open the app again.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-34"
+            },
+            {
+              "name": "Save tasks",
+              "what": "Every add, edit, tick change and delete writes tasks.txt at once. It writes tasks.txt.tmp first and then replaces tasks.txt. A failed save shows “Could not save:” plus the reason in the status line.",
+              "how": "Automatic after each change.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-35"
+            },
+            {
+              "name": "Data folder",
+              "what": "Holds tasks.txt and tasks.log. The default is %LOCALAPPDATA%\\nvll\\tasks.",
+              "how": "Click the file path label tooltip to read the path, or open the folder in Explorer.",
+              "setting": "NVLL_TASKS_DATA_DIR",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-36"
+            },
+            {
+              "name": "Change the data folder",
+              "what": "Sets another folder for tasks.txt and tasks.log. Set it before you start the app.",
+              "how": "Set the environment variable NVLL_TASKS_DATA_DIR to a folder path, then start nvll Tasks.",
+              "setting": "NVLL_TASKS_DATA_DIR",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-37"
+            },
+            {
+              "name": "Log file",
+              "what": "Writes errors and status messages to tasks.log in the data folder.",
+              "how": "Automatic.",
+              "setting": "tasks.log",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-38"
+            }
+          ]
+        },
+        {
+          "name": "Window, theme and shortcuts",
+          "anchor": "group-window-theme-and-shortcuts",
+          "items": [
+            {
+              "name": "Window controls",
+              "what": "Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 520 by 420.",
+              "how": "Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-39"
+            },
+            {
+              "name": "Dark theme",
+              "what": "nvll Tasks always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.",
+              "how": "Built in; there is no setting.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-40"
+            },
+            {
+              "name": "Focus task box shortcut",
+              "what": "Puts the cursor in the New task box and selects its text.",
+              "how": "Ctrl+N",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-41"
+            },
+            {
+              "name": "Add task shortcut",
+              "what": "Adds the task in the New task box.",
+              "how": "Enter in the New task box",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-42"
+            },
+            {
+              "name": "Save or cancel an edit",
+              "what": "Save keeps the task change; Cancel closes the Edit task window without changing the task.",
+              "how": "Enter to save, Esc to cancel in the Edit task window",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-tasks-43"
+            }
+          ]
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-12-17",
+          "version": "1.0.3",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "1.0.2",
+          "title": "Shelf hooks, trash, theme packs and crash notes.",
+          "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
+          "points": [
+            "Local plugin hooks",
+            "Today and Wrapped data",
+            "One trash with restore",
+            "High contrast and purple",
+            "User theme text file",
+            "Local crash notes"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "1.0.1",
+          "title": "Shared shelf look and portable folder.",
+          "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
+          "points": [
+            "Shared theme and accent",
+            "Shared settings window",
+            "Portable folder"
+          ]
+        },
+        {
+          "date": "2026-12-16",
+          "version": "1.0.0",
+          "title": "First release on the shelf.",
+          "summary": "A plain-text task list with due dates, grouped into Today, Upcoming and None. It saves to tasks.txt.",
+          "points": [
+            "Plain text",
+            "Due dates",
+            "Today and Upcoming"
+          ]
+        }
+      ],
+      "notIncluded": [
+        "No reminders, notifications, repeating tasks, search, filters or task priority. Due date labels are the only grouping.",
+        "There is no undo for Delete and no confirmation dialog.",
+        "The app does not watch tasks.txt for changes while it is open; outside edits appear after a restart."
+      ]
+    },
+    {
       "id": "video",
       "name": "nvll Video",
       "shortDescription": "A timeline video editor for Windows with video, audio and text tracks, masks, keyframes, an audio waveform under the timeline and H.264 MP4 export.",
-      "version": "1.4.3",
+      "version": "1.4.4",
       "size": "66.4 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -6933,6 +9344,18 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.4.4",
+          "title": "Project play state on the launcher Home card.",
+          "summary": "nvll Video publishes its open project and play state to the Home now playing card and responds to Play and Pause from the launcher. It reopens at its last size, position and monitor and uses the shared film icon.",
+          "points": [
+            "Now playing card and play or pause",
+            "Shared Film icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.4.3",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -7023,548 +9446,10 @@ window.NVLL_DOCS = {
       ]
     },
     {
-      "id": "tasks",
-      "name": "nvll Tasks",
-      "shortDescription": "A plain-text task list with typed due dates, sectioned into Today, Upcoming and None, saved to tasks.txt.",
-      "version": "1.0.2",
-      "size": "66.3 MB",
-      "sizeKind": "ZIP",
-      "platform": "Windows x64",
-      "href": "tasks.html",
-      "guide": {
-        "firstStart": [
-          "Install nvll Tasks from the nvll Launcher shelf, or unpack the release ZIP and open nvll-tasks.exe.",
-          "The window opens with a New task box at the top and an empty list below. The bottom-left status line reads Plain text file · 0 tasks.",
-          "Tasks are stored as plain text in %LOCALAPPDATA%\\nvll\\tasks\\tasks.txt. The full path is shown at the bottom right of the window.",
-          "The task box has focus at start. Type a task and press Enter, or click Add."
-        ],
-        "basicJob": {
-          "title": "Add a task with a due date",
-          "steps": [
-            "Click the New task box and type “Pay rent tomorrow”. Press Enter, or click Add.",
-            "nvll Tasks takes “tomorrow” out of the task text and uses it as the due date. The row shows “Pay rent” in the UPCOMING section with the label Tomorrow.",
-            "Click the checkbox at the left of the row. The row becomes strikethrough, the checkbox stays ticked, and the status line counts it as done.",
-            "Click Edit, or double-click the row, to change the text or due date. Click Save or press Enter to keep the change; click Cancel or press Esc to close without changing it.",
-            "To remove a task, click Delete on its row. The task is removed and tasks.txt is saved at once."
-          ]
-        },
-        "tasks": [
-          {
-            "title": "Reschedule or edit a task",
-            "steps": [
-              "Click Edit on the task row, or double-click the row.",
-              "The Edit task window opens with Task and Due date boxes. The task text is selected.",
-              "Change the text, the due date, or both. The Due date box accepts typed dates such as tomorrow, next friday or 2026-12-20.",
-              "Click Save or press Enter. Click Cancel or press Esc to leave the task unchanged.",
-              "If the task text itself contains a date, that date sets the due date and the Due date box is ignored."
-            ],
-            "anchor": "task-1"
-          },
-          {
-            "title": "Tick or untick a task",
-            "steps": [
-              "Click the checkbox at the left of the row.",
-              "The task is saved at once. When ticked, the text gets a strikethrough and the status line updates the open and done counts.",
-              "Click the checkbox again to mark it open."
-            ],
-            "anchor": "task-2"
-          },
-          {
-            "title": "See what is due today and what is overdue",
-            "steps": [
-              "Look at the TODAY section. It holds tasks with a due date of today or earlier, and tasks with no date are under NONE.",
-              "An open task with a due date earlier than today shows its due label in the warning colour, with the exact date in the tooltip.",
-              "Tasks with a future date are in UPCOMING, sorted by date, then open before done, then text.",
-              "Each section header shows its item count, for example TODAY · 2."
-            ],
-            "anchor": "task-3"
-          },
-          {
-            "title": "Use tasks.txt in another app or back it up",
-            "steps": [
-              "Open %LOCALAPPDATA%\\nvll\\tasks\\tasks.txt in any text editor. Each line is one task.",
-              "An open task starts with [ ] and a finished task starts with [x], followed by the task text.",
-              "A due date is written at the end as due:YYYY-MM-DD, for example [ ] Pay rent due:2026-12-17.",
-              "Back up or copy the file to keep your tasks. The app reads tasks.txt when it starts; changes made outside the app show after you close and open nvll Tasks again."
-            ],
-            "anchor": "task-4"
-          }
-        ]
-      },
-      "groups": [
-        {
-          "name": "Add tasks",
-          "anchor": "group-add-tasks",
-          "items": [
-            {
-              "name": "New task box",
-              "what": "Takes the text for a new task. A hint shows “Add a task… try “Pay rent tomorrow”” while the box is empty.",
-              "how": "Click the New task box at the top of the window, or press Ctrl+N to focus it and select its text.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-1"
-            },
-            {
-              "name": "Add a task",
-              "what": "Adds the text as an open task, clears the box, saves tasks.txt and puts the cursor back in the task box. Empty text is ignored.",
-              "how": "Type a task in the New task box and click Add.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-2"
-            },
-            {
-              "name": "Add a task with Enter",
-              "what": "Adds the task the same as the Add button.",
-              "how": "Press Enter in the New task box.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-3"
-            },
-            {
-              "name": "Add a task with a typed date",
-              "what": "Pulls a date out of the task text, uses it as the due date, and keeps the rest as the task title. The date can sit anywhere in the text after a space, and you can put “on” before it.",
-              "how": "Type the date in the task, for example “Pay rent tomorrow” or “Dentist next friday”, then press Enter or click Add.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-4"
-            },
-            {
-              "name": "Focus the task box",
-              "what": "Moves focus to the New task box and selects any text in it.",
-              "how": "Press Ctrl+N anywhere in the window.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-5"
-            }
-          ]
-        },
-        {
-          "name": "Task list and sections",
-          "anchor": "group-task-list-and-sections",
-          "items": [
-            {
-              "name": "TODAY section",
-              "what": "Shows tasks due today or earlier, including overdue tasks. Rows are sorted by due date, then open before done, then text.",
-              "how": "Task list, TODAY section. Its header shows the count.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-6"
-            },
-            {
-              "name": "UPCOMING section",
-              "what": "Shows tasks due after today, sorted by due date, then open before done, then text.",
-              "how": "Task list, UPCOMING section. Its header shows the count.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-7"
-            },
-            {
-              "name": "NONE section",
-              "what": "Shows tasks with no due date, in the order they were added. Its header shows the count.",
-              "how": "Task list, NONE section.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-8"
-            },
-            {
-              "name": "Empty section message",
-              "what": "Shows “Nothing here.” in an empty TODAY or UPCOMING section, and “No tasks without a date.” in an empty NONE section.",
-              "how": "Open the app when a section has no tasks.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-9"
-            },
-            {
-              "name": "Empty list",
-              "what": "Shows “No tasks yet.” and a short hint when tasks.txt has no tasks. The status line shows Plain text file · 0 tasks.",
-              "how": "Start with no tasks, or delete every task.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-10"
-            },
-            {
-              "name": "Task row",
-              "what": "Shows a checkbox, the task text, the due label, an Edit button and a Delete button. Hovering highlights the row; a done task has strikethrough text in muted colour.",
-              "how": "Each task in the list shows as one row.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-11"
-            },
-            {
-              "name": "Due label",
-              "what": "Shows Today, Tomorrow, Yesterday, a short date such as Dec 20 for dates in the same year, or yyyy-mm-dd for other years. The tooltip shows the exact yyyy-mm-dd date. An open task in the past shows the label in the warning colour.",
-              "how": "Task row, between the task text and the Edit button.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-12"
-            },
-            {
-              "name": "Status line",
-              "what": "Shows the plain-text note, the number of open tasks and the number of done tasks, for example Plain text file · 2 open · 1 done. It also shows save errors or other messages.",
-              "how": "Bottom left of the window.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-13"
-            },
-            {
-              "name": "File path label",
-              "what": "Shows the full path to tasks.txt and shows it as a tooltip when hovered.",
-              "how": "Bottom right of the window.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-14"
-            }
-          ]
-        },
-        {
-          "name": "Edit, tick and delete tasks",
-          "anchor": "group-edit-tick-and-delete-tasks",
-          "items": [
-            {
-              "name": "Edit a task",
-              "what": "Opens the Edit task window with Task and Due date boxes.",
-              "how": "Click Edit on the task row, or double-click the task row.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-15"
-            },
-            {
-              "name": "Task text box",
-              "what": "Holds the task title. A date typed here is pulled out as the due date when you save. A blank title shows “Enter a task.” and keeps the dialog open.",
-              "how": "Edit task window, Task box.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-16"
-            },
-            {
-              "name": "Due date box",
-              "what": "Holds the due date. It accepts typed dates such as tomorrow, next friday or 2026-12-20. Leave it empty for no due date. A date in the Task text box wins over this box.",
-              "how": "Edit task window, Due date box.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-17"
-            },
-            {
-              "name": "Save an edit",
-              "what": "Updates the task text and due date, saves tasks.txt and redraws the list.",
-              "how": "Click Save or press Enter in the Edit task window.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-18"
-            },
-            {
-              "name": "Cancel an edit",
-              "what": "Closes the Edit task window without changing the task.",
-              "how": "Click Cancel or press Esc in the Edit task window.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-19"
-            },
-            {
-              "name": "Tick off a task",
-              "what": "Marks the task done, draws a strikethrough, saves tasks.txt and redraws the list. Done tasks stay in their section.",
-              "how": "Click the checkbox at the left of the task row.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-20"
-            },
-            {
-              "name": "Untick a task",
-              "what": "Marks a done task open again, removes the strikethrough, saves and redraws.",
-              "how": "Click the ticked checkbox at the left of the task row.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-21"
-            },
-            {
-              "name": "Delete a task",
-              "what": "Removes the task from the list and saves tasks.txt at once. There is no confirmation dialog and no undo.",
-              "how": "Click Delete on the task row.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-22"
-            }
-          ]
-        },
-        {
-          "name": "Typed dates",
-          "anchor": "group-typed-dates",
-          "items": [
-            {
-              "name": "Today, tomorrow and yesterday",
-              "what": "Sets the due date to today, the next day or the previous day.",
-              "how": "Type today, tomorrow or yesterday in the task, for example “Call Alex tomorrow”.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-23"
-            },
-            {
-              "name": "Weekday names",
-              "what": "Sets the next matching weekday. A bare weekday skips today when today is that weekday. “next” also moves to the same weekday next week; “this” keeps today when today is that weekday.",
-              "how": "Type monday to sunday, optionally with this or next, for example “Gym next monday”.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-24"
-            },
-            {
-              "name": "In N days or weeks",
-              "what": "Adds N days or N weeks to today.",
-              "how": "Type in 3 days or in 2 weeks, for example “Review in 2 weeks”.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-25"
-            },
-            {
-              "name": "Next week",
-              "what": "Sets the due date to 7 days from today.",
-              "how": "Type next week in the task.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-26"
-            },
-            {
-              "name": "ISO date",
-              "what": "Sets a date from year, month and day.",
-              "how": "Type a date like 2026-12-20 in the task or in the Due date box.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-27"
-            },
-            {
-              "name": "Slash date",
-              "what": "Reads month/day with an optional year, for example 12/20 or 12/20/2026. A two-digit year gets 2000 added. With no year, a date already past rolls to next year.",
-              "how": "Type the date with slashes in the task or in the Due date box.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-28"
-            },
-            {
-              "name": "Month name and day",
-              "what": "Reads a month name and day, with optional ordinal endings and an optional year, for example Dec 20, December 20th or Dec 20, 2027. With no year, a date already past rolls to next year.",
-              "how": "Type the date in the task or in the Due date box.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-29"
-            },
-            {
-              "name": "Day and month name",
-              "what": "Reads a day and month name, with optional ordinal endings and an optional year, for example 20 Dec or 20th December 2027. With no year, a date already past rolls to next year.",
-              "how": "Type the date in the task or in the Due date box.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-30"
-            },
-            {
-              "name": "Optional “on”",
-              "what": "Lets you write “on” before the date without “on” becoming part of the task title.",
-              "how": "Type a date such as “Call Alex on friday”.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-31"
-            },
-            {
-              "name": "Date removed from task text",
-              "what": "One date is taken out of the task text and becomes the due date. Extra spaces and leading separators are cleaned up. If no date matches, the whole input stays as the task text and the task has no due date.",
-              "how": "Add a date to the task text and press Enter.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-32"
-            }
-          ]
-        },
-        {
-          "name": "Plain text file and data",
-          "anchor": "group-plain-text-file-and-data",
-          "items": [
-            {
-              "name": "tasks.txt format",
-              "what": "One task per line in UTF-8 text. An open task starts with [ ] and a finished task starts with [x] (or [X]). A due date is written at the end as due:YYYY-MM-DD. For example: [ ] Pay rent due:2026-12-17 or [x] Call Alex.",
-              "how": "Open %LOCALAPPDATA%\\nvll\\tasks\\tasks.txt in any text editor.",
-              "setting": "tasks.txt",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-33"
-            },
-            {
-              "name": "Load tasks",
-              "what": "Reads tasks.txt at start. Lines that do not match the checkbox format or have empty text are skipped. The app does not watch tasks.txt for changes while it is open.",
-              "how": "Start nvll Tasks. To pick up outside edits, close and open the app again.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-34"
-            },
-            {
-              "name": "Save tasks",
-              "what": "Every add, edit, tick change and delete writes tasks.txt at once. It writes tasks.txt.tmp first and then replaces tasks.txt. A failed save shows “Could not save:” plus the reason in the status line.",
-              "how": "Automatic after each change.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-35"
-            },
-            {
-              "name": "Data folder",
-              "what": "Holds tasks.txt and tasks.log. The default is %LOCALAPPDATA%\\nvll\\tasks.",
-              "how": "Click the file path label tooltip to read the path, or open the folder in Explorer.",
-              "setting": "NVLL_TASKS_DATA_DIR",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-36"
-            },
-            {
-              "name": "Change the data folder",
-              "what": "Sets another folder for tasks.txt and tasks.log. Set it before you start the app.",
-              "how": "Set the environment variable NVLL_TASKS_DATA_DIR to a folder path, then start nvll Tasks.",
-              "setting": "NVLL_TASKS_DATA_DIR",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-37"
-            },
-            {
-              "name": "Log file",
-              "what": "Writes errors and status messages to tasks.log in the data folder.",
-              "how": "Automatic.",
-              "setting": "tasks.log",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-38"
-            }
-          ]
-        },
-        {
-          "name": "Window, theme and shortcuts",
-          "anchor": "group-window-theme-and-shortcuts",
-          "items": [
-            {
-              "name": "Window controls",
-              "what": "Moves, minimizes, maximizes, restores and closes the window. The window is resizable, with a minimum size of 520 by 420.",
-              "how": "Drag the title bar. Double-click the title bar to maximize or restore. Use the Minimize, Maximize and Close buttons at the top right.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-39"
-            },
-            {
-              "name": "Dark theme",
-              "what": "nvll Tasks always uses the dark nvll theme. It does not follow the Windows light or dark setting and has no theme button.",
-              "how": "Built in; there is no setting.",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-40"
-            },
-            {
-              "name": "Focus task box shortcut",
-              "what": "Puts the cursor in the New task box and selects its text.",
-              "how": "Ctrl+N",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-41"
-            },
-            {
-              "name": "Add task shortcut",
-              "what": "Adds the task in the New task box.",
-              "how": "Enter in the New task box",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-42"
-            },
-            {
-              "name": "Save or cancel an edit",
-              "what": "Save keeps the task change; Cancel closes the Edit task window without changing the task.",
-              "how": "Enter to save, Esc to cancel in the Edit task window",
-              "setting": "",
-              "status": "",
-              "note": "",
-              "anchor": "fn-tasks-43"
-            }
-          ]
-        }
-      ],
-      "history": [
-        {
-          "date": "2026-12-16",
-          "version": "1.0.2",
-          "title": "Shelf hooks, trash, theme packs and crash notes.",
-          "summary": "This build records open, close and save events, runs local plugin hooks, sends file deletions to one trash, supports high contrast, purple and a theme.txt user theme, and writes local crash notes on failure.",
-          "points": [
-            "Local plugin hooks",
-            "Today and Wrapped data",
-            "One trash with restore",
-            "High contrast and purple",
-            "User theme text file",
-            "Local crash notes"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "1.0.1",
-          "title": "Shared shelf look and portable folder.",
-          "summary": "This build reads the shared nvll Settings theme and accent from shelf.json and keeps its data inside a portable folder when nvll-portable.flag is present.",
-          "points": [
-            "Shared theme and accent",
-            "Shared settings window",
-            "Portable folder"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "1.0.0",
-          "title": "First release on the shelf.",
-          "summary": "A plain-text task list with due dates, grouped into Today, Upcoming and None. It saves to tasks.txt.",
-          "points": [
-            "Plain text",
-            "Due dates",
-            "Today and Upcoming"
-          ]
-        }
-      ],
-      "notIncluded": [
-        "No reminders, notifications, repeating tasks, search, filters or task priority. Due date labels are the only grouping.",
-        "There is no undo for Delete and no confirmation dialog.",
-        "The app does not watch tasks.txt for changes while it is open; outside edits appear after a restart."
-      ]
-    },
-    {
       "id": "player",
       "name": "nvll Player",
       "shortDescription": "A local audio and video player with a folder playlist, resume positions, volume memory and keyboard seeking.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -7925,6 +9810,18 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.0.3",
+          "title": "Now playing on the launcher Home card.",
+          "summary": "nvll Player publishes its current file and play state to the shared Home widget and accepts Play, Pause, Previous and Next commands from the launcher. It reopens at its last size, position and monitor and uses the shared play-triangle icon.",
+          "points": [
+            "Now playing card and controls",
+            "Shared Play triangle icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.0.2",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -7971,7 +9868,7 @@ window.NVLL_DOCS = {
       "id": "terminal",
       "name": "nvll Terminal",
       "shortDescription": "A local tabbed terminal with split panes, shell profiles, folder launch and scrollback, built on a ConPTY session.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -8407,6 +10304,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.0.3",
+          "title": "Shared prompt icon, tiny tab icons and window memory.",
+          "summary": "nvll Terminal shows the shared prompt glyph in tabs and the window title, reopens at its last size, position and monitor, and follows the built-in themes and accent hue.",
+          "points": [
+            "Shared Prompt icon and tab glyph",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.0.2",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -8452,7 +10360,7 @@ window.NVLL_DOCS = {
       "id": "read",
       "name": "nvll Read",
       "shortDescription": "A local PDF and EPUB reader with page navigation, zoom, contents, bookmarks and highlights saved to nvll Notes.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -8906,6 +10814,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.0.3",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.0.2",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -8952,7 +10871,7 @@ window.NVLL_DOCS = {
       "id": "board",
       "name": "nvll Board",
       "shortDescription": "A local visual board of notes, files, images and web links with connections, pan and zoom, a dot-grid Map view and saved positions as a JSON file.",
-      "version": "1.1.2",
+      "version": "1.1.3",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -9490,6 +11409,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.1.3",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.1.2",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -9547,7 +11477,7 @@ window.NVLL_DOCS = {
       "id": "search",
       "name": "nvll Search",
       "shortDescription": "One search box across the shelf. Finds a file, a note, a bookmark, an open tab and a setting, and opens the result. Opens from the launcher or with Ctrl+Alt+F.",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -9717,6 +11647,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.0.2",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.0.1",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -9752,7 +11693,7 @@ window.NVLL_DOCS = {
       "id": "tables",
       "name": "nvll Tables",
       "shortDescription": "A CSV and TSV table editor with sort, filter, find, editable cells, rows and columns, and simple formulas. Saves back to the same file after an overwrite warning.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -10137,6 +12078,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.0.3",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.0.2",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -10184,7 +12136,7 @@ window.NVLL_DOCS = {
       "id": "compress",
       "name": "nvll Compress",
       "shortDescription": "Zip and unzip with a progress bar. Open an archive like a folder, browse inside, extract one file or all, and make a ZIP from picked files or a folder using built-in code.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -10443,6 +12395,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.0.3",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.0.2",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -10489,8 +12452,8 @@ window.NVLL_DOCS = {
     {
       "id": "settings",
       "name": "nvll Settings",
-      "shortDescription": "One settings window for the whole shelf. Choose theme, accent, autostart rules, update channel and shortcuts, and see portable mode status. Every nvll app reads the same shelf.json.",
-      "version": "1.0.2",
+      "shortDescription": "One settings window for the whole shelf. Choose a built-in theme and accent hue with live preview, Continue where you left off, autostart rules, update channel and shortcuts. Every nvll app reads the same shelf.json.",
+      "version": "1.1.0",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -10546,6 +12509,15 @@ window.NVLL_DOCS = {
               "To turn it on, copy the apps and data into one folder, add an empty nvll-portable.flag file at its top, and start the apps from that folder. Or set NVLL_PORTABLE_ROOT to the folder."
             ],
             "anchor": "task-4"
+          },
+          {
+            "title": "Turn Continue where you left off on or off",
+            "steps": [
+              "Open nvll Settings and find Continue where you left off.",
+              "Tick it to make nvll Launcher offer to reopen last time's apps and Browser tabs on start. Untick it to start clean on Home.",
+              "Click Save settings. You can also change the same option in the launcher Settings card."
+            ],
+            "anchor": "task-5"
           }
         ]
       },
@@ -10556,8 +12528,8 @@ window.NVLL_DOCS = {
           "items": [
             {
               "name": "Theme",
-              "what": "System follows the Windows light or dark setting. Light, Dark and High contrast force that theme for every nvll app that reads shelf.json.",
-              "how": "Click a Theme button and click Save settings.",
+              "what": "System follows Windows. Light and Dark force that look. Ink dark is near-black, Slate dark is blue-grey and Paper light is warm off-white. High contrast uses black, white and yellow. Every theme keeps text and panels readable.",
+              "how": "Click a Theme button, look at the live preview, then click Save settings.",
               "setting": "",
               "status": "",
               "note": "",
@@ -10565,8 +12537,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Accent",
-              "what": "Violet, Blue, Green, Amber or Purple. Sets NvAccent, NvAccentHover, NvAccentText and NvPrivate in each app. Controls keep dark text or white text for contrast.",
-              "how": "Click an Accent button and click Save settings.",
+              "what": "Violet, Blue, Green, Amber or Purple, or a custom hue from the slider. This sets the single accent colour used for focus, selection and the cursor, with NvAccentText kept readable in each theme.",
+              "how": "Click an Accent button or move the Hue slider, then click Save settings.",
               "setting": "",
               "status": "",
               "note": "",
@@ -10589,6 +12561,33 @@ window.NVLL_DOCS = {
               "status": "",
               "note": "",
               "anchor": "fn-settings-4"
+            },
+            {
+              "name": "Accent hue and live preview",
+              "what": "The Hue slider picks a custom accent colour from 0 to 359 degrees. The preview card updates at once with panels, a primary button, an accent swatch, accent text and a progress bar.",
+              "how": "Move the Accent hue slider. The preview and all open nvll windows update before you save.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-settings-5"
+            },
+            {
+              "name": "Reset to nvll default",
+              "what": "Restores the nvll look: near-black and grey panels with the dark purple #4A2B6B accent and #A585CB accent text.",
+              "how": "Click Reset to nvll default, then click Save settings.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-settings-6"
+            },
+            {
+              "name": "Continue where you left off",
+              "what": "On by default. When on, nvll Launcher offers to reopen the apps and Browser tabs from last time on start. Off starts on Home with no offer.",
+              "how": "Tick or untick Continue where you left off, then click Save settings.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-settings-7"
             }
           ]
         },
@@ -10603,7 +12602,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-settings-5"
+              "anchor": "fn-settings-8"
             },
             {
               "name": "Settings shortcut",
@@ -10612,7 +12611,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-settings-6"
+              "anchor": "fn-settings-9"
             },
             {
               "name": "Shortcut check",
@@ -10621,7 +12620,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-settings-7"
+              "anchor": "fn-settings-10"
             },
             {
               "name": "Portable mode status",
@@ -10630,7 +12629,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-settings-8"
+              "anchor": "fn-settings-11"
             },
             {
               "name": "Autostart rules",
@@ -10639,12 +12638,25 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-settings-9"
+              "anchor": "fn-settings-12"
             }
           ]
         }
       ],
       "history": [
+        {
+          "date": "2026-12-17",
+          "version": "1.1.0",
+          "title": "Built-in themes and accent hue editor.",
+          "summary": "nvll Settings adds Ink dark, Slate dark and Paper light themes, a hue slider for the single accent colour, a live preview card, and a reset to the nvll default near-black, grey and purple pair. It also lets you turn Continue where you left off on or off.",
+          "points": [
+            "Ink dark, Slate dark and Paper light",
+            "Accent hue picker with live preview",
+            "Reset to nvll default",
+            "Continue where you left off switch",
+            "High contrast stays readable"
+          ]
+        },
         {
           "date": "2026-12-16",
           "version": "1.0.2",
@@ -10694,7 +12706,7 @@ window.NVLL_DOCS = {
       "id": "home",
       "name": "nvll Home",
       "shortDescription": "A local start page with today's date, Open Tasks, recent files, pinned Notes and one search box that finds across Tasks, Notes, Files and Board.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -10948,6 +12960,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.0.3",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.0.2",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -10995,7 +13018,7 @@ window.NVLL_DOCS = {
       "id": "today",
       "name": "nvll Today",
       "shortDescription": "A local timeline of today's activity, a wrapped review of a month or a year from the same data, and one trash with restore for files and notes. It also shows crash note count.",
-      "version": "1.0.0",
+      "version": "1.0.1",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -11107,6 +13130,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.0.1",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.0.0",
           "title": "Today, wrapped review and one trash.",
@@ -11128,7 +13162,7 @@ window.NVLL_DOCS = {
       "id": "journal",
       "name": "nvll Journal",
       "shortDescription": "One page per day with a mood pick, quick capture line, notes, search across all days and a calendar. Saved as plain Markdown files.",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -11396,6 +13430,17 @@ window.NVLL_DOCS = {
       ],
       "history": [
         {
+          "date": "2026-12-17",
+          "version": "1.0.3",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
+        {
           "date": "2026-12-16",
           "version": "1.0.2",
           "title": "Shelf hooks, trash, theme packs and crash notes.",
@@ -11442,8 +13487,8 @@ window.NVLL_DOCS = {
     {
       "id": "phone",
       "name": "nvll Phone",
-      "shortDescription": "Phone companion in the phone browser over your local network. Files, Notes, Browser and Transfer, plus a QR code on A6 for code handoff. No account, no cloud.",
-      "version": "1.0.2",
+      "shortDescription": "Phone link over Bluetooth Classic RFCOMM or local Wi-Fi. A clear What to share list sends only ticked settings and app data, refuses the rest with plain reasons, shows connection state and a transfer log, and keeps the local web shelf and QR handoff. The Android app has Home, Browser and Apps tabs, and its Browser tab keeps a built-in browser on the phone.",
+      "version": "1.1.0",
       "size": "66.3 MB",
       "sizeKind": "ZIP",
       "platform": "Windows x64",
@@ -11451,18 +13496,19 @@ window.NVLL_DOCS = {
       "guide": {
         "firstStart": [
           "Install nvll Phone from the nvll Launcher shelf, or unpack the release ZIP and open nvll-phone.exe.",
-          "nvll Phone starts a small local web server on a free port and shows an address and a QR code.",
-          "Connect the phone to the same Wi-Fi, scan the QR code or type the address in the phone browser, and pick Files, Notes, Browser or Transfer.",
-          "Everything stays on A6 and the local network. There is no account and no cloud."
+          "Pair your phone with the PC in Windows Bluetooth settings, then open nvll Phone. It starts a Bluetooth RFCOMM link and shows the paired phones from Windows.",
+          "Open the nvll Computer app on the phone. It has three tabs: Home, Browser and Apps. Allow Bluetooth and Nearby devices, choose the paired PC from nvll Computer, and tick what to share on both sides.",
+          "Or use the Wi-Fi fallback: scan the QR code, open the local address in the phone browser, and pick Files, Notes, Browser or Transfer.",
+          "Everything stays on A6 and the local link. There is no account and no cloud."
         ],
         "basicJob": {
-          "title": "Move a file or note between A6 and the phone",
+          "title": "Share chosen settings and app data with the phone",
           "steps": [
-            "Click Add file to share and pick a file. The phone can download it from Files.",
-            "On the phone, open Files or Transfer and choose a file in Send a file to A6. It lands in the Received on A6 list.",
-            "In Notes, read PC notes or type a title and text to save a new note on A6.",
-            "In Browser, open links shared from A6, or save a link from the phone.",
-            "Click File QR or Link QR on A6, then scan the code with the phone to receive that file or link directly."
+            "Pair the phone in Windows Bluetooth settings. Open nvll Phone on A6. The Bluetooth link shows Waiting for the phone.",
+            "Open the nvll app on the phone and choose nvll Computer. Allow Bluetooth and Nearby devices, then choose the paired PC.",
+            "Read What to share. Settings covers theme, shortcuts and shelf layout. Each app data row has its own tick box for nvll Notes, Tasks, Journal, Sites, Tables and Read.",
+            "Tick only the items you want on both sides, then choose Send and receive selected on A6.",
+            "Read the transfer log for what was sent, received or refused. Unticked items are refused as not selected, unnecessary app data as not needed for this app, and unknown data as unsupported data."
           ]
         },
         "tasks": [
@@ -11492,10 +13538,150 @@ window.NVLL_DOCS = {
               "Scan the QR code on the phone; the phone browser opens the shared link."
             ],
             "anchor": "task-3"
+          },
+          {
+            "title": "Use the Wi-Fi QR fallback",
+            "steps": [
+              "Use this when the phone cannot pair over Bluetooth. The local web shelf starts with nvll Phone on a free port.",
+              "Scan the QR code with the phone camera, or type the address in the phone browser.",
+              "Pick Files, Notes, Browser or Transfer. The local web shelf works the same as before. You can also paste the local address into the Browser tab of nvll Computer on the phone."
+            ],
+            "anchor": "task-4"
+          },
+          {
+            "title": "Refuse or stop a share",
+            "steps": [
+              "Before a transfer, leave the tick box off for any item you do not want. The transfer list on A6 is fixed when you choose Send and receive selected.",
+              "Any item that is not in the ticked list is refused with the reason not selected.",
+              "App data that is not needed for phone share, such as Browser, Video or Terminal, is refused with not needed for this app.",
+              "Unknown or malformed data is refused with unsupported data. The transfer log shows every refusal."
+            ],
+            "anchor": "task-5"
+          },
+          {
+            "title": "Use the Home, Browser and Apps tabs on the phone",
+            "steps": [
+              "Open nvll Computer on the phone. Home shows the clock, date and greeting, with the connect, Notes and Files tiles below.",
+              "Tap Browser at the bottom. It is the phone's own built-in browser with an address bar, Back, Forward, Reload and Home.",
+              "Type an address or paste the local shelf address from the QR code, then tap Go. Use Back and Forward to move through pages.",
+              "Tap Apps at the bottom to see every phone app in one list, with no separate group. Tap an app to open it."
+            ],
+            "anchor": "task-6"
           }
         ]
       },
       "groups": [
+        {
+          "name": "Bluetooth link and chosen data share",
+          "anchor": "group-bluetooth-link-and-chosen-data-share",
+          "items": [
+            {
+              "name": "Bluetooth RFCOMM link",
+              "what": "nvll Phone listens on Windows Bluetooth sockets with a Classic RFCOMM serial service. It shows the connection state and the connected phone name. The nvll Computer app on Android connects with the same service UUID.",
+              "how": "Start nvll Phone. Pair the phone in Windows Bluetooth settings, then open nvll Computer on the phone and choose the paired PC.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-1"
+            },
+            {
+              "name": "Paired phones",
+              "what": "Lists the paired Bluetooth devices from Windows. Open Bluetooth settings opens the Windows pairing page. Refresh paired phones reads the list again.",
+              "how": "Read Paired phones in the Bluetooth link card, or choose Refresh paired phones.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-2"
+            },
+            {
+              "name": "What to share",
+              "what": "One clear list before any transfer. Settings covers theme, shortcuts and shelf layout. Each app data row is its own tick box: nvll Notes, nvll Tasks, nvll Journal, nvll Sites, nvll Tables and nvll Read. Each row shows its file count and size.",
+              "how": "Tick the rows in What to share on A6 and on the phone, then choose Send and receive selected.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-3"
+            },
+            {
+              "name": "Refusal reasons",
+              "what": "Only ticked data is sent or accepted. Unticked compatible data is refused as not selected. App data that is not needed for phone share, such as Browser, Video, Terminal, logs or caches, is refused as not needed for this app. Unknown or malformed data is refused as unsupported data.",
+              "how": "Send or request an item that is not ticked and read the transfer log.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-4"
+            },
+            {
+              "name": "Transfer log",
+              "what": "A short on-screen log lists what was sent, what was received and what was refused with its plain reason. It also records phone receipts and the end of the transfer. Lines are saved to transfer-log.txt in the phone data folder.",
+              "how": "Read Transfer log under the Bluetooth link card after a transfer.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-5"
+            },
+            {
+              "name": "Settings and app data format",
+              "what": "Settings sends shelf.json, theme.txt when present, launcher settings and the saved launcher layout. App data sends small text and data files from each app data folder. Logs, caches, trash and files over the size limit are left out.",
+              "how": "Tick Settings or an app row, transfer, then check the app data folder of the other device.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-6"
+            },
+            {
+              "name": "Wi-Fi QR fallback",
+              "what": "The local web shelf on a free port, with a QR code and Files, Notes, Browser and Transfer, stays available for phones that cannot pair over Bluetooth. The web page uses the nvll black, grey and purple palette.",
+              "how": "Scan the QR code or type the address from the Wi-Fi fallback card into the phone browser.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-7"
+            },
+            {
+              "name": "Android app",
+              "what": "nvll for Android is a small native app with a shelf for nvll Computer, nvll Notes and nvll Files. It has three tabs at the bottom: Home, Browser and Apps. Home shows the clock, date and greeting. Browser keeps a built-in WebView browser on the phone. Apps is one list of every phone app. nvll Computer asks for the normal Bluetooth permissions, asks to turn Bluetooth on, lists paired devices and connects to the PC. It shows what came in and what was refused. This is a work in progress and has no public download.",
+              "how": "Build from apps/phone/android, or use the local debug APK kept outside the public site.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-8"
+            }
+          ]
+        },
+        {
+          "name": "nvll Computer on Android",
+          "anchor": "group-nvll-computer-on-android",
+          "items": [
+            {
+              "name": "Home, Browser and Apps tabs",
+              "what": "The nvll Computer app on Android has three tabs along the bottom: Home, Browser and Apps. Home shows the clock, date and greeting plus the connect and shelf shortcuts. Browser keeps the phone's own built-in browser. Apps is one list of all phone apps. On computer, nvll Browser is a normal downloadable app from the nvll Launcher shelf.",
+              "how": "Open nvll Computer on the phone, then tap Home, Browser or Apps at the bottom.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-9"
+            },
+            {
+              "name": "Browser tab (built-in on the phone)",
+              "what": "The Browser tab uses an Android WebView to show web pages. It has an address bar with Go, Back, Forward, Reload and Home, and keeps history for Back and Forward. The phone keeps this built-in browser; the computer build of nvll Browser is a separate app.",
+              "how": "Tap Browser, type an address or paste the local shelf address, then tap Go.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-10"
+            },
+            {
+              "name": "One Apps list",
+              "what": "The Apps tab shows every phone app in one list with its shared monochrome icon and a short description. There is no separate group or heading.",
+              "how": "Tap Apps at the bottom, then tap an app to open it.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-11"
+            }
+          ]
+        },
         {
           "name": "Phone shelf in the browser",
           "anchor": "group-phone-shelf-in-the-browser",
@@ -11507,7 +13693,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-phone-1"
+              "anchor": "fn-phone-12"
             },
             {
               "name": "Notes",
@@ -11516,7 +13702,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-phone-2"
+              "anchor": "fn-phone-13"
             },
             {
               "name": "Browser",
@@ -11525,7 +13711,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-phone-3"
+              "anchor": "fn-phone-14"
             },
             {
               "name": "Transfer",
@@ -11534,7 +13720,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-phone-4"
+              "anchor": "fn-phone-15"
             }
           ]
         },
@@ -11549,7 +13735,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-phone-5"
+              "anchor": "fn-phone-16"
             },
             {
               "name": "File QR and Link QR",
@@ -11558,7 +13744,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-phone-6"
+              "anchor": "fn-phone-17"
             },
             {
               "name": "No account, local only",
@@ -11567,7 +13753,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-phone-7"
+              "anchor": "fn-phone-18"
             }
           ]
         },
@@ -11582,7 +13768,7 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-phone-8"
+              "anchor": "fn-phone-19"
             },
             {
               "name": "Plugin events and crash notes",
@@ -11591,12 +13777,47 @@ window.NVLL_DOCS = {
               "setting": "",
               "status": "",
               "note": "",
-              "anchor": "fn-phone-9"
+              "anchor": "fn-phone-20"
+            },
+            {
+              "name": "Transfer log file",
+              "what": "transfer-log.txt in the phone data folder keeps the lines shown in the on-screen transfer log.",
+              "how": "Open %LOCALAPPDATA%\\\\nvll\\\\profiles\\\\<profile-id>\\\\data\\\\phone\\\\transfer-log.txt, or the profile phone data folder in a portable copy.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-phone-21"
             }
           ]
         }
       ],
       "history": [
+        {
+          "date": "2026-12-17",
+          "version": "1.1.0",
+          "title": "Bluetooth phone link and chosen data share.",
+          "summary": "nvll Phone pairs over Bluetooth Classic RFCOMM or the existing Wi-Fi QR fallback. A What to share list sends only ticked settings and app data, refuses the rest with a plain reason, and shows connection state and a transfer log. The Android app has Home, Browser and Apps tabs; its Browser tab keeps a built-in browser and Apps is one list.",
+          "points": [
+            "Bluetooth Classic RFCOMM link with Windows Bluetooth sockets",
+            "Paired phone list and connection state",
+            "What to share with Settings and six app data tick boxes",
+            "Refusals: not selected, not needed for this app, unsupported data",
+            "Transfer log of sent, received and refused items",
+            "Wi-Fi QR local web shelf kept working",
+            "Android app tabs: Home, Browser and Apps with one app list"
+          ]
+        },
+        {
+          "date": "2026-12-17",
+          "version": "1.0.3",
+          "title": "Shared icon, window memory and theme support.",
+          "summary": "This release uses the shared monochrome app glyph, reopens at the last window size, position and monitor, and follows the built-in themes and accent hue from the shared settings file.",
+          "points": [
+            "Shared monochrome app icon",
+            "Window size, position and monitor memory",
+            "Follows built-in themes and accent hue"
+          ]
+        },
         {
           "date": "2026-12-16",
           "version": "1.0.2",
@@ -11633,1122 +13854,171 @@ window.NVLL_DOCS = {
         }
       ],
       "notIncluded": [
-        "A native Android APK; the first version runs in the phone browser over the local network.",
+        "A public Android or iOS download. Android is a local debug build in progress; iOS is in progress. The site shows a Work in progress notice and no download link.",
         "Cloud sync, remote access outside the local network and accounts.",
         "Full editing of shelf files on the phone; Files downloads and uploads whole files."
       ]
     },
     {
-      "id": "os",
-      "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.46.",
-      "version": "0.3.46",
-      "size": "9.2 MB",
-      "sizeKind": "ISO",
-      "platform": "x86-64 UEFI",
-      "href": "os.html",
+      "id": "sites",
+      "name": "nvll Sites",
+      "shortDescription": "A shelf of saved sites. Add a name, URL and optional glyph or letter, then click a tile to open the site in nvll Browser in a clean frame. Keep offline saves the title, text and links for use with no network.",
+      "version": "1.2.0",
+      "size": "66.3 MB",
+      "sizeKind": "ZIP",
+      "platform": "Windows x64",
+      "href": "sites.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.46.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
-          "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
-          "Start the virtual machine. Close the About window to see the desktop.",
-          "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
-          "Detach the ISO from the optical drive and boot the virtual machine again. It now starts from the disk and keeps files across reboots."
+          "Install nvll Sites and nvll Browser from the nvll Launcher shelf, or unpack the release ZIP and open nvll-sites.exe.",
+          "Choose Add a site and type a name, a URL and an optional glyph or letter.",
+          "Choose Save. The site appears as a tile on the Sites shelf.",
+          "Click a tile to open the site in nvll Browser in a clean frame with no browser bars.",
+          "Choose Back to Sites in the top bar of nvll Browser to return to the Sites shelf.",
+          "Choose Keep offline on a tile to keep a local copy of its title, text and links. With no network the tile opens in nvll Browser with an Offline copy badge."
         ],
         "basicJob": {
-          "title": "Boot the desktop and open an app",
+          "title": "Save a site and open it in its own clean frame",
           "steps": [
-            "Start nvll OS from the ISO or from an installed disk. The desktop opens with the target 1024x768 display when the firmware lists it.",
-            "Close the About window. The desktop has icons, the task bar along the bottom and the nvll button at the left.",
-            "Click the nvll button or press F10 to open the start menu.",
-            "Use Up and Down to pick an app, then press Enter or Space. Files, Editor, Terminal, Settings and other installed apps are in the list.",
-            "To open a second window of Files, Editor, Notes, Terminal, Browser or an installed extension, use New window in the start menu or desktop right-click menu, Shift+click its desktop icon, or open it again from Launcher. The task bar gives each window its own button and number (Files 2, Editor 2).",
-            "Drag a title bar to move a window. Drag an edge or corner to resize it. Use the title buttons to minimise, maximise or restore, and close.",
-            "Right-click empty desktop for New folder, New window, Settings, Display 150%/100% and About."
+            "Install nvll Browser from the nvll Launcher shelf, then open nvll Sites from the shelf.",
+            "Choose Add a site.",
+            "Type the site name, the full URL and a short glyph or letter.",
+            "Choose Save. The tile appears on the Sites shelf.",
+            "Click the tile. nvll Browser opens the site in a clean frame with no browser bars.",
+            "Choose Back to Sites in the top bar of nvll Browser to return to the shelf."
           ]
         },
         "tasks": [
           {
-            "title": "Get the ISO and read the update manifest",
+            "title": "Change or remove a saved site",
             "steps": [
-              "Open the nvll OS section of this site, or open docs/os.html and use the Download ISO link.",
-              "Compare the SHA-256 of the file with the value printed on the site and in os/stable-os.json.",
-              "The updater reads https://sushiboii2.github.io/Nvll/os/stable-os.json over HTTPS to find the latest version, size, URL and SHA-256."
+              "Open nvll Sites.",
+              "Click the tile menu on the site tile.",
+              "Choose Edit or Remove."
             ],
             "anchor": "task-1"
           },
           {
-            "title": "Install nvll OS to a disk",
+            "title": "Find the sites file",
             "steps": [
-              "Add a 64 MB or larger disk to the virtual machine as the IDE primary master, and boot the ISO.",
-              "Open Terminal, type install and read the disk name and size it shows.",
-              "Type install yes. The installer writes a GPT, an EFI system partition and an nvlfs file system, and rewrites the whole disk.",
-              "Shut down the virtual machine, detach the ISO and start again. The disk boots on its own and keeps files and updates."
+              "nvll Sites stores every saved site in one simple file named sites.json in the nvll data folder."
             ],
             "anchor": "task-2"
           },
           {
-            "title": "Use the desktop from the keyboard",
+            "title": "Keep a saved site offline",
             "steps": [
-              "Press F10 to open the start menu. Use Up and Down, then Enter or Space to open the selected row. Esc closes the menu.",
-              "Press Alt+Tab to cycle through open windows. Press Alt+F4 to close the focused window.",
-              "Press F6 to move focus to the task bar. Left and Right move between the nvll button and the window buttons. Enter or Space presses the button, and Esc leaves the task bar.",
-              "In the start menu, the Display row switches between 150% and 100%.",
-              "Press Ctrl+Shift+Esc to open Task Manager or bring it to the front."
+              "Open nvll Sites.",
+              "Choose Keep offline on the saved site tile. nvll saves the title, text and links locally and the tile shows Offline copy.",
+              "With no network, click the tile. The site opens in nvll Browser in a clean frame with an Offline copy badge.",
+              "Choose Remove offline on the tile to delete the local copy, or use Settings → Offline shelf."
             ],
             "anchor": "task-3"
           },
           {
-            "title": "Change display scale and time",
+            "title": "Find the saved sites file",
             "steps": [
-              "Open Settings from the desktop icon, the start menu, the task bar Settings button or by clicking the tray clock.",
-              "On Display, click 100% or 150%. At 150% a 1024x768 screen becomes a 682x512 logical screen with a 682x480 desktop. Back at 100%, windows return to their saved rectangles.",
-              "On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time."
+              "nvll Sites stores every saved site in one simple file named sites.json in the current profile data folder.",
+              "For the Default profile the file is %LOCALAPPDATA%\\nvll\\profiles\\default\\data\\sites\\sites.json.",
+              "Each profile has its own sites list. Switch profile in the launcher to use it."
             ],
             "anchor": "task-4"
-          },
-          {
-            "title": "Install or remove an extension",
-            "steps": [
-              "Open nvll Launcher from its desktop icon, start menu row or task bar button.",
-              "Press F2 or click the Extensions tab. Up and Down select an optional app.",
-              "Press Enter or click Install on the selected extension, for example nvll Tasks. Its name is saved in /extensions.txt and its icon, start menu row and Launcher cell appear.",
-              "To remove it, select it on the Extensions page and choose Remove. Removing asks first, closes its window and removes its icons, but keeps its files on disk."
-            ],
-            "anchor": "task-5"
-          },
-          {
-            "title": "Check for and apply an update",
-            "steps": [
-              "Connect the network card (Intel PRO/1000 MT Desktop in VirtualBox, or e1000 in QEMU). Open Terminal and run update check. It prints your version and the latest version on the public site.",
-              "Run update download. It fetches the ISO and compares its SHA-256 with stable-os.json. A bad or missing hash is refused with a plain message.",
-              "Run update apply. It hashes the image again, writes a backup, writes and verifies the new kernel, swaps it in and leaves user files untouched.",
-              "Reboot to finish. If the apply was cut short or the new kernel fails its check, the loader starts the old kernel and shows a plain fallback line at the top of the desktop."
-            ],
-            "anchor": "task-6"
-          },
-          {
-            "title": "Inspect an app and end it with Task Manager",
-            "steps": [
-              "Press Ctrl+Shift+Esc, or open Task Manager from its desktop icon, Start menu, Launcher or task bar button.",
-              "On Processes, click a column header to sort, click the search box or press / or Ctrl+F and type to filter, and click a row to see its details.",
-              "Click End task or press Delete on the selected app, then confirm with Enter or End task. Every window of that app closes; Esc or Cancel keeps them.",
-              "Open Performance to watch the CPU, heap memory, disk and network curves from real kernel counters, and About for the version, processor, memory totals, uptime and the read list."
-            ],
-            "anchor": "task-7"
           }
         ]
       },
       "groups": [
         {
-          "name": "Get nvll OS and install",
+          "name": "Sites shelf",
+          "anchor": "group-sites-shelf",
           "items": [
             {
-              "name": "What nvll OS is",
-              "what": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, nvlfs file system, shell, memory allocator, network stack and updater. Almost all of it is written in .nvl, the system's own language. The source is closed. It boots on UEFI only, not on legacy BIOS.",
-              "how": "Read this page, then download the ISO from the nvll OS section of the site or from the download block above."
+              "name": "Saved site tiles",
+              "what": "Each saved site shows as a tile with its glyph or letter, name and address. A tile with a kept copy also shows Offline copy.",
+              "how": "Open nvll Sites.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-sites-1"
             },
             {
-              "name": "Download the ISO",
-              "what": "nvll-os-0.3.46.iso is a bootable UEFI image, 9,623,552 bytes (9.2 MB), with SHA-256 f20c8c4d13bada8381fd59c818753eaf493d9976323929309a6b55dcca9c4167. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.46.iso."
+              "name": "Add a site",
+              "what": "Takes a name, a URL and an optional small glyph or letter.",
+              "how": "Choose Add a site, fill the boxes and choose Save.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-sites-2"
             },
             {
-              "name": "Stable update manifest",
-              "what": "os/stable-os.json on the public site is the manifest the updater reads. It holds the latest version, ISO URL, file size, SHA-256 and a short notes token.",
-              "how": "Open https://sushiboii2.github.io/Nvll/os/stable-os.json or run update check in Terminal."
+              "name": "Open in a clean frame",
+              "what": "Clicking a tile opens the site in nvll Browser, the downloadable shelf app, in a clean frame with no browser bars. A small bar in nvll Browser shows the site name, an Offline copy badge when the copy is used, and Back to Sites.",
+              "how": "Click a site tile, then choose Back to Sites in nvll Browser to return.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-sites-3"
             },
             {
-              "name": "Virtual machine settings",
-              "what": "Use a 64-bit x86 virtual machine with UEFI firmware (EFI), 256 MB RAM or more, and a 64 MB or larger disk on the IDE primary master for installs. Put the ISO in the optical drive. QEMU with OVMF is the tested path. The VirtualBox steps are written down and the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB, but the current builds are not tested here on VirtualBox.",
-              "how": "Create a new VM, enable EFI, add 256 MB RAM, attach the ISO to the optical drive and start it."
+              "name": "Keep offline",
+              "what": "Saves the site page title, text and links locally for use with no network. Distant images, scripts and logins are not saved. With no network the tile opens in nvll Browser in a clean frame with an Offline copy badge. When online, the tile opens live. Choose Remove offline to delete the kept copy.",
+              "how": "Click Keep offline on the site tile. Click Remove offline to delete the copy.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-sites-4"
             },
             {
-              "name": "VirtualBox network adapter",
-              "what": "In VirtualBox, set Adapter 1 to NAT and Adapter Type to Intel PRO/1000 MT Desktop. That is the e1000 card the tested driver takes. The default PCnet-FAST III is detected, but its receive path stalls after one frame.",
-              "how": "Settings, Network, Adapter 1: tick Enable Network Adapter, attach to NAT, choose Intel PRO/1000 MT Desktop."
-            },
-            {
-              "name": "QEMU settings",
-              "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.46.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
-            },
-            {
-              "name": "Install to a disk",
-              "what": "The install command writes a GPT, a FAT16 EFI system partition of 8 MiB and nvlfs in the rest of the disk. It rewrites every sector of the disk it names, so the disk must be blank or safe to erase. A disk smaller than about 6 MiB is refused. Files survive updates, but install does not keep an old file system.",
-              "how": "Open Terminal, type install, read the disk name and size, then type install yes. Shut down, detach the ISO, and boot the disk again."
-            },
-            {
-              "name": "First boot and display",
-              "what": "The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100% or 150%. At 150% a 1024x768 screen is a 682x512 logical screen with a 682x480 desktop.",
-              "how": "Start the VM and close the About window. Check the resolution in the boot banner and the scale in Settings, Display."
-            }
-          ]
-        },
-        {
-          "name": "Desktop and windows",
-          "items": [
-            {
-              "name": "Desktop",
-              "what": "A monochrome desktop with fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, New window, Settings, Display 150%/100% and About.",
-              "how": "Click an icon to select it and double-click or press Enter to open it. Right-click an icon for Open and New window. Right-click empty desktop for the desktop menu."
-            },
-            {
-              "name": "Task bar",
-              "what": "Shows the nvll mark, one button for each open window, and a tray with local time and date, network dot and Settings button. Each button names its window; same-app windows are numbered (Files 1, Files 2, Editor 1: ...) and use compact labels such as Fi2 or Te1 when the button is narrow. Click a window button to focus and raise its window. Click the focused window's button again to minimise it. Click a minimised window's button to restore it. The clock opens Settings on Time.",
-              "how": "Use the task bar buttons with the mouse, or press F6 to focus the task bar and Left/Right plus Enter or Space."
-            },
-            {
-              "name": "Start menu",
-              "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, and a Display 150%/100% row. When all six extensions are installed, the menu fits at 150% too.",
-              "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it."
-            },
-            {
-              "name": "Move a window",
-              "what": "Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 150% to 100%.",
-              "how": "Press and drag the title bar with the left mouse button."
-            },
-            {
-              "name": "Resize a window",
-              "what": "Drag any edge or corner to resize. The smallest window is 200x140, and the window is clamped to the desktop.",
-              "how": "Press and drag an edge or corner with the left mouse button."
-            },
-            {
-              "name": "Focus and raise a window",
-              "what": "Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are 12 window slots; Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once, each with its own state, while About, Settings, Compress, Read, Player and Launcher stay single-window. When all 12 slots are full, a new window shows the plain line no room for another window and the system keeps running.",
-              "how": "Click the window or its task bar button. Press Alt+Tab to cycle through visible windows."
-            },
-            {
-              "name": "Several windows of one app",
-              "what": "Files, Editor, Notes, Terminal, Browser and the extensions Tasks, Journal, Today, Search, Board and Tables can each have several windows at once. Each window keeps its own state: folder and marks in Files, text, cursor, unsaved mark and undo in Editor, open note in Notes, cwd, history and scrollback in Terminal, page, scroll and history in Browser, and each extension its own view. Closing one window does not disturb the others, and saving one Editor never overwrites another unsaved text.",
-              "how": "Use New window in the start menu or desktop right-click menu, right-click an icon and choose New window, Shift+click or double-click its desktop icon, or open the app again from Launcher. The task bar gives each window a numbered button."
-            },
-            {
-              "name": "Minimise, maximise and close",
-              "what": "Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners.",
-              "how": "Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore."
-            },
-            {
-              "name": "Alt+Tab and Alt+F4",
-              "what": "Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window.",
-              "how": "Press Alt+Tab or Alt+F4 from the desktop or any focused window."
-            },
-            {
-              "name": "Keyboard basics",
-              "what": "The keyboard is PS/2 scan code set 1 with a US English layout only. Typing goes to the focused window. Files, Editor, Terminal, Notes and other text apps take printable keys, Backspace, Delete, Enter, Tab and arrows. F6 focuses the task bar, F10 opens the start menu, and Esc closes menus and dialogs. There is no keyboard layout switch.",
-              "how": "Use Tab and arrows in fields, Enter to confirm, Esc to cancel. Use the shortcuts printed in each app footer."
-            },
-            {
-              "name": "Mouse basics",
-              "what": "The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
-              "how": "Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing."
-            }
-          ]
-        },
-        {
-          "name": "Settings",
-          "items": [
-            {
-              "name": "Open Settings",
-              "what": "One window with five sections on the left: Display, Time, Network, Storage and About. The task bar Settings button, the start menu row, the Settings desktop icon, the desktop right-click menu and the tray clock all open it.",
-              "how": "Click Settings or press Enter on Settings in the start menu. Up/Down moves between sections, Left/Right changes a value and Enter activates a button."
-            },
-            {
-              "name": "Display scale",
-              "what": "100% or 150%. 150% scales the whole desktop, including windows, text, desktop icons, start menu and task bar. Going from 150% back to 100% restores each window to its saved rectangle and clamps it to the screen. The scale is saved in /settings.txt as scale=100 or scale=150.",
-              "how": "Settings, Display, click 100% or 150%. The shell command scale [100|150] also works."
-            },
-            {
-              "name": "Time zone",
-              "what": "Whole-hour presets plus India (+5:30), Nepal (+5:45), Adelaide (+9:30) and Chatham (+12:45). The task bar clock, Settings Time, Journal, Today and Compress use the saved zone. Whole hours are stored in tz= and extra minutes in tz_min= in /settings.txt.",
-              "how": "Settings, Time, click a time zone row or use the arrow controls. The footer confirms the saved zone."
-            },
-            {
-              "name": "Daylight saving",
-              "what": "Named rules: off, Australia (Sydney), Europe (London) and US (New York). The rule adds one hour inside the summer dates for the current year. Settings Time shows the rule and the active UTC offset, for example active now: UTC+11 for Sydney.",
-              "how": "Settings, Time, Daylight saving, choose DST with the arrow controls."
-            },
-            {
-              "name": "NTP time sync",
-              "what": "The system syncs once at start after the network is up, and Settings Time has a Sync time now button. The SNTP client asks pool.ntp.org on UDP port 123 with a 5-second timeout and checks the 48-byte reply. On success it sets the clock, shows time sync ok and saves UTC to the CMOS real-time clock. On failure it shows time sync failed and keeps the current time.",
-              "how": "Settings, Time, Sync time now. Connect a network card first."
-            },
-            {
-              "name": "Network DHCP",
-              "what": "Shows the detected adapter, link state, IP address, gateway and DNS. DHCP is the default mode and saves net=dhcp in /settings.txt. Run DHCP asks the network for an address again.",
-              "how": "Settings, Network, click Run DHCP."
-            },
-            {
-              "name": "Network static IP",
-              "what": "Choose Static to edit Address, Mask, Gateway and DNS. Bad values show plain errors: invalid IP address, invalid subnet mask, invalid gateway, invalid DNS server or gateway is not in the subnet. Save static writes net=static with ip=, mask=, gw= and dns= to /settings.txt. A fresh boot applies the saved static values; bad saved values fall back to DHCP.",
-              "how": "Settings, Network, click Static, click a value to edit it, then click Save static."
-            },
-            {
-              "name": "Storage",
-              "what": "Shows the disk size and model, used and free space, and file count. On a memory disk it warns memory disk: settings are not kept. A real installed disk stores settings in /settings.txt.",
-              "how": "Settings, Storage."
-            },
-            {
-              "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.46. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
-              "how": "Settings, About."
-            },
-            {
-              "name": "Saved settings",
-              "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, net, ip, mask, gw and dns.",
-              "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt."
-            }
-          ]
-        },
-        {
-          "name": "Default apps",
-          "items": [
-            {
-              "name": "Files",
-              "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete deletes with a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder.",
-              "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player."
-            },
-            {
-              "name": "Editor",
-              "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use a 4096-byte shared clipboard; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.",
-              "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher."
-            },
-            {
-              "name": "Terminal",
-              "what": "Runs the nvll shell commands in a window. It keeps 256 lines of scrollback; Shift+PageUp and Shift+PageDown move through history. Ctrl+V pastes the shared clipboard and skips CR/LF. Commands include ls, cd, pwd, cat, write, mkdir, rm, format, disks, df, net, dhcp, dns, ping, fetch, https, https12, time, about, scale, install, update check, update download, update apply, update debug and crypto. A raw text shell is the fallback when the display is too small for the desktop.",
-              "how": "Open Terminal from the desktop icon, start menu or Launcher. Type help for the command list."
-            },
-            {
-              "name": "Settings",
-              "what": "The Settings app described in the Settings section: Display, Time, Network, Storage and About. It also opens from the tray clock, task bar button and desktop menu.",
-              "how": "Open Settings from the desktop icon, start menu, task bar or Launcher."
-            },
-            {
-              "name": "Notes",
-              "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory.",
-              "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked."
-            },
-            {
-              "name": "Compress",
-              "what": "Has a file browser and a ZIP archive viewer. It makes standard stored-method ZIP files with folders and CRC-32. Enter on a .zip opens the viewer. E extracts all entries, X extracts the selected entry to a chosen folder. Bad CRC, unsupported methods and unsafe names such as ../evil.txt are refused with plain messages. Existing files are not overwritten.",
-              "how": "Open Compress from the desktop, start menu or Launcher. Space marks files, C or F2 asks for an archive name, and Enter opens an archive."
-            },
-            {
-              "name": "Read",
-              "what": "A read-only text viewer. The left library pane browses folders and the right pane shows text wrapped to the window. + and - change text size between 1x, 1.5x and 2x. The wheel and scroll bar move through the file. The footer shows the file name, line and total wrapped lines. Text files over 64 KiB are refused with a plain message.",
-              "how": "Open Read from the desktop, start menu or Launcher, or press V on a text file in Files."
-            },
-            {
-              "name": "Player",
-              "what": "Views PNG and BMP images and plays PCM WAV sound through the AC97 driver. Images are fitted inside the window and can be zoomed and panned. Caps: 1 MiB per image, 1024 pixels per side and 1,048,576 pixels. WAV must be PCM 8-bit or 16-bit, mono or stereo. Other files show open failed: not supported.",
-              "how": "Open Player from the desktop, start menu or Launcher, or press Enter on a .png, .bmp or .wav file in Files."
-            },
-            {
-              "name": "Browser",
-              "what": "A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS with the same TLS client, certificate checks and nine pinned roots as the updater. The TLS client offers TLS 1.3 with ChaCha20-Poly1305 or AES-128-GCM and TLS 1.2 ECDHE AES-GCM. It follows a few redirects and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 1 MiB of HTML; rendered text stops at 256 KiB and 64 links are kept. A bad certificate shows the plain line page failed: TLS failed. Alt+Left or Backspace on the page goes back; F1 shows help. A tab bar above the address bar shows open tabs with short titles and marks the active tab. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; switching tabs restores the page and scroll. Ctrl+T opens a blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar, and Ctrl+click or middle-click on a link opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running.",
-              "how": "Open Browser from the desktop, start menu or Launcher. Type an address or follow a link in the active tab; use the tab bar, its x buttons or the tab keys to manage tabs."
-            },
-            {
-              "name": "Browser tabs",
-              "what": "Each Browser window has a tab bar with short tab titles; the active tab is marked. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list, so switching tabs restores the page and scroll. Ctrl+T opens a new blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, and Ctrl+L focuses the address bar. Ctrl+click or middle-click on a link in the links list opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running. Each tab owns one heap block that returns to a Browser free list and is reused when the tab closes.",
-              "how": "Click a tab to switch and its x to close it, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab and Ctrl+L. Ctrl+click or middle-click a link in the links list to open it in a new tab."
-            },
-            {
-              "name": "Launcher",
-              "what": "Shows a 3-column grid of installed apps with a search box. Click or Enter opens an app; arrow keys move the selection. The search box filters as you type; F5 or Esc clears it. The footer shows how many apps are installed. F2 or the Extensions tab opens the Extensions page. The grid pages when more apps are installed.",
-              "how": "Open Launcher from the desktop icon, start menu or task bar button. Press F2 for Extensions."
-            },
-            {
-              "name": "Task Manager",
-              "what": "Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. At 150% the table uses compact columns so the details panel fits.",
-              "how": "Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab."
-            }
-          ]
-        },
-        {
-          "name": "Extensions",
-          "items": [
-            {
-              "name": "How extensions work",
-              "what": "Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Extensions page lists them all. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Launcher grid. The Launcher grid pages when all six are installed.",
-              "how": "Open Launcher, then press F2 or click Extensions."
-            },
-            {
-              "name": "Install an extension",
-              "what": "Select an optional app on the Extensions page and choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Launcher cell appear. Tasks opens a to-do list, Journal opens daily entries, and so on.",
-              "how": "Launcher, Extensions page, select the extension with Up/Down, then press Enter or click Install."
-            },
-            {
-              "name": "Remove an extension",
-              "what": "Select an installed extension on the Extensions page and choose Remove. It asks first. Removing closes its window and removes its desktop icon, start menu row and Launcher cell. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.",
-              "how": "Launcher, Extensions page, select the extension, choose Remove and confirm with Enter or click Remove."
-            },
-            {
-              "name": "Tasks",
-              "what": "A simple to-do list stored in /tasks.txt. A or N adds an item, Space or Enter marks it done, Delete asks before removing it, and F5 reloads. When Tasks is not installed, the file stays safe on disk. Tasks survives reboot.",
-              "how": "Install Tasks from Launcher, Extensions, then open it from the desktop, start menu or Launcher."
-            },
-            {
-              "name": "Journal",
-              "what": "Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Entries over 65536 bytes show the plain line entry too large (max 65536 bytes). Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.",
-              "how": "Install Journal from Launcher, Extensions, then open it and press Ctrl+N to start today's entry."
-            },
-            {
-              "name": "Today",
-              "what": "A read-only home dashboard. It shows a greeting based on the local hour, the open task count and the latest journal entry. It reads the same files as Tasks and Journal. If one is not installed its section says so. F5 refreshes the view.",
-              "how": "Install Today from Launcher, Extensions, then open it from the desktop, start menu or Launcher."
-            },
-            {
-              "name": "Search",
-              "what": "A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.",
-              "how": "Install Search from Launcher, Extensions, then open it, type a word and press Enter."
-            },
-            {
-              "name": "Board",
-              "what": "A whiteboard drawn with the mouse on a 640x360 canvas. The toolbar holds pen colours (background, white, muted grey and dark purple) and save/load actions. Mouse press, drag and release draw straight segments. Save writes /board.bmp as a real 24-bit BMP; Load reads it back.",
-              "how": "Install Board from Launcher, Extensions, then open it, pick a colour and drag on the canvas."
-            },
-            {
-              "name": "Tables",
-              "what": "A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. The footer shows a cell view line with the full value of the selected cell and a position counter; Shift+Left and Shift+Right scroll the focused cell in 8-character steps, and Enter/F2 opens a wide edit input across the window. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width; the grid itself does not scroll sideways, but the cell view line and horizontal table scroll of the focused cell show and edit the full value.",
-              "how": "Install Tables from Launcher, Extensions, then open a .csv file from its file list."
-            }
-          ]
-        },
-        {
-          "name": "Safe updates",
-          "items": [
-            {
-              "name": "update check",
-              "what": "Reads os/stable-os.json over HTTPS and compares the latest version with the running version. It prints the manifest URL, latest version and ISO size, then you have X, latest is Y or up to date. A manifest without a usable 64-hex sha256 is refused with could not read the manifest: the manifest has no 64-hex sha256= line. Connect the network card and run dhcp first if needed.",
-              "how": "Open Terminal and type update check."
-            },
-            {
-              "name": "update download",
-              "what": "Fetches the latest ISO from the public site into a temporary file on disk, prints progress, computes the SHA-256 of the file on disk and compares it with the manifest. A match prints hash matches the release manifest and saves /nvll-<version>.iso. A mismatch prints update failed: bad hash, deletes the download and leaves the disk unchanged. A bad or missing manifest hash is refused before download.",
-              "how": "Open Terminal and type update download."
-            },
-            {
-              "name": "update apply",
-              "what": "Hashes the verified image again. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses if no verified image is ready. The update command checks, downloads, verifies and offers to apply in one flow.",
-              "how": "Open Terminal and type update apply, then reboot. The command update runs the whole flow."
-            },
-            {
-              "name": "Backup and fallback",
-              "what": "The loader is a small stable stub that checks NVLL.KER against NVLL.SHA before starting the kernel. If the kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG or a temp file remains from a cut-short apply, it starts the old kernel and shows last update incomplete: old version is running. The line is printed on firmware console, COM1 and at the top of the desktop. A clean boot deletes the marker. Rerun update check, update download and update apply to finish.",
-              "how": "Read the line at the top of the desktop or on the console. Reboot and run the update again after an incomplete apply."
-            },
-            {
-              "name": "Update messages",
-              "what": "Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; and the loader lines last update failed: old version is running and last update incomplete: old version is running.",
-              "how": "Read the Terminal output or the line at the top of the desktop."
-            }
-          ]
-        },
-        {
-          "name": "Known limits",
-          "items": [
-            {
-              "name": "Editor and text caps",
-              "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
-              "how": "Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB."
-            },
-            {
-              "name": "Browser tab limits",
-              "what": "A Browser window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap. Each tab has 1 MiB of HTML, 256 KiB of rendered text and 64 links. Closing a tab returns its block to a Browser free list and new tabs reuse it; the kernel heap high-water mark does not shrink. When the cap is reached a new tab shows the plain line no room for another tab and the system keeps running.",
-              "how": "Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab."
-            },
-            {
-              "name": "Keyboard and input limits",
-              "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB.",
-              "how": "Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot."
-            },
-            {
-              "name": "Network and TLS limits",
-              "what": "There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses nine pinned roots and speaks TLS 1.3 (ChaCha20-Poly1305 or AES-128-GCM, x25519 or P-256) and TLS 1.2 (ECDHE secp256r1 with AES-128/256-GCM and SHA-256/384). It does not implement TLS 1.3 AES-256-GCM-SHA384, HelloRetryRequest, CBC or RSA key exchange. Certificate chains stop at 16 certificates and 48 KiB, handshake messages at 49,152 bytes and the transcript at 81,920 bytes. The CRL fetcher buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded; the Browser does not fetch CRLs. It does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.",
-              "how": "Use an e1000 adapter. Ordinary public HTTPS sites load; unsupported suites, over-limit chains or untrusted roots are refused by name."
-            },
-            {
-              "name": "Tables and display limits",
-              "what": "Tables uses equal-width columns and clips long cell text at both 100% and 150%; there is no horizontal table scroll. Display resolution is chosen by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered. There is no display or keyboard layout setting.",
-              "how": "Shorten long cell text, or use another app for wide data. Use 150% for larger text."
-            },
-            {
-              "name": "Install and storage limits",
-              "what": "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. A memory disk is 8 MiB and loses files at reboot. Install rewrites the whole disk with a fixed layout: an 8 MiB FAT16 EFI system partition and nvlfs in the rest. There is no way to keep an old file system across install; only update apply keeps files. The ATA driver is PIO on the primary master, LBA28 only; no AHCI or SATA. Legacy BIOS does not boot the ISO; it is UEFI only.",
-              "how": "Use a 64 MiB or larger disk on the IDE primary master for installs and updates."
-            },
-            {
-              "name": "Tested and untested paths",
-              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44, 0.3.45 and 0.3.46 did not re-run the update path and older releases were not re-run in this pass.",
-              "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
-            },
-            {
-              "name": "Task Manager readings",
-              "what": "Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.",
-              "how": "Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out."
+              "name": "One simple file",
+              "what": "Sites are stored in sites.json in the current profile data folder. Offline copies are stored in the browser offline folder of the same profile, shared with nvll Browser.",
+              "how": "Open %LOCALAPPDATA%\\nvll\\profiles\\default\\data\\sites\\sites.json for the Default profile.",
+              "setting": "",
+              "status": "",
+              "note": "",
+              "anchor": "fn-sites-5"
             }
           ]
         }
       ],
       "history": [
         {
-          "date": "2026-12-17",
-          "version": "0.3.46",
-          "title": "Shared app icons",
-          "summary": "Adopts the shared nvll Launcher monochrome icon set inside nvll OS, offline. The 18 shared 16x16 icons from apps/nvll-app-icons.json are copied into the OS and drawn by one small routine in ink #EDEDEF or muted #9A9C9F. They appear on desktop icons, Start menu rows, task bar buttons, window title bars, the Launcher app grid and extension list, the Alt+Tab task switcher and Task Manager process rows and details. Task Manager gets its own custom 16x16 bar graph glyph; purple stays limited to focus, selection and cursor. Every app function, layout and 0.3.45 fix is kept.",
+          "date": "2026-12-18",
+          "version": "1.2.0",
+          "title": "Opens saved sites in nvll Browser.",
+          "summary": "A saved site tile now opens the site in nvll Browser, the downloadable shelf app, in a clean frame. It no longer relies on a browser inside nvll Launcher.",
           "points": [
-            "Shared icon JSON (schema 1, grid 16, 18 icons) copied offline to os/kernel/nvll-app-icons.json; tools/genappicons.py builds os/kernel/appicons.nvl with 304 bit rows and a --check mode",
-            "One routine app_icon_draw(kind, x, y, rgb, scale) draws the icons in ink #EDEDEF or muted #9A9C9F on desktop icons, Start menu rows, task bar Launcher/window/tray buttons, window title bars, the Launcher app grid and extension list, the Alt+Tab task switcher overlay, and Task Manager process rows and details",
-            "Task Manager-only custom 16x16 bar graph glyph (four bars at columns 3, 7, 11 and 14, rows 4 to 13, label Bar graph); About has no shared entry and uses the shared nvll-launcher App grid icon",
-            "0.3.45 layout fixes kept and task bar adjusted for icons: Launcher button 92 px, window buttons from 188 px, tray Settings 92 px, Task Manager compact columns at 150% retuned to 124/54/42/34/50/50/50/50 px so the icon and full Task Manager name fit",
-            "QEMU proof on a fresh 0.3.46 disk at 100% and 150% covering desktop, Start menu, Launcher apps and extensions, Files, Notes, Tasks, Board, Task Manager Processes/Performance/About and the Alt+Tab switcher; host suite 70 passed including new 78_appicons; ISO 9,623,552 bytes, SHA-256 f20c8c4d13bada8381fd59c818753eaf493d9976323929309a6b55dcca9c4167"
+            "Site tiles open nvll Browser in a clean frame",
+            "Clean frame bar with site name, Offline copy badge and Back to Sites",
+            "Offline copies open in nvll Browser with an Offline copy badge",
+            "nvll Browser installs from the nvll Launcher shelf like other apps"
           ]
         },
         {
           "date": "2026-12-17",
-          "version": "0.3.45",
-          "title": "UI refresh",
-          "summary": "Refreshes the nvll OS interface to match the refreshed nvll Launcher 0.7.0 and site: flat panels, thin 1 px borders, clean title bars and a shared palette of #0F0F10 background, #191A1B panels, #222325 raised controls, #2E2F32 borders, #EDEDEF text and #9A9C9F muted text. Purple is used only for focus, selection, cursor and small active markers. The desktop, task bar, Start menu, window chrome, uiw.nvl widgets and every built-in app, extension and Task Manager move to the new style, with layout glitches fixed at 100% and 150%.",
+          "version": "1.1.0",
+          "title": "Keep saved sites offline.",
+          "summary": "Each saved site tile has a Keep offline button. It saves the page title, text and links locally, shows an Offline copy mark on the tile and opens with an Offline copy badge when the PC has no network.",
           "points": [
-            "Shared palette and flat style across desktop, task bar, Start menu, window chrome, menus, uiw.nvl widgets and every built-in app, extension and Task Manager; purple only for focus, selection, cursor and small active markers",
-            "Layout fixes: Task Manager compact table at 150%, clipped About and footer text, Start menu fit at 150%, and wallpaper watermark overlap with three icon columns; Read and Player library selection syncs to the opened path",
-            "Board drawing palette changed from purple to neutral greys (0x6B6D70 dark, 0xC9CACC light); test 63_board updated to match",
-            "QEMU proof on a fresh 0.3.45 disk at 100% and 150%: desktop, Start menu, Launcher apps and extensions, Files, Editor, Read, Player, Compress, Notes, Settings, Task Manager (Processes, Performance, About), Tasks, About, Journal, Today, Search, Board, Tables and Browser loaded; install and extension setup",
-            "Host suite 69 passed, including 64_palette and updated 63_board; ISO 9,623,552 bytes, SHA-256 112c78ede01433772566783d52f7ceb11369b90d40a61f85ec08b4838000fef1"
+            "Keep offline and Remove offline buttons on each site tile",
+            "Offline copy mark on kept tiles",
+            "Offline copy badge in nvll Browser with no network",
+            "Live open when online",
+            "Offline list with size and Remove in launcher Settings"
           ]
         },
         {
           "date": "2026-12-17",
-          "version": "0.3.44",
-          "title": "Task Manager",
-          "summary": "Adds nvll Task Manager, a built-in app with Processes, Performance and About pages, an overview strip of small live monochrome curves and a status bar. It shows real per-app CPU ticks as recent percent, heap bytes, 512-byte disk read/write counters, network frame bytes and window count; unmeasured values are left out. Sortable columns, search, details and End task with confirmation close every window of an app. A desktop icon, Start menu entry, Launcher cell, task bar button and Ctrl+Shift+Esc open or focus it.",
+          "version": "1.0.0",
+          "title": "The first Sites shelf.",
+          "summary": "nvll Sites saves a list of sites as tiles and opens each one in nvll Browser in a clean frame.",
           "points": [
-            "Built-in Task Manager window (kind 18): Processes, Performance, About, overview strip, status bar; desktop icon, Start menu, Launcher, task bar and Ctrl+Shift+Esc open or focus",
-            "Real readings only: CPU ticks around app calls shown as percent over a 1 s sample, heap bytes charged through kmalloc, 512-byte disk read/write sectors, network frame bytes and window counts; no estimates or unmeasured values",
-            "Processes table with sortable columns (Process, CPU, Mem, Disk R/W, Net TX/RX, Win), search, details view, and End task confirm that closes every window of that app (proven with two Files windows)",
-            "Performance page with monochrome CPU curve, memory bar, disk and network curves and real peaks; About shows OS version, one 8254-timed processor, usable RAM/heap, uptime and what is read or left out",
-            "QEMU proof on a fresh 0.3.44 disk at 100% and 150%, including compact table layout at 150% and task bar focus; host suite 69 passed including 77_taskmgr"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.43",
-          "title": "Browser tabs",
-          "summary": "Adds tabs to the nvll Browser. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab, Ctrl+L, Ctrl+click and middle-click work, with up to 8 tabs per window and 16 tabs in total within 24 MiB.",
-          "points": [
-            "Tab bar with short titles, active tab mark, click to switch and click x to close; closing the last tab opens a fresh blank tab",
-            "Each tab keeps address, loaded page, scroll, back/forward history and link list; back, forward, reload and link following act on the active tab only",
-            "Ctrl+T new tab, Ctrl+W close tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar; Ctrl+click or middle-click a link opens it in a new tab",
-            "Cap 8 tabs per window and 16 tabs in total within 24 MiB; full shows the plain line no room for another tab; closed tab blocks return to a free list",
-            "QEMU proof on a fresh 0.3.43 disk at 100% and 150%: two tabs with scroll restore, link follow and back, close tab and last tab, Ctrl+click new tab, real HTTPS in a tab; update path 0.3.41 to 0.3.43 keeps files",
-            "Fresh 0.3.43 disk; host suite 68 passed including 76_browsertabs"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.42",
-          "title": "Several windows of the same app",
-          "summary": "Allows several windows of Files, Editor, Notes, Terminal, Browser and all six extensions at once, each with its own state. Adds New window in the start menu, desktop right-click menu and icon menu, Shift+click and Launcher new-window opens, numbered task bar labels, compact labels when narrow, and the plain no-room notice when all 12 slots are full.",
-          "points": [
-            "Up to 12 windows; Files, Editor, Notes, Terminal, Browser and Tasks, Journal, Today, Search, Board, Tables each keep per-window state",
-            "New window in the start menu, desktop right-click menu and icon menu; Shift+click a desktop icon; Launcher opens a new window",
-            "Task bar labels same-app windows (Files 1, Files 2; compact labels when narrow); Alt+Tab, focus, move, resize, minimise, maximise and close work per window",
-            "All 12 slots full shows the plain no room for another window notice and the system keeps running; 100% and 150% checked",
-            "QEMU proof: two each of Files, Editor, Notes, Terminal and Browser keep state and close independently; 12 extension windows open; reboot keeps saved files at 100% and 150%",
-            "Fresh 0.3.42 disk; host suite 67 passed including 75_winctx"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.41",
-          "title": "Tables cell view, Notes drag select and Journal 64 KiB",
-          "summary": "Polishes three limits: Tables shows and edits the full focused cell with a footer view line, Shift+Left/Right horizontal scroll and a wide edit input; Notes supports mouse-drag selection with cut/copy/paste; Journal raises its buffer from 6144 bytes to 65536 bytes (64 KiB).",
-          "points": [
-            "Tables footer cell view line shows the full selected cell and position counter",
-            "Shift+Left/Right scrolls the focused cell in 8-character steps; Enter/F2 opens a wide edit input",
-            "Tables arrows, edit, add/delete row, sort and Ctrl+S kept; checked at 100% and 150%",
-            "Notes click-and-drag selection with Ctrl+C/X/V; checked at 100% and 150%",
-            "Journal 64 KiB buffer with plain over-limit error; checked at 100% and 150%",
-            "QEMU update path proven from 0.3.39 to 0.3.41: check, download, hash match, apply, reboot, user file kept"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.40",
-          "title": "Public HTTPS TLS fixes and Browser page cap",
-          "summary": "Fixes TLS so ordinary public HTTPS sites load in the Browser: adds AES-128-GCM, P-256 key shares, TLS 1.2 SHA-384/AES-GCM and new pinned roots, and raises Browser HTML to 1 MiB.",
-          "points": [
-            "example.com loads via pinned SSL.com TLS ECC Root CA 2022",
-            "bing.com loads with TLS 1.3 AES-128-GCM and P-256; www.bing.com verifies via DigiCert Global Root G3",
-            "TLS 1.2 ECDHE AES-GCM SHA-256/384 and NewSessionTicket transcript",
-            "Chains up to 16 certificates and 48 KiB; 30,658-byte chain proof",
-            "github.com loads with a lazy 1 MiB Browser HTML buffer",
-            "Bad certificate refused with a plain line; HTTP still loads",
-            "Fresh disk QEMU proof: example.com, wikipedia.org plus link, github.com, bing.com"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.39",
-          "title": "Editor and Notes 64 KiB text limit",
-          "summary": "Raises the nvll Editor and Notes text limit from 6144 bytes to 65536 bytes (64 KiB), matching Read. Large files scroll, edit, undo and save, with plain errors above the cap.",
-          "points": [
-            "Editor and Notes open, edit and save files up to 64 KiB",
-            "Editor Save As writes a large file copy",
-            "Wheel, scroll bar, drag select, clipboard and undo work on large files",
-            "Plain error for files over 65536 bytes and paste that would pass it",
-            "Notes keeps the 64 KiB limit under /notes",
-            "100% and 150% scale checked in QEMU"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.38",
-          "title": "150% scale layout pass and Files checks",
-          "summary": "Fixes desktop icons, the start menu and task bar buttons at 150%. Re-checks Files and Editor mouse behaviour at 100% and 150%.",
-          "points": [
-            "Desktop icon grid wraps at 150%",
-            "Start menu fits with all six extensions",
-            "Task bar buttons stop before the tray",
-            "Files Shift range and Ctrl+click checked",
-            "Mouse wheel checked in Files and Editor"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.37",
-          "title": "Time zones, daylight saving, NTP sync and static IP",
-          "summary": "Adds half and quarter-hour time zones, named daylight saving rules, NTP time sync with a CMOS write and static IPv4 settings.",
-          "points": [
-            "Half and quarter-hour time zones",
-            "DST rules for Sydney, London and New York",
-            "NTP sync via pool.ntp.org",
-            "DHCP and static IPv4 settings",
-            "Settings saved atomically"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.36",
-          "title": "Verified app paths, Terminal scrollback and Editor word select",
-          "summary": "Re-checks the shared-widget app paths and fixes the New folder key and Terminal paste. Adds Terminal scrollback and double-click word select in Editor.",
-          "points": [
-            "Terminal keeps 256 lines of scrollback",
-            "Shift+PageUp and Shift+PageDown in Terminal",
-            "Double-click selects a word in Editor",
-            "Plain N makes a new folder in Files",
-            "Terminal paste skips CR/LF",
-            "Files copy, cut and paste re-checked"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.35",
-          "title": "Safe updates with rollback",
-          "summary": "Splits the loader and compressed kernel, backs up the old kernel before apply and rolls back with plain messages when an update fails or is cut short.",
-          "points": [
-            "Stable UEFI loader stub",
-            "Kernel stored compressed as NVLL.KER",
-            "Backups NVLL.OLD, NVLLO.SHA and BOOTX64.OLD",
-            "Temp write NVLL.NEW, hash check and swap",
-            "FAT16 EFI partition",
-            "Fallback messages for incomplete or failed updates"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.34",
-          "title": "One toolkit for the older four apps",
-          "summary": "Moves Files, Editor, Terminal and Settings onto the shared uiw.nvl toolkit so every app has the same look and widgets.",
-          "points": [
-            "Files, Editor, Terminal and Settings use uiw.nvl",
-            "Shared list rows, path bar, scroll bars and buttons",
-            "Shared input line, Save As, Rename and delete dialogs",
-            "Existing features and keys kept"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.33",
-          "title": "nvll Tables",
-          "summary": "Adds the sixth extension, a CSV spreadsheet editor with a file list, grid editing, row add and delete, sorting and save.",
-          "points": [
-            "Sixth extension: nvll Tables",
-            "Open, edit and save CSV in a grid",
-            "Add and delete rows, sort by column",
-            "Quoted fields and plain error lines",
-            "Limits: 64 KiB, 128 rows, 8 columns"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.32",
-          "title": "Neutral restyle",
-          "summary": "Restyles the whole desktop to the nvll Launcher neutral palette. Purple stays only as a small accent for focus, selection and the cursor.",
-          "points": [
-            "Black, white and grey palette",
-            "Purple only for focus, selection and cursor",
-            "All apps restyled to match Launcher",
-            "Board canvas keeps its colours"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.31",
-          "title": "nvll Board",
-          "summary": "Adds the fifth extension, a mouse whiteboard with pen colours, a 640x360 canvas, BMP save and load, and a paged Launcher grid.",
-          "points": [
-            "Fifth extension: nvll Board",
-            "640x360 canvas with pen colours",
-            "Save and load /board.bmp",
-            "Launcher grid pages when full"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.30",
-          "title": "nvll Search",
-          "summary": "Adds the fourth extension, a read-only text search over user folders with path and line results and a 200-result cap.",
-          "points": [
-            "Fourth extension: nvll Search",
-            "Case-insensitive plain-text search",
-            "Results sorted by path and line",
-            "Enter opens a result in Read",
-            "Cap of 200 results"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.29",
-          "title": "nvll Today",
-          "summary": "Adds the third extension, a read-only dashboard with a greeting, open task count and latest journal entry.",
-          "points": [
-            "Third extension: nvll Today",
-            "Greeting by local hour",
-            "Open task count and latest journal entry",
-            "Reads Tasks and Journal files",
-            "F5 refreshes the view"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.28",
-          "title": "nvll Journal",
-          "summary": "Adds the second extension, a daily journal with one plain-text entry per day and its own editing buffer.",
-          "points": [
-            "Second extension: nvll Journal",
-            "One entry per day in /journal/YYYY-MM-DD.txt",
-            "Undo, selection and shared clipboard",
-            "Ctrl+N creates today's entry",
-            "Removing Journal keeps entries"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.27",
-          "title": "nvll Launcher, extensions and nvll Tasks",
-          "summary": "Adds nvll Launcher with an app grid and search, an extension mechanism saved in /extensions.txt, and the first extension nvll Tasks.",
-          "points": [
-            "Launcher app grid and search",
-            "Extensions page installs and removes optional apps",
-            "/extensions.txt stores installed names",
-            "First extension: nvll Tasks",
-            "Removing an extension keeps its files"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.26",
-          "title": "nvll Browser",
-          "summary": "Adds a small text web browser with an address bar, HTTP and HTTPS fetch, readable HTML text and numbered links.",
-          "points": [
-            "Text web browser with address bar",
-            "HTTP and HTTPS fetch with redirects",
-            "HTML stripped to readable text",
-            "Numbered links under the page",
-            "Wheel and scroll bar; Back returns",
-            "256 KiB page cap"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.25",
-          "title": "nvll Player",
-          "summary": "Adds an image viewer for PNG and BMP and a WAV player with AC97 sound.",
-          "points": [
-            "Image viewer for PNG and BMP",
-            "WAV player with AC97 sound",
-            "Fit, zoom and pan images",
-            "Caps: 1 MiB image, 1024 pixels per side",
-            "Enter on .png, .bmp or .wav opens Player"
-          ]
-        },
-        {
-          "date": "2026-12-17",
-          "version": "0.3.24",
-          "title": "nvll Read",
-          "summary": "Adds a read-only text viewer with a library pane, wrapped text, three text sizes and a 64 KiB cap.",
-          "points": [
-            "Read-only text viewer",
-            "Library pane and wrapped text",
-            "1x, 1.5x and 2x text size",
-            "Wheel, scroll bar and line footer",
-            "64 KiB file cap"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.23",
-          "title": "nvll Compress and standard ZIP",
-          "summary": "Adds nvll Compress with a file browser and archive viewer, plus a stored-method ZIP writer and reader with CRC-32.",
-          "points": [
-            "Compress window: browser and archive viewer",
-            "Stored ZIP writer with folders and CRC-32",
-            "Extract all or one entry",
-            "Bad CRC, unsupported method and unsafe names refused",
-            "PC-made ZIPs open and extract"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.22",
-          "title": "Shared UI toolkit and nvll Notes",
-          "summary": "Adds the shared uiw.nvl widget toolkit and nvll Notes with plain-text notes under /notes.",
-          "points": [
-            "uiw.nvl shared widgets and palette",
-            "New Notes app with /notes/<name>.txt",
-            "6144-byte notes buffer with undo and clipboard",
-            "Notes save, new and delete",
-            "Toolkit used by later apps"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.21",
-          "title": "Online update and atomic settings",
-          "summary": "Proves update download and apply from the public site, refuses bad or missing hashes and saves /settings.txt atomically.",
-          "points": [
-            "update download from the public site",
-            "update apply writes the verified EFI partition",
-            "Bad or missing manifest hash refused",
-            "Settings saved via /settings.tmp and /settings.old",
-            "0.3.20 to 0.3.21 update proof"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.20",
-          "title": "Files copy, move, multi-select and mouse wheel",
-          "summary": "Adds marked sets, copy, cut, paste and recursive folder delete to Files, plus mouse wheel and scroll bars.",
-          "points": [
-            "Marked set with Space, Shift and Ctrl+click",
-            "Copy, cut and paste files and folders",
-            "Recursive folder delete and rollback",
-            "Name clash and self-copy refusal",
-            "Mouse wheel and scroll bars in Files and Editor"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.19",
-          "title": "Editor and Files basics",
-          "summary": "Adds undo, selection, clipboard and mouse placement to Editor, nested folders and 256-entry folders to Files, and fixes middle click.",
-          "points": [
-            "Editor undo/redo, selection and clipboard",
-            "Ctrl shortcuts and mouse placement",
-            "Nested folders in Files",
-            "256-entry folders and 256 inodes on new disks",
-            "Middle click no longer opens context menus"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.18",
-          "title": "Settings and desktop polish",
-          "summary": "Adds the Settings window, saved display scale and time zone, tray clock, desktop icons and Files scrolling.",
-          "points": [
-            "Settings window: Display, Time, Network, Storage, About",
-            "Display scale and time zone saved in /settings.txt",
-            "Tray local clock, network dot and Settings button",
-            "Desktop menu adds Settings and About",
-            "Files scrolls long folders with a position count"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.17",
-          "title": "Files and Editor",
-          "summary": "Gives Files and Editor real file work with plain errors, dialogs, keyboard editing and Save As.",
-          "points": [
-            "Editor editing keys, Save As and New",
-            "Files rename, delete and new folder dialogs",
-            "Plain error messages",
-            "Files list with names, sizes and path bar",
-            "Editor scrolls long lines and marks unsaved changes"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.16",
-          "title": "Keyboard and desktop basics",
-          "summary": "Adds keyboard focus, Alt+Tab, Alt+F4, F6 task bar, F10 start menu, four open apps, a desktop menu and the task bar clock.",
-          "points": [
-            "Keyboard focus and purple focus frame",
-            "Alt+Tab, Alt+F4, F6 task bar and F10 start menu",
-            "Files, Editor, About and Terminal open together",
-            "Desktop right-click menu and New folder",
-            "Task bar CMOS clock in UTC",
-            "Files type-ahead",
-            "150% back to 100% restores windows"
-          ]
-        },
-        {
-          "date": "2026-12-16",
-          "version": "0.3.15",
-          "title": "Window manager",
-          "summary": "Adds the window manager, move and resize, minimise and maximise, start menu apps, 1024x768 mode and fixes for PRF and call stack issues.",
-          "points": [
-            "Move, resize, minimise, maximise and restore",
-            "Six window slots with focus and task bar buttons",
-            "Start menu with app list and Display switch",
-            "1024x768 GOP mode and 150% scaling",
-            "PRF buffer overflow and call-space fixes"
-          ]
-        },
-        {
-          "date": "2026-12-14",
-          "version": "0.3.14",
-          "title": "TLS 1.2 handshake",
-          "summary": "Fixes the PRF buffer overflow so TLS 1.2 completes, and adds the sixth certificate anchor.",
-          "points": [
-            "TLS 1.2 ECDHE ChaCha20-Poly1305 handshake works",
-            "DigiCert TLS RSA4096 Root G5 added",
-            "PRF buffer overflow fixed",
-            "https12 forces TLS 1.2 for proof",
-            "github.com fetched over TLS 1.2"
-          ]
-        },
-        {
-          "date": "2026-12-14",
-          "version": "0.3.13",
-          "title": "Network security holes closed or named",
-          "summary": "Extends RSA to 8192 bits and SHA-384/512, adds CRL checking, refuses P-521 by name and writes TLS 1.2.",
-          "points": [
-            "RSA keys up to 8192 bits",
-            "RSA with SHA-384 and SHA-512",
-            "CRL fetch, verify and revoked serial refusal",
-            "ECDSA P-521 refused by name",
-            "TLS 1.2 written but disabled in this build"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.12",
-          "title": "File system and console reliability",
-          "summary": "Records why file appends fail, writes what fits, reports short writes and stops the console from dropping keys.",
-          "points": [
-            "fs_append records reason codes for fsdiag",
-            "Partial append writes what fits",
-            "write reports a short write",
-            "Terminal and shell lines up to 250 characters",
-            "Keyboard queue holds 256 keys"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.11",
-          "title": "Update from the public site",
-          "summary": "Adds RSA verification to the TLS client so the updater can read the public site over HTTPS.",
-          "points": [
-            "RSA PKCS#1 v1.5 and RSA-PSS verification",
-            "ISRG Root X1 added to the root list",
-            "TLS record carry fixed for large downloads",
-            "Updater reads stable-os.json on the public site",
-            "0.3.9 update check to 0.3.10 served from the site"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.10",
-          "title": "Version order fix",
-          "summary": "Compares versions as numbers so 0.3.10 is newer than 0.3.9, and publishes fixed release images.",
-          "points": [
-            "Versions compared as numbers",
-            "0.3.10 is newer than 0.3.9",
-            "Release images rebuilt with the fix",
-            "Target image for the 0.3.9 update proof"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.9",
-          "title": "Download recovery and disk update",
-          "summary": "Adds a TCP retransmit timer, stall watchdog, Range resume and proves update apply on an installed disk.",
-          "points": [
-            "TCP retransmit timer and stall watchdog",
-            "Range resume after six seconds of silence",
-            "update apply version compare fixed",
-            "0.3.9 to 0.3.10 update and reboot proven",
-            "fs_rename keeps the leaf name"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.8",
-          "title": "Update target release",
-          "summary": "Version marker used as the 0.3.7 update target while the disk install and update path were tested.",
-          "points": [
-            "Version 0.3.7 updates to",
-            "Manifest points at the 0.3.8 image",
-            "Version bump only"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.7",
-          "title": "Install to disk",
-          "summary": "Adds install to a GPT disk with an EFI system partition and nvlfs, and update apply that keeps files.",
-          "points": [
-            "install writes GPT, EFI partition and nvlfs",
-            "install yes confirmation",
-            "Boots from disk without the ISO",
-            "update apply writes the EFI partition",
-            "ATAPI disc reader copies the boot image"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.6",
-          "title": "Update target release",
-          "summary": "Version marker used as the 0.3.5 update target. One source builds 0.3.4, 0.3.5 and 0.3.6.",
-          "points": [
-            "Version 0.3.5 updates to",
-            "One source builds 0.3.4, 0.3.5 and 0.3.6",
-            "Range header fixes"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.5",
-          "title": "Update target and range fixes",
-          "summary": "Version marker for the 0.3.4 update plus Content-Range and header case fixes on the download path.",
-          "points": [
-            "Version 0.3.4 updates to",
-            "Content-Range read in any case",
-            "Header names matched in any case",
-            "Range number parsed"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.4",
-          "title": "The download finishes",
-          "summary": "Fixes the TLS record guard and download resume so a full ISO download completes and hashes correctly.",
-          "points": [
-            "Download resumes at the last byte with Range",
-            "Content-Length is authoritative",
-            "32 KiB range version removed",
-            "update debug diagnostics",
-            "COM1 key input for headless tests",
-            "9 MiB file test for double indirect blocks"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.3",
-          "title": "Big files and the updater",
-          "summary": "Adds nvlfs version 2 with indirect blocks and the update check, download and apply commands.",
-          "points": [
-            "nvlfs version 2 with indirect blocks",
-            "Files up to the disk size (64 MiB cap)",
-            "update check, update download and update apply",
-            "Manifest and .part rename on success",
-            "TCP send and receive fixes"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.2",
-          "title": "HTTPS with certificate checks",
-          "summary": "Adds a hand-written TLS 1.3 client, HTTPS with certificate chain, host name and date checks, and four pins.",
-          "points": [
-            "Hand-written TLS 1.3 client",
-            "X25519, HKDF and ChaCha20-Poly1305",
-            "Certificate chain, host name and date checks",
-            "Four pinned roots",
-            "https command and fetch over HTTPS"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.1",
-          "title": "Compiler fix and crypto floor",
-          "summary": "Fixes the small-aggregate compiler fault and adds the crypto primitives with test vectors on the real machine.",
-          "points": [
-            "Small-aggregate compiler fix",
-            "SHA-256, X25519, ChaCha20-Poly1305 and P-256 verification",
-            "RDRAND with a clock fallback",
-            "crypto command runs test vectors"
-          ]
-        },
-        {
-          "date": "2026-12-12",
-          "version": "0.3.0",
-          "title": "Networking",
-          "summary": "Adds PCI scanning, Intel e1000 and PCnet drivers, IPv4, DHCP, DNS and a TCP client with shell commands.",
-          "points": [
-            "PCI bus scan",
-            "Intel e1000 and PCnet-FAST III drivers",
-            "ARP, IPv4, ICMP and UDP",
-            "DHCP client and DNS A records",
-            "TCP client and network shell commands"
-          ]
-        },
-        {
-          "date": "2026-12-11",
-          "version": "0.2.0",
-          "title": "Desktop, storage and apps",
-          "summary": "Adds the desktop with windows and task bar, ATA storage and nvlfs, and the Files, Editor, About and Terminal apps.",
-          "points": [
-            "Desktop with windows, task bar and start menu",
-            "PS/2 mouse pointer",
-            "ATA PIO storage and nvlfs file system",
-            "8 MiB memory disk fallback",
-            "Files, Editor, About and Terminal apps"
-          ]
-        },
-        {
-          "date": "2026-12-11",
-          "version": "0.1.0",
-          "title": "First public release",
-          "summary": "The first bootable nvll OS ISO with its own UEFI loader, .nvl kernel, shell, paging and heap.",
-          "points": [
-            "Own UEFI loader, kernel and shell in .nvl",
-            "PS/2 keyboard, timer and line editor",
-            "Paging, heap and memory map",
-            "Bootable UEFI ISO for QEMU",
-            "SHA-256 published with the release"
+            "Saved site tiles",
+            "Add a site with name, URL and glyph",
+            "Clean frame with Back to Sites",
+            "One sites.json file"
           ]
         }
       ],
-      "notIncluded": [
-        "VirtualBox steps are written down but not tested here for the current builds; QEMU with OVMF is the tested path. The owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB.",
-        "The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.",
-        "There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.",
-        "The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.",
-        "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links per tab, holds at most 8 tabs per window and 16 tabs in total within 24 MiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
-        "TLS gaps: nine pinned roots; no TLS 1.3 AES-256-GCM-SHA384 or HelloRetryRequest; TLS 1.2 is secp256r1 only with no CBC or RSA key exchange; chains stop at 16 certificates and 48 KiB; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. A CRL fetch buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message.",
-        "The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. The Browser does not fetch CRLs; the shell CRL fetcher buffers 16 KiB and 64 serials and uses HTTP.",
-        "Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.",
-        "The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window and the system keeps running. Desktop icons are fixed in place. A middle click does nothing.",
-        "Display resolution is fixed by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered.",
-        "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
-        "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
-        "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
-        "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44, 0.3.45 and 0.3.46 did not re-run the update path and older releases were not re-run separately.",
-        "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
-      ]
+      "notIncluded": []
     }
   ]
 };
