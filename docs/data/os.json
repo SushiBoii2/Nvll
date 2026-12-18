@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.60.",
-  "version": "0.3.60",
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.61.",
+  "version": "0.3.61",
   "size": "9.3 MB",
-  "sizeBytes": 9760768,
+  "sizeBytes": 9764864,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.60.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.61.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -194,6 +194,17 @@
           "Open a few apps, then return to Task Manager and press F5: the slowest open value updates to the slowest of the last 8 window opens.",
           "Open /speed.txt in Files (type speed to select it and press V for Read) to see plain lines boot_ms=, mem_total_kib=, mem_used_kib=, mem_free_kib=, slowest_open_ms= and slowest_app=; Files can also open it in Editor."
         ]
+      },
+      {
+        "anchor": "task-17",
+        "title": "Close a whole Editor or Notes window with unsaved tabs",
+        "steps": [
+          "Open two files in Editor tabs, or two notes in Notes tabs, and make a change in both so each tab shows *.",
+          "Click the window X or press Alt+F4. The whole-window close stops and asks Save changes to <name> before closing? for the active dirty tab first, then the remaining dirty tabs in tab order. While the prompt is open another window-close request is ignored.",
+          "Press Esc to cancel: the close stops, the window stays open and the remaining tabs keep their text and * marks.",
+          "Close the window again and press Enter or S to save a tab, or D to discard it. Save writes that file and moves to the next dirty tab; Discard leaves the file on disk and moves on. After the last Save or Discard the window closes and the saved file is on disk while a discarded file is unchanged.",
+          "Start a clean Editor or Notes window with no * tabs and close it: it closes at once with no prompt. The tab close button and Ctrl+W keep their single-tab Save, Discard and Cancel prompt."
+        ]
       }
     ]
   },
@@ -298,12 +309,12 @@
         },
         {
           "name": "Minimise, maximise and close",
-          "what": "Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners. Win+Up maximises, Win+Down restores or minimises, and Win+Left/Right snap halves.",
+          "what": "Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners. Win+Up maximises, Win+Down restores or minimises, and Win+Left/Right snap halves. Closing an Editor or Notes window with unsaved tabs stops and asks about every dirty tab first, and Cancel keeps the window open.",
           "how": "Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore. Use Win+Left/Right/Up/Down for snaps."
         },
         {
           "name": "Alt+Tab and Alt+F4",
-          "what": "Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window.",
+          "what": "Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window. Alt+F4 on an Editor or Notes window with unsaved tabs stops and asks about every dirty tab first.",
           "how": "Press Alt+Tab or Alt+F4 from the desktop or any focused window."
         },
         {
@@ -393,7 +404,7 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.60. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.61. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
@@ -418,7 +429,7 @@
         },
         {
           "name": "Editor",
-          "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally. Editor windows keep up to 8 file tabs at the top: each tab shows the file name, a * when unsaved and a thin purple mark on the active tab, with its own path, text, cursor, selection, scroll, undo history and unsaved flag. Click a tab or its x, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Shift+Ctrl+Tab and Ctrl+S; closing a dirty tab asks Save, Discard or Cancel.",
+          "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally. Editor windows keep up to 8 file tabs at the top: each tab shows the file name, a * when unsaved and a thin purple mark on the active tab, with its own path, text, cursor, selection, scroll, undo history and unsaved flag. Click a tab or its x, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Shift+Ctrl+Tab and Ctrl+S; closing a dirty tab asks Save, Discard or Cancel. Closing the whole Editor window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
           "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher."
         },
         {
@@ -438,12 +449,12 @@
         },
         {
           "name": "Notes",
-          "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory. Notes windows keep up to 8 note tabs: open notes from the list into tabs, switch by clicking a tab or Ctrl+Tab/Shift+Ctrl+Tab, Ctrl+T for a new note tab, Ctrl+W to close a tab and Ctrl+S to save. A dirty tab shows * and closing asks Save, Discard or Cancel.",
+          "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory. Notes windows keep up to 8 note tabs: open notes from the list into tabs, switch by clicking a tab or Ctrl+Tab/Shift+Ctrl+Tab, Ctrl+T for a new note tab, Ctrl+W to close a tab and Ctrl+S to save. A dirty tab shows * and closing asks Save, Discard or Cancel. Closing the whole Notes window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
           "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked."
         },
         {
           "name": "Editor and Notes tabs",
-          "what": "Editor and Notes windows keep up to 8 open files in tabs at the top of the window. Each tab shows the file name, a * when it has unsaved changes, and the active tab has only a thin purple mark. Each tab keeps its own path, text buffer, cursor, selection, scroll, undo/redo history and unsaved flag. Click a tab to switch, click its small x or press Ctrl+W to close it; Ctrl+T opens a new tab (an untitled Editor buffer or a new note), Ctrl+Tab and Shift+Ctrl+Tab move between tabs, and Ctrl+S saves the current tab. Closing a tab with unsaved changes shows a plain confirm: Enter or S saves then closes, D discards and closes, Esc cancels and keeps the tab. Closing the last tab closes the window, still asking when unsaved. In Files, Enter opens a file in a new tab of the existing Editor window when there is room and switches to that tab when the file is already open; a full window or memory cap shows a plain notice. Each tab keeps the 64 KiB per-file text cap, all tabs in one window are capped at 8, and all Editor and Notes tabs share a 24 MiB text memory cap.",
+          "what": "Editor and Notes windows keep up to 8 open files in tabs at the top of the window. Each tab shows the file name, a * when it has unsaved changes, and the active tab has only a thin purple mark. Each tab keeps its own path, text buffer, cursor, selection, scroll, undo/redo history and unsaved flag. Click a tab to switch, click its small x or press Ctrl+W to close it; Ctrl+T opens a new tab (an untitled Editor buffer or a new note), Ctrl+Tab and Shift+Ctrl+Tab move between tabs, and Ctrl+S saves the current tab. Closing a tab with unsaved changes shows a plain confirm: Enter or S saves then closes, D discards and closes, Esc cancels and keeps the tab. Closing the last tab closes the window, still asking when unsaved. In Files, Enter opens a file in a new tab of the existing Editor window when there is room and switches to that tab when the file is already open; a full window or memory cap shows a plain notice. Each tab keeps the 64 KiB per-file text cap, all tabs in one window are capped at 8, and all Editor and Notes tabs share a 24 MiB text memory cap. Closing the whole Editor or Notes window with X, Alt+F4, the command palette close, End task, or Restart or Shut down asks about every dirty tab in a fixed order: the active dirty tab first, then the rest in tab order. Each prompt says Save changes to <name> before closing? with Enter/S = Save, D = Discard, Esc = Cancel. Save writes that tab and moves to the next dirty tab; Discard leaves it and moves on; Cancel stops the whole close and leaves the window open with all remaining tabs unchanged. After the last Save or Discard the window closes right away. While this prompt is open another window-close request is ignored. A clean window closes with no prompt.",
           "how": "Open files in Editor from Files with Enter, or notes in Notes from the list. Click a tab to switch; click its x or press Ctrl+W to close; press Ctrl+T for a new tab, Ctrl+Tab or Shift+Ctrl+Tab to cycle and Ctrl+S to save the current tab."
         },
         {
@@ -641,6 +652,21 @@
     "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows."
   ],
   "history": [
+    {
+      "date": "2026-12-18",
+      "version": "0.3.61",
+      "title": "Ask about every unsaved tab when closing a window",
+      "summary": "Closing an Editor or Notes window now stops when any tab has unsaved changes and asks Save, Discard or Cancel for each dirty tab in a fixed order. The single-tab close path keeps its behaviour.",
+      "points": [
+        "Pure rules in os/kernel/texttabs.nvl add tt_wclose_next and tt_wclose_done: the active dirty tab is asked first, then the remaining dirty tabs in tab order, skipping tabs already answered",
+        "Window close from the X button, Alt+F4, the command palette close, End task and Restart or Shut down stops the whole close when an Editor or Notes window has dirty tabs; while a window-close prompt is open another window-close request is ignored",
+        "Each prompt says Save changes to <name> before closing? with Enter/S = Save, D = Discard, Esc = Cancel; Save writes that tab and moves on, Discard leaves it and moves on, Cancel stops the whole close and leaves the window open with remaining tabs unchanged; after the last Save or Discard the window closes",
+        "The existing tab close button and Ctrl+W single-tab Save/Discard/Cancel, sounds and notices were not changed",
+        "Host suite 85 passed, 0 failed, including new 93_closetabs for one dirty tab Cancel/Discard/Save, three dirty tabs in fixed order with only the saved file changed on disk, Cancel in the middle, clean window close, and Notes cases",
+        "QEMU fresh-disk proof at 100% and 150%: two Editor tabs a.txt and b.txt dirty, window X prompt showed b.txt first, another window close was ignored, Esc cancelled and kept both tabs, then S saved b.txt and D discarded a.txt; disk b.txt betaY, a.txt alpha; Alt+F4 Notes prompt, cancel and save/discard; Restart prompt, cancel and reboot",
+        "ISO 9,764,864 bytes, SHA-256 18620abaff5d82c5e1cf7d5ea1f2dc22ea69a3e4f02f33681758f4549d85bfab"
+      ]
+    },
     {
       "date": "2026-12-18",
       "version": "0.3.60",

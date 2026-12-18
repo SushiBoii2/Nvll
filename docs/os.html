@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.60.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.61.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.60.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.61.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.60</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.61</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.60</span>
-          <h3>nvll OS 0.3.60 — Speed numbers for boot, window opens and memory</h3>
+          <span class="micro">Latest stable · v0.3.61</span>
+          <h3>nvll OS 0.3.61 — Ask about every unsaved tab when closing a window</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>2c32dd03a41bc4737bcd42797a2443680dcb86b0c508c126bdd73e7f3eeee3c7</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.60.iso" download>Download ISO (9.3 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.60.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>18620abaff5d82c5e1cf7d5ea1f2dc22ea69a3e4f02f33681758f4549d85bfab</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.61.iso" download>Download ISO (9.3 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.61.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.60.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.61.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. Close the About window to see the desktop.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -307,6 +307,16 @@
               <li>Open /speed.txt in Files (type speed to select it and press V for Read) to see plain lines boot_ms=, mem_total_kib=, mem_used_kib=, mem_free_kib=, slowest_open_ms= and slowest_app=; Files can also open it in Editor.</li>
             </ol>
           </article>
+          <article class="docs-task" id="task-17">
+            <h4 class="docs-task__title">Close a whole Editor or Notes window with unsaved tabs</h4>
+            <ol class="docs-steps">
+              <li>Open two files in Editor tabs, or two notes in Notes tabs, and make a change in both so each tab shows *.</li>
+              <li>Click the window X or press Alt+F4. The whole-window close stops and asks Save changes to &lt;name&gt; before closing? for the active dirty tab first, then the remaining dirty tabs in tab order. While the prompt is open another window-close request is ignored.</li>
+              <li>Press Esc to cancel: the close stops, the window stays open and the remaining tabs keep their text and * marks.</li>
+              <li>Close the window again and press Enter or S to save a tab, or D to discard it. Save writes that file and moves to the next dirty tab; Discard leaves the file on disk and moves on. After the last Save or Discard the window closes and the saved file is on disk while a discarded file is unchanged.</li>
+              <li>Start a clean Editor or Notes window with no * tabs and close it: it closes at once with no prompt. The tab close button and Ctrl+W keep their single-tab Save, Discard and Cancel prompt.</li>
+            </ol>
+          </article>
           </div>
         </div>
       </section>
@@ -476,14 +486,14 @@
           </li>
           <li class="docs-fn" id="fn-os-19">
             <h4 class="docs-fn__name">Minimise, maximise and close</h4>
-            <p class="docs-fn__what">Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners. Win+Up maximises, Win+Down restores or minimises, and Win+Left/Right snap halves.</p>
+            <p class="docs-fn__what">Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners. Win+Up maximises, Win+Down restores or minimises, and Win+Left/Right snap halves. Closing an Editor or Notes window with unsaved tabs stops and asks about every dirty tab first, and Cancel keeps the window open.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore. Use Win+Left/Right/Up/Down for snaps.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-20">
             <h4 class="docs-fn__name">Alt+Tab and Alt+F4</h4>
-            <p class="docs-fn__what">Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window.</p>
+            <p class="docs-fn__what">Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window. Alt+F4 on an Editor or Notes window with unsaved tabs stops and asks about every dirty tab first.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Press Alt+Tab or Alt+F4 from the desktop or any focused window.</dd></div>
             </dl>
@@ -610,7 +620,7 @@
           </li>
           <li class="docs-fn" id="fn-os-37">
             <h4 class="docs-fn__name">About</h4>
-            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.60. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
+            <p class="docs-fn__what">Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.61. The About window also opens from the desktop right-click menu, the start menu and the welcome window.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, About.</dd></div>
             </dl>
@@ -646,7 +656,7 @@
           </li>
           <li class="docs-fn" id="fn-os-41">
             <h4 class="docs-fn__name">Editor</h4>
-            <p class="docs-fn__what">Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally. Editor windows keep up to 8 file tabs at the top: each tab shows the file name, a * when unsaved and a thin purple mark on the active tab, with its own path, text, cursor, selection, scroll, undo history and unsaved flag. Click a tab or its x, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Shift+Ctrl+Tab and Ctrl+S; closing a dirty tab asks Save, Discard or Cancel.</p>
+            <p class="docs-fn__what">Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally. Editor windows keep up to 8 file tabs at the top: each tab shows the file name, a * when unsaved and a thin purple mark on the active tab, with its own path, text, cursor, selection, scroll, undo history and unsaved flag. Click a tab or its x, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Shift+Ctrl+Tab and Ctrl+S; closing a dirty tab asks Save, Discard or Cancel. Closing the whole Editor window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open a text file from Files, or open Editor from the desktop, start menu or Launcher.</dd></div>
             </dl>
@@ -674,14 +684,14 @@
           </li>
           <li class="docs-fn" id="fn-os-45">
             <h4 class="docs-fn__name">Notes</h4>
-            <p class="docs-fn__what">Stores plain notes as /notes/&lt;name&gt;.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory. Notes windows keep up to 8 note tabs: open notes from the list into tabs, switch by clicking a tab or Ctrl+Tab/Shift+Ctrl+Tab, Ctrl+T for a new note tab, Ctrl+W to close a tab and Ctrl+S to save. A dirty tab shows * and closing asks Save, Discard or Cancel.</p>
+            <p class="docs-fn__what">Stores plain notes as /notes/&lt;name&gt;.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory. Notes windows keep up to 8 note tabs: open notes from the list into tabs, switch by clicking a tab or Ctrl+Tab/Shift+Ctrl+Tab, Ctrl+T for a new note tab, Ctrl+W to close a tab and Ctrl+S to save. A dirty tab shows * and closing asks Save, Discard or Cancel. Closing the whole Notes window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-46">
             <h4 class="docs-fn__name">Editor and Notes tabs</h4>
-            <p class="docs-fn__what">Editor and Notes windows keep up to 8 open files in tabs at the top of the window. Each tab shows the file name, a * when it has unsaved changes, and the active tab has only a thin purple mark. Each tab keeps its own path, text buffer, cursor, selection, scroll, undo/redo history and unsaved flag. Click a tab to switch, click its small x or press Ctrl+W to close it; Ctrl+T opens a new tab (an untitled Editor buffer or a new note), Ctrl+Tab and Shift+Ctrl+Tab move between tabs, and Ctrl+S saves the current tab. Closing a tab with unsaved changes shows a plain confirm: Enter or S saves then closes, D discards and closes, Esc cancels and keeps the tab. Closing the last tab closes the window, still asking when unsaved. In Files, Enter opens a file in a new tab of the existing Editor window when there is room and switches to that tab when the file is already open; a full window or memory cap shows a plain notice. Each tab keeps the 64 KiB per-file text cap, all tabs in one window are capped at 8, and all Editor and Notes tabs share a 24 MiB text memory cap.</p>
+            <p class="docs-fn__what">Editor and Notes windows keep up to 8 open files in tabs at the top of the window. Each tab shows the file name, a * when it has unsaved changes, and the active tab has only a thin purple mark. Each tab keeps its own path, text buffer, cursor, selection, scroll, undo/redo history and unsaved flag. Click a tab to switch, click its small x or press Ctrl+W to close it; Ctrl+T opens a new tab (an untitled Editor buffer or a new note), Ctrl+Tab and Shift+Ctrl+Tab move between tabs, and Ctrl+S saves the current tab. Closing a tab with unsaved changes shows a plain confirm: Enter or S saves then closes, D discards and closes, Esc cancels and keeps the tab. Closing the last tab closes the window, still asking when unsaved. In Files, Enter opens a file in a new tab of the existing Editor window when there is room and switches to that tab when the file is already open; a full window or memory cap shows a plain notice. Each tab keeps the 64 KiB per-file text cap, all tabs in one window are capped at 8, and all Editor and Notes tabs share a 24 MiB text memory cap. Closing the whole Editor or Notes window with X, Alt+F4, the command palette close, End task, or Restart or Shut down asks about every dirty tab in a fixed order: the active dirty tab first, then the rest in tab order. Each prompt says Save changes to &lt;name&gt; before closing? with Enter/S = Save, D = Discard, Esc = Cancel. Save writes that tab and moves to the next dirty tab; Discard leaves it and moves on; Cancel stops the whole close and leaves the window open with all remaining tabs unchanged. After the last Save or Discard the window closes right away. While this prompt is open another window-close request is ignored. A clean window closes with no prompt.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open files in Editor from Files with Enter, or notes in Notes from the list. Click a tab to switch; click its x or press Ctrl+W to close; press Ctrl+T for a new tab, Ctrl+Tab or Shift+Ctrl+Tab to cycle and Ctrl+S to save the current tab.</dd></div>
             </dl>
@@ -938,14 +948,34 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.60, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.61, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-61" data-app="os" data-version="0.3.61">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.61</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-18">Dec 18, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Ask about every unsaved tab when closing a window</h3>
+              <p>Closing an Editor or Notes window now stops when any tab has unsaved changes and asks Save, Discard or Cancel for each dirty tab in a fixed order. The single-tab close path keeps its behaviour.</p>
+              <ul class="timeline__points">
+                <li>Pure rules in os/kernel/texttabs.nvl add tt_wclose_next and tt_wclose_done: the active dirty tab is asked first, then the remaining dirty tabs in tab order, skipping tabs already answered</li>
+                <li>Window close from the X button, Alt+F4, the command palette close, End task and Restart or Shut down stops the whole close when an Editor or Notes window has dirty tabs; while a window-close prompt is open another window-close request is ignored</li>
+                <li>Each prompt says Save changes to &lt;name&gt; before closing? with Enter/S = Save, D = Discard, Esc = Cancel; Save writes that tab and moves on, Discard leaves it and moves on, Cancel stops the whole close and leaves the window open with remaining tabs unchanged; after the last Save or Discard the window closes</li>
+                <li>The existing tab close button and Ctrl+W single-tab Save/Discard/Cancel, sounds and notices were not changed</li>
+                <li>Host suite 85 passed, 0 failed, including new 93_closetabs for one dirty tab Cancel/Discard/Save, three dirty tabs in fixed order with only the saved file changed on disk, Cancel in the middle, clean window close, and Notes cases</li>
+                <li>QEMU fresh-disk proof at 100% and 150%: two Editor tabs a.txt and b.txt dirty, window X prompt showed b.txt first, another window close was ignored, Esc cancelled and kept both tabs, then S saved b.txt and D discarded a.txt; disk b.txt betaY, a.txt alpha; Alt+F4 Notes prompt, cancel and save/discard; Restart prompt, cancel and reboot</li>
+                <li>ISO 9,764,864 bytes, SHA-256 18620abaff5d82c5e1cf7d5ea1f2dc22ea69a3e4f02f33681758f4549d85bfab</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-60" data-app="os" data-version="0.3.60">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.60</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.60</span></div>
               <time datetime="2026-12-18">Dec 18, 2026</time>
             </div>
             <div class="timeline__body">
