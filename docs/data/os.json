@@ -1,35 +1,32 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.72.",
-  "version": "0.3.72",
-  "size": "9.5 MB",
-  "sizeBytes": 9951232,
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.46.",
+  "version": "0.3.46",
+  "size": "9.2 MB",
+  "sizeBytes": 9623552,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.72.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.46.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
-      "Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.",
+      "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
       "Detach the ISO from the optical drive and boot the virtual machine again. It now starts from the disk and keeps files across reboots."
     ],
     "basicJob": {
       "title": "Boot the desktop and open an app",
       "steps": [
-        "Start nvll OS from the ISO or from an installed disk. A fresh boot opens the Launcher as the only window. The desktop opens on the target 1024x768 display when the firmware lists it.",
-        "Close the Launcher window, or open an app from its Apps tab. The desktop behind it has icons, the task bar along the bottom and the nvll button at the left.",
+        "Start nvll OS from the ISO or from an installed disk. The desktop opens with the target 1024x768 display when the firmware lists it.",
+        "Close the About window. The desktop has icons, the task bar along the bottom and the nvll button at the left.",
         "Click the nvll button or press F10 to open the start menu.",
         "Use Up and Down to pick an app, then press Enter or Space. Files, Editor, Terminal, Settings and other installed apps are in the list.",
         "To open a second window of Files, Editor, Notes, Terminal, Browser or an installed extension, use New window in the start menu or desktop right-click menu, Shift+click its desktop icon, or open it again from Launcher. The task bar gives each window its own button and number (Files 2, Editor 2).",
         "Drag a title bar to move a window. Drag an edge or corner to resize it. Use the title buttons to minimise, maximise or restore, and close.",
-        "Drag a window to the left or right edge to snap it to half the screen, to a corner for a quarter, or to the top edge to maximise. Drag it away from the edge to restore its previous size. A grey and purple outline previews the target before release.",
-        "Press Win+Left or Win+Right to snap the focused window to a half, Win+Up to maximise it (or move a half to the top quarter on that side), Win+Down to restore it or minimise it, and Win+Left/Right then Win+Up/Down for corners.",
-        "Press Win+Shift+Left or Win+Shift+Right to switch desktop and Win+Shift+Up to add a desktop. The task bar pager shows numbered desktops and +; the current desktop has the purple selection. Each desktop keeps its own windows, and switching away from an empty extra desktop removes it.",
-        "Right-click empty desktop for New folder, New window, Settings, Display 150%/100%, Wallpaper and About."
+        "Right-click empty desktop for New folder, New window, Settings, Display 150%/100% and About."
       ]
     },
     "tasks": [
@@ -58,30 +55,28 @@
         "steps": [
           "Press F10 to open the start menu. Use Up and Down, then Enter or Space to open the selected row. Esc closes the menu.",
           "Press Alt+Tab to cycle through open windows. Press Alt+F4 to close the focused window.",
-          "Press Win+Left or Win+Right to snap the focused window to a half, Win+Up to maximise it, Win+Down to restore or minimise it, and Win+Left/Right then Win+Up/Down for corners.",
           "Press F6 to move focus to the task bar. Left and Right move between the nvll button and the window buttons. Enter or Space presses the button, and Esc leaves the task bar.",
           "In the start menu, the Display row switches between 150% and 100%.",
           "Press Ctrl+Shift+Esc to open Task Manager or bring it to the front."
         ]
       },
       {
-        "title": "Change display scale, wallpaper and time",
+        "title": "Change display scale and time",
         "anchor": "task-4",
         "steps": [
           "Open Settings from the desktop icon, the start menu, the task bar Settings button or by clicking the tray clock.",
-          "On Display, click 100%, 125% or 150%. At 125% a 1024x768 screen becomes an 820x615 logical screen with an 820x579 desktop above the task bar; at 150% it becomes a 682x512 logical screen with a 682x476 desktop. Back at 100%, windows return to their saved rectangles; switching between 125% and 150% keeps the saved 100% rectangles. Snapped windows use the desktop above the task bar at every scale.",
-          "On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time.",
-          "On Display, click Wallpaper, or open nvll Wallpaper from the Start menu, the desktop right-click menu or Win+K Wallpaper. Pick Default, Solid, Grid, Diagonals, Rings or Stars, or draw your own in grey and click Apply. The choice and custom drawing save to /settings.txt and /wallpaper/wallpaper.bmp and stay after reboot."
+          "On Display, click 100% or 150%. At 150% a 1024x768 screen becomes a 682x512 logical screen with a 682x480 desktop. Back at 100%, windows return to their saved rectangles.",
+          "On Time, choose a Time zone and a Daylight saving rule. Click Sync time now to ask pool.ntp.org over UDP 123. A good reply shows time sync ok and saves UTC to the CMOS clock; a failure shows time sync failed and keeps the current time."
         ]
       },
       {
         "title": "Install or remove an extension",
         "anchor": "task-5",
         "steps": [
-          "Open nvll Launcher from its desktop icon, start menu row or task bar button; on a fresh boot it is already open.",
-          "Home opens first; click Apps or press F2 to see one list of every built-in app except Launcher itself, including nvll Wallpaper, plus all six extensions (18 entries). The footer shows 12 built-in apps plus installed extensions.",
-          "Select an uninstalled extension such as nvll Tasks with the arrow keys and press Enter or click it to install it. Its name is saved in /extensions.txt and its icon, start menu row and Apps entry appear.",
-          "To remove it, select its row and choose Remove or press Delete. Removing asks first, closes its window and removes its icons, but keeps its files on disk."
+          "Open nvll Launcher from its desktop icon, start menu row or task bar button.",
+          "Press F2 or click the Extensions tab. Up and Down select an optional app.",
+          "Press Enter or click Install on the selected extension, for example nvll Tasks. Its name is saved in /extensions.txt and its icon, start menu row and Launcher cell appear.",
+          "To remove it, select it on the Extensions page and choose Remove. Removing asks first, closes its window and removes its icons, but keeps its files on disk."
         ]
       },
       {
@@ -90,7 +85,7 @@
         "steps": [
           "Connect the network card (Intel PRO/1000 MT Desktop in VirtualBox, or e1000 in QEMU). Open Terminal and run update check. It prints your version and the latest version on the public site.",
           "Run update download. It fetches the ISO and compares its SHA-256 with stable-os.json. A bad or missing hash is refused with a plain message.",
-          "Run update apply. It may run now or after a restart: if the in-memory verified marker is gone, update apply reads the manifest again, finds the downloaded image, and checks its size and SHA-256 before writing. It then hashes the image again, writes a backup, writes and verifies the new kernel, swaps it in and leaves user files untouched.",
+          "Run update apply. It hashes the image again, writes a backup, writes and verifies the new kernel, swaps it in and leaves user files untouched.",
           "Reboot to finish. If the apply was cut short or the new kernel fails its check, the loader starts the old kernel and shows a plain fallback line at the top of the desktop."
         ]
       },
@@ -102,161 +97,6 @@
           "On Processes, click a column header to sort, click the search box or press / or Ctrl+F and type to filter, and click a row to see its details.",
           "Click End task or press Delete on the selected app, then confirm with Enter or End task. Every window of that app closes; Esc or Cancel keeps them.",
           "Open Performance to watch the CPU, heap memory, disk and network curves from real kernel counters, and About for the version, processor, memory totals, uptime and the read list."
-        ]
-      },
-      {
-        "title": "Use the shared clipboard and history",
-        "anchor": "task-8",
-        "steps": [
-          "Select text in Editor, Notes, Journal or Read, or type in Terminal, Search, Browser, Settings or Task Manager, and press Ctrl+C to copy or Ctrl+X to cut. The clipboard is shared by every app.",
-          "Press Ctrl+V in any text field to paste the current entry. Paste into a non-text window or Launcher does nothing.",
-          "Press Win+V or click the clipboard button in the task bar to open the history panel. Up and Down move, Enter picks an entry and pastes it into the focused text field, Delete removes an entry and Esc closes the panel.",
-          "History keeps the 8 most recent entries, newest first, moves duplicates to the top and cuts each entry to 4096 bytes. It lives in RAM only: reboot clears it and it is never written to disk."
-        ]
-      },
-      {
-        "title": "Restart, shut down and restore windows",
-        "anchor": "task-9",
-        "steps": [
-          "Open a few windows and arrange them: snap one with Win+Left or Win+Right, maximise another with Win+Up, and leave the window you want focused in front.",
-          "Press F10, use Down to reach Restart and press Enter. Pending Editor, Notes and Journal saves are flushed first and a short Saving... state shows only if it is quick. The session is written to /session.txt and the machine reboots.",
-          "After the reboot the same windows reopen in the same places and states, clamped to the current screen above the task bar, and the saved window has focus. The Launcher is not restored and the session file is removed after it is read.",
-          "To get a clean next boot, press F10, choose Shut down and press Enter. Saves are flushed, /session.txt is removed and the machine powers off. The next boot shows only Files and About.",
-          "A missing, empty or corrupt /session.txt also gives the clean boot. At most 8 windows are saved; unknown apps and not-installed extensions are skipped."
-        ]
-      },
-      {
-        "anchor": "task-10",
-        "title": "Open the command palette",
-        "steps": [
-          "Press Win+K to open the command palette centered over the desktop. Type to filter commands by name; Up and Down move, Enter runs the selected command and closes the palette, and Esc closes it with nothing done.",
-          "With empty text the list shows recent apps first and then the first few apps. Type part of an app or extension name to filter; uninstalled extensions do not appear.",
-          "Window actions (Maximize, Snap left, Snap right, Minimize, Close) act on the focused window and show No focused window when no window has focus. System actions include Settings, Task Manager, Restart and Shut down. Click a row to run it."
-        ]
-      },
-      {
-        "title": "Use multiple desktops",
-        "anchor": "task-11",
-        "steps": [
-          "Click + in the task bar pager, or press Win+Shift+Up, to add an empty desktop. Up to 4 desktops can be open at once.",
-          "Open apps on the new desktop. Each desktop keeps its own windows, positions, sizes, snapped or maximised state, task bar buttons and Alt+Tab list.",
-          "Click a numbered pager button, or press Win+Shift+Left or Win+Shift+Right, to switch desktop. The current desktop has the purple selection fill and bar.",
-          "Switch away from an empty extra desktop and it is removed automatically; desktop 1 is never removed. Adding a desktop while on an empty extra desktop removes that empty desktop first.",
-          "Use Win+K and run New desktop or Next desktop from the command palette. New desktop is disabled with 4 desktops open at the cap; Next desktop is disabled with Only one desktop when there is one desktop.",
-          "Restart saves the desktops and their windows in /session.txt (nvll-session 2). On the next boot the desktops and windows return; older nvll-session 1 files load as a single desktop, and a corrupt file gives a clean boot."
-        ]
-      },
-      {
-        "title": "Lock and unlock the screen",
-        "anchor": "task-12",
-        "steps": [
-          "Press Win+L, or choose Lock in the Start menu or the command palette (Win+K, type lock, Enter).",
-          "Type the password and press Enter. With no password set, press Enter alone. A wrong password shows Wrong password and clears the box.",
-          "Set, change or remove the password in Settings, Lock screen. Only a salted SHA-256 hash is saved in /lock.txt."
-        ]
-      },
-      {
-        "anchor": "task-13",
-        "title": "Delete files to Trash and restore them",
-        "steps": [
-          "Open Files and select a file or folder, or mark several with Space. Press Delete or click Delete. The confirm asks Move N item(s) to Trash?; Enter confirms and the items are moved to Trash.",
-          "The Trash folder is hidden in normal root browsing. Click the Trash button in the Files toolbar to open the Trash view; each row shows the name, size and original path (from /...).",
-          "Select an item and press Enter or R, or click Restore. The item goes back to its original full path, including nested folders, and folders come back with their contents. If a name exists there now, a plain restore failed error shows and the item stays in Trash.",
-          "To remove one item for good press Del or click Delete inside Trash; the confirm asks Delete permanently? To clear everything click Empty Trash and confirm once. When nothing is left the view shows Trash is empty."
-        ]
-      },
-      {
-        "title": "Use tabs in Editor and Notes",
-        "anchor": "task-14",
-        "steps": [
-          "In Files select a text file and press Enter: it opens in a tab of the Editor window. Open a second file the same way; it becomes a second tab in the same window, and opening a file already open in a tab switches to that tab.",
-          "Click a tab or its small x, or use Ctrl+Tab and Shift+Ctrl+Tab to move between tabs, Ctrl+T for a new tab, Ctrl+W to close the current tab and Ctrl+S to save the current tab. A * on a tab means that tab has unsaved changes.",
-          "Close a tab with unsaved changes and choose Enter or S to save, D to discard or Esc to cancel. Closing the last tab closes the window.",
-          "In Notes open notes from the list into tabs and edit or switch between them with the same tab keys and unsaved confirm. A window holds at most 8 tabs and all Editor and Notes tabs share a 24 MiB text memory cap."
-        ]
-      },
-      {
-        "anchor": "task-15",
-        "title": "Turn sound blips on or off",
-        "steps": [
-          "Open Settings from the task bar Settings button, the Settings desktop icon, the start menu or the tray clock.",
-          "Press Down to reach Sound, or click Sound in the left list.",
-          "Choose On or Off beside Sound blips, or press Enter or Space with Sound selected.",
-          "Read the footer sound blips saved: on or sound blips saved: off, and check /settings.txt in Terminal for sound=1 or sound=0."
-        ]
-      },
-      {
-        "anchor": "task-16",
-        "title": "Read boot, window open and memory speed numbers",
-        "steps": [
-          "Open Settings, About: Last boot: N ms, Used memory: N KiB of N KiB and Free memory: N KiB come from the PIT clock and the real heap allocator; an unmeasured value says not available.",
-          "Open Task Manager and press Ctrl+Tab to Performance: the small Speed block above the four curves shows last boot ms, the slowest recent window open ms with the app name, and used, free and total memory in KiB. F5 Refresh rewrites /speed.txt and shows refreshed.",
-          "Open a few apps, then return to Task Manager and press F5: the slowest open value updates to the slowest of the last 8 window opens.",
-          "Open /speed.txt in Files (type speed to select it and press V for Read) to see plain lines boot_ms=, mem_total_kib=, mem_used_kib=, mem_free_kib=, slowest_open_ms= and slowest_app=; Files can also open it in Editor."
-        ]
-      },
-      {
-        "anchor": "task-17",
-        "title": "Close a whole Editor or Notes window with unsaved tabs",
-        "steps": [
-          "Open two files in Editor tabs, or two notes in Notes tabs, and make a change in both so each tab shows *.",
-          "Click the window X or press Alt+F4. The whole-window close stops and asks Save changes to <name> before closing? for the active dirty tab first, then the remaining dirty tabs in tab order. While the prompt is open another window-close request is ignored.",
-          "Press Esc to cancel: the close stops, the window stays open and the remaining tabs keep their text and * marks.",
-          "Close the window again and press Enter or S to save a tab, or D to discard it. Save writes that file and moves to the next dirty tab; Discard leaves the file on disk and moves on. After the last Save or Discard the window closes and the saved file is on disk while a discarded file is unchanged.",
-          "Start a clean Editor or Notes window with no * tabs and close it: it closes at once with no prompt. The tab close button and Ctrl+W keep their single-tab Save, Discard and Cancel prompt."
-        ]
-      },
-      {
-        "anchor": "task-18",
-        "title": "Find words in Editor or Notes",
-        "steps": [
-          "Open a text file in Editor or a note in Notes and press Ctrl+F. One Find bar opens at the bottom with one text box, a result line and Next and Close buttons.",
-          "Type search words. The active tab is searched as you type, case-insensitive for plain letters, and the result line shows 1 of 4, 2 of 4 and so on, No matches, or Type to find when the box is empty. The current match is selected in purple and scrolled into view.",
-          "Press Enter, F3 or Next to move to the next match; it wraps from the last match to 1 of 4. Press Shift+Enter or Shift+F3 to go to the previous match; it wraps from the first match to the last.",
-          "Press Esc or click Close: the bar closes and focus returns to the text at the current match, with the selection kept. Press Ctrl+F again to focus the bar with the last search words kept; Ctrl+F while the bar already has focus does not open a second bar.",
-          "Switch tabs: each tab remembers its own search words and current match, and the bar only acts on the active tab. Find does not mark the file dirty or change undo history or saved bytes; F2, Ctrl+S and Ctrl+Shift+S Save As still work."
-        ]
-      },
-      {
-        "anchor": "task-19",
-        "title": "Preview Markdown in Editor or Notes",
-        "steps": [
-          "Open a file whose name ends in .md or .markdown in Editor, or a note whose name ends in .md, or save a file with that name with Save As or Ctrl+N. A plain Preview button appears at the right of the Editor tab bar or the Notes header, and Preview Markdown appears in the command palette.",
-          "Press Ctrl+Shift+P or click Preview. The text becomes a read-only Markdown preview drawn with the existing widgets: H1 and H2 headings are larger (double size), H3 to H6 stay normal size, bullets, numbered lists and task boxes show plain text markers, code blocks and quotes are muted with a left bar, horizontal rules draw a thin line, links show label plus URL, and images show alt text plus path.",
-          "Type some text, then press Ctrl+Shift+P or click Preview before saving: the preview shows the current text including unsaved edits, with * on the tab and Preview * in the footer. Preview does not change the text, cursor, selection, dirty flag or undo history.",
-          "Scroll the preview with the wheel, Page Up, Page Down, Home or End. Press Ctrl+Shift+P again or click Edit to return to editing with the cursor and selection unchanged. Each tab remembers its own preview on or off; new tabs start in edit mode. Find bar, save, tabs and undo keep working.",
-          "Inline bold, italic and code markers are dropped because the text layer has no per-word styles; H3 to H6 have no larger size beyond H1 and H2. There is no HTML rendering and no image drawing; links are shown as label plus URL and images as alt text plus path."
-        ]
-      },
-      {
-        "title": "Split Files panes, copy or move between them and use the disk map",
-        "steps": [
-          "Open Files and press F9. A second pane appears beside the first, each with its own path header and tabs. The active pane has the purple underline and gets the arrow keys and typing; Tab and Shift+Tab switch panes.",
-          "Navigate one pane to the source folder and the other pane to the target folder. Select a file, folder or use Space to mark several entries, then press F6 to copy them into the other pane folder or Shift+F6 to move them. An existing target name gets ' (2)' before the extension, for example report (2).txt.",
-          "Try to move a folder into itself or one of its own children: Files refuses with the plain notice move failed: folder into itself and changes nothing.",
-          "Press the Map header button or open the command palette with Win+K and run Files map. Arrows move the purple outline over sibling rectangles, Enter opens the selected folder or file in Files, and Escape closes the map. In a window too small for the map, a plain list of the top 12 folders by size is shown instead.",
-          "Press F9 again to return to one pane. The first pane keeps its folder and tabs."
-        ]
-      },
-      {
-        "title": "Make a local site with Sites and preview it in Browser",
-        "steps": [
-          "Open Sites from Launcher, the Start menu, the command palette or the Sites desktop icon. The left list shows each site with its title, updated date, index.html and folder slug; the right pane shows the title field and the plain text HTML editor.",
-          "Choose New or press Tab to New and Enter. Type a title and press Enter. Sites makes a folder /sites/<slug>/ with a starter index.html (title as H1 and the paragraph Start writing here.) and meta.txt with title, created and updated, in nvll colours with no purple in the page.",
-          "Edit the HTML in the text area. F6 or Save writes /sites/<slug>/index.html and shows a notice; while unsaved changes exist the title shows * and the window close, Restart and Shut down ask Save, Discard or Cancel.",
-          "Press F5 or Preview to open the saved page in a Browser window (kind 10). Save first: Preview refuses with save first to preview the saved page while the editor is dirty.",
-          "Rename changes the title in meta.txt only and keeps the folder. New with the same title makes the slug unique with -2, -3 and so on (for example renamed-site-2). Delete asks Delete site <title>? Enter to delete, Esc to cancel before removing the folder and its file.",
-          "Sites keeps at most 16 sites and 64 KiB per file. At the limit it shows site limit reached: max 16 sites; a file over 64 KiB is refused with a plain message; a bad name or a full disk is also refused plainly."
-        ]
-      },
-      {
-        "title": "Open Home, read the cards and turn on Open Home at boot",
-        "steps": [
-          "Press Win+H, or open Home from the Start menu, Launcher Apps or the command palette (Home). The window shows a big 24-hour clock, the date, nvll 0.3.70 and up since HH:MM.",
-          "Quick apps has Files, Editor, Terminal, Notes, Sites and Browser. Use Left and Right to pick one and Enter to open it. Tab and Shift+Tab move between cards, Left and Right move inside a card, Enter acts and F5 reloads. The clock updates on the minute.",
-          "Open Editor from Quick apps, press Ctrl+T, type a line, save with Ctrl+Shift+S as /home-proof.txt and save again with Ctrl+S. Win+H returns to Home: Recent files shows home-proof.txt with its folder. Tab to the card and press Enter to reopen it in Editor. Folders and Trash entries are skipped and the card hides when nothing is recent.",
-          "Install Tasks, add tasks and mark one done, then return to Home. Today shows Open tasks, Done today and the newest journal line with its date; each line hides when empty. Disk shows used and free KiB and Sites 3/16 when Sites has sites. Speed shows boot ms and open windows.",
-          "Open Settings, Display and turn Open Home at boot On (or press H in Display). /settings.txt saves homeboot=1 and the next fresh boot opens Home instead of the Launcher. Turn it Off to save homeboot=0; the next boot opens the Launcher again."
         ]
       }
     ]
@@ -272,8 +112,8 @@
         },
         {
           "name": "Download the ISO",
-          "what": "nvll-os-0.3.72.iso is a bootable UEFI image, 9,951,232 bytes (9.5 MB), with SHA-256 96a45985668cd35fea9acb661407973c32c6be673d426da56cdb9dc188563d6d. It is not a Windows installer. Do not double-click it in Windows.",
-          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.72.iso."
+          "what": "nvll-os-0.3.46.iso is a bootable UEFI image, 9,623,552 bytes (9.2 MB), with SHA-256 f20c8c4d13bada8381fd59c818753eaf493d9976323929309a6b55dcca9c4167. It is not a Windows installer. Do not double-click it in Windows.",
+          "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.46.iso."
         },
         {
           "name": "Stable update manifest",
@@ -293,7 +133,7 @@
         {
           "name": "QEMU settings",
           "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.72.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.46.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
         },
         {
           "name": "Install to a disk",
@@ -302,8 +142,8 @@
         },
         {
           "name": "First boot and display",
-          "what": "The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100%, 125% or 150%. At 125% a 1024x768 screen is an 820x615 logical screen with an 820x579 desktop above the task bar; at 150% it is a 682x512 logical screen with a 682x476 desktop.",
-          "how": "Start the VM. A fresh boot opens the Launcher as the only window; close it or click the desktop behind it. Check the resolution in the boot banner and the scale in Settings, Display."
+          "what": "The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100% or 150%. At 150% a 1024x768 screen is a 682x512 logical screen with a 682x480 desktop.",
+          "how": "Start the VM and close the About window. Check the resolution in the boot banner and the scale in Settings, Display."
         }
       ]
     },
@@ -312,7 +152,7 @@
       "items": [
         {
           "name": "Desktop",
-          "what": "A monochrome desktop with a wallpaper behind the icons and windows (near-black dots by default), fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, New window, Settings, Display 150%/100%, Wallpaper and About.",
+          "what": "A monochrome desktop with fixed icons for the default apps and installed extensions, a task bar along the bottom, the nvll start button, window buttons, a network dot, a Settings button and a local clock. Right-click empty desktop opens New folder, New window, Settings, Display 150%/100% and About.",
           "how": "Click an icon to select it and double-click or press Enter to open it. Right-click an icon for Open and New window. Right-click empty desktop for the desktop menu."
         },
         {
@@ -322,28 +162,13 @@
         },
         {
           "name": "Start menu",
-          "what": "Opens from the nvll button. It lists installed apps including nvll Wallpaper, a New window row for the focused app, a Display 150%/100% row, a Lock row, and Restart and Shut down rows at the bottom. When all six extensions are installed, the menu fits at 100%, 125% and 150%.",
-          "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it. Lock locks the screen at once. Restart saves the window session and reboots; Shut down flushes text saves, clears the session and powers off."
-        },
-        {
-          "name": "Command palette",
-          "what": "Win+K opens a centered monochrome command palette with one text field and a list. Typing filters case-insensitively by substring on command names, best match first, and the selected row stays in view. Commands cover every OS app and installed extension (including the Wallpaper command), window actions on the focused window (Maximize, Snap left, Snap right, Minimize, Close), and system actions (Settings, Task Manager, Lock, Restart, Shut down, New desktop, Next desktop). New desktop is disabled with 4 desktops open at the cap and Next desktop is disabled with Only one desktop when there is one desktop. Uninstalled extensions are hidden; window actions show No focused window when no window has focus. Empty text shows recent apps then the first few apps.",
-          "how": "Press Win+K, type to filter, use Up/Down, Enter to run and Esc to close. Click a row to run it. Purple marks focus, cursor and selection."
-        },
-        {
-          "name": "Power menu and session restore",
-          "what": "Restart and Shut down are the last two rows of the Start menu. Restart flushes pending Editor, Notes and Journal saves, writes the open desktops and window layout to /session.txt (nvll-session 2: desktop lines and at most 8 windows with desktop, kind, app, position, size, snapped or maximised state and focus), then reboots. On the next boot the desktops and those windows reopen in the same places, clamped to the current screen above the task bar, with the saved focus; the Launcher and unknown or not-installed apps are skipped. Shut down flushes saves, removes /session.txt and powers off, so the next boot opens the Launcher as the only window. A missing or corrupt /session.txt gives a clean boot.",
-          "how": "Press F10, move to Restart or Shut down with Up/Down and press Enter, or click the row. Esc closes the menu."
+          "what": "Opens from the nvll button. It lists installed apps, a New window row for the focused app, and a Display 150%/100% row. When all six extensions are installed, the menu fits at 150% too.",
+          "how": "Click the nvll button, or press F10. Use Up/Down and Enter or Space. Esc closes it."
         },
         {
           "name": "Move a window",
-          "what": "Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 125% or 150% to 100%. Drag to the left or right edge to snap to a half, to a corner for a quarter, or to the top edge to maximise; drag away to restore the previous size.",
-          "how": "Press and drag the title bar with the left mouse button. A grey and purple outline previews the snap target while near an edge."
-        },
-        {
-          "name": "Snap a window",
-          "what": "Drag a window to the left or right edge to snap it to half the screen, to a corner for a quarter, or to the top edge to maximise. Dragging it away from the edge restores its previous size. A grey and purple outline previews the target while near an edge. Win+Left/Right snap halves, Win+Up maximises or moves a half to its top quarter, Win+Down restores a maximised or snapped window and otherwise minimises, and corners use Win+Left/Right then Win+Up/Down. Snapping works for every window kind, keeps 12 slots, Alt+Tab, task bar layout, 100%, 125% and 150% scaling, and snapped sizes never overlap the task bar.",
-          "how": "Drag the title bar to an edge or corner, or press Win+Left, Win+Right, Win+Up or Win+Down. For a corner press Win+Left/Right then Win+Up/Down. Drag a snapped window away or press Win+Down to restore it."
+          "what": "Drag a window by its title bar. Windows stay clamped inside the desktop and can be restored to their saved position when you return from 150% to 100%.",
+          "how": "Press and drag the title bar with the left mouse button."
         },
         {
           "name": "Resize a window",
@@ -362,38 +187,23 @@
         },
         {
           "name": "Minimise, maximise and close",
-          "what": "Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners. Win+Up maximises, Win+Down restores or minimises, and Win+Left/Right snap halves. Closing an Editor or Notes window with unsaved tabs stops and asks about every dirty tab first, and Cancel keeps the window open.",
-          "how": "Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore. Use Win+Left/Right/Up/Down for snaps."
+          "what": "Minimise hides a window and leaves its task bar button. Maximise fills the desktop above the task bar and keeps the old rectangle; the title button becomes restore. Close removes the window and focuses the next window. Every window also has resize edges and corners.",
+          "how": "Use the title bar buttons, or press Alt+F4 to close the focused window. Press F6 then Space on a task bar button to minimise or restore."
         },
         {
           "name": "Alt+Tab and Alt+F4",
-          "what": "Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window. Alt+F4 on an Editor or Notes window with unsaved tabs stops and asks about every dirty tab first.",
+          "what": "Alt+Tab cycles the visible windows and raises the next one. Alt+F4 closes the focused window.",
           "how": "Press Alt+Tab or Alt+F4 from the desktop or any focused window."
         },
         {
           "name": "Keyboard basics",
-          "what": "The keyboard is PS/2 scan code set 1 with a US English layout only. Typing goes to the focused window. Files, Editor, Terminal, Notes and other text apps take printable keys, Backspace, Delete, Enter, Tab and arrows. F6 focuses the task bar, F10 opens the start menu, Esc closes menus and dialogs, and Win+Left/Right/Up/Down snap, maximise, restore or minimise the focused window. There is no keyboard layout switch.",
+          "what": "The keyboard is PS/2 scan code set 1 with a US English layout only. Typing goes to the focused window. Files, Editor, Terminal, Notes and other text apps take printable keys, Backspace, Delete, Enter, Tab and arrows. F6 focuses the task bar, F10 opens the start menu, and Esc closes menus and dialogs. There is no keyboard layout switch.",
           "how": "Use Tab and arrows in fields, Enter to confirm, Esc to cancel. Use the shortcuts printed in each app footer."
         },
         {
           "name": "Mouse basics",
-          "what": "The PS/2 mouse pointer is clamped to the screen and works at 100%, 125% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
+          "what": "The PS/2 mouse pointer is clamped to the screen and works at 100% and 150%. Left-click selects or opens. Right-click opens the desktop menu on empty desktop, or Open and New window on an icon. The wheel scrolls lists and text in Files, Editor, Read, Compress, Browser, Search, Tables and other scrolled views when the pointer is over the focused window.",
           "how": "Move, click, double-click, right-click and scroll with a PS/2 or virtual mouse. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing."
-        },
-        {
-          "name": "Multiple desktops",
-          "what": "nvll OS has up to 4 virtual desktops at a time, each holding its own windows. The task bar pager shows numbered buttons and + while there is room for another desktop; the current desktop uses the purple selection fill and bar. New desktops start empty. Switching away from an empty extra desktop removes it, adding a desktop while on an empty extra desktop removes that empty desktop first, and desktop 1 is never removed. The Launcher, Start menu and command palette appear on every desktop and open on the current desktop. Alt+Tab, the task switcher overlay and task bar window buttons show only the current desktop. Snapping, clipboard, 12 window slots in total across all desktops and 100%/125%/150% scaling keep working.",
-          "how": "Click a numbered pager button or +, or press Win+Shift+Left (previous), Win+Shift+Right (next) and Win+Shift+Up (new desktop). Win+K then New desktop or Next desktop also works. Existing Win+Left/Right/Up/Down snapping, Win+V clipboard and Win+K palette are unchanged."
-        },
-        {
-          "name": "Notices (toasts)",
-          "what": "Small monochrome toast panels in the bottom-right corner above the task bar. Up to 3 stack, newest at the bottom, each hides after about 4 seconds and a click dismisses it at once. Each toast has an app icon, a short title and one plain line of text, with purple only as a thin accent bar. Toasts show on the current desktop and do not move focus away from the window you are typing in. They fire for real events only: Update found: 0.3.xx, update download done or failed, update apply done or failed, Saved: <name> for Editor, Notes and Journal, Settings saved, Launcher extension install or remove, and Closed <app> when Task Manager ends a task.",
-          "how": "Use the apps and updates as usual; notices appear by themselves. Turn them off in Settings, Display, Show notices."
-        },
-        {
-          "name": "Lock screen",
-          "what": "A full-screen lock screen with a near-black background and subtle dot pattern, a large local clock (same time zone and daylight saving as the task bar), the date and current UTC offset, the user name nvll, and a password box that says Press Enter to unlock. Typed password characters show only as asterisks. Purple is used only for the focus bar and cursor. Lock with Win+L, the Start menu Lock row or the command palette Lock command. While locked, windows, the task bar, menus, the command palette, desktop clicks and notices are hidden and inactive; only the lock screen takes input. A wrong password shows Wrong password and clears the box. With no password set, the lock screen says No password set and Enter alone unlocks. Unlocking returns the same windows and desktops as before. A reboot with a password set starts on the lock screen, and session restore continues after unlock.",
-          "how": "Press Win+L, or choose Lock in the Start menu (F10 then the Lock row) or the command palette (Win+K, type lock, Enter). Type the password and press Enter. With no password set, press Enter alone. Set, change or remove the password in Settings, Lock screen."
         }
       ]
     },
@@ -402,28 +212,13 @@
       "items": [
         {
           "name": "Open Settings",
-          "what": "One window with seven sections on the left: Display, Time, Network, Storage, About, Lock screen and Sound. The task bar Settings button, the start menu row, the Settings desktop icon, the desktop right-click menu and the tray clock all open it.",
+          "what": "One window with five sections on the left: Display, Time, Network, Storage and About. The task bar Settings button, the start menu row, the Settings desktop icon, the desktop right-click menu and the tray clock all open it.",
           "how": "Click Settings or press Enter on Settings in the start menu. Up/Down moves between sections, Left/Right changes a value and Enter activates a button."
         },
         {
           "name": "Display scale",
-          "what": "100%, 125% or 150%. 125% uses fixed-point 5/4 math and the existing 8x16 bitmap font as sharp whole-pixel cells (10x20 physical pixels per glyph), so text, 1 px borders, icons and hit boxes stay sharp without blurry fractional fonts. The whole desktop scales, including windows, text, desktop icons, start menu and task bar, and the pointer and all hit tests use the same scaled coordinates. At 125% a 1024x768 screen is an 820x615 logical screen with an 820x579 desktop above the task bar. Going back to 100% restores each window to its saved rectangle and clamps it to the screen; switching between 125% and 150% keeps the saved 100% rectangles. The scale is saved in /settings.txt as scale=100, scale=125 or scale=150. Old scale=100 and scale=150 files load; missing scale defaults to 100 and invalid values fall back to 100.",
-          "how": "Settings, Display, click 100%, 125% or 150%; Left/Right and Enter also cycle 100, 125 and 150. The shell command scale [100|125|150] also works."
-        },
-        {
-          "name": "Wallpaper",
-          "what": "Settings, Display has a Wallpaper button that opens nvll Wallpaper (window kind 19), also in the Start menu, the desktop right-click menu and the command palette. Built-in wallpapers are Default (near-black dots), Solid near-black, Grid, Diagonals, Rings and Stars, all drawn in code in the monochrome grey palette. The maker has a 320x240 canvas for the mouse pen and eraser, three pen sizes, six grey steps from near-black to mid grey only, no colours or purple, generator buttons for dots, grid, stripes and rings, Undo (6 steps, Ctrl+Z), Clear with a confirm and an Apply button. Apply saves a custom drawing as a 320x240 BMP in /wallpaper/wallpaper.bmp and the chosen mode as wallpaper= in /settings.txt (default, solid, grid, diagonals, rings, stars or custom); the default is omitted from the file. A missing, empty, oversized or invalid wallpaper file falls back to Default with a plain line; for example a deleted /wallpaper/wallpaper.bmp shows wallpaper file missing: using Default. Save errors are plain: disk write failed, file is too large, or could not save settings: disk write failed. The desktop cache is built once per wallpaper change, so the desktop redraws at 100%, 125% and 150% without flicker when windows move.",
-          "how": "Open Settings, Display and click Wallpaper, press F10 and pick Wallpaper in the Start menu, right-click empty desktop and pick Wallpaper, or press Win+K and run Wallpaper. Pick a built-in tile, or draw on the left canvas and click Apply. The footer shows the saved path or the plain error line."
-        },
-        {
-          "name": "Show notices",
-          "what": "Turns desktop notices (toasts) on or off. The default is on. When on, real events show a toast in the bottom-right corner for about 4 seconds. When off, no toasts appear and existing ones are cleared. The choice is saved in /settings.txt as notices=0 when off; an old file without the key stays on.",
-          "how": "Settings, Display, Show notices, click On or Off."
-        },
-        {
-          "name": "Lock screen password",
-          "what": "Settings, Lock screen sets a password (typed twice, 4 to 31 characters), changes it (needs the current password), or removes it (needs the current password). Only a random salt and a salted SHA-256 hash are stored in /lock.txt; the plain password is never saved or shown. The Settings prompt hides typed characters as asterisks. With no password set, Win+L still locks and Enter alone unlocks. An optional Lock after 5 minutes idle setting turns on idle lock and is saved as lock_idle=1 in /settings.txt only when on; the default is off.",
-          "how": "Settings, Lock screen: click Set password, Change password or Remove password. For idle lock click On or Off beside Lock after 5 minutes idle."
+          "what": "100% or 150%. 150% scales the whole desktop, including windows, text, desktop icons, start menu and task bar. Going from 150% back to 100% restores each window to its saved rectangle and clamps it to the screen. The scale is saved in /settings.txt as scale=100 or scale=150.",
+          "how": "Settings, Display, click 100% or 150%. The shell command scale [100|150] also works."
         },
         {
           "name": "Time zone",
@@ -457,17 +252,12 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.66. The About window also opens from the desktop right-click menu, the start menu and the Launcher.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.46. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
-          "name": "Sound blips",
-          "what": "Settings, Sound has a Sound blips toggle, On or Off, with default On. With On, nvll OS plays short PC speaker tones through the PIT ports 0x43, 0x42 and 0x61: one 523 Hz, 70 ms boot tone when the desktop is ready, a soft 880 Hz, 40 ms click on buttons, menu items and Editor or Notes tab close boxes, a two-note 659 Hz then 880 Hz alert for a notice toast, and a lower 196 Hz, 110 ms error tone for a wrong password, refused action or error message. No tones play on scrolling, typing, the task bar clock, mouse move or window drag. The choice is saved in /settings.txt as sound=1 or sound=0; old settings default to On and invalid values are ignored. When Off no tones play at all, and a missing PC speaker makes no error.",
-          "how": "Settings, Sound, click On or Off beside Sound blips, or press Left/Right then Enter or Space. Read /settings.txt in Terminal for sound=1 or sound=0."
-        },
-        {
           "name": "Saved settings",
-          "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, sound, lock_idle, homeboot, wallpaper, net, ip, mask, gw and dns. sound accepts 1 (On, default) or 0 (Off) and old files without it load as On. scale accepts 100, 125 or 150; old scale=100 and scale=150 files load, a missing scale defaults to 100 and an invalid value falls back to 100. wallpaper is default, solid, grid, diagonals, rings, stars or custom; default is omitted, old files load as Default, and missing or invalid values fall back to Default. A custom drawing is stored in /wallpaper/wallpaper.bmp; a missing or bad file falls back to Default with a plain line. homeboot accepts 1 (On) or 0 (Off), defaults to Off and is saved as homeboot=1 or homeboot=0 when Open Home at boot is toggled in Display (keyboard H). The lock screen password hash lives in /lock.txt, not in /settings.txt.",
+          "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, net, ip, mask, gw and dns.",
           "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt."
         }
       ]
@@ -477,58 +267,38 @@
       "items": [
         {
           "name": "Files",
-          "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Files windows keep up to 8 tabs: the tab bar shows the folder name on each tab with a purple underline on the active tab; Ctrl+T opens a new tab at the current folder, Ctrl+W closes the active tab (the last tab stays open and resets to root), Ctrl+Tab and Ctrl+Shift+Tab switch tabs, clicking a tab switches, and each tab keeps its own folder, selection, scroll position and search query. The window title shows the active tab's folder. The search box under the tab bar filters the active folder by name, case-insensitive substring, and shows a match count; Esc or Clear empties it and shows all entries, and typing there does not trigger type-ahead. F8, the small Preview header button or palette command 29 Files preview toggles a preview pane on the right: about a third of the window wide and full height, and full width below 480 px. A selected text file shows its name, size, full path and the first 4 KiB (4096 bytes) of wrapped text; other files show the exact words not text; a selected folder shows its name, path and entry count; nothing selected shows select a file. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete moves the selected or marked items to the on-disk Trash after a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder. The Trash row is hidden in normal root browsing; use the Trash button to open the Trash view. Renaming or deleting in one tab updates the others, and a tab pointing at a folder that no longer exists falls back to root with the notice folder no longer exists - back at /. Split panes: F9 opens a second pane beside the first, each with its own folder, tabs, selection, scroll and small path header; the active pane has the purple underline and gets the keyboard, Tab and Shift+Tab switch panes, and F9 off keeps the first pane folder and tabs. F6 copies and Shift+F6 moves selected files, folders or multi-selection into the other pane folder; an existing name gets ' (2)' before the extension, and a folder moved into itself or its own child shows move failed: folder into itself. The Map header button or palette command 30 Files map opens a two-level disk map sized by file bytes: folders hold their children, labels draw only where they fit, empty folders show as small plain boxes, the footer shows used and free space, arrows move over siblings with a purple 2 px outline, Enter opens the folder or file in Files, Escape closes, and a small window shows the top 12 folders by size as a plain list.",
-          "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player. The Trash button in the Files toolbar opens the Trash view. F8 or the Preview button toggles the preview pane, Ctrl+F focuses the search box, and Ctrl+T, Ctrl+W, Ctrl+Tab and Ctrl+Shift+Tab manage tabs."
-        },
-        {
-          "name": "Sites",
-          "what": "Makes simple local websites in nvll style. Window kind 20; two panes: a site list with title, updated date, index.html and folder slug, and for the chosen site a title field, a wrapped plain text HTML editor, Save (F6) and Preview (F5). New makes /sites/<slug>/index.html and meta.txt (title, created, updated) from one starter template with the title as H1 and the paragraph Start writing here. in nvll colours with no purple. Slugs use lower case letters, digits and dashes from the title and are made unique with -2, -3 and so on. Rename changes the title in meta.txt only and keeps the folder; Delete confirms with Delete site <title>? Enter to delete, Esc to cancel and removes the folder and file. Save shows a notice and a dirty title shows *; closing, Restart or Shut down while dirty asks Save, Discard or Cancel like Editor. The app holds at most 16 sites and 64 KiB per file with plain refusal messages for the limit, a too-big file, a bad name or a full disk. Tab moves between the list, title field, text and buttons; Enter picks a site; Esc backs out of a confirm; every control has a purple focus ring at 100% and 150%.",
-          "how": "Open Sites from Launcher Apps, the Start menu or the command palette (Sites). Choose New and type a title, edit the HTML and press F6 to save, then F5 to preview in Browser. Rename keeps the folder and Delete removes it after the confirm."
-        },
-        {
-          "name": "Home",
-          "what": "Built-in Home window (kind 21) fed by real OS data. A big 24-hour clock and the date sit above Quick apps (Files, Editor, Terminal, Notes, Sites, Browser), Recent files (last 5 touched by Editor, Notes or Files, newest first, name and folder; Enter opens in Editor; hidden when empty), Today (open tasks, done tasks and the newest journal line with date; empty lines hidden), Disk (used and free KiB plus Sites 3/16 when sites exist) and Speed (boot ms and open windows). Every card has a purple focus ring at 100%, 125% and 150%; empty cards collapse with no gap. Tab/Shift+Tab move between cards, Left/Right move inside a card, Enter acts, F5 reloads, the clock updates on the minute and Win+H opens Home. Settings Display has Open Home at boot, saved as homeboot=1 or 0 with default off; when on a fresh boot opens Home instead of Launcher.",
-          "how": "Press Win+H or open Home from Launcher Apps, the Start menu or the command palette. Use Tab and the arrow keys, Enter to open a quick app or recent file, and F5 to reload. In Settings, Display turn Open Home at boot On or Off."
+          "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete deletes with a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder.",
+          "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player."
         },
         {
           "name": "Editor",
-          "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, Ctrl+Shift+S opens Save As, Ctrl+Shift+P toggles a read-only Markdown preview for .md and .markdown files (also Preview Markdown in the command palette and a plain Preview/Edit button in the tab bar): headings, lists, task boxes, code blocks, quotes, rules, links as label plus URL, images as alt text plus path, current text including unsaved edits, scroll with wheel/Page Up/Down/Home/End, per-tab preview state, new tabs start in edit mode, F3 finds the next match in the Find bar, F4 or Ctrl+N opens a new buffer. Ctrl+F opens the Find bar at the bottom of the window: type words to search the active tab as you type, case-insensitive for plain letters; Enter, F3 or Next goes to the next match with wrap, Shift+Enter or Shift+F3 goes to the previous match, and the current match is selected and scrolled into view. Esc or Close closes the bar and returns to the text at the current match; Ctrl+F again focuses the bar with the last words kept. Empty search words show Type to find and no matches show No matches; Find is read-only and each tab keeps its own words and match index. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use the shared clipboard and its 8-entry RAM history; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally. Editor windows keep up to 8 file tabs at the top: each tab shows the file name, a * when unsaved and a thin purple mark on the active tab, with its own path, text, cursor, selection, scroll, undo history and unsaved flag. Click a tab or its x, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Shift+Ctrl+Tab and Ctrl+S; closing a dirty tab asks Save, Discard or Cancel. Closing the whole Editor window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
+          "what": "Edits text files up to 64 KiB (65536 bytes). A larger file opens with a plain error line, and a short buffer shows a plain out-of-memory line. Keys: arrows, Home, End, Page Up/Down, Backspace, Delete, Enter and Tab. F2 or Ctrl+S saves, F3 opens Save As, F4 or Ctrl+N opens a new buffer. Ctrl+Z undoes, Ctrl+Y or Ctrl+Shift+Z redoes. Shift+arrows, Shift+Home/End and Shift+PgUp/PgDn select, Ctrl+A selects all, Ctrl+C/X/V use a 4096-byte shared clipboard; a paste that would pass 65536 bytes is blocked with a plain message. Click places the cursor, drag selects, double-click selects a word. The wheel and scroll bar scroll. The title shows * when unsaved. Long lines scroll horizontally.",
           "how": "Open a text file from Files, or open Editor from the desktop, start menu or Launcher."
         },
         {
           "name": "Terminal",
-          "what": "Runs the nvll shell commands in a window. It keeps 256 lines of scrollback; Shift+PageUp and Shift+PageDown move through history. Ctrl+C copies the input line, Ctrl+X copies and clears it, and Ctrl+V pastes the shared clipboard and skips CR/LF. Commands include ls, cd, pwd, cat, write, mkdir, rm, format, disks, df, net, dhcp, dns, ping, fetch, https, https12, time, about, scale, install, update check, update download, update apply, update debug and crypto. A raw text shell is the fallback when the display is too small for the desktop.",
+          "what": "Runs the nvll shell commands in a window. It keeps 256 lines of scrollback; Shift+PageUp and Shift+PageDown move through history. Ctrl+V pastes the shared clipboard and skips CR/LF. Commands include ls, cd, pwd, cat, write, mkdir, rm, format, disks, df, net, dhcp, dns, ping, fetch, https, https12, time, about, scale, install, update check, update download, update apply, update debug and crypto. A raw text shell is the fallback when the display is too small for the desktop.",
           "how": "Open Terminal from the desktop icon, start menu or Launcher. Type help for the command list."
         },
         {
           "name": "Settings",
-          "what": "The Settings app described in the Settings section: Display, Time, Network, Storage, About, Lock screen and Sound. It also opens from the tray clock, task bar button and desktop menu.",
+          "what": "The Settings app described in the Settings section: Display, Time, Network, Storage and About. It also opens from the tray clock, task bar button and desktop menu.",
           "how": "Open Settings from the desktop icon, start menu, task bar or Launcher."
         },
         {
-          "name": "nvll Wallpaper",
-          "what": "A single core window, like Settings, for choosing or making the desktop wallpaper. The top row picks Default, Solid, Grid, Diagonals, Rings or Stars; each is monochrome and draws behind desktop icons and windows. The maker canvas takes the mouse pen and eraser with S, M and L sizes and six grey swatches (near-black to mid grey, no colours). Generate fills the canvas with Dots, Grid, Stripes or Rings; Undo (or Ctrl+Z) steps back up to 6 changes; Clear asks first and Enter clears, Esc cancels. Apply shows the preview on the desktop, saves /wallpaper/wallpaper.bmp and writes wallpaper=custom to /settings.txt. Drags are tracked in canvas coordinates at 100%, 125% and 150%.",
-          "how": "Open from Settings, Display, Wallpaper; the Start menu Wallpaper row; the desktop right-click Wallpaper row; or Win+K then Wallpaper. Draw with the left mouse button, pick tools and greys on the right, then click Apply."
-        },
-        {
           "name": "Notes",
-          "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+Shift+P toggles the same read-only Markdown preview for note names ending in .md (also Preview Markdown in the command palette and a plain Preview/Edit button in the header), showing unsaved edits and keeping cursor and selection; each tab remembers its own preview state and new tabs start in edit mode, Ctrl+F opens the same Find bar as Editor (type to search the active note, Enter/F3 next, Shift+Enter/Shift+F3 previous, Esc/Close back to the text), Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory. Notes windows keep up to 8 note tabs: open notes from the list into tabs, switch by clicking a tab or Ctrl+Tab/Shift+Ctrl+Tab, Ctrl+T for a new note tab, Ctrl+W to close a tab and Ctrl+S to save. A dirty tab shows * and closing asks Save, Discard or Cancel. Closing the whole Notes window with its X button, Alt+F4, the command palette close, End task, or Restart or Shut down asks Save, Discard or Cancel for each dirty tab first, in the same fixed order; Cancel keeps the window open with the remaining tabs unchanged.",
+          "what": "Stores plain notes as /notes/<name>.txt. The left pane lists notes; the right pane edits the selected note with its own 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Click and drag selects text like Editor, and Ctrl+C/X/V work on that drag selection. F2 or Ctrl+S saves under /notes, Ctrl+N or N makes a new note, F5 refreshes, Delete asks before removing a note. Notes shows * for unsaved changes and plain messages for a note over 64 KiB, a full note, a paste that would pass the cap, or short memory.",
           "how": "Open Notes from the desktop icon, start menu or Launcher. Type a note name and Enter when asked."
         },
         {
-          "name": "Editor and Notes tabs",
-          "what": "Editor and Notes windows keep up to 8 open files in tabs at the top of the window. Each tab shows the file name, a * when it has unsaved changes, and the active tab has only a thin purple mark. Each tab keeps its own path, text buffer, cursor, selection, scroll, undo/redo history and unsaved flag. Click a tab to switch, click its small x or press Ctrl+W to close it; Ctrl+T opens a new tab (an untitled Editor buffer or a new note), Ctrl+Tab and Shift+Ctrl+Tab move between tabs, and Ctrl+S saves the current tab. Closing a tab with unsaved changes shows a plain confirm: Enter or S saves then closes, D discards and closes, Esc cancels and keeps the tab. Closing the last tab closes the window, still asking when unsaved. In Files, Enter opens a file in a new tab of the existing Editor window when there is room and switches to that tab when the file is already open; a full window or memory cap shows a plain notice. Each tab keeps the 64 KiB per-file text cap, all tabs in one window are capped at 8, and all Editor and Notes tabs share a 24 MiB text memory cap. Closing the whole Editor or Notes window with X, Alt+F4, the command palette close, End task, or Restart or Shut down asks about every dirty tab in a fixed order: the active dirty tab first, then the rest in tab order. Each prompt says Save changes to <name> before closing? with Enter/S = Save, D = Discard, Esc = Cancel. Save writes that tab and moves to the next dirty tab; Discard leaves it and moves on; Cancel stops the whole close and leaves the window open with all remaining tabs unchanged. After the last Save or Discard the window closes right away. While this prompt is open another window-close request is ignored. A clean window closes with no prompt.",
-          "how": "Open files in Editor from Files with Enter, or notes in Notes from the list. Click a tab to switch; click its x or press Ctrl+W to close; press Ctrl+T for a new tab, Ctrl+Tab or Shift+Ctrl+Tab to cycle and Ctrl+S to save the current tab."
-        },
-        {
           "name": "Compress",
-          "what": "Has a file browser and a ZIP archive viewer. Open a .zip from Files or with Enter in the browser to see its scrollable entry list (name and size, up to 256 entries). Enter extracts all entries into a folder named after the ZIP in the same folder, adding (2), (3) and so on on a clash. E extracts all entries to a chosen folder, X extracts the selected entry; C or F2 makes a ZIP. New in 0.3.72: Compress compresses entries with raw DEFLATE. A pure kernel module deflate.nvl implements LZ77 with a 32 KiB window and hash chains (32,768 head entries and a 32,768 previous-position ring, max chain 32), fixed Huffman codes for both literal/length and distance trees and one final fixed-Huffman block; canonical codes are emitted most-significant bit first into the low-bit-first stream. The compressor is bounded by def_max_in = 1,048,576 input bytes, def_max_probes = 500,000 chain probes and a caller output cap, with def_status 0 ok, 1 cap reached, 2 input too large and 3 probe budget reached. For files over 1 KiB and up to 1 MiB, zip.nvl reads the file into the lazy work block while computing CRC-32, deflates into the second half with cap size - 1, and writes a method 8 entry only when the compressed size is strictly smaller than the original; tiny files at or below 1 KiB, files over 1 MiB, random/already-compressed data and attempts that hit the cap or probe budget stay stored as method 0, so a compressed entry never grows above the stored size. Local and central headers carry the correct method, CRC-32, compressed size, uncompressed size and offsets; zr_csize and zr_usize are stored separately. Method 0 (stored) and method 8 (deflate) ZIPs are read through kernel modules inflate.nvl (raw DEFLATE: stored, fixed Huffman, dynamic Huffman and back references, 8 MiB per-entry output cap) and zipread.nvl (end of central directory, central directory walk, names, sizes, offsets, CRC-32, skip directories). Password-protected ZIPs, methods 9 and above, multi-disk and ZIP64 archives are refused with plain messages. CRC-32 is checked on every extracted entry; unsafe names with .., a leading slash or a drive letter are refused and list skipped entries; nothing is written outside the target folder; disk full is reported plainly. Arrows and Page Up/Down move in the entry list, Enter extracts, Esc backs out or cancels, with a purple 2 px focus ring at 100% and 150%. Existing files are not overwritten.",
-          "how": "Open Compress from the desktop, start menu, Launcher or Files (Enter on a .zip). Space marks files, C or F2 asks for an archive name (it adds .zip when missing), Enter opens a ZIP or extracts it, E or X open the chosen-folder prompt, and Esc backs out. Text files compress to much smaller method 8 entries; tiny, random and very large files stay stored."
+          "what": "Has a file browser and a ZIP archive viewer. It makes standard stored-method ZIP files with folders and CRC-32. Enter on a .zip opens the viewer. E extracts all entries, X extracts the selected entry to a chosen folder. Bad CRC, unsupported methods and unsafe names such as ../evil.txt are refused with plain messages. Existing files are not overwritten.",
+          "how": "Open Compress from the desktop, start menu or Launcher. Space marks files, C or F2 asks for an archive name, and Enter opens an archive."
         },
         {
           "name": "Read",
-          "what": "A read-only text viewer and EPUB reader. The left pane browses folders and the right pane shows wrapped text for plain text files; + and - change text size between 1x, 1.5x and 2x; the wheel, arrows and scroll bar move through the file; the footer shows the file name, line and total wrapped lines; Ctrl+A selects all and Ctrl+C copies up to 4096 bytes, while Ctrl+X and Ctrl+V show plain read only messages; text files over 64 KiB are refused with a plain message. Read also opens .epub books in place without extracting them to disk or writing the book file. os/kernel/epub.nvl reads META-INF/container.xml for the OPF path, parses the first dc:title and dc:creator (Untitled and no author line when missing), the manifest and the spine order up to 128 items, resolves each spine href against the OPF folder and loads chapter XHTML through zipread.nvl, inflate.nvl and zip.nvl's zip_read_entry_mem (in-memory ZIP entry reader with size, CRC-32 and safe-name checks). Titles come from a nav XHTML or NCX item when present, else Chapter N. XHTML becomes plain text: p, div, br and headings become line breaks, h1 and h2 draw with the markdown double-size rules (2x scale, 16 px cells, 2 rows), li gets a - prefix, blockquote a > prefix, tags are stripped, common and numeric entities are decoded, and a mostly-image chapter says [This chapter is mostly images.]; images are not drawn. The left chapter list shows up to 128 titles with a scrollbar; the right pane scrolls with arrows, Page Up/Down and the wheel; [ and ] step chapters; Tab switches list and text; Enter opens the chosen chapter; Esc hides the list and then closes the book; the header shows the book title; the page and footer show Chapter N of M; the author line appears only when a creator exists; double purple focus rings frame the focused list and text at 100% and 150%. The open chapter is remembered per book path for the session only (up to 8 books, cleared on reboot). Plain refusals: file over 8 MiB, more than 128 spine items, chapter text over 256 KiB, missing container.xml or OPF, unreadable spine item and DRM (META-INF/encryption.xml present, 'DRM-protected EPUB not supported').",
-          "how": "Open Read from the desktop, start menu or Launcher, or press V on a text file in Files. Enter on a .epub in Files or in Read's own library opens the EPUB in Read; use [ and ], Tab, arrows, Enter and Esc in EPUB mode."
+          "what": "A read-only text viewer. The left library pane browses folders and the right pane shows text wrapped to the window. + and - change text size between 1x, 1.5x and 2x. The wheel and scroll bar move through the file. The footer shows the file name, line and total wrapped lines. Text files over 64 KiB are refused with a plain message.",
+          "how": "Open Read from the desktop, start menu or Launcher, or press V on a text file in Files."
         },
         {
           "name": "Player",
@@ -547,18 +317,13 @@
         },
         {
           "name": "Launcher",
-          "what": "The nvll Launcher has two tabs, Home and Apps, and stays a single window. Home shows a big clock and full local date from the OS clock, a greeting that changes with the local hour, a Continue where you left off row of the last four opened apps (one click opens one), and four widgets fed by real OS data: Tasks open count and first open items from /tasks.txt when Tasks is installed, the latest Journal entry from /journal when Journal is installed, System version and latest release, and Storage free space and memory. Missing extensions say not installed and an unchecked release says not checked, never fake numbers. Widgets refresh on open, tab switch, F5 and once a second. The Apps tab is one 3-column paged list of all 17 apps with shared icons: 11 built-in apps and all six extensions in the same tab, with a name search box and installed/not installed labels on extension rows. Enter or click opens an installed app or installs a missing extension; the Install/Remove button or Delete removes an extension after confirmation. Arrow keys and Enter work in both tabs, F2 switches tabs, and the footer shows the installed count and page N/2.",
-          "how": "Open Launcher from the desktop icon, start menu or task bar button. Home opens first; press F2 or click Apps for the app list, and F2 again for Home."
+          "what": "Shows a 3-column grid of installed apps with a search box. Click or Enter opens an app; arrow keys move the selection. The search box filters as you type; F5 or Esc clears it. The footer shows how many apps are installed. F2 or the Extensions tab opens the Extensions page. The grid pages when more apps are installed.",
+          "how": "Open Launcher from the desktop icon, start menu or task bar button. Press F2 for Extensions."
         },
         {
           "name": "Task Manager",
-          "what": "Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. Ctrl+C/X/V work in the search box. At 150% the table uses compact columns so the details panel fits.",
+          "what": "Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. At 150% the table uses compact columns so the details panel fits.",
           "how": "Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab."
-        },
-        {
-          "name": "Trash",
-          "what": "Deleted files and folders wait in the on-disk Trash at /trash and survive Restart. The Trash view lists each item with its name, size and original path (from /...); the list scrolls. Enter or R restores the selected item to its original full path, and folders come back with their contents. If a file with that name exists now, restore refuses with a plain error and leaves the item in Trash. Del inside Trash asks Delete permanently? and removes the item with a confirm; Empty Trash clears everything after one confirm; an empty view shows Trash is empty. Open in Editor, rename, copy, cut and paste are not offered from Trash. Normal browsing hides /trash so trash files are not opened into apps by accident.",
-          "how": "In Files press Delete or the Delete button and confirm; the item moves to Trash. Click the Trash button to open the Trash view. Enter or R or the Restore button puts an item back; Delete permanently? or the Delete button removes it for good; Empty Trash clears the whole Trash."
         }
       ]
     },
@@ -567,18 +332,18 @@
       "items": [
         {
           "name": "How extensions work",
-          "what": "Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Apps tab lists every built-in app except Launcher itself, including nvll Wallpaper, plus all six extensions: 18 entries in one list, with each extension labelled installed or not installed. The footer shows 12 built-in apps plus installed extensions. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Apps list; the list pages when more apps are installed.",
-          "how": "Open Launcher, press F2 or click Apps, then select the extension row."
+          "what": "Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Extensions page lists them all. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Launcher grid. The Launcher grid pages when all six are installed.",
+          "how": "Open Launcher, then press F2 or click Extensions."
         },
         {
           "name": "Install an extension",
-          "what": "Select an uninstalled extension in the Apps list and press Enter or click it, or choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Apps entry appear. Tasks opens a to-do list, Journal opens daily entries, and so on.",
-          "how": "Launcher, Apps tab, select the extension with the arrow keys, then press Enter or click the row or Install."
+          "what": "Select an optional app on the Extensions page and choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Launcher cell appear. Tasks opens a to-do list, Journal opens daily entries, and so on.",
+          "how": "Launcher, Extensions page, select the extension with Up/Down, then press Enter or click Install."
         },
         {
           "name": "Remove an extension",
-          "what": "Select an installed extension in the Apps list and choose Remove or press Delete. It asks first. Removing closes its window and removes its desktop icon, start menu row and Apps entry. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.",
-          "how": "Launcher, Apps tab, select the extension, choose Remove or press Delete and confirm with Enter or click Remove."
+          "what": "Select an installed extension on the Extensions page and choose Remove. It asks first. Removing closes its window and removes its desktop icon, start menu row and Launcher cell. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.",
+          "how": "Launcher, Extensions page, select the extension, choose Remove and confirm with Enter or click Remove."
         },
         {
           "name": "Tasks",
@@ -597,7 +362,7 @@
         },
         {
           "name": "Search",
-          "what": "A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. Ctrl+C/X/V work in the query box. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.",
+          "what": "A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.",
           "how": "Install Search from Launcher, Extensions, then open it, type a word and press Enter."
         },
         {
@@ -627,8 +392,8 @@
         },
         {
           "name": "update apply",
-          "what": "Rechecks the downloaded image before writing: after a restart the in-memory verified marker is gone, so apply reads the release manifest again over HTTPS, finds /nvll-<version>.iso and requires the manifest size, the manifest SHA-256 and a newer version. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses a missing file, bad size, bad hash, an older image, no network or an unknown clock, with a plain line and without writing. The update command checks, downloads, verifies and offers to apply in one flow.",
-          "how": "Open Terminal and type update apply, now or after a restart, then reboot. The command update runs the whole flow."
+          "what": "Hashes the verified image again. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses if no verified image is ready. The update command checks, downloads, verifies and offers to apply in one flow.",
+          "how": "Open Terminal and type update apply, then reboot. The command update runs the whole flow."
         },
         {
           "name": "Backup and fallback",
@@ -647,7 +412,7 @@
       "items": [
         {
           "name": "Editor and text caps",
-          "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard keeps 8 entries of up to 4096 bytes in RAM only, cleared on reboot and never written to disk, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
+          "what": "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard is 4096 bytes, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.",
           "how": "Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB."
         },
         {
@@ -656,12 +421,8 @@
           "how": "Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab."
         },
         {
-          "name": "Files tabs, search and preview limits",
-          "what": "A Files window holds at most 8 tabs. Each tab's search query is at most 40 bytes. The preview pane is read-only: it shows up to the first 4096 bytes (4 KiB) of a text file, wrapped to the pane width, and shows not text for binary or unreadable files. The preview pane takes the full window width when the window is narrower than 480 px. Tab search filters names in the active folder only, not file contents."
-        },
-        {
           "name": "Keyboard and input limits",
-          "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB. Snapped windows use the desktop above the task bar; at 150% a half is 341x476 logical pixels and a quarter is 341x238, and on small screens snapped sizes clamp to at least 1 px.",
+          "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB.",
           "how": "Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot."
         },
         {
@@ -681,43 +442,13 @@
         },
         {
           "name": "Tested and untested paths",
-          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end on installed disks from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43, and on the current release from 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64. Older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart: it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download. Update download and apply were not re-run for 0.3.66; the latest proven update paths end at 0.3.64.",
+          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41 and from 0.3.41 to 0.3.43 on installed disks; 0.3.44, 0.3.45 and 0.3.46 did not re-run the update path and older releases were not re-run in this pass.",
           "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
         },
         {
           "name": "Task Manager readings",
-          "what": "Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. The Performance page also has a small Speed block above the curves: last boot ms, slowest recent window open ms with the app name (max of the last 8 opens) and used/free/total heap in KiB. F5 refresh also rewrites /speed.txt.",
-          "how": "Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out. In Settings About read Last boot, Used memory and Free memory; open /speed.txt in Files to see boot_ms=, mem_total_kib=, mem_used_kib=, mem_free_kib=, slowest_open_ms= and slowest_app=."
-        },
-        {
-          "name": "Desktop limits",
-          "what": "At most 4 desktops can be open at a time. Session restore keeps at most 8 windows even though 12 window slots exist live across all desktops. An empty extra desktop is removed when you switch away from it, so it is not kept as a dead desktop.",
-          "how": "Switch away from an empty extra desktop to remove it; desktop 1 stays. Close windows to free slots before opening more."
-        },
-        {
-          "name": "Files split panes and disk map limits",
-          "what": "Each Files window has two panes, and each pane holds at most 8 tabs with a 40-byte search query. The disk map draws two levels only: root entries and their direct children, with at most 96 nodes and labels only on rectangles wide enough for the name. Empty folders show as small plain boxes. A Files window below 300x160 logical pixels for the map area shows a plain list of the top 12 folders by size instead of rectangles. The map is read-only and resizes with the window.",
-          "how": "Use F9 in Files, F6 or Shift+F6 in split view, and the Map button or command palette command 30 Files map."
-        },
-        {
-          "name": "Sites limits",
-          "what": "Sites keeps at most 16 sites and 64 KiB for one index.html. The title is at most 48 characters and the slug uses lower case letters, digits and dashes with a base of at most 24 characters and a full slug of at most 28. There is one starter template, one page per site and no asset folders or uploads. It edits plain text HTML only, with no WYSIWYG view; Preview shows the saved file in Browser and is refused while the editor has unsaved changes. meta.txt holds only title, created and updated; rename changes the title only and never the folder slug. At the site limit, a too-big file, a bad name or a full disk Sites shows a plain message and changes nothing.",
-          "how": "Keep each site to one HTML file at or under 65536 bytes and at most 16 sites. Save before Preview, and delete an old site to make room."
-        },
-        {
-          "name": "ZIP compression limits",
-          "what": "Compress writes only fixed Huffman blocks with greedy LZ77 (32 KiB window, hash chains, max chain 32); there is no dynamic Huffman and no lazy matching. Files at or below 1 KiB and files over 1 MiB (def_max_in = 1,048,576) are stored without trying deflate, and a deflate attempt that reaches its output cap or def_max_probes = 500,000 probe budget falls back to stored. Method 8 is written only when it is strictly smaller than stored, so a compressed entry never grows above the stored size. Files over 8 MiB are still refused on extraction. Standard unzip -t reads OS-made ZIPs; the reader and extractor, entry list, (2) clash names, safe names, disk-full handling and keyboard paths are unchanged.",
-          "how": "Compress normal text files up to 1 MiB to get method 8 entries. Small, random, already-compressed or over-1-MiB files stay stored by design. Use a standard unzip tool to test an archive made by the OS."
-        },
-        {
-          "name": "EPUB limits",
-          "what": "EPUB books are read in place with an 8 MiB file cap, at most 128 spine items and at most 256 KiB of text per chapter, each refused with a plain message. DRM is detected by the presence of META-INF/encryption.xml and refused as DRM-protected EPUB not supported. Missing container.xml or OPF and missing/unreadable spine entries are refused plainly. Images are not drawn; a mostly-image chapter shows the plain note [This chapter is mostly images.]. Chapter titles come from simple nav XHTML anchors or NCX navPoints, else Chapter N. The open chapter per book is remembered for the session only in an 8-book RAM table and clears on reboot. The book file is never written and nothing is extracted to disk.",
-          "how": "Keep EPUBs at or under 8 MiB, up to 128 spine items and chapters at or under 256 KiB of text. Use non-DRM EPUBs and return to the same book during the session to continue where you left off."
-        },
-        {
-          "name": "Home limits",
-          "what": "Recent files are kept in memory for the session only, like Launcher recent apps, and are cleared on reboot. Done today is the checked task count in /tasks.txt because tasks have no per-task date. The Recent files card hides when empty, each Today line hides when there is nothing to show, and the Sites 3/16 line appears only when Sites has at least one site. Card clicks and the On/Off buttons were host-checked, while QEMU used the keyboard.",
-          "how": "Reopen files from Editor, Notes or Files to fill Recent files again after a reboot. Use F5 in Home to reload the card numbers."
+          "what": "Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. It does not measure true idle CPU split, per-core counts, frequency, temperature, GPU, priorities, threads, ports, locked files or history across reboots; those are left out. Per-app disk and network are charged only while synchronous app calls run, memory is requested heap bytes rather than physical working set, and per-app counters reset only on reboot.",
+          "how": "Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out."
         }
       ]
     }
@@ -727,7 +458,7 @@
     "The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode.",
     "There is no Wi-Fi support and no wireless adapter driver. The PCnet-FAST III card stalls after one received frame; use Intel PRO/1000 MT Desktop in VirtualBox or e1000 in QEMU.",
     "The keyboard is scan code set 1 with a US English layout only. There is no keyboard layout switch. Keyboard, mouse and timer are polled, not interrupt driven.",
-    "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard keeps 8 entries of up to 4096 bytes in RAM only; it is cleared on reboot and never written to disk. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links per tab, holds at most 8 tabs per window and 16 tabs in total within 24 MiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
+    "Editor, Notes and Read stop at 64 KiB (65536 bytes) per file. The shared clipboard stops at 4096 bytes. Editor and Notes undo history uses a 640 KiB pool, which keeps about 9 undo steps on a nearly full 64 KiB file. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. Browser stops at 1 MiB of HTML, 256 KiB of rendered text and 64 links per tab, holds at most 8 tabs per window and 16 tabs in total within 24 MiB, Search at 200 results, and Tables at 64 KiB / 128 rows / 8 columns / 120 bytes per cell.",
     "TLS gaps: nine pinned roots; no TLS 1.3 AES-256-GCM-SHA384 or HelloRetryRequest; TLS 1.2 is secp256r1 only with no CBC or RSA key exchange; chains stop at 16 certificates and 48 KiB; no OCSP, no Certificate Transparency, no session resumption or 0-RTT; HTTP/1.1 only. A CRL fetch buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message.",
     "The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. The Browser does not fetch CRLs; the shell CRL fetcher buffers 16 KiB and 64 serials and uses HTTP.",
     "Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.",
@@ -736,420 +467,10 @@
     "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
     "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
     "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
-    "Update download and apply were not re-run on every release. The latest proven end-to-end paths are 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64; older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart because it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.",
-    "Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.",
-    "No accounts, no cloud sync, no legacy BIOS boot (UEFI only). Sound is PC speaker blips plus PCM WAV playback through AC97; the blips have no volume control and only one tone plays at a time.",
-    "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU.",
-    "Trash items live under /trash on the same disk and take disk space until emptied; there is no automatic cleanup or Trash size limit beyond the disk. Restore never overwrites an existing name, and Trash is not encrypted or hidden from Terminal commands.",
-    "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows.",
-    "Home recent files live in memory for the session only and are not restored after reboot."
+    "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.41 to 0.3.43; 0.3.44, 0.3.45 and 0.3.46 did not re-run the update path and older releases were not re-run separately.",
+    "No accounts, no cloud sync, no legacy BIOS boot (UEFI only), and sound only for PCM WAV through AC97."
   ],
   "history": [
-    {
-      "date": "2026-12-19",
-      "version": "0.3.72",
-      "title": "Compress makes real ZIPs",
-      "summary": "Compress now compresses files with raw DEFLATE instead of storing every entry raw. New pure os/kernel/deflate.nvl uses LZ77 with a 32 KiB window and hash chains and fixed Huffman codes for the literal/length and distance trees, bounded by a 1 MiB input cap, 500,000 chain probes and a caller output cap. Compress writes method 8 entries when the result is smaller and method 0 otherwise, with correct CRC-32, sizes and offsets in local and central headers; files at or below 1 KiB and over 1 MiB, random data and exhausted attempts stay stored. The reader, extractor, entry list, (2) clash names, 8 MiB extraction cap, safe names, disk-full handling and keyboard paths are unchanged. Tests add 104_deflate and a host unzip -t check; QEMU at 100% and 150% compressed an 18,117-byte text folder to a 958-byte ZIP, extracted it and matched the files.",
-      "points": [
-        "New pure kernel module os/kernel/deflate.nvl: raw DEFLATE (RFC 1951) with LZ77 32 KiB window and hash chains (32,768 head entries and 32,768 previous-position ring, max chain 32), fixed Huffman literal/length and distance trees, one final fixed-Huffman block, canonical codes reversed into the low-bit-first writer; def_max_in = 1,048,576, def_max_probes = 500,000, caller output cap, def_status 0 ok / 1 cap / 2 input too large / 3 probe budget",
-        "zip.nvl writes method 8 only when smaller: files over 1 KiB and up to 1 MiB load into the lazy work block with CRC-32 in the same pass, deflate into the second half with cap size - 1; tiny files, files over 1 MiB, random/already-compressed data and failed/budget attempts are stored method 0; local and central headers carry correct method, CRC-32, csize, usize and offsets, with separate zr_csize and zr_usize",
-        "Kept as it was: reader/extractor, entry list, extraction with (2) clash names, 8 MiB extraction cap, safe names, disk-full handling and Compress keyboard paths",
-        "Tests: new tests/cases/104_deflate checks 6,000-byte text -> 143 bytes (under one third) and identical extraction, 4,096-byte random stays stored, 1 KiB stays stored, 4,096-byte run -> 29 bytes, 32,768-byte window file -> 336 bytes, 65,536-byte two-half text -> 31,362 bytes, 1,048,577-byte over-limit stays stored, mixed folder round trip byte for byte with expected methods; host check rebuilds OS-made mixed ZIP and runs system unzip -t, unzip -q and byte-for-byte compares; host suite 96 passed, 0 failed",
-        "Build: .nvl code lines 56,973; kernel 5,575,680 bytes compressed 1,125,763 bytes; ISO 9,951,232 bytes SHA-256 96a45985668cd35fea9acb661407973c32c6be673d426da56cdb9dc188563d6d; version 0.3.72",
-        "QEMU proof at 100% and 150% on fresh installed 64 MiB disks with /p61/text (hello.txt 21, note.txt 6,000, story.txt 8,000, list.txt 4,096 = 18,117 bytes): Compress marked text, C, typed text, made /p61/text.zip 958 bytes (5 entries, 17,159 bytes saved); archive view showed hello 21 stored (method 0), note 143 -> 6,000, story 169 -> 8,000, list 105 -> 4,096 (method 8); Enter extracted 4 entries to /p61/text (2); Terminal ls showed sizes and cat showed hello deflate folder from original and extracted; host unzip -t passed with no errors and both host-unzipped and disk-extracted files matched byte for byte",
-        "Limits: fixed Huffman only (no dynamic Huffman); greedy LZ77 without lazy matching; files at or below 1 KiB and over 1 MiB stored without trying deflate; output-cap or probe-budget exhaustion falls back to stored; 125% not re-proven and update path not re-run for 0.3.72"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "version": "0.3.71",
-      "title": "Read EPUB books in place",
-      "summary": "Read now opens .epub books from Files or Read's own library and reads them in place without extracting to disk or writing the book file. os/kernel/epub.nvl follows META-INF/container.xml to the OPF, reads the first title and creator (Untitled and no author line when missing), manifest, spine order up to 128 items, resolves spine hrefs against the OPF folder, takes nav/NCX chapter titles when present and converts XHTML to plain text through an in-memory ZIP entry reader in zip.nvl over zipread.nvl and inflate.nvl. Read shows a chapter list on the left, text on the right with arrows and Page Up/Down scrolling, [ and ] previous/next chapter, Enter to open the chosen chapter, Esc to hide the list then close the book, Chapter N of M, the book title, optional author line and double purple focus rings at 100% and 150%. The open chapter is remembered per book for the session. Plain messages refuse files over 8 MiB, DRM, missing container/OPF, more than 128 spine items, unreadable spine items and chapters over 256 KiB. Plain text-file reading is unchanged.",
-      "points": [
-        "New kernel module os/kernel/epub.nvl: META-INF/container.xml -> OPF path, first dc:title and dc:creator (Untitled / no author line), manifest, spine order up to 128 items, hrefs resolved against the OPF folder, nav XHTML or NCX titles else Chapter N, session-only 8-book chapter memory",
-        "XHTML to plain text: p/div/br/headings become line breaks, h1/h2 keep markdown double-size rules, li -> '- ', blockquote -> '> ', tags stripped, common and numeric entities decoded, mostly-image chapter says [This chapter is mostly images.], images not drawn",
-        "zip.nvl zip_read_entry_mem: stored/deflate entries read into the lazy 16.8 MB work block in memory with size, CRC-32 and safe-name checks; no disk extraction or book writes",
-        "Read EPUB mode: left chapter list up to 128 titles, right text scrolling with arrows and Page Up/Down, [ and ] previous/next chapter, Tab switches list/text, Enter opens chapter, Esc hides list then closes book, header book title, Chapter N of M line, optional author line, double purple focus rings at 100% and 150%, plain text-file reading unchanged",
-        "Files Enter on .epub and Read library both open the book in Read; plain refusals for over 8 MiB, more than 128 spine items, over 256 KiB chapter text, missing container.xml or OPF, unreadable spine item and DRM (META-INF/encryption.xml present)",
-        "Tests: new 103_epub builds real fixtures at test time (valid EPUB with mimetype/container/OPF/two XHTML chapters/nav, no-nav, DRM, missing OPF, 300 KiB chapter, entities/list/blockquote/headings/images, missing container, 129 spine items, unreadable spine item, no title/author, plain text; over-8-MiB EPUB created at run time) and checks title, author, spine order, chapter text, entity decoding, refusals, session memory and plain text path; host suite 95 passed, 0 failed",
-        "Build: .nvl code lines 56,702; kernel 5,567,488 bytes compressed 1,123,073 bytes; ISO 9,949,184 bytes SHA-256 746c5589eda8636e1bdcd987322b48164f61afb1ce3b5cc4cef6f7c84d10c149; version 0.3.71",
-        "QEMU proof at 100% and 150% on fresh installed 64 MiB disks: opened /books/valid.epub from Files, chapter list with double purple focus ring and Chapter 1 of 2 with title and author, ] to Chapter 2 of 2 with text focus ring and [ back, Tab/Down/Enter picked Second Step from the list, Esc twice then Enter reopened to Chapter 2 of 2 proving session position kept; opened /books/drm.epub from Files and saw DRM-protected EPUB not supported; host SHA-256 checks of all books on both disks matched originals",
-        "Limits: images not drawn (plain mostly-images note); DRM detected by META-INF/encryption.xml only; nav/NCX parsing covers plain anchors/navPoints; session chapter memory holds 8 books and clears on reboot; 125% not re-proven and update path not re-run for 0.3.71"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "version": "0.3.70",
-      "title": "Read ZIP files and extract in Compress",
-      "summary": "Compress can now open and unpack ZIP files. A pure kernel raw DEFLATE module (inflate.nvl) handles stored, fixed Huffman and dynamic Huffman blocks and back references with an 8 MiB per-entry cap; zipread.nvl finds the end of central directory, walks the central directory and reports name, size, compressed size, method, offset and CRC-32, supporting method 0 (stored) and method 8 (deflate), skipping directories and refusing password-protected, method 9+ and ZIP64 archives. Extraction checks CRC-32 and size, refuses unsafe names (.., leading slash, drive letter) so nothing is written outside the target folder, refuses entries over 8 MiB, lists skipped entries and reports disk full plainly. Compress opens ZIPs from Files or the browser, shows a scrollable entry list up to 256 entries, and Enter extracts into a folder named after the ZIP with (2) on a clash, keeping existing compress, E and X paths, the 64 KiB text limit and 24 MiB shared text-tab memory cap.",
-      "points": [
-        "Pure kernel module os/kernel/inflate.nvl: raw DEFLATE stored blocks, fixed Huffman, dynamic Huffman and back references; bad or truncated data refused with plain errors; never loops forever or reads past the buffer; fixed 8 MiB per-entry output cap",
-        "Kernel module os/kernel/zipread.nvl: end of central directory, central directory walk, name/size/compressed size/method/offset/CRC-32 per entry; supports method 0 stored and method 8 deflate; skips directories; refuses password-protected, method 9+ and ZIP64 with plain messages",
-        "Extraction in os/kernel/zip.nvl: CRC-32 and size checked on every entry, stored entries stream, deflate entries inflated and checked before writing, unsafe names (.., leading slash, drive letter) refused, nothing written outside target folder, entries over 8 MiB refused, skipped entries listed, disk full reported plainly; 64 KiB text limit and 24 MiB shared text-tab memory cap unchanged",
-        "Compress: open a ZIP from Files or browser, scrollable entry list (name and size, up to 256 entries), Enter extracts into a folder named after the ZIP in the same folder with (2) on a clash; existing compress C/F2 and E/X extract paths stay; arrows and Page Up/Down in the list, Esc backs out or cancels, purple 2 px focus ring at 100% and 150%; version 0.3.70",
-        "Tests: new 102_zip builds real fixtures at test time (stored ZIP, system zip deflate ZIP, folder inside, bad CRC, truncated, .. and / names, 2 MiB file, over-cap, encrypted, method 9, ZIP64) and checks entries, sizes, extracted bytes, refusals, disk full and OS round trip; 55_zip updated; host suite 94 passed, 0 failed",
-        "QEMU proof at 100% and 150%: compressed /demo/proof to /demo/proof.zip, opened the ZIP, moved selection with arrows under the focus ring, Enter extracted to /demo/proof (2); extracted folder.zip with box/inner.txt and box/sub/deep.txt; showed refused bigover.zip (entry larger than 8 MiB) and unsafe.zip (unsafe name ../escape.txt); Terminal cat and host checks matched originals byte for byte with no escape.txt outside target",
-        "Build: .nvl code lines 55,062; kernel 5,473,792 bytes compressed 1,097,263 bytes; ISO 9,922,560 bytes SHA-256 93f86453680ab274a01da9b022fc47ad3bd0bf8a599c9db45f6c531df969dc0c"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "version": "0.3.69",
-      "title": "Home window",
-      "summary": "Adds the Home window (kind 21, os/kernel/home.nvl with pure rules in os/kernel/homerules.nvl): a big 24-hour clock and date, nvll version and up since time, Quick apps for Files, Editor, Terminal, Notes, Sites and Browser, Recent files from Editor, Notes and Files, Today open and done tasks plus the newest journal line, Disk used and free KiB with Sites N/16 when sites exist, and Speed boot ms and open windows. Keyboard only with Tab between cards, Left/Right inside, Enter and F5, clock updates on the minute, purple focus rings at 100%, 125% and 150%. Settings Display adds Open Home at boot saved as homeboot=1 or 0 (default off, keyboard H), so a fresh boot opens Home when on and Launcher when off.",
-      "points": [
-        "Window kind 21 os/kernel/home.nvl with pure rules os/kernel/homerules.nvl; task bar label Home; opens from the Start menu, Launcher Apps, palette command 32 Home and Win+H",
-        "Header: scale-4 24-hour clock HH:MM, date Sat 19 Dec 2026, nvll 0.3.69 and up since HH:MM from boot time; clock updates on the minute",
-        "Quick apps row Files, Editor, Terminal, Notes, Sites and Browser with Left/Right and Enter; Recent files last 5 files touched by Editor, Notes or Files, newest first, name and folder, folders and Trash skipped, Enter opens in Editor, card hidden when empty",
-        "Today open tasks, done tasks and newest journal line with date (empty lines hidden); Disk used and free KiB plus Sites N/16 when sites exist; Speed boot ms and open windows refreshed on each draw",
-        "Keyboard: Tab/Shift+Tab cards, Left/Right inside a card, Enter acts, F5 reloads, Page Up/Down scrolls at 150%, every card has a purple focus ring at 100%, 125% and 150%; empty cards collapse with no gap",
-        "Settings Display Open Home at boot saved as homeboot=1 or 0 (default off, keyboard H); desktop boot opens Home (21) when on and Launcher (11) when off; window rules (max size, 12 slots, snap, session restore, dirty-close) unchanged",
-        "Launcher lists 20 entries (14 built-in apps), About shows 14 built-in apps, palette has 33 commands, speed and Task Manager track 22 app kinds, app icons have 22 glyphs (nvll-home), version 0.3.69",
-        "Tests: new 101_home for recent order and filtering, task counts, newest journal line, hidden empty disk/site lines, boot setting load and save and quick-app mapping; Launcher, About, palette, icon, Task Manager, speed and first-boot tests updated; host suite 93 passed, 0 failed",
-        "QEMU proof at 100%, 125% and 150%: default Launcher, Win+H Home with clock and date, Editor from Quick apps, save /home-proof.txt, Recent files and Enter reopen, two Tasks with 1 open and 1 done counts, Open Home at boot on saves homeboot=1 and reboot opens Home, off saves homeboot=0 and reboot opens Launcher, purple focus rings on every card",
-        "Build: .nvl code lines 54,256; kernel 5,395,456 bytes compressed 1,084,157 bytes; ISO 9,910,272 bytes SHA-256 83638621da7661b6ebfde5ca4f4e3c4c55159f0b7b61eb20ae94b3624432d64d"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "version": "0.3.68",
-      "title": "Sites app",
-      "summary": "Adds Sites (window kind 20), a small built-in app that makes simple local websites under /sites. It stores /sites/<slug>/index.html and meta.txt, makes unique slugs with -2, -3 and so on, keeps up to 16 sites and 64 KiB per file, uses one plain nvll starter template, previews the saved page in Browser (kind 10), renames the title only, confirms delete, and asks Save, Discard or Cancel when a dirty site is closed or the system restarts or shuts down.",
-      "points": [
-        "Window kind 20 os/kernel/sites.nvl for the UI and pure os/kernel/sitesrules.nvl for slug, title, starter template, meta, confirm, limit and storage rules; task bar label Sites, palette command 31 Sites, Launcher Apps entry and Start menu entry; built-in app count updated so Launcher lists 19 entries (13 built-in apps) and About shows 13 built-in apps",
-        "Storage /sites/<slug>/index.html and /sites/<slug>/meta.txt with title=, created=, updated=; slugs use lower case letters, digits and dashes from the title with unique -2, -3 suffixes; cap of 16 sites with site limit reached: max 16 sites",
-        "Two panes: site list with title, updated date, index.html and folder slug; title field, wrapped plain text HTML editor with typing, backspace, arrows, Home/End, Enter and scrolling, Save (F6) and Preview (F5) opening the saved page in Browser kind 10",
-        "Starter template is a plain page with the title as H1 and the paragraph Start writing here. in nvll colours with no purple; Delete confirms with Delete site <title>? Enter to delete, Esc to cancel; Rename changes the title in meta.txt only and keeps the folder",
-        "Save writes the file and shows a notice; dirty title shows *; window close, Restart and Shut down while dirty ask Save, Discard or Cancel like Editor; 64 KiB file limit shows a plain too-big message; bad names and a full disk are refused plainly",
-        "Keyboard: Tab moves between list, title field, text and buttons, Enter picks a site, F5 preview, F6 save, Esc backs out of a confirm; every control has a visible purple focus ring at 100% and 150%",
-        "Tests: new 100_sites checks slug making and uniqueness, the 16-site cap, meta.txt save and load, rename keeping the folder, delete removing the folder and its file, the 64 KiB size limit and the refusal cases; Launcher About, palette, app icon, Task Manager, speed, wallpaper, markdown and first-boot expectations updated; host suite 92 passed, 0 failed",
-        "QEMU proof at 100% and 150%: made a site, typed, saw the dirty * and Save/Discard/Cancel prompt, cancelled, saved, previewed the saved page in Browser, renamed keeping the folder, made same-title sites to see -2, deleted one with the confirm, hit the limit with a temporary cap of 2 showing site limit reached: max 2 sites, and rebooted an installed disk to prove the sites remained",
-        "Build: .nvl code lines 53,205; ISO 9,889,792 bytes SHA-256 9dc8d9ec2ec43a3b4d3f9446376ef5c0da430c1023877cf9c6b2c9343b79d461"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "version": "0.3.67",
-      "title": "Files split panes and disk map",
-      "summary": "Files gains split panes and a disk map. F9 opens a second pane with its own folder, tabs, selection, scroll and path header; Tab and Shift+Tab switch panes and F9 off keeps the first pane folder and tabs. F6 copies and Shift+F6 moves selected entries to the other pane folder, collisions get ' (2)' before the extension, and moving a folder into itself or its own child is refused. The Map button and palette command 30 open a two-level treemap sized by file bytes with arrow selection, purple 2 px outline, Enter to open, Escape to close, and a top-12 folder list fallback in a small window.",
-      "points": [
-        "Pure os/kernel/filepanes.nvl holds split and active-pane state, 24-key pane mapping (pane 1 uses uid + 12), numbered collision names with ' (2)' before the extension, path containment and refused folder moves",
-        "F9 toggles a second Files pane beside the first; each pane has its own folder, tabs, selection, scroll and small path header; the active pane has the purple underline and gets the keyboard, Tab and Shift+Tab switch panes, F9 off returns to one pane keeping pane 0 folder and tabs",
-        "F6 copies and Shift+F6 moves selected files, folders and multi-selection into the other pane folder through os/kernel/filetransfer.nvl; collisions get ' (2)' before the extension and a folder moved into itself or its own child shows move failed: folder into itself",
-        "Both panes keep tabs, search, preview of the active pane selection, Trash, rename, delete, new folder and the missing-folder fallback notice; filetabs.nvl now holds 24 keys for two panes per Files window",
-        "Map header button and palette command 30 Files map open a two-level disk-map treemap from diskmap.nvl and filemap.nvl sized by fs_tree_bytes; folders hold children, labels draw only when wide enough, empty folders show as small plain boxes, and the footer shows used and free bytes",
-        "Arrows move the disk-map selection over siblings with a purple 2 px outline, Enter opens the folder or file in Files, Escape closes the map, and a window below 300x160 shows a plain list of the top 12 folders by size",
-        "kbd.nvl maps F9 0x114, Shift+F6 0x118 and Shift+Tab 0x126; paletterules.nvl adds command 30 Files map and pr_cmd_max=31; nvlfs.nvl adds fs_tree_bytes",
-        "Host suite 91 passed, 0 failed with new 98_files_split (split state, per-pane folder/tab memory, ' (2)' naming, refused move) and 99_disk_map (treemap totals match used bytes, list fallback shape); palette expectations in 83_palette, 88_wallpaper and 95_markdown updated",
-        "QEMU proof at 100% and 150%: split on with pane 0 tabs /docs and /notes and pane 1 tabs /docs/sub and /notes, copy /docs/report.txt to /notes showing copied report (2).txt, move /docs/alpha.txt, refused move of sub/ into /docs/sub showing move failed: folder into itself, map selection moved to notes, Enter opened /notes, map reopened and closed with Escape, and F9 off kept /docs and its tabs; extra check copied two marked files with copied 2 items and used pane 1 preview and search",
-        "Build: .nvl code lines 51,149; kernel 4,954,624 bytes compressed 1,006,130 bytes; ISO 9,832,448 bytes SHA-256 db9b285a579a7521e285e65a6c9edc90f452fcf881a3bdde40150e41cd4914c7"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "version": "0.3.66",
-      "title": "Files tabs, search and preview",
-      "summary": "Files windows now have a tab bar, a search box and a preview pane. Each window holds up to 8 tabs with the folder name and a purple underline on the active tab; Ctrl+T opens a tab, Ctrl+W closes it, Ctrl+Tab and Ctrl+Shift+Tab switch, and each tab keeps its folder, selection and scroll. Search filters the active folder by name, case-insensitive substring, with a match count. F8, the Preview button or the palette toggle a preview pane that shows a file name, size, path and wrapped text or not text, a folder name, path and entry count, or select a file.",
-      "points": [
-        "Pure module os/kernel/filetabs.nvl holds per-uid tab state (up to 8 tabs, paths, selection, scroll, search query up to 40 bytes), filter and count helpers, folder labels, tab geometry and preview width/mode/limit rules",
-        "Files tab bar shows the folder name on each tab and a purple underline on the active tab; Ctrl+T opens a new tab at the current folder, Ctrl+W closes the active tab and the last tab resets to /, Ctrl+Tab/Ctrl+Shift+Tab and tab clicks switch; each tab keeps folder, selection, scroll and search query; the window title shows the active tab folder",
-        "Search box under the tab bar filters entries by name, case-insensitive substring, with a match count; Esc or Clear empties it and typing does not trigger type-ahead; the parent .. row is hidden while a search is active and display rows map through files_view_idx",
-        "Preview pane on the right toggles with F8, the Preview header button or palette command 29 Files preview; it is about a third of the window wide and full height, full width below 480 px; a selected text file shows name, size, full path and the first 4 KiB (4096 bytes) wrapped, other files show not text, a selected folder shows name, path and entry count, and nothing selected shows select a file",
-        "Trash, rename, delete, new folder, multi-select, copy/cut/paste and error messages keep working with tabs, search and preview; rename or delete updates tab paths and a tab pointing at a missing folder falls back to / with the plain notice folder no longer exists - back at /",
-        "fs_dir_count added in os/kernel/nvlfs.nvl without changing fs_list_*; kbd.nvl adds F8 (0x113); paletterules.nvl adds command 29 Files preview (pr_act_preview_files=12, pr_cmd_max=30); ui.nvl uses the active tab folder in the Files title and task bar label",
-        "Host suite 89 passed, 0 failed, keeping all 88 older tests and adding 97_files_tabs for tab create/close/switch state, per-tab folder memory, search filter and count, preview data for text, folder, binary and none, tab geometry and preview widths and limits; palette expected counts updated in 83_palette, 88_wallpaper and 95_markdown",
-        "Build: .nvl code lines 49,810; kernel 4,819,968 bytes compressed 979,527 bytes; ISO 9,805,824 bytes SHA-256 6519b595d0a8a6b5cf7e66f07d1581edfe7fd2088e17bea5891f0d630a6d79d8",
-        "QEMU proof at 100% and 150% on fresh installed 64 MiB disks with fixtures under /docs and /notes: two Files tabs at docs and notes, Ctrl+Tab switch, search rep (1 match), preview report.txt text (61 B) and folder sub (1 entry), maximized wide pane, Ctrl+W closed the docs tab and the last tab reset to / with a notice; separate disk renamed notes to plans and switching to the old tab showed folder no longer exists - back at /; evidence docs/evidence/p55-*"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "version": "0.3.65",
-      "title": "Launcher on first boot",
-      "summary": "A fresh boot now opens nvll Launcher as the only window, with no Files or About window opened by itself. The Apps tab lists every built-in app except Launcher itself, including nvll Wallpaper, plus all six extensions; the footer counts 12 built-in apps plus installed extensions. Boot tone, lock screen with a password and wall desktops are unchanged.",
-      "points": [
-        "Fresh boot plan lives in pure os/kernel/launcherrules.nvl helpers lr_boot_count and lr_boot_kind; desktop_init opens only Launcher (kind 11) on a clean boot",
-        "Launcher Apps list now has 18 entries: 12 built-in apps (window kinds 1-10, 18 and 19, including Task Manager and nvll Wallpaper) plus the six extensions; Wallpaper sits at index 16 and About at 17, and lr_kind_name covers Launcher (11) and Wallpaper (19)",
-        "launcherui uses lr_builtin_app_count() = 12 for the footer, so the footer shows 12 plus installed extensions and installed extensions still appear in the list",
-        "Default apps Browser, Notes, Files, Terminal, Compress, Editor, Player and Read are built in and open from Apps; extensions Tasks, Journal, Today, Search, Board and Tables install from Apps, appear after install and remove cleanly",
-        "New host test 96_firstboot checks the fresh-boot plan is one Launcher window, the list matches built-in apps plus extensions from /extensions.txt, and Wallpaper is listed; test 79_launcher updated; host suite 88 passed, 0 failed",
-        "Build: .nvl code lines 48,797; kernel 4,753,920 bytes compressed 961,039 bytes; ISO 9,787,392 bytes SHA-256 8549358f41a1c3d90ea66a939972566419e34085302e94190ec16ead611efd7b",
-        "QEMU proof at 100% and 150% on fresh installed disks: Launcher only on boot, Files opened from Apps, Tasks installed and shown (installed in the list, 13 apps installed, toast), and Tasks removed cleanly at 100% with /extensions.txt empty; evidence docs/evidence/p54-*"
-      ]
-    },
-    {
-      "date": "2026-12-19",
-      "version": "0.3.64",
-      "title": "Reboot-safe update apply",
-      "summary": "Makes update apply work after a restart between download and apply. When the in-memory verified marker is gone, apply reads the release manifest again over HTTPS, finds /nvll-<version>.iso and rechecks the file size and SHA-256 before writing. It still refuses a missing file, bad size, bad hash or an image that is not newer, with a plain line and no disk change.",
-      "points": [
-        "update apply after a restart: when the RAM verified marker is gone, it reads the manifest again, derives /nvll-<version>.iso, and requires the manifest size, manifest SHA-256 and a newer version before calling the installer; no network or unknown clock refuses plainly",
-        "Same-session apply keeps the download result in RAM; both paths print the SHA-256 check before the disk write, and update apply text says it works now or after a restart and rechecks size and SHA-256",
-        "Pure rules in os/kernel/updsafe.nvl: ups_apply_needs_manifest, ups_apply_verified and ups_iso_name; update.nvl uses them for post-reboot apply and the downloaded image name",
-        "Host suite 87 passed, 0 failed, including updated 66_updsafe for the post-reboot manifest read, size, hash, newer-version and /nvll-<version>.iso rules",
-        "Build: .nvl code lines 48,776; kernel 4,753,408 bytes compressed 960,925 bytes; ISO 9,787,392 bytes SHA-256 569c91b3881222e29fe061903e083eef9f2270076a26aec5a82ae1273225afa1",
-        "QEMU update proof on installed disks: 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64 with e1000; notes, Editor files, desktops, 125% scale, lock password, grid wallpaper, Trash item, text tabs, settings, Find, Markdown preview and sound checked; evidence docs/evidence/p52-*"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.63",
-      "title": "Markdown preview in Editor and Notes",
-      "summary": "Adds a read-only Markdown preview to Editor and Notes for files ending in .md or .markdown. Ctrl+Shift+P or the command palette Preview Markdown or a plain Preview/Edit button toggles it; the preview shows current text including unsaved edits, draws headings in larger text, lists, task boxes, muted code and quotes, rules, links as label plus URL and images as alt text plus path, scrolls with wheel/Page Up/Page Down/Home/End, and returns to editing with cursor and selection unchanged. Inline markers are dropped and there is no HTML or image drawing.",
-      "points": [
-        "New pure os/kernel/markdown.nvl: file name test for .md and .markdown, line rules for blank, headings H1 to H6, bullets, numbered lists, task boxes, fenced code, blockquotes and horizontal rules, inline links and images as label plus URL or path, emphasis and code markers dropped, escapes kept, and word wrap including hard breaks and long lines",
-        "Editor and Notes: Ctrl+Shift+P toggles preview, command palette command 28 Preview Markdown runs the same toggle, and a plain Preview/Edit button sits in the Editor tab bar and Notes header; F4 stays New file in Editor",
-        "Preview is read-only and shows current text including unsaved edits with the * dirty mark; toggling back returns to editing with cursor and selection unchanged; dirty state, undo history, tabs and Find bar keep working; each tab remembers its own preview on or off and new tabs start in edit mode; Save As to a non-markdown name clears preview",
-        "Renderer draws with existing uiw widgets and monochrome palette: H1 and H2 double size, H3 to H6 normal size, bullet, numbered and task prefixes as plain text, code and quotes muted with a left bar, horizontal rules, links label plus URL, images alt plus path; inline bold, italic and code markers are dropped and no HTML is interpreted and no image is drawn",
-        "Preview scrolls with mouse wheel, Page Up/Down and Home/End, blocks editing keys while active, and allows Ctrl+C, Find, save, tabs and toggle",
-        "Host suite 87 passed, 0 failed, including new 95_markdown for headings, lists, code fences, quotes, links, escapes, empty text and long line wrap",
-        "QEMU proof at 100% and 150% on Editor and Notes: /doc.md and doc.md created, preview drawn, scrolled with Page Down and Home/End, toggled back, saved; Notes unsaved edit shown in preview; palette, header button, Find bar, wheel and per-tab edit mode checked",
-        "ISO 9,785,344 bytes, SHA-256 645a3726123c03d0473cd5e3230d062a82ee23f66114a7cb53fca528263a81de"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.62",
-      "title": "Find words in Editor and Notes",
-      "summary": "Adds a plain Find bar to Editor and Notes. Ctrl+F opens one text box with a result line and Next/Close buttons; typing searches the active tab case-insensitively and selects the current match, Enter/F3 wraps forward, Shift+Enter/Shift+F3 wraps backward, and Esc closes back to the text. Find is read-only and each tab remembers its own words and match.",
-      "points": [
-        "New pure os/kernel/textfind.nvl: case-insensitive plain-letter matching, non-overlapping match count and positions with bounds checked before compare so a match on the last byte is safe, wrap next/previous rules, result text Type to find / No matches / N of M, shared bar geometry and hit test, and per-tab storage slots 0..95 Editor and 96..191 Notes",
-        "Editor and Notes share fin_draw and the same Find code: Ctrl+F opens the bar at the bottom above the footer, typing searches the active tab, the current match uses the existing purple selection and scrolls into view, Enter/F3/Next moves next with wrap and Shift+Enter/Shift+F3 moves previous; Esc or Close returns focus to the text at the current match and Ctrl+F focuses the bar with last words and never opens a second bar",
-        "Each tab remembers its own search words and current match; the bar only acts on the active tab; works with unsaved edits, tabs and the 64 KiB limit; empty query shows Type to find and no selection change; a no-match search changes no selection; a query change resets to the first match",
-        "Find is read-only: it does not change the dirty flag, undo history or saved bytes; Ctrl+T/W/Tab, Ctrl+S, Ctrl+Z/Y, Ctrl+C/V/X, clipboard, sounds and notices keep working; F3 is Find Next and F4 stays New file, while Editor Save As moved from F3 to Ctrl+Shift+S (Ctrl+S and F2 save are unchanged)",
-        "Host suite 86 passed, 0 failed, including new 94_find for case-insensitive positions at byte 0 and the last byte, overlapping not counted, wrap with 1/many/no matches, no-match selection unchanged, read-only dirty/undo/bytes, 64 KiB last-byte selection and per-tab words/index",
-        "QEMU proof at 100% and 150% on Editor and Notes: Ctrl+F, type words, see 1 of 4 and 1 of 3, see wrap forward and backward with Enter and Shift+Enter, Esc closes and keeps the purple selection, Ctrl+F again keeps words and does not add a second bar, Next/Close clicks work, F2 save works and Ctrl+Shift+S opens Save As; disk extracts match before/after bytes",
-        "ISO 9,773,056 bytes, SHA-256 aa568f3e45aaf43794642f3aad270b699159ac7c71ba4401097c9fc88bbdfb85"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.61",
-      "title": "Ask about every unsaved tab when closing a window",
-      "summary": "Closing an Editor or Notes window now stops when any tab has unsaved changes and asks Save, Discard or Cancel for each dirty tab in a fixed order. The single-tab close path keeps its behaviour.",
-      "points": [
-        "Pure rules in os/kernel/texttabs.nvl add tt_wclose_next and tt_wclose_done: the active dirty tab is asked first, then the remaining dirty tabs in tab order, skipping tabs already answered",
-        "Window close from the X button, Alt+F4, the command palette close, End task and Restart or Shut down stops the whole close when an Editor or Notes window has dirty tabs; while a window-close prompt is open another window-close request is ignored",
-        "Each prompt says Save changes to <name> before closing? with Enter/S = Save, D = Discard, Esc = Cancel; Save writes that tab and moves on, Discard leaves it and moves on, Cancel stops the whole close and leaves the window open with remaining tabs unchanged; after the last Save or Discard the window closes",
-        "The existing tab close button and Ctrl+W single-tab Save/Discard/Cancel, sounds and notices were not changed",
-        "Host suite 85 passed, 0 failed, including new 93_closetabs for one dirty tab Cancel/Discard/Save, three dirty tabs in fixed order with only the saved file changed on disk, Cancel in the middle, clean window close, and Notes cases",
-        "QEMU fresh-disk proof at 100% and 150%: two Editor tabs a.txt and b.txt dirty, window X prompt showed b.txt first, another window close was ignored, Esc cancelled and kept both tabs, then S saved b.txt and D discarded a.txt; disk b.txt betaY, a.txt alpha; Alt+F4 Notes prompt, cancel and save/discard; Restart prompt, cancel and reboot",
-        "ISO 9,764,864 bytes, SHA-256 18620abaff5d82c5e1cf7d5ea1f2dc22ea69a3e4f02f33681758f4549d85bfab"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.60",
-      "title": "Speed numbers for boot, window opens and memory",
-      "summary": "Adds self-measured speed numbers: boot time from early kernel start to the first desktop frame, window open time per normal app with the slowest recent value, and used and free heap in KiB from the real allocator. Settings About, Task Manager Performance and a plain /speed.txt file show them.",
-      "points": [
-        "New pure os/kernel/speedrules.nvl: PIT ticks to whole milliseconds rounded nearest (1193182 ticks/s), spd_elapsed_ms, app kinds 1..19 with names, boot state, last open ms per app, recent ring of 8 opens for slowest recent, /speed.txt builder and parser with not available for unmeasured values",
-        "New os/kernel/speed.nvl: boot timing from timer_init in kernel_main to after the first desktop ui_draw with task bar; speed_poll keeps PIT wraps counted through init; new windows timed from ui_open to draw_window after app_draw by stable window uid; boot welcome and restored windows not counted; no timer interrupt change",
-        "Settings About adds Last boot: N ms, Used memory: N KiB of N KiB and Free memory: N KiB; UEFI line moved down, version 0.3.60; unmeasured lines say not available",
-        "Task Manager Performance adds a small Speed block above the curves: last boot ms, slowest recent window open ms with app name, used, free and total heap KiB; the four curves stay; F5 refresh also rewrites /speed.txt and shows refreshed",
-        "Writes /speed.txt in root: boot_ms=, mem_total_kib=, mem_used_kib=, mem_free_kib=, slowest_open_ms=, slowest_app=; plain not available before a value is measured; Files can open it",
-        "Memory is real allocator heap numbers: total heap_size KiB, used ceil(heap_used KiB), free floor((heap_size-heap_used) KiB) so used+free=total exactly; kernel loaded size was left out",
-        "Unchanged: sound, Browser tabs, Trash, Wallpaper, Lock screen, Editor and Notes text tabs and the update path",
-        "Host suite 84 passed, 0 failed, including new 92_speed for ms conversion, app names, slowest and ring tracking, /speed.txt build and parse round trip, unmeasured and bad values; QEMU fresh-disk proof at 100% and 150%: boot ms, Settings About lines, Task Manager Performance Speed block, opened apps showed slowest update; after Restart, Files opened /speed.txt in Read with the new boot time",
-        "Measured in QEMU: 100% first boot 155 ms, Browser 54, Task Manager 51, Settings 63, Launcher 99 ms; second boot 187 ms, Terminal 54, Files 63, Read 78 ms. 150% first boot 161 ms, Browser 51, Task Manager 55, Settings 58, Launcher 71, Editor 72 ms; second boot 229 ms, Terminal 96, Files 67, Read 72 ms; heap used 7049 KiB of 65536 KiB, free 58487 KiB",
-        "ISO 9,760,768 bytes, SHA-256 2c32dd03a41bc4737bcd42797a2443680dcb86b0c508c126bdd73e7f3eeee3c7"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.59",
-      "title": "Sound blips for boot, clicks and alerts",
-      "summary": "Adds short, quiet PC speaker sound blips for a few real desktop events, with a Sound blips toggle in Settings saved in /settings.txt. A boot tone plays when the desktop is ready; a soft click plays on buttons and menu items; notices use a two-note alert and errors use a lower tone. Sound is off by default only when the user turns it off, and a missing speaker or Off setting carries on with no error.",
-      "points": [
-        "New pure os/kernel/soundrules.nvl: sound kinds boot=0, click=1, alert=2, error=3; notes boot 523 Hz 70 ms, click 880 Hz 40 ms, alert 659 Hz 55 ms + 880 Hz 70 ms (125 ms), error 196 Hz 110 ms; sequence cap 4 notes and 400 ms; frequency limits 20..4000 Hz and length limits 40..120 ms; snd_on default 1 and counters for requests, played, skips and bad input",
-        "New os/kernel/sound.nvl talks to the PC speaker through the PIT ports 0x43, 0x42 and 0x61 with @asm direct port reads and writes: PIT channel 2 divisor math, low/high bytes on 0x42, mode byte 0xB6 on 0x43, speaker gate bits 0/1 on 0x61; tone ends by itself from sound_tick in the desktop loop with no blocking wait and no interrupt handler change, and the speaker is always turned off after a sequence or error",
-        "Events: boot tone after desktop ready; click on start and context menus, task bar buttons, window buttons, Files and Settings controls and Editor or Notes tab close boxes; two-note alert for notice toasts; lower error tone for a wrong lock screen password, error messages and refused or no-room actions; no tones on mouse move, window drag, scrolling, typing keys or the task bar clock",
-        "Settings adds a Sound section as section 6 with a Sound blips On/Off toggle default On, saved as sound=1 or sound=0 in /settings.txt; old settings default On and invalid values are ignored; when Off no tones play and any tone already playing stops",
-        "If the speaker is absent (0x61 reads 0xFF) or sound is off, the OS carries on with no error to the user; COM1 lines spk ready, spk on <freq>, spk off, spk skip <kind> and spk unavailable record speaker activity",
-        "Browser tabs, Trash, Wallpaper, Lock screen behaviour, Editor and Notes tabs and the update path were not changed; toasts gained only an alert/error tone choice and lock screen only an error tone hook",
-        "Host suite 83 passed, 0 failed, including new 91_sound for sequence length math, on/off saved and loaded, no sound when off, limits and skip counters; QEMU fresh-disk proof at 100% and 150% with real QEMU pcspk WAV audio capture (peak 24831, boot about 521 Hz, click and alert tones captured): serial log shows boot 523 Hz, click 880 Hz, alert 659 Hz + 880 Hz, then spk skip 2 and spk skip 1 after Sound blips Off, no spk on after Off, and spk skip 0 on the next boot; screenshots and /settings.txt extracts (sound=0 at scale=100 and scale=150)",
-        "ISO 9,754,624 bytes, SHA-256 378b03661d22fce3a1025513f22e8267806f08698a914ef56379189644a840f6"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.58",
-      "title": "Tabs in Editor and Notes",
-      "summary": "Editor and Notes windows now hold several open files in tabs at the top of the window. Each tab shows its file name, a * when it has unsaved changes and a thin purple mark when active, and each keeps its own path, text buffer, cursor, selection, scroll, undo/redo history and unsaved flag. Click a tab or its small x, or use Ctrl+T for a new tab, Ctrl+W to close, Ctrl+Tab and Shift+Ctrl+Tab to cycle, and Ctrl+S to save the current tab. Closing a tab with unsaved changes asks Save, Discard or Cancel; closing the last tab closes the window. In Files, Enter opens a file in a new tab of the existing Editor window when there is room and switches to it if already open. A window holds at most 8 tabs and all Editor and Notes tabs share a 24 MiB text memory cap, with the 64 KiB per-file cap kept.",
-      "points": [
-        "New pure os/kernel/texttabs.nvl: tt_max_tabs=8, tt_text_size=65536, tt_pool_size=655360, tt_block_size=720896, tt_mem_cap=25165824; tt_limit_reason (0 ok, 1 tab limit, 2 memory), tt_limit_ok, tt_next_tab, tt_prev_tab, tt_close_pick, tt_tab_w, tt_tab_hit, tt_find_open, tt_tab_label and tt_confirm_action",
-        "Each tab owns one 720896-byte heap block (64 KiB text + 640 KiB undo pool); a shared free list and live counter keep all Editor and Notes tabs inside the 24 MiB cap, with up to 8 tabs per window",
-        "Editbuf and notesbuf contexts extended to 96 slots keyed by window uid * 8 + local tab slot, so each tab keeps path/name, text, cursor, selection, scroll, undo/redo history and unsaved flag without copying history when switching or closing",
-        "Editor and Notes windows draw a 34 px tab bar at the top with file name, * for unsaved changes, small x close box and active tab highlight as a thin purple mark only; window title and task bar label show the active tab name",
-        "Mouse click tab to switch and click x to close; keys Ctrl+T new tab (untitled Editor buffer or new note), Ctrl+W close current tab, Ctrl+Tab and Shift+Ctrl+Tab next/previous, Ctrl+S save current tab, Ctrl+N keeps its old meaning",
-        "Unsaved tab close shows a plain modal in the window: Enter/S = Save then close, D = Discard and close, Esc = Cancel and keep the tab; closing the last tab closes the window and still asks when unsaved",
-        "Files Enter opens a file in a new tab of the existing Editor window when there is room and shows a plain notice at the tab or memory limit; opening a file already in a tab switches to that tab",
-        "Notes list Enter/click opens a note in a tab, arrows select only, and Notes Ctrl+N/F5/delete/save behaviour and notices stay intact; Browser tabs, Trash, Wallpaper, Lock screen and the update path were not changed",
-        "Host suite 82 passed, 0 failed, including new 90_texttabs for Editor and Notes add/switch/close, unsaved confirm paths, per-tab undo and cursor/selection, same-file switch, tab and memory limits, labels and last-tab close; QEMU fresh-disk proof at 100% and 150%: opened two Editor files in tabs, edited one, switched and checked text and * stay, closed with confirm Save, reopened after Restart; same for Notes tabs",
-        "ISO 9,750,528 bytes, SHA-256 8d013fee5f1fd5e70dff36ab2561a1e0736a8694e29ef0d72f492e2b1aec4db9"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.57",
-      "title": "On-disk Trash for deleted files",
-      "summary": "Adds an on-disk Trash for Files. Delete (Del or the Delete button) moves files and folders to /trash after the confirm instead of erasing them; the whole marked set moves together. Each trash item keeps its name, size, original full path and a copy of the file or folder tree under /trash/t<N>/. A Trash button opens the Trash view with name, size and original path, Enter or R restores to the original path (folders with contents), a name clash refuses with a plain error and leaves the item in Trash, Del asks Delete permanently?, Empty Trash clears everything with one confirm and an empty view shows Trash is empty. Normal browsing hides /trash. If a move fails (disk full or too many entries) the original stays and a plain error is shown.",
-      "points": [
-        "On-disk Trash layout: each deleted item is copied to /trash/t<N>/data with /trash/t<N>/meta.txt recording nvll-trash 1, path=, name=, kind= and size=; the source is removed only after the wrapper and metadata are written, so a failure removes the partial wrapper and leaves the original intact",
-        "Files Delete (Del key, Delete button and confirm dialog Move N item(s) to Trash?) moves the selected item or the whole marked set; folders move with their contents; root browsing filters the trash folder entry out of the normal listing",
-        "Files toolbar adds Delete and Trash in normal browsing; the Trash view has Files, Restore, Delete and Empty Trash and rows with name, size and the original path line; the list supports scrolling and shows Trash is empty when empty",
-        "Restore: Enter, R or Restore returns the selected item to its original full path, including nested folders and folder contents; a clash shows restore failed: already exists: <path> and leaves the item in Trash; rename, copy, cut, paste and open in Editor are refused from Trash",
-        "Permanent delete: Del inside Trash asks Delete permanently? <name> with a confirm; Empty Trash asks once for all items; plain errors for disk full, too many entries (256 inode limit), file too large and disk write failed leave originals safe",
-        "Pure storage module os/kernel/trash.nvl with host test 89_trash covering move to Trash (file and folder), nested original path, restore with content, clash refusal, permanent delete, empty Trash, disk-full and inode-limit failures keeping the original, and empty Trash message",
-        "Host suite 81 passed including new 89_trash; QEMU fresh-disk proof at 100% and 150%: created /project/info.txt and /notes.txt, deleted both to Trash, confirmed gone from Files, Restart and items still in Trash, restored /project and read project data, deleted it again, Delete permanently? on notes.txt and Empty Trash to Trash is empty; ISO 9,734,144 bytes, SHA-256 2cd764d62092f6dc7968bd9e5f5df11dcf2057ecc548169493e60f35a804e246"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.56",
-      "title": "Monochrome wallpaper maker",
-      "summary": "Adds nvll Wallpaper (window kind 19): built-in Default dots, Solid near-black, Grid, Diagonals, Rings and Stars wallpapers plus a 320x240 mouse maker with pen, eraser, three sizes, six near-black-to-mid-grey swatches, no colours or purple, dots/grid/stripes/rings generators, Clear with confirm, Undo and Apply. The choice saves in /settings.txt as wallpaper= and a custom drawing saves as a 320x240 BMP in /wallpaper/wallpaper.bmp; both stay after Restart. The desktop redraws from a packed-pixel cache at 100%, 125% and 150% with icons and windows readable on top. Missing or bad wallpaper files fall back to Default with a plain line.",
-      "points": [
-        "New core app nvll Wallpaper (window kind 19), a single window like Settings, opened from Settings, Display, Wallpaper; the Start menu; the desktop right-click menu; and Win+K Wallpaper",
-        "Built-in monochrome wallpapers drawn in code behind desktop icons and windows: Default (near-black dots), Solid near-black, fine Grid, Diagonals, soft Rings and sparse Stars",
-        "Maker: 320x240 mouse pen and eraser canvas, S/M/L sizes, 6 grey swatches from near-black to mid grey (no colours, no purple in the wallpaper), Dots/Grid/Stripes/Rings generators, Undo (6 steps, Ctrl+Z), Clear with a confirm, and preview/Apply",
-        "Saving: custom drawings save as a standard 320x240 BMP in /wallpaper/wallpaper.bmp and the mode saves as wallpaper= in /settings.txt (default omitted; old files load as Default; invalid values fall back to Default); a missing or bad file falls back to Default with a plain line",
-        "Plain save errors: disk write failed, file is too large, and could not save settings: disk write failed; the desktop keeps the last good wallpaper",
-        "Packed-pixel desktop cache rebuilt only when the wallpaper changes, so the desktop redraws at 100%, 125% and 150% without per-frame scaling or flicker on window move; icons, windows and menus stay readable on top",
-        "Pure rules and BMP wrappers in os/kernel/wallpaperrules.nvl; cache, disk, undo and window in wallpaperui.nvl; packed blit in fb.nvl; settings and dispatch in settings.nvl, ui.nvl and desktop.nvl; icon, palette, task manager and session lists updated",
-        "Host suite 80 passed including new 88_wallpaper (modes, greys, drawing, generators, BMP round trip and errors, settings round trip, invalid fallback); QEMU fresh-disk proof: open from Settings, built-in Grid, drawn and applied custom, saved file on top, Restart restored the same custom wallpaper at 100%, with 125% and 150% checks and missing-file fallback; ISO 9,707,520 bytes, SHA-256 682e4dfcde702f7a7e8ded1526ad7c115db61f1d0e95f25ee9267015b3de2ba3"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.55",
-      "title": "125% display scaling",
-      "summary": "Adds 125% as a third display scale beside 100% and 150%. Settings, Display offers 100%, 125% and 150% and saves scale=125 in /settings.txt; old scale=100 and scale=150 disks load and invalid values fall back to 100. The 125% mapping uses integer fixed-point math and the existing 8x16 bitmap font with whole-pixel nearest-neighbour cells, keeping text, borders, icons and hit boxes sharp with no blurry fractional fonts. The pointer and every hit test share the same scaled coordinates, and the desktop, task bar, start menu, built-in apps, extensions, notices, command palette and lock screen were checked at 125% along with 100% and 150%.",
-      "points": [
-        "New pure os/kernel/scalemath.nvl: sc_valid accepts 100/125/150, sc_map(v,pct)=floor(v*pct/100), sc_unmap(p,125)=(p*4+3)/5 maps a physical pixel back to the same logical cell, and sc_logical(1024,125) rounds up to an 820x615 logical screen (820x579 above the task bar); 100% and 150% keep their exact old mapping",
-        "Glyphs use the existing 8x16 bitmap font as sharp whole-pixel nearest-neighbour cells through sc_map: one glyph cell is 10x20 physical pixels at 125% (12x24 at 150%), with 1 or 2 px cell columns and no fractional font or blur",
-        "Clicks, drag, wheel, resize handles, scroll bar tracks, task bar, start menu, palette, notices, lock screen, context menus and snap edge bands all use the same logical coordinates via ui_mx/ui_my and fb_blit_rgb's inverse mapping; no dead zones or offset clicks",
-        "Settings, Display shows 100%, 125% and 150% buttons; 125% is selectable by mouse or Left/Right and Enter, saved as scale=125; ui_set_scale keeps saved 100% rectangles when switching between 125% and 150%; old scale=100 and scale=150 load and invalid values fall back to 100; shell scale accepts 100, 125 or 150",
-        "Layout checked at 125% across desktop icons, task bar buttons/pager/tray clock, start menu with all six extensions, windows, Files, Editor, Terminal, Settings, Notes, Compress, Read, Player, Browser tabs, Launcher Home and Apps, Task Manager, Tasks, Journal, Today, Search, Board, Tables, notices, command palette and lock screen; 100% and 150% re-checked",
-        "Tables long text stays readable with the footer cell view and Shift+Left/Right horizontal scroll; at 125% the Launcher button is icon-only and the task bar uses its compact two-letter window labels when buttons are narrow, matching the existing 150% behavior",
-        "QEMU proof from a fresh 64 MiB disk installed from the final ISO: scale changed to 125% by clicking the Settings button, desktop redrew, Files, Editor, Browser, Launcher and Task Manager opened, Task Manager Performance tab clicked, About dragged with the mouse, Editor saved /scale125.txt through F2 Save As, and a Restart rebooted with Settings still on 125%; disk extraction read scale=125 in /settings.txt and 'scale 125 saved ok' in /scale125.txt",
-        "Host suite 79 passed including new 87_scale (125% math, invalid fallback, scale=125 settings round trip); ISO 9,693,184 bytes, SHA-256 75a19338f670d338810248a71033aa31b0a09e44c75f34086457990e47594fa4"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.54",
-      "title": "Lock screen",
-      "summary": "Adds a full-screen lock screen with a large local clock, date, time zone and DST, user name nvll and a masked password box. Lock with Win+L, the Start menu Lock row or the command palette Lock command. While locked the desktop, windows, task bar, menus and notices are hidden and inactive; a wrong password shows a plain line and clears the box, and the correct password unlocks to the same windows and desktops. Settings, Lock screen sets, changes or removes a password using only a random salt and a salted SHA-256 hash in /lock.txt, with no plain password stored. With no password set, Enter alone unlocks. A reboot with a password set lands on the lock screen, session restore works after unlock, and an optional Lock after 5 minutes idle setting is saved in /settings.txt.",
-      "points": [
-        "Full-screen lock screen: near-black dot-pattern background, large local clock from the same time zone/DST source as the task bar, date and current UTC offset, user name nvll, and a password box with Press Enter to unlock; purple only for the focus bar and cursor",
-        "Password characters are masked as asterisks; a wrong password shows Wrong password and clears the box; with no password set it shows No password set and Enter alone unlocks; unlocking returns the same windows and desktops",
-        "Lock with Win+L, the Start menu Lock row, or the Lock command in the command palette; while locked, all windows, task bar, start menu, palette, desktop clicks and notices are hidden and inactive and shut down is not reachable",
-        "Settings, Lock screen sets a password (typed twice, 4 to 31 characters), changes it (needs old), or removes it (needs current); no plain password is stored, only a random salt and salted SHA-256 hash in /lock.txt using the existing SHA-256 code",
-        "A boot with a password set starts on the lock screen; session restore still restores windows after unlock; optional Lock after 5 minutes idle (default off) is saved as lock_idle=1 in /settings.txt only when on",
-        "Pure hash, file text and lock/input state in os/kernel/lockrules.nvl; /lock.txt storage in lockio.nvl; Settings page, lock draw and input routing in desktop.nvl and ui.nvl; Win+L in kbd.nvl; Lock command in paletterules.nvl; toast blocking while locked in toastrules.nvl",
-        "Host suite 78 passed including new 86_lock (hash verify, wrong password, set/change/remove, no-password unlock, lock state blocking input, settings persistence); QEMU proof at 100% and 150%: Win+L, wrong password refused, right password unlocks same windows, set password, reboot lands on lock screen, remove password and Win+L with Enter alone; ISO 9,693,184 bytes, SHA-256 832a7d67d49e84599121011cca63307fa7ce329127736e692edf56a52388b248"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.53",
-      "title": "Notices (toasts)",
-      "summary": "Adds notices: small monochrome toasts in the bottom-right corner above the task bar. Up to 3 stack, each hides after about 4 seconds and a click dismisses it at once without moving focus. Each toast has an app icon, a short title and one plain line of text, with purple only as a thin accent bar. Real events fire toasts for update check found, update download and apply done or failed, Editor, Notes and Journal save, Settings saved, Launcher extension install or remove, and Task Manager ending a task (Closed <app>). A default-on Show notices toggle in Settings is saved in /settings.txt.",
-      "points": [
-        "Small toast panel bottom-right above the task bar in the monochrome palette; purple only as a thin accent bar; app icon where it fits, short title and one plain text line",
-        "Up to 3 toasts stack, newest at the bottom; auto-hide after about 4 seconds; click dismisses at once; toasts show on the current desktop and never move focus; inside the screen at 100% and 150%",
-        "Real events only: Update found: 0.3.xx, update download done or failed with a plain error line, update apply succeeded (Update installed / Restart to use it) or failed, Saved: <name> for Editor, Notes and Journal, Settings saved, Launcher extension installed or removed, and Closed <app> from Task Manager",
-        "Settings adds Show notices (default on), saved in /settings.txt as notices=0 when off; when off no toasts appear and existing ones clear",
-        "Pure queue, expiry, click hit test, 100%/150% layout and event helpers in os/kernel/toastrules.nvl; draw in ui.nvl; click, repaint, Settings toggle and saves in desktop.nvl; update events in update.nvl; journal, Launcher and Task Manager events in journalui.nvl, launcherui.nvl and taskmgrui.nvl",
-        "Host suite 77 passed including new 85_toasts (add, cap at 3, expiry, click dismiss, toggle off, layout 100%/150%, each event and notices=0 in /settings.txt); QEMU proof at 100% and 150%: save toast, update check found, 3 stacked toasts, auto-hide, click dismiss and Show notices off; ISO 9,678,848 bytes, SHA-256 a64c9af3b56cc9b4c11c3fff68b534bafbe28c758a160bafdc80ddf6fba78bb2"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.52",
-      "title": "Multiple desktops",
-      "summary": "Adds up to 4 virtual desktops, each with its own windows. The task bar pager shows numbered buttons and + with the current desktop in purple; Win+Shift+Left/Right switch desktop and Win+Shift+Up adds one. New desktops start empty and switching away from an empty extra desktop removes it. The Launcher, Start menu and command palette appear on every desktop and open on the current desktop; the palette adds New desktop and Next desktop. Alt+Tab and task bar window buttons show only the current desktop. Windows keep position, size, snapped or maximised state on their own desktop, 12 slots are shared across all desktops, and session restore saves desktops with their windows in nvll-session 2 while version 1 files still load as a single desktop.",
-      "points": [
-        "Up to 4 virtual desktops with per-desktop windows; task bar pager with numbered buttons and +, purple selection fill and bar on the current desktop, click to switch or add",
-        "Win+Shift+Left previous desktop, Win+Shift+Right next desktop, Win+Shift+Up new desktop; existing Win+Left/Right/Up/Down snapping, Win+V clipboard and Win+K palette unchanged",
-        "Command palette adds New desktop and Next desktop; New desktop disabled with 4 desktops open at the cap, Next desktop disabled with Only one desktop when there is one desktop",
-        "New desktops start empty; switching away from an empty extra desktop removes it, adding while on an empty extra desktop removes that empty desktop first, desktop 1 is never removed",
-        "Launcher, Start menu and command palette appear on every desktop and open on the current desktop; Alt+Tab, switcher overlay and task bar window buttons show only current desktop windows; windows keep position, size, snapped or maximised state on their own desktop; 12 slots total across desktops; 100% and 150% scaling kept",
-        "Session format nvll-session 2 adds desktop lines and a desktop index per window; version 1 files load as a single desktop; corrupt files give a clean boot; Restart restores desktops with their windows and Shut down stays clean",
-        "Pure rules in os/kernel/desktoprules.nvl; session v2 in sessionrules.nvl; pager and per-desktop filtering in ui.nvl; shortcuts, clicks, palette actions and session save/load in desktop.nvl; key codes 0x307/0x308/0x309 in kbd.nvl",
-        "Host suite 76 passed including new 84_desktops and updated 82_session/83_palette; QEMU proof at 100% and 150%: pager, two desktops with different windows, switch back, empty-desktop removal, Alt+Tab per desktop, palette desktop entries, pager clicks and restart restore across two desktops; ISO 9,674,752 bytes, SHA-256 fe192c2fef8e071d580e750b48150c1c07a855056a5df87a6f05cf1c9b0b1dbc"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.51",
-      "title": "Command palette",
-      "summary": "Adds a keyboard-opened command palette (Win+K) centered over the desktop. One text field filters every OS app, installed extension, window action and system action case-insensitively by substring, best match first, with Up/Down, Enter to run and Esc to close. Empty text shows recent apps then the first few apps. Window actions are disabled with No focused window when no window has focus; uninstalled extensions are hidden. Clicking a row runs it. Keeps snapping, clipboard history, session restore, Alt+Tab, 12 window slots and 100%/150% scaling.",
-      "points": [
-        "Win+K opens or closes a centered monochrome command palette with one text field and a list; purple only for focus border, cursor, selection and active marker",
-        "Case-insensitive substring filter on command names, best match first (exact, prefix, word start, substring position); Up/Down move, Enter runs and closes, Esc closes with nothing done, clicking a row runs it; selection stays in view",
-        "Empty text shows up to five apps, recent apps first then the first few apps",
-        "Commands cover every OS app and every installed extension (opens it like the Apps tab), window actions on the focused window (Maximize, Snap left, Snap right, Minimize, Close) and system actions (Settings, Task Manager, Restart, Shut down); uninstalled extensions are hidden and window actions show No focused window when no window has focus",
-        "Pure rules in os/kernel/paletterules.nvl; Win+K mapped to 0x306 in kbd.nvl; overlay, text field, clicks and actions in desktop.nvl; drawn last by ui.nvl",
-        "QEMU proof on a fresh 0.3.51 disk at 100% and 150%: palette open, filtered list, Editor and Notes run, Snap window left, click row runs Editor, Esc closes with nothing done, and window actions disabled with No focused window when all windows are closed; host suite 75 passed including new 83_palette; ISO 9,668,608 bytes, SHA-256 6db76f2ecd9a63ceb1aeb52fa1efb44407d37aedd853db3b4bcf712e89929d34"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.50",
-      "title": "Power menu and session restore",
-      "summary": "Adds Restart and Shut down to the Start menu and restores the open window layout after a restart. Restart flushes pending Editor, Notes and Journal saves, writes /session.txt (at most 8 windows with kind, app, position, size, snapped or maximised state and focus), then reboots. On boot the windows reopen in the same places, clamped to the current screen above the task bar, with the saved focus; the Launcher and unknown or not-installed apps are skipped. Shut down flushes saves, clears the session and powers off, so the next boot is clean. A missing or corrupt file gives a clean boot.",
-      "points": [
-        "Restart and Shut down rows at the bottom of the Start menu in monochrome style, reachable with F10, arrows, Enter and Esc at 100% and 150%",
-        "Pure session rules in os/kernel/sessionrules.nvl: nvll-session 1 header, window lines with kind, app, x, y, w, h, state, snap and focus, 8-window cap, unknown and not-installed apps skipped, Launcher skipped, corrupt or missing file gives a clean boot, clamping helpers",
-        "Restart flushes pending Editor, Notes and Journal saves before writing /session.tmp, reading it back and swapping to /session.txt; Shut down flushes saves, removes /session.txt and powers off through ACPI; both show Saving... only when quick",
-        "Boot restores windows with ui_restore_geometry in the saved rectangles, snapped and maximised state for the current scale, saved focus, and removes the one-shot session file; power.nvl holds reboot, ACPI power-off and halt",
-        "Kept from 0.3.49: snapping, shared clipboard and history, 12 slots, Alt+Tab, task bar layout, 100% and 150% scaling and launcher tabs",
-        "QEMU proof on a fresh 0.3.50 disk installed from the ISO: 100% with Editor snapped left, Notes maximised, focus on Editor, Restart restores all four windows in place with focus, Shut down powers off and the next boot is clean; flush checks read back alpha beta after Restart and gamma delta after Shut down; 150% power menu fits and Esc closes; host suite 74 passed including new 82_session; ISO 9,662,464 bytes, SHA-256 5bab559c6b1a22dbb0401119f90b43aa67c5bf628510cedf9aa3d6db2a69a739",
-        "Update path proven at that release on installed disks ending at 0.3.50 (0.3.43 and 0.3.50): check, download, hash match, apply, reboot, user files kept; see the 0.3.64 notes for the current proof and reboot-safe apply"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.49",
-      "title": "Shared clipboard history",
-      "summary": "Adds one shared text clipboard for the whole OS with an 8-entry RAM-only history. Ctrl+C, Ctrl+X and Ctrl+V work in Editor, Notes, Journal, Terminal, Read, Search, Browser address bar, Settings fields and Task Manager search. Win+V or the task bar clipboard button opens a monochrome history panel; arrows and Enter pick an entry and paste it into the focused text field, Delete removes an entry and Esc closes. Duplicates move to the top, each entry is cut to 4096 bytes, and history is cleared on reboot and never written to disk.",
-      "points": [
-        "Shared clipboard history in os/kernel/editbuf.nvl: 8 entries, newest first, duplicates moved to the top, 4096-byte cap per entry, RAM only and cleared on reboot",
-        "Win+V (0x305) in kbd.nvl and a 28 px clipboard tray button in ui.nvl open the panel; arrows, Home/End, Enter, Delete and Esc work, with plain empty and no-text-focus messages",
-        "Ctrl+C/X/V wired in Editor, Notes, Journal, Terminal input line, Read (copy; cut/paste show read only), Search query, Browser address bar, Settings fields and Task Manager search; Launcher and non-text windows ignore paste",
-        "Monochrome panel with purple only for selection, focus and cursor; task bar layout, 12 slots, Alt+Tab, snapping, 100% and 150% scaling and launcher tabs kept",
-        "QEMU proof on a fresh 0.3.49 disk at 100% and 150%: copy in Editor, paste in Notes, history panel, picking an older entry, Delete, Esc, task bar button, empty state, Terminal to Browser, Search, Task Manager and Launcher; host suite 73 passed including new 81_clipboard; ISO 9,644,032 bytes, SHA-256 3774911ce7d6c9f7a0776ba6dc3548d74692e0f771db6a81447d922489914d87"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.48",
-      "title": "Window snapping",
-      "summary": "Adds window snapping by drag and keyboard. Drag a window to the left or right edge for a half, to a corner for a quarter, or to the top edge to maximise; drag it away to restore its previous size. A grey and purple outline previews the target. Win+Left/Right snap halves, Win+Up maximises or moves a half to its top quarter, Win+Down restores or minimises, and corners use Win+Left/Right then Win+Up/Down. Works for all window kinds and keeps 12 slots, Alt+Tab, task bar layout, 100% and 150% scaling and all 0.3.47 layouts.",
-      "points": [
-        "Pure rules in os/kernel/snaprules.nvl: modes none, left/right halves, four quarters and maximised; desktop partition above the task bar; 24 px edge zones with corners first; keyboard transitions; restore-fit clamping",
-        "Drag snapping in ui.nvl: left/right edge half, corner quarter, top edge maximise, 4 px drag-away restore of the previous rectangle proportionally under the pointer, saved restore rects and snap state per slot",
-        "Grey and purple outline preview while near an edge (2 px purple accent outline with inner grey frame), purple only for focus, selection and cursor",
-        "Win+Left/Right halves, Win+Up maximises or moves a half to its top quarter, Win+Down restores or minimises, corners use Win+Left/Right then Win+Up/Down; Super/Win tracking in kbd.nvl",
-        "Snapped sizes never negative or overlapping the task bar on small screens and at 150%; scale changes recompute snap rects; launcher and app contents unchanged",
-        "QEMU proof on a fresh 0.3.48 disk installed from the ISO at 100% and 150%: before, preview outline, half and quarter snaps, drag restore, Win+Left/Right/Up/Down and maximise/restore/minimise; host suite 72 passed including new 80_snap; ISO 9,639,936 bytes, SHA-256 4ede77eda7c7a770febac4dbea91f8b9543897e10aefd76145407b0a6fb027ba"
-      ]
-    },
-    {
-      "date": "2026-12-18",
-      "version": "0.3.47",
-      "title": "nvll Launcher Home and Apps",
-      "summary": "Brings the full nvll Launcher into nvll OS, matching nvll Launcher 0.8.0. The Launcher window stays a single window and now has two tabs, Home and Apps. Home shows a big clock and local date, a time-of-day greeting, a Continue where you left off row of recently opened apps that open with one click, and four widgets fed by real OS data: open Tasks and count, latest Journal entry, version and latest release, and free space and memory. Missing data shows a plain not installed or not checked state. Apps is one list of all 17 apps with shared 0.3.46 icons, including all six extensions in the same tab. Arrow keys and Enter work in both tabs, F2 switches tabs, and purple stays limited to focus, selection and cursor.",
-      "points": [
-        "Two tabs, Home and Apps, in the single Launcher window (kind 11) opened from the desktop icon, task bar and Start menu; F2 switches tabs, arrow keys and Enter work in both, focus ring stays visible",
-        "Home: scale-3 clock and full local date from the OS clock, time-of-day greeting, Continue where you left off row (last 4 opened apps, newest first, deduplicated, one click opens), four real-data widgets (Tasks open count and first open items from /tasks.txt, latest Journal entry from /journal, System version and latest release, Storage free space and memory) refreshing on open, tab switch, F5 and once a second",
-        "Apps: one 3-column paged list of all 17 apps with shared icons, 11 built-ins and all six extensions in the same tab with installed/not installed labels, name search, Enter or click opens or installs, Install/Remove button or Delete removes with confirmation, footer count 11 plus installed extensions",
-        "Pure rules in os/kernel/launcherrules.nvl for tabs, all 24 greeting hours, recent list push/dedupe/cap, fixed 17-entry order, extension slots and widget text; recent push in desktop_open_app",
-        "QEMU proof on a fresh 0.3.47 disk installed from the ISO: all six extensions installed through the Apps tab, tasks/notes/journal fixtures injected, Home and Apps screenshots at 100% and 150%, F2 switch, arrow keys + Enter opening Notes, Home recent row updating and one-click recent open; host suite 71 passed including new 79_launcher; ISO 9,635,840 bytes, SHA-256 e282417d47a9d4ff62d8622a880ab4e780a2acbf0b6d2eaf7157ccb346464a89"
-      ]
-    },
     {
       "date": "2026-12-17",
       "version": "0.3.46",

@@ -3269,6 +3269,14 @@ body {
   color: var(--muted);
 }
 
+.wip__item .btn {
+  margin-top: 4px;
+}
+
+.wip__hash {
+  overflow-wrap: anywhere;
+}
+
 /* Release notes --------------------------------------------------------- */
 
 .notes-head {

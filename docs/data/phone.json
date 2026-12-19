@@ -121,8 +121,8 @@
         },
         {
           "name": "Android app",
-          "what": "nvll for Android is a small native app with a shelf for nvll Computer, nvll Notes and nvll Files. It has three tabs at the bottom: Home, Browser and Apps. Home shows the clock, date and greeting. Browser keeps a built-in WebView browser on the phone. Apps is one list of every phone app. nvll Computer asks for the normal Bluetooth permissions, asks to turn Bluetooth on, lists paired devices and connects to the PC. It shows what came in and what was refused. This is a work in progress and has no public download.",
-          "how": "Build from apps/phone/android, or use the local debug APK kept outside the public site."
+          "what": "nvll Computer for Android is a small native launcher app with a shelf for nvll Computer, nvll Notes and nvll Files. It has three tabs at the bottom: Home, Browser and Apps. Home shows the clock, date and greeting. Browser keeps a built-in WebView browser on the phone. Apps is one list of every phone app. nvll Computer asks for the normal Bluetooth permissions, asks to turn Bluetooth on, lists paired devices and connects to the PC. It shows what came in and what was refused. Version 0.1.0 is an early debug build, and it has only been tested on an emulator so far.",
+          "how": "Download nvll-0.1.0-debug.apk from the nvll site and open it on the phone, or build from apps/phone/android. Allow installs from the browser when Android asks."
         }
       ]
     },
@@ -213,7 +213,8 @@
     }
   ],
   "notIncluded": [
-    "A public Android or iOS download. Android is a local debug build in progress; iOS is in progress. The site shows a Work in progress notice and no download link.",
+    "A public iOS download. iOS is in progress; the site shows a Work in progress notice and no download link.",
+    "A release-signed Android build or automatic Android updates. Android 0.1.0 is a debug-signed APK and has only been tested on an emulator.",
     "Cloud sync, remote access outside the local network and accounts.",
     "Full editing of shelf files on the phone; Files downloads and uploads whole files."
   ],
