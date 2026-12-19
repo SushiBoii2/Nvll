@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-19T13:21:05.245Z",
+  "generated": "2026-12-19T14:01:58.512Z",
   "apps": [
     {
       "id": "launcher",
@@ -12652,25 +12652,25 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.64.",
-      "version": "0.3.64",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.65.",
+      "version": "0.3.65",
       "size": "9.3 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.64.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.65.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
-          "Start the virtual machine. Close the About window to see the desktop.",
+          "Start the virtual machine. A fresh boot opens the Launcher as the only window. Close it or use its Apps tab to open an app; the desktop with icons and the task bar is behind it.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
           "Detach the ISO from the optical drive and boot the virtual machine again. It now starts from the disk and keeps files across reboots."
         ],
         "basicJob": {
           "title": "Boot the desktop and open an app",
           "steps": [
-            "Start nvll OS from the ISO or from an installed disk. The desktop opens with the target 1024x768 display when the firmware lists it.",
-            "Close the About window. The desktop has icons, the task bar along the bottom and the nvll button at the left.",
+            "Start nvll OS from the ISO or from an installed disk. A fresh boot opens the Launcher as the only window. The desktop opens on the target 1024x768 display when the firmware lists it.",
+            "Close the Launcher window, or open an app from its Apps tab. The desktop behind it has icons, the task bar along the bottom and the nvll button at the left.",
             "Click the nvll button or press F10 to open the start menu.",
             "Use Up and Down to pick an app, then press Enter or Space. Files, Editor, Terminal, Settings and other installed apps are in the list.",
             "To open a second window of Files, Editor, Notes, Terminal, Browser or an installed extension, use New window in the start menu or desktop right-click menu, Shift+click its desktop icon, or open it again from Launcher. The task bar gives each window its own button and number (Files 2, Editor 2).",
@@ -12726,8 +12726,8 @@ window.NVLL_DOCS = {
           {
             "title": "Install or remove an extension",
             "steps": [
-              "Open nvll Launcher from its desktop icon, start menu row or task bar button.",
-              "Home opens first; click Apps or press F2 to see one list of every OS app and all six extensions.",
+              "Open nvll Launcher from its desktop icon, start menu row or task bar button; on a fresh boot it is already open.",
+              "Home opens first; click Apps or press F2 to see one list of every built-in app except Launcher itself, including nvll Wallpaper, plus all six extensions (18 entries). The footer shows 12 built-in apps plus installed extensions.",
               "Select an uninstalled extension such as nvll Tasks with the arrow keys and press Enter or click it to install it. Its name is saved in /extensions.txt and its icon, start menu row and Apps entry appear.",
               "To remove it, select its row and choose Remove or press Delete. Removing asks first, closes its window and removes its icons, but keeps its files on disk."
             ],
@@ -12911,7 +12911,7 @@ window.NVLL_DOCS = {
             {
               "name": "QEMU settings",
               "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.51.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.65.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
             },
             {
               "name": "Install to a disk",
@@ -12921,7 +12921,7 @@ window.NVLL_DOCS = {
             {
               "name": "First boot and display",
               "what": "The loader asks UEFI for a 1024x768 mode when the firmware lists one, and QEMU OVMF lists it as mode 7. If no such mode is listed, the firmware mode stays, for example 1280x800. The desktop scales to 100%, 125% or 150%. At 125% a 1024x768 screen is an 820x615 logical screen with an 820x579 desktop above the task bar; at 150% it is a 682x512 logical screen with a 682x476 desktop.",
-              "how": "Start the VM and close the About window. Check the resolution in the boot banner and the scale in Settings, Display."
+              "how": "Start the VM. A fresh boot opens the Launcher as the only window; close it or click the desktop behind it. Check the resolution in the boot banner and the scale in Settings, Display."
             }
           ]
         },
@@ -12950,7 +12950,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Power menu and session restore",
-              "what": "Restart and Shut down are the last two rows of the Start menu. Restart flushes pending Editor, Notes and Journal saves, writes the open desktops and window layout to /session.txt (nvll-session 2: desktop lines and at most 8 windows with desktop, kind, app, position, size, snapped or maximised state and focus), then reboots. On the next boot the desktops and those windows reopen in the same places, clamped to the current screen above the task bar, with the saved focus; the Launcher and unknown or not-installed apps are skipped. Shut down flushes saves, removes /session.txt and powers off, so the next boot shows only Files and About. A missing or corrupt /session.txt gives a clean boot.",
+              "what": "Restart and Shut down are the last two rows of the Start menu. Restart flushes pending Editor, Notes and Journal saves, writes the open desktops and window layout to /session.txt (nvll-session 2: desktop lines and at most 8 windows with desktop, kind, app, position, size, snapped or maximised state and focus), then reboots. On the next boot the desktops and those windows reopen in the same places, clamped to the current screen above the task bar, with the saved focus; the Launcher and unknown or not-installed apps are skipped. Shut down flushes saves, removes /session.txt and powers off, so the next boot opens the Launcher as the only window. A missing or corrupt /session.txt gives a clean boot.",
               "how": "Press F10, move to Restart or Shut down with Up/Down and press Enter, or click the row. Esc closes the menu."
             },
             {
@@ -13075,7 +13075,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "About",
-              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.64. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+              "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.65. The About window also opens from the desktop right-click menu, the start menu and the Launcher.",
               "how": "Settings, About."
             },
             {
@@ -13175,7 +13175,7 @@ window.NVLL_DOCS = {
           "items": [
             {
               "name": "How extensions work",
-              "what": "Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Apps tab lists every app and all six extensions in one list, with each extension labelled installed or not installed. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Apps list; the list pages when more apps are installed.",
+              "what": "Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Apps tab lists every built-in app except Launcher itself, including nvll Wallpaper, plus all six extensions: 18 entries in one list, with each extension labelled installed or not installed. The footer shows 12 built-in apps plus installed extensions. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Apps list; the list pages when more apps are installed.",
               "how": "Open Launcher, press F2 or click Apps, then select the extension row."
             },
             {
@@ -13285,7 +13285,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Tested and untested paths",
-              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end on installed disks from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43, and on the current release from 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64. Older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart: it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.",
+              "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end on installed disks from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43, and on the current release from 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64. Older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart: it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download. Update download and apply were not re-run for 0.3.65; the latest proven update paths end at 0.3.64.",
               "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
             },
             {
@@ -13302,6 +13302,21 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-19",
+          "version": "0.3.65",
+          "title": "Launcher on first boot",
+          "summary": "A fresh boot now opens nvll Launcher as the only window, with no Files or About window opened by itself. The Apps tab lists every built-in app except Launcher itself, including nvll Wallpaper, plus all six extensions; the footer counts 12 built-in apps plus installed extensions. Boot tone, lock screen with a password and wall desktops are unchanged.",
+          "points": [
+            "Fresh boot plan lives in pure os/kernel/launcherrules.nvl helpers lr_boot_count and lr_boot_kind; desktop_init opens only Launcher (kind 11) on a clean boot",
+            "Launcher Apps list now has 18 entries: 12 built-in apps (window kinds 1-10, 18 and 19, including Task Manager and nvll Wallpaper) plus the six extensions; Wallpaper sits at index 16 and About at 17, and lr_kind_name covers Launcher (11) and Wallpaper (19)",
+            "launcherui uses lr_builtin_app_count() = 12 for the footer, so the footer shows 12 plus installed extensions and installed extensions still appear in the list",
+            "Default apps Browser, Notes, Files, Terminal, Compress, Editor, Player and Read are built in and open from Apps; extensions Tasks, Journal, Today, Search, Board and Tables install from Apps, appear after install and remove cleanly",
+            "New host test 96_firstboot checks the fresh-boot plan is one Launcher window, the list matches built-in apps plus extensions from /extensions.txt, and Wallpaper is listed; test 79_launcher updated; host suite 88 passed, 0 failed",
+            "Build: .nvl code lines 48,797; kernel 4,753,920 bytes compressed 961,039 bytes; ISO 9,787,392 bytes SHA-256 8549358f41a1c3d90ea66a939972566419e34085302e94190ec16ead611efd7b",
+            "QEMU proof at 100% and 150% on fresh installed disks: Launcher only on boot, Files opened from Apps, Tasks installed and shown (installed in the list, 13 apps installed, toast), and Tasks removed cleanly at 100% with /extensions.txt empty; evidence docs/evidence/p54-*"
+          ]
+        },
         {
           "date": "2026-12-19",
           "version": "0.3.64",
