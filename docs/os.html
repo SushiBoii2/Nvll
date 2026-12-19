@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.69.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.70.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.69.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.70.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.69</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.70</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.69</span>
-          <h3>nvll OS 0.3.69 — Home window</h3>
+          <span class="micro">Latest stable · v0.3.70</span>
+          <h3>nvll OS 0.3.70 — Read ZIP files and extract in Compress</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>83638621da7661b6ebfde5ca4f4e3c4c55159f0b7b61eb20ae94b3624432d64d</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.69.iso" download>Download ISO (9.5 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.69.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>93f86453680ab274a01da9b022fc47ad3bd0bf8a599c9db45f6c531df969dc0c</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.70.iso" download>Download ISO (9.5 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.70.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.69.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.70.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -361,7 +361,7 @@
           <article class="docs-task" id="task-22">
             <h4 class="docs-task__title">Open Home, read the cards and turn on Open Home at boot</h4>
             <ol class="docs-steps">
-              <li>Press Win+H, or open Home from the Start menu, Launcher Apps or the command palette (Home). The window shows a big 24-hour clock, the date, nvll 0.3.69 and up since HH:MM.</li>
+              <li>Press Win+H, or open Home from the Start menu, Launcher Apps or the command palette (Home). The window shows a big 24-hour clock, the date, nvll 0.3.70 and up since HH:MM.</li>
               <li>Quick apps has Files, Editor, Terminal, Notes, Sites and Browser. Use Left and Right to pick one and Enter to open it. Tab and Shift+Tab move between cards, Left and Right move inside a card, Enter acts and F5 reloads. The clock updates on the minute.</li>
               <li>Open Editor from Quick apps, press Ctrl+T, type a line, save with Ctrl+Shift+S as /home-proof.txt and save again with Ctrl+S. Win+H returns to Home: Recent files shows home-proof.txt with its folder. Tab to the card and press Enter to reopen it in Editor. Folders and Trash entries are skipped and the card hides when nothing is recent.</li>
               <li>Install Tasks, add tasks and mark one done, then return to Home. Today shows Open tasks, Done today and the newest journal line with its date; each line hides when empty. Disk shows used and free KiB and Sites 3/16 when Sites has sites. Speed shows boot ms and open windows.</li>
@@ -410,9 +410,9 @@
           </li>
           <li class="docs-fn" id="fn-os-2">
             <h4 class="docs-fn__name">Download the ISO</h4>
-            <p class="docs-fn__what">nvll-os-0.3.59.iso is a bootable UEFI image, 9,754,624 bytes (9.3 MB), with SHA-256 378b03661d22fce3a1025513f22e8267806f08698a914ef56379189644a840f6. It is not a Windows installer. Do not double-click it in Windows.</p>
+            <p class="docs-fn__what">nvll-os-0.3.70.iso is a bootable UEFI image, 9,922,560 bytes (9.5 MB), with SHA-256 93f86453680ab274a01da9b022fc47ad3bd0bf8a599c9db45f6c531df969dc0c. It is not a Windows installer. Do not double-click it in Windows.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.59.iso.</dd></div>
+              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.70.iso.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-3">
@@ -440,7 +440,7 @@
             <h4 class="docs-fn__name">QEMU settings</h4>
             <p class="docs-fn__what">The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.69.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
+              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.70.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-7">
@@ -763,9 +763,9 @@
           </li>
           <li class="docs-fn" id="fn-os-49">
             <h4 class="docs-fn__name">Compress</h4>
-            <p class="docs-fn__what">Has a file browser and a ZIP archive viewer. It makes standard stored-method ZIP files with folders and CRC-32. Enter on a .zip opens the viewer. E extracts all entries, X extracts the selected entry to a chosen folder. Bad CRC, unsupported methods and unsafe names such as ../evil.txt are refused with plain messages. Existing files are not overwritten.</p>
+            <p class="docs-fn__what">Has a file browser and a ZIP archive viewer. Open a .zip from Files or with Enter in the browser to see its scrollable entry list (name and size, up to 256 entries). Enter extracts all entries into a folder named after the ZIP in the same folder, adding (2), (3) and so on on a clash. E extracts all entries to a chosen folder, X extracts the selected entry; C or F2 makes a stored-method ZIP. Method 0 (stored) and method 8 (deflate) ZIPs are read through kernel modules inflate.nvl (raw DEFLATE: stored, fixed Huffman, dynamic Huffman and back references, 8 MiB per-entry output cap) and zipread.nvl (end of central directory, central directory walk, names, sizes, offsets, CRC-32, skip directories). Password-protected ZIPs, methods 9 and above, multi-disk and ZIP64 archives are refused with plain messages. CRC-32 is checked on every extracted entry; unsafe names with .., a leading slash or a drive letter are refused and list skipped entries; nothing is written outside the target folder; disk full is reported plainly. Arrows and Page Up/Down move in the entry list, Enter extracts, Esc backs out or cancels, with a purple 2 px focus ring at 100% and 150%. Existing files are not overwritten.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Open Compress from the desktop, start menu or Launcher. Space marks files, C or F2 asks for an archive name, and Enter opens an archive.</dd></div>
+              <div><dt>How</dt><dd>Open Compress from the desktop, start menu, Launcher or Files (Enter on a .zip). Space marks files, C or F2 asks for an archive name, Enter opens a ZIP or extracts it, E or X open the chosen-folder prompt, and Esc backs out.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-50">
@@ -1041,14 +1041,34 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.69, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.70, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-70" data-app="os" data-version="0.3.70">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.70</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-19">Dec 19, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Read ZIP files and extract in Compress</h3>
+              <p>Compress can now open and unpack ZIP files. A pure kernel raw DEFLATE module (inflate.nvl) handles stored, fixed Huffman and dynamic Huffman blocks and back references with an 8 MiB per-entry cap; zipread.nvl finds the end of central directory, walks the central directory and reports name, size, compressed size, method, offset and CRC-32, supporting method 0 (stored) and method 8 (deflate), skipping directories and refusing password-protected, method 9+ and ZIP64 archives. Extraction checks CRC-32 and size, refuses unsafe names (.., leading slash, drive letter) so nothing is written outside the target folder, refuses entries over 8 MiB, lists skipped entries and reports disk full plainly. Compress opens ZIPs from Files or the browser, shows a scrollable entry list up to 256 entries, and Enter extracts into a folder named after the ZIP with (2) on a clash, keeping existing compress, E and X paths, the 64 KiB text limit and 24 MiB shared text-tab memory cap.</p>
+              <ul class="timeline__points">
+                <li>Pure kernel module os/kernel/inflate.nvl: raw DEFLATE stored blocks, fixed Huffman, dynamic Huffman and back references; bad or truncated data refused with plain errors; never loops forever or reads past the buffer; fixed 8 MiB per-entry output cap</li>
+                <li>Kernel module os/kernel/zipread.nvl: end of central directory, central directory walk, name/size/compressed size/method/offset/CRC-32 per entry; supports method 0 stored and method 8 deflate; skips directories; refuses password-protected, method 9+ and ZIP64 with plain messages</li>
+                <li>Extraction in os/kernel/zip.nvl: CRC-32 and size checked on every entry, stored entries stream, deflate entries inflated and checked before writing, unsafe names (.., leading slash, drive letter) refused, nothing written outside target folder, entries over 8 MiB refused, skipped entries listed, disk full reported plainly; 64 KiB text limit and 24 MiB shared text-tab memory cap unchanged</li>
+                <li>Compress: open a ZIP from Files or browser, scrollable entry list (name and size, up to 256 entries), Enter extracts into a folder named after the ZIP in the same folder with (2) on a clash; existing compress C/F2 and E/X extract paths stay; arrows and Page Up/Down in the list, Esc backs out or cancels, purple 2 px focus ring at 100% and 150%; version 0.3.70</li>
+                <li>Tests: new 102_zip builds real fixtures at test time (stored ZIP, system zip deflate ZIP, folder inside, bad CRC, truncated, .. and / names, 2 MiB file, over-cap, encrypted, method 9, ZIP64) and checks entries, sizes, extracted bytes, refusals, disk full and OS round trip; 55_zip updated; host suite 94 passed, 0 failed</li>
+                <li>QEMU proof at 100% and 150%: compressed /demo/proof to /demo/proof.zip, opened the ZIP, moved selection with arrows under the focus ring, Enter extracted to /demo/proof (2); extracted folder.zip with box/inner.txt and box/sub/deep.txt; showed refused bigover.zip (entry larger than 8 MiB) and unsafe.zip (unsafe name ../escape.txt); Terminal cat and host checks matched originals byte for byte with no escape.txt outside target</li>
+                <li>Build: .nvl code lines 55,062; kernel 5,473,792 bytes compressed 1,097,263 bytes; ISO 9,922,560 bytes SHA-256 93f86453680ab274a01da9b022fc47ad3bd0bf8a599c9db45f6c531df969dc0c</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-69" data-app="os" data-version="0.3.69">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.69</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.69</span></div>
               <time datetime="2026-12-19">Dec 19, 2026</time>
             </div>
             <div class="timeline__body">

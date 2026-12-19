@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-19T18:15:59.563Z",
+  "generated": "2026-12-19T18:59:18.840Z",
   "apps": [
     {
       "id": "launcher",
@@ -12652,15 +12652,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.69.",
-      "version": "0.3.69",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.70.",
+      "version": "0.3.70",
       "size": "9.5 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.69.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.70.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12903,7 +12903,7 @@ window.NVLL_DOCS = {
           {
             "title": "Open Home, read the cards and turn on Open Home at boot",
             "steps": [
-              "Press Win+H, or open Home from the Start menu, Launcher Apps or the command palette (Home). The window shows a big 24-hour clock, the date, nvll 0.3.69 and up since HH:MM.",
+              "Press Win+H, or open Home from the Start menu, Launcher Apps or the command palette (Home). The window shows a big 24-hour clock, the date, nvll 0.3.70 and up since HH:MM.",
               "Quick apps has Files, Editor, Terminal, Notes, Sites and Browser. Use Left and Right to pick one and Enter to open it. Tab and Shift+Tab move between cards, Left and Right move inside a card, Enter acts and F5 reloads. The clock updates on the minute.",
               "Open Editor from Quick apps, press Ctrl+T, type a line, save with Ctrl+Shift+S as /home-proof.txt and save again with Ctrl+S. Win+H returns to Home: Recent files shows home-proof.txt with its folder. Tab to the card and press Enter to reopen it in Editor. Folders and Trash entries are skipped and the card hides when nothing is recent.",
               "Install Tasks, add tasks and mark one done, then return to Home. Today shows Open tasks, Done today and the newest journal line with its date; each line hides when empty. Disk shows used and free KiB and Sites 3/16 when Sites has sites. Speed shows boot ms and open windows.",
@@ -12924,8 +12924,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.59.iso is a bootable UEFI image, 9,754,624 bytes (9.3 MB), with SHA-256 378b03661d22fce3a1025513f22e8267806f08698a914ef56379189644a840f6. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.59.iso."
+              "what": "nvll-os-0.3.70.iso is a bootable UEFI image, 9,922,560 bytes (9.5 MB), with SHA-256 93f86453680ab274a01da9b022fc47ad3bd0bf8a599c9db45f6c531df969dc0c. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.70.iso."
             },
             {
               "name": "Stable update manifest",
@@ -12945,7 +12945,7 @@ window.NVLL_DOCS = {
             {
               "name": "QEMU settings",
               "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.69.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.70.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
             },
             {
               "name": "Install to a disk",
@@ -13174,8 +13174,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Compress",
-              "what": "Has a file browser and a ZIP archive viewer. It makes standard stored-method ZIP files with folders and CRC-32. Enter on a .zip opens the viewer. E extracts all entries, X extracts the selected entry to a chosen folder. Bad CRC, unsupported methods and unsafe names such as ../evil.txt are refused with plain messages. Existing files are not overwritten.",
-              "how": "Open Compress from the desktop, start menu or Launcher. Space marks files, C or F2 asks for an archive name, and Enter opens an archive."
+              "what": "Has a file browser and a ZIP archive viewer. Open a .zip from Files or with Enter in the browser to see its scrollable entry list (name and size, up to 256 entries). Enter extracts all entries into a folder named after the ZIP in the same folder, adding (2), (3) and so on on a clash. E extracts all entries to a chosen folder, X extracts the selected entry; C or F2 makes a stored-method ZIP. Method 0 (stored) and method 8 (deflate) ZIPs are read through kernel modules inflate.nvl (raw DEFLATE: stored, fixed Huffman, dynamic Huffman and back references, 8 MiB per-entry output cap) and zipread.nvl (end of central directory, central directory walk, names, sizes, offsets, CRC-32, skip directories). Password-protected ZIPs, methods 9 and above, multi-disk and ZIP64 archives are refused with plain messages. CRC-32 is checked on every extracted entry; unsafe names with .., a leading slash or a drive letter are refused and list skipped entries; nothing is written outside the target folder; disk full is reported plainly. Arrows and Page Up/Down move in the entry list, Enter extracts, Esc backs out or cancels, with a purple 2 px focus ring at 100% and 150%. Existing files are not overwritten.",
+              "how": "Open Compress from the desktop, start menu, Launcher or Files (Enter on a .zip). Space marks files, C or F2 asks for an archive name, Enter opens a ZIP or extracts it, E or X open the chosen-folder prompt, and Esc backs out."
             },
             {
               "name": "Read",
@@ -13365,6 +13365,21 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-19",
+          "version": "0.3.70",
+          "title": "Read ZIP files and extract in Compress",
+          "summary": "Compress can now open and unpack ZIP files. A pure kernel raw DEFLATE module (inflate.nvl) handles stored, fixed Huffman and dynamic Huffman blocks and back references with an 8 MiB per-entry cap; zipread.nvl finds the end of central directory, walks the central directory and reports name, size, compressed size, method, offset and CRC-32, supporting method 0 (stored) and method 8 (deflate), skipping directories and refusing password-protected, method 9+ and ZIP64 archives. Extraction checks CRC-32 and size, refuses unsafe names (.., leading slash, drive letter) so nothing is written outside the target folder, refuses entries over 8 MiB, lists skipped entries and reports disk full plainly. Compress opens ZIPs from Files or the browser, shows a scrollable entry list up to 256 entries, and Enter extracts into a folder named after the ZIP with (2) on a clash, keeping existing compress, E and X paths, the 64 KiB text limit and 24 MiB shared text-tab memory cap.",
+          "points": [
+            "Pure kernel module os/kernel/inflate.nvl: raw DEFLATE stored blocks, fixed Huffman, dynamic Huffman and back references; bad or truncated data refused with plain errors; never loops forever or reads past the buffer; fixed 8 MiB per-entry output cap",
+            "Kernel module os/kernel/zipread.nvl: end of central directory, central directory walk, name/size/compressed size/method/offset/CRC-32 per entry; supports method 0 stored and method 8 deflate; skips directories; refuses password-protected, method 9+ and ZIP64 with plain messages",
+            "Extraction in os/kernel/zip.nvl: CRC-32 and size checked on every entry, stored entries stream, deflate entries inflated and checked before writing, unsafe names (.., leading slash, drive letter) refused, nothing written outside target folder, entries over 8 MiB refused, skipped entries listed, disk full reported plainly; 64 KiB text limit and 24 MiB shared text-tab memory cap unchanged",
+            "Compress: open a ZIP from Files or browser, scrollable entry list (name and size, up to 256 entries), Enter extracts into a folder named after the ZIP in the same folder with (2) on a clash; existing compress C/F2 and E/X extract paths stay; arrows and Page Up/Down in the list, Esc backs out or cancels, purple 2 px focus ring at 100% and 150%; version 0.3.70",
+            "Tests: new 102_zip builds real fixtures at test time (stored ZIP, system zip deflate ZIP, folder inside, bad CRC, truncated, .. and / names, 2 MiB file, over-cap, encrypted, method 9, ZIP64) and checks entries, sizes, extracted bytes, refusals, disk full and OS round trip; 55_zip updated; host suite 94 passed, 0 failed",
+            "QEMU proof at 100% and 150%: compressed /demo/proof to /demo/proof.zip, opened the ZIP, moved selection with arrows under the focus ring, Enter extracted to /demo/proof (2); extracted folder.zip with box/inner.txt and box/sub/deep.txt; showed refused bigover.zip (entry larger than 8 MiB) and unsafe.zip (unsafe name ../escape.txt); Terminal cat and host checks matched originals byte for byte with no escape.txt outside target",
+            "Build: .nvl code lines 55,062; kernel 5,473,792 bytes compressed 1,097,263 bytes; ISO 9,922,560 bytes SHA-256 93f86453680ab274a01da9b022fc47ad3bd0bf8a599c9db45f6c531df969dc0c"
+          ]
+        },
         {
           "date": "2026-12-19",
           "version": "0.3.69",

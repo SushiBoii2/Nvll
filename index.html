@@ -421,48 +421,48 @@
 
         <div class="download-card download-card--os" id="os-download">
           <div class="download-card__head">
-            <span class="micro">nvll OS 0.3.69</span>
+            <span class="micro">nvll OS 0.3.70</span>
             <span class="status-pill">Updates channel</span>
           </div>
           <div class="download-card__grid">
             <div class="download-card__copy">
-              <h3 class="download-card__title">nvll OS 0.3.69 — Home window</h3>
+              <h3 class="download-card__title">nvll OS 0.3.70 — Read ZIP files and extract in Compress</h3>
               <p class="download-card__lede">A small operating system that boots a machine, written in its own language. It updates itself from this page.</p>
               <p class="fine docs-inline-link"><a class="link-btn" href="docs/os.html">Documentation for nvll OS</a></p>
-              <a class="btn btn--primary btn--xl download-card__button" href="https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.69.iso" download="nvll-os-0.3.69.iso">
+              <a class="btn btn--primary btn--xl download-card__button" href="https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.70.iso" download="nvll-os-0.3.70.iso">
                 <span>Download ISO</span>
                 <span class="download-card__meta">9.5 MB<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 4v14M6 12l6 6 6-6"/></svg></span>
               </a>
               <p class="os-warn"><strong>This is a bootable image, not an installer.</strong> Windows will not run it if you double-click it. Boot it in a virtual machine (VirtualBox or QEMU) or from a USB stick.</p>
               <div class="hash hash--wide">
                 <span class="hash__label">SHA-256</span>
-                <code class="hash__value">83638621da7661b6ebfde5ca4f4e3c4c55159f0b7b61eb20ae94b3624432d64d</code>
+                <code class="hash__value">93f86453680ab274a01da9b022fc47ad3bd0bf8a599c9db45f6c531df969dc0c</code>
               </div>
             </div>
             <dl class="download-specs">
-              <div><dt>Version</dt><dd>0.3.69 — Home window</dd></div>
-              <div><dt>Image</dt><dd>nvll-os-0.3.69.iso</dd></div>
-              <div><dt>Size</dt><dd>9,910,272 bytes</dd></div>
+              <div><dt>Version</dt><dd>0.3.70 — Read ZIP files and extract in Compress</dd></div>
+              <div><dt>Image</dt><dd>nvll-os-0.3.70.iso</dd></div>
+              <div><dt>Size</dt><dd>9,922,560 bytes</dd></div>
               <div><dt>Boots on</dt><dd>UEFI, x86-64</dd></div>
               <div><dt>Channel</dt><dd>updates</dd></div>
               <div><dt>Licence</dt><dd>MIT</dd></div>
             </dl>
           </div>
-          <p class="fine download-card__foot">It has its own UEFI loader, kernel, desktop, file system, network stack and updater. Almost all of it is written in .nvl, the system's own language. It installs to a disk and updates itself: it reads <code>os/stable-os.json</code> on this site over HTTPS, downloads the image and checks its SHA-256 before it writes it. The source is closed. <a class="link-btn" href="https://sushiboii2.github.io/Nvll/os/release-0.3.69.md" rel="noopener">Release notes</a> <a class="link-btn" href="https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.68.iso" rel="noopener">Previous image (0.3.68)</a></p>
+          <p class="fine download-card__foot">It has its own UEFI loader, kernel, desktop, file system, network stack and updater. Almost all of it is written in .nvl, the system's own language. It installs to a disk and updates itself: it reads <code>os/stable-os.json</code> on this site over HTTPS, downloads the image and checks its SHA-256 before it writes it. The source is closed. <a class="link-btn" href="https://sushiboii2.github.io/Nvll/os/release-0.3.70.md" rel="noopener">Release notes</a> <a class="link-btn" href="https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.69.iso" rel="noopener">Previous image (0.3.69)</a></p>
         </div>
 
         <div class="boot">
           <div class="boot__item">
             <span class="step__num">01</span>
             <h3>VirtualBox</h3>
-            <p>Make a new VM. Type: <b>Other / Unknown (64-bit)</b>. Memory: 256 MB or more. Tick <b>Enable EFI</b>. Put <code>nvll-os-0.3.69.iso</code> in the optical drive. Start it. No hard disk is needed; add one if you want to run install.</p>
+            <p>Make a new VM. Type: <b>Other / Unknown (64-bit)</b>. Memory: 256 MB or more. Tick <b>Enable EFI</b>. Put <code>nvll-os-0.3.70.iso</code> in the optical drive. Start it. No hard disk is needed; add one if you want to run install.</p>
             <p class="fine">nvll OS is proven to boot in QEMU. These VirtualBox steps are written down but not tested yet.</p>
           </div>
           <div class="boot__item">
             <span class="step__num">02</span>
             <h3>QEMU</h3>
             <p>Run this line from the folder that holds the ISO. It uses the OVMF firmware and needs no hard disk.</p>
-            <pre class="cmd">qemu-system-x86_64 -machine q35 -m 256 -nic none -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,unit=1,file=OVMF_VARS.fd -cdrom nvll-os-0.3.69.iso</pre>
+            <pre class="cmd">qemu-system-x86_64 -machine q35 -m 256 -nic none -drive if=pflash,format=raw,unit=0,readonly=on,file=/usr/share/OVMF/OVMF_CODE_4M.fd -drive if=pflash,format=raw,unit=1,file=OVMF_VARS.fd -cdrom nvll-os-0.3.70.iso</pre>
             <p class="fine">Make <code>OVMF_VARS.fd</code> a writable copy first: <code>cp /usr/share/OVMF/OVMF_VARS_4M.fd OVMF_VARS.fd</code></p>
           </div>
         </div>
