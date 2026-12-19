@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.65.",
-  "version": "0.3.65",
-  "size": "9.3 MB",
-  "sizeBytes": 9787392,
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.66.",
+  "version": "0.3.66",
+  "size": "9.4 MB",
+  "sizeBytes": 9805824,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.65.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.66.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. A fresh boot opens the Launcher as the only window. Close it or use its Apps tab to open an app; the desktop with icons and the task bar is behind it.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -262,7 +262,7 @@
         {
           "name": "QEMU settings",
           "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.65.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.66.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
         },
         {
           "name": "Install to a disk",
@@ -426,7 +426,7 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.65. The About window also opens from the desktop right-click menu, the start menu and the Launcher.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.66. The About window also opens from the desktop right-click menu, the start menu and the Launcher.",
           "how": "Settings, About."
         },
         {
@@ -446,8 +446,8 @@
       "items": [
         {
           "name": "Files",
-          "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete moves the selected or marked items to the on-disk Trash after a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder. The Trash row is hidden in normal root browsing; use the Trash button to open the Trash view.",
-          "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player. The Trash button in the Files toolbar opens the Trash view."
+          "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Files windows keep up to 8 tabs: the tab bar shows the folder name on each tab with a purple underline on the active tab; Ctrl+T opens a new tab at the current folder, Ctrl+W closes the active tab (the last tab stays open and resets to root), Ctrl+Tab and Ctrl+Shift+Tab switch tabs, clicking a tab switches, and each tab keeps its own folder, selection, scroll position and search query. The window title shows the active tab's folder. The search box under the tab bar filters the active folder by name, case-insensitive substring, and shows a match count; Esc or Clear empties it and shows all entries, and typing there does not trigger type-ahead. F8, the small Preview header button or palette command 29 Files preview toggles a preview pane on the right: about a third of the window wide and full height, and full width below 480 px. A selected text file shows its name, size, full path and the first 4 KiB (4096 bytes) of wrapped text; other files show the exact words not text; a selected folder shows its name, path and entry count; nothing selected shows select a file. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete moves the selected or marked items to the on-disk Trash after a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder. The Trash row is hidden in normal root browsing; use the Trash button to open the Trash view. Renaming or deleting in one tab updates the others, and a tab pointing at a folder that no longer exists falls back to root with the notice folder no longer exists - back at /.",
+          "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player. The Trash button in the Files toolbar opens the Trash view. F8 or the Preview button toggles the preview pane, Ctrl+F focuses the search box, and Ctrl+T, Ctrl+W, Ctrl+Tab and Ctrl+Shift+Tab manage tabs."
         },
         {
           "name": "Editor",
@@ -615,6 +615,10 @@
           "how": "Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab."
         },
         {
+          "name": "Files tabs, search and preview limits",
+          "what": "A Files window holds at most 8 tabs. Each tab's search query is at most 40 bytes. The preview pane is read-only: it shows up to the first 4096 bytes (4 KiB) of a text file, wrapped to the pane width, and shows not text for binary or unreadable files. The preview pane takes the full window width when the window is narrower than 480 px. Tab search filters names in the active folder only, not file contents."
+        },
+        {
           "name": "Keyboard and input limits",
           "what": "The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB. Snapped windows use the desktop above the task bar; at 150% a half is 341x476 logical pixels and a quarter is 341x238, and on small screens snapped sizes clamp to at least 1 px.",
           "how": "Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot."
@@ -636,7 +640,7 @@
         },
         {
           "name": "Tested and untested paths",
-          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end on installed disks from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43, and on the current release from 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64. Older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart: it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download. Update download and apply were not re-run for 0.3.65; the latest proven update paths end at 0.3.64.",
+          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end on installed disks from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43, and on the current release from 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64. Older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart: it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download. Update download and apply were not re-run for 0.3.66; the latest proven update paths end at 0.3.64.",
           "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
         },
         {
@@ -674,6 +678,23 @@
     "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows."
   ],
   "history": [
+    {
+      "date": "2026-12-19",
+      "version": "0.3.66",
+      "title": "Files tabs, search and preview",
+      "summary": "Files windows now have a tab bar, a search box and a preview pane. Each window holds up to 8 tabs with the folder name and a purple underline on the active tab; Ctrl+T opens a tab, Ctrl+W closes it, Ctrl+Tab and Ctrl+Shift+Tab switch, and each tab keeps its folder, selection and scroll. Search filters the active folder by name, case-insensitive substring, with a match count. F8, the Preview button or the palette toggle a preview pane that shows a file name, size, path and wrapped text or not text, a folder name, path and entry count, or select a file.",
+      "points": [
+        "Pure module os/kernel/filetabs.nvl holds per-uid tab state (up to 8 tabs, paths, selection, scroll, search query up to 40 bytes), filter and count helpers, folder labels, tab geometry and preview width/mode/limit rules",
+        "Files tab bar shows the folder name on each tab and a purple underline on the active tab; Ctrl+T opens a new tab at the current folder, Ctrl+W closes the active tab and the last tab resets to /, Ctrl+Tab/Ctrl+Shift+Tab and tab clicks switch; each tab keeps folder, selection, scroll and search query; the window title shows the active tab folder",
+        "Search box under the tab bar filters entries by name, case-insensitive substring, with a match count; Esc or Clear empties it and typing does not trigger type-ahead; the parent .. row is hidden while a search is active and display rows map through files_view_idx",
+        "Preview pane on the right toggles with F8, the Preview header button or palette command 29 Files preview; it is about a third of the window wide and full height, full width below 480 px; a selected text file shows name, size, full path and the first 4 KiB (4096 bytes) wrapped, other files show not text, a selected folder shows name, path and entry count, and nothing selected shows select a file",
+        "Trash, rename, delete, new folder, multi-select, copy/cut/paste and error messages keep working with tabs, search and preview; rename or delete updates tab paths and a tab pointing at a missing folder falls back to / with the plain notice folder no longer exists - back at /",
+        "fs_dir_count added in os/kernel/nvlfs.nvl without changing fs_list_*; kbd.nvl adds F8 (0x113); paletterules.nvl adds command 29 Files preview (pr_act_preview_files=12, pr_cmd_max=30); ui.nvl uses the active tab folder in the Files title and task bar label",
+        "Host suite 89 passed, 0 failed, keeping all 88 older tests and adding 97_files_tabs for tab create/close/switch state, per-tab folder memory, search filter and count, preview data for text, folder, binary and none, tab geometry and preview widths and limits; palette expected counts updated in 83_palette, 88_wallpaper and 95_markdown",
+        "Build: .nvl code lines 49,810; kernel 4,819,968 bytes compressed 979,527 bytes; ISO 9,805,824 bytes SHA-256 6519b595d0a8a6b5cf7e66f07d1581edfe7fd2088e17bea5891f0d630a6d79d8",
+        "QEMU proof at 100% and 150% on fresh installed 64 MiB disks with fixtures under /docs and /notes: two Files tabs at docs and notes, Ctrl+Tab switch, search rep (1 match), preview report.txt text (61 B) and folder sub (1 entry), maximized wide pane, Ctrl+W closed the docs tab and the last tab reset to / with a notice; separate disk renamed notes to plans and switching to the old tab showed folder no longer exists - back at /; evidence docs/evidence/p55-*"
+      ]
+    },
     {
       "date": "2026-12-19",
       "version": "0.3.65",
