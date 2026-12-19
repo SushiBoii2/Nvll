@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.63.",
-  "version": "0.3.63",
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.64.",
+  "version": "0.3.64",
   "size": "9.3 MB",
-  "sizeBytes": 9785344,
+  "sizeBytes": 9787392,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.63.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.64.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. Close the About window to see the desktop.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -90,7 +90,7 @@
         "steps": [
           "Connect the network card (Intel PRO/1000 MT Desktop in VirtualBox, or e1000 in QEMU). Open Terminal and run update check. It prints your version and the latest version on the public site.",
           "Run update download. It fetches the ISO and compares its SHA-256 with stable-os.json. A bad or missing hash is refused with a plain message.",
-          "Run update apply in the same session as update download: the verified-image marker is in RAM only. It hashes the image again, writes a backup, writes and verifies the new kernel, swaps it in and leaves user files untouched.",
+          "Run update apply. It may run now or after a restart: if the in-memory verified marker is gone, update apply reads the manifest again, finds the downloaded image, and checks its size and SHA-256 before writing. It then hashes the image again, writes a backup, writes and verifies the new kernel, swaps it in and leaves user files untouched.",
           "Reboot to finish. If the apply was cut short or the new kernel fails its check, the loader starts the old kernel and shows a plain fallback line at the top of the desktop."
         ]
       },
@@ -426,7 +426,7 @@
         },
         {
           "name": "About",
-          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.63. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
+          "what": "Shows the nvll OS version, used and total heap, the .nvl share and code lines, and the line UEFI only - nvll desktop 0.3.64. The About window also opens from the desktop right-click menu, the start menu and the welcome window.",
           "how": "Settings, About."
         },
         {
@@ -586,8 +586,8 @@
         },
         {
           "name": "update apply",
-          "what": "Hashes the verified image again. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses if no verified image is ready. The update command checks, downloads, verifies and offers to apply in one flow. Run update apply in the same session as update download: the verified-image marker is in RAM only.",
-          "how": "Open Terminal and type update apply in the same session as update download, then reboot. The command update runs the whole flow."
+          "what": "Rechecks the downloaded image before writing: after a restart the in-memory verified marker is gone, so apply reads the release manifest again over HTTPS, finds /nvll-<version>.iso and requires the manifest size, the manifest SHA-256 and a newer version. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses a missing file, bad size, bad hash, an older image, no network or an unknown clock, with a plain line and without writing. The update command checks, downloads, verifies and offers to apply in one flow.",
+          "how": "Open Terminal and type update apply, now or after a restart, then reboot. The command update runs the whole flow."
         },
         {
           "name": "Backup and fallback",
@@ -636,7 +636,7 @@
         },
         {
           "name": "Tested and untested paths",
-          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43 and from 0.3.43 to 0.3.50 on installed disks; 0.3.44 to 0.3.49 and older releases were not re-run separately. update apply must run in the same session as update download because the verified-image marker is in RAM only.",
+          "what": "QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end on installed disks from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43, and on the current release from 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64. Older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart: it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.",
           "how": "Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested."
         },
         {
@@ -666,7 +666,7 @@
     "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
     "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
     "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
-    "Update download and apply were not re-run on every release. The latest proven end-to-end path is 0.3.43 to 0.3.50; 0.3.44 to 0.3.49 and older releases were not re-run separately. update apply must run in the same session as update download because the verified-image marker is in RAM only.",
+    "Update download and apply were not re-run on every release. The latest proven end-to-end paths are 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64; older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart because it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.",
     "Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.",
     "No accounts, no cloud sync, no legacy BIOS boot (UEFI only). Sound is PC speaker blips plus PCM WAV playback through AC97; the blips have no volume control and only one tone plays at a time.",
     "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU.",
@@ -674,6 +674,20 @@
     "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows."
   ],
   "history": [
+    {
+      "date": "2026-12-19",
+      "version": "0.3.64",
+      "title": "Reboot-safe update apply",
+      "summary": "Makes update apply work after a restart between download and apply. When the in-memory verified marker is gone, apply reads the release manifest again over HTTPS, finds /nvll-<version>.iso and rechecks the file size and SHA-256 before writing. It still refuses a missing file, bad size, bad hash or an image that is not newer, with a plain line and no disk change.",
+      "points": [
+        "update apply after a restart: when the RAM verified marker is gone, it reads the manifest again, derives /nvll-<version>.iso, and requires the manifest size, manifest SHA-256 and a newer version before calling the installer; no network or unknown clock refuses plainly",
+        "Same-session apply keeps the download result in RAM; both paths print the SHA-256 check before the disk write, and update apply text says it works now or after a restart and rechecks size and SHA-256",
+        "Pure rules in os/kernel/updsafe.nvl: ups_apply_needs_manifest, ups_apply_verified and ups_iso_name; update.nvl uses them for post-reboot apply and the downloaded image name",
+        "Host suite 87 passed, 0 failed, including updated 66_updsafe for the post-reboot manifest read, size, hash, newer-version and /nvll-<version>.iso rules",
+        "Build: .nvl code lines 48,776; kernel 4,753,408 bytes compressed 960,925 bytes; ISO 9,787,392 bytes SHA-256 569c91b3881222e29fe061903e083eef9f2270076a26aec5a82ae1273225afa1",
+        "QEMU update proof on installed disks: 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64 with e1000; notes, Editor files, desktops, 125% scale, lock password, grid wallpaper, Trash item, text tabs, settings, Find, Markdown preview and sound checked; evidence docs/evidence/p52-*"
+      ]
+    },
     {
       "date": "2026-12-18",
       "version": "0.3.63",
@@ -890,7 +904,7 @@
         "Boot restores windows with ui_restore_geometry in the saved rectangles, snapped and maximised state for the current scale, saved focus, and removes the one-shot session file; power.nvl holds reboot, ACPI power-off and halt",
         "Kept from 0.3.49: snapping, shared clipboard and history, 12 slots, Alt+Tab, task bar layout, 100% and 150% scaling and launcher tabs",
         "QEMU proof on a fresh 0.3.50 disk installed from the ISO: 100% with Editor snapped left, Notes maximised, focus on Editor, Restart restores all four windows in place with focus, Shut down powers off and the next boot is clean; flush checks read back alpha beta after Restart and gamma delta after Shut down; 150% power menu fits and Esc closes; host suite 74 passed including new 82_session; ISO 9,662,464 bytes, SHA-256 5bab559c6b1a22dbb0401119f90b43aa67c5bf628510cedf9aa3d6db2a69a739",
-        "Update path proven from 0.3.43 to 0.3.50: check, download, hash match, apply, reboot, user files kept; update apply must run in the same session as update download because the verified-image marker is in RAM only"
+        "Update path proven at that release on installed disks ending at 0.3.50 (0.3.43 and 0.3.50): check, download, hash match, apply, reboot, user files kept; see the 0.3.64 notes for the current proof and reboot-safe apply"
       ]
     },
     {

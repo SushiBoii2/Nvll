@@ -1,7 +1,7 @@
 {
-  "version": "0.3.63",
-  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.63.iso",
-  "notes": "markdown-preview",
-  "size": 9785344,
-  "sha256": "645a3726123c03d0473cd5e3230d062a82ee23f66114a7cb53fca528263a81de"
+  "version": "0.3.64",
+  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.64.iso",
+  "notes": "reboot-safe-apply",
+  "size": 9787392,
+  "sha256": "569c91b3881222e29fe061903e083eef9f2270076a26aec5a82ae1273225afa1"
 }
