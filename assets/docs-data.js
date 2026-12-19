@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-19T18:59:18.840Z",
+  "generated": "2026-12-19T19:40:47.318Z",
   "apps": [
     {
       "id": "launcher",
@@ -12652,15 +12652,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.70.",
-      "version": "0.3.70",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.71.",
+      "version": "0.3.71",
       "size": "9.5 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.70.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.71.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12924,8 +12924,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.70.iso is a bootable UEFI image, 9,922,560 bytes (9.5 MB), with SHA-256 93f86453680ab274a01da9b022fc47ad3bd0bf8a599c9db45f6c531df969dc0c. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.70.iso."
+              "what": "nvll-os-0.3.71.iso is a bootable UEFI image, 9,949,184 bytes (9.5 MB), with SHA-256 746c5589eda8636e1bdcd987322b48164f61afb1ce3b5cc4cef6f7c84d10c149. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.71.iso."
             },
             {
               "name": "Stable update manifest",
@@ -12945,7 +12945,7 @@ window.NVLL_DOCS = {
             {
               "name": "QEMU settings",
               "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.70.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.71.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
             },
             {
               "name": "Install to a disk",
@@ -13179,8 +13179,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Read",
-              "what": "A read-only text viewer. The left library pane browses folders and the right pane shows text wrapped to the window. + and - change text size between 1x, 1.5x and 2x. The wheel and scroll bar move through the file. The footer shows the file name, line and total wrapped lines. Ctrl+A selects all and Ctrl+C copies up to 4096 bytes; Ctrl+X and Ctrl+V show plain read only messages. Text files over 64 KiB are refused with a plain message.",
-              "how": "Open Read from the desktop, start menu or Launcher, or press V on a text file in Files."
+              "what": "A read-only text viewer and EPUB reader. The left pane browses folders and the right pane shows wrapped text for plain text files; + and - change text size between 1x, 1.5x and 2x; the wheel, arrows and scroll bar move through the file; the footer shows the file name, line and total wrapped lines; Ctrl+A selects all and Ctrl+C copies up to 4096 bytes, while Ctrl+X and Ctrl+V show plain read only messages; text files over 64 KiB are refused with a plain message. Read also opens .epub books in place without extracting them to disk or writing the book file. os/kernel/epub.nvl reads META-INF/container.xml for the OPF path, parses the first dc:title and dc:creator (Untitled and no author line when missing), the manifest and the spine order up to 128 items, resolves each spine href against the OPF folder and loads chapter XHTML through zipread.nvl, inflate.nvl and zip.nvl's zip_read_entry_mem (in-memory ZIP entry reader with size, CRC-32 and safe-name checks). Titles come from a nav XHTML or NCX item when present, else Chapter N. XHTML becomes plain text: p, div, br and headings become line breaks, h1 and h2 draw with the markdown double-size rules (2x scale, 16 px cells, 2 rows), li gets a - prefix, blockquote a > prefix, tags are stripped, common and numeric entities are decoded, and a mostly-image chapter says [This chapter is mostly images.]; images are not drawn. The left chapter list shows up to 128 titles with a scrollbar; the right pane scrolls with arrows, Page Up/Down and the wheel; [ and ] step chapters; Tab switches list and text; Enter opens the chosen chapter; Esc hides the list and then closes the book; the header shows the book title; the page and footer show Chapter N of M; the author line appears only when a creator exists; double purple focus rings frame the focused list and text at 100% and 150%. The open chapter is remembered per book path for the session only (up to 8 books, cleared on reboot). Plain refusals: file over 8 MiB, more than 128 spine items, chapter text over 256 KiB, missing container.xml or OPF, unreadable spine item and DRM (META-INF/encryption.xml present, 'DRM-protected EPUB not supported').",
+              "how": "Open Read from the desktop, start menu or Launcher, or press V on a text file in Files. Enter on a .epub in Files or in Read's own library opens the EPUB in Read; use [ and ], Tab, arrows, Enter and Esc in EPUB mode."
             },
             {
               "name": "Player",
@@ -13357,6 +13357,11 @@ window.NVLL_DOCS = {
               "how": "Keep each site to one HTML file at or under 65536 bytes and at most 16 sites. Save before Preview, and delete an old site to make room."
             },
             {
+              "name": "EPUB limits",
+              "what": "EPUB books are read in place with an 8 MiB file cap, at most 128 spine items and at most 256 KiB of text per chapter, each refused with a plain message. DRM is detected by the presence of META-INF/encryption.xml and refused as DRM-protected EPUB not supported. Missing container.xml or OPF and missing/unreadable spine entries are refused plainly. Images are not drawn; a mostly-image chapter shows the plain note [This chapter is mostly images.]. Chapter titles come from simple nav XHTML anchors or NCX navPoints, else Chapter N. The open chapter per book is remembered for the session only in an 8-book RAM table and clears on reboot. The book file is never written and nothing is extracted to disk.",
+              "how": "Keep EPUBs at or under 8 MiB, up to 128 spine items and chapters at or under 256 KiB of text. Use non-DRM EPUBs and return to the same book during the session to continue where you left off."
+            },
+            {
               "name": "Home limits",
               "what": "Recent files are kept in memory for the session only, like Launcher recent apps, and are cleared on reboot. Done today is the checked task count in /tasks.txt because tasks have no per-task date. The Recent files card hides when empty, each Today line hides when there is nothing to show, and the Sites 3/16 line appears only when Sites has at least one site. Card clicks and the On/Off buttons were host-checked, while QEMU used the keyboard.",
               "how": "Reopen files from Editor, Notes or Files to fill Recent files again after a reboot. Use F5 in Home to reload the card numbers."
@@ -13365,6 +13370,23 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-19",
+          "version": "0.3.71",
+          "title": "Read EPUB books in place",
+          "summary": "Read now opens .epub books from Files or Read's own library and reads them in place without extracting to disk or writing the book file. os/kernel/epub.nvl follows META-INF/container.xml to the OPF, reads the first title and creator (Untitled and no author line when missing), manifest, spine order up to 128 items, resolves spine hrefs against the OPF folder, takes nav/NCX chapter titles when present and converts XHTML to plain text through an in-memory ZIP entry reader in zip.nvl over zipread.nvl and inflate.nvl. Read shows a chapter list on the left, text on the right with arrows and Page Up/Down scrolling, [ and ] previous/next chapter, Enter to open the chosen chapter, Esc to hide the list then close the book, Chapter N of M, the book title, optional author line and double purple focus rings at 100% and 150%. The open chapter is remembered per book for the session. Plain messages refuse files over 8 MiB, DRM, missing container/OPF, more than 128 spine items, unreadable spine items and chapters over 256 KiB. Plain text-file reading is unchanged.",
+          "points": [
+            "New kernel module os/kernel/epub.nvl: META-INF/container.xml -> OPF path, first dc:title and dc:creator (Untitled / no author line), manifest, spine order up to 128 items, hrefs resolved against the OPF folder, nav XHTML or NCX titles else Chapter N, session-only 8-book chapter memory",
+            "XHTML to plain text: p/div/br/headings become line breaks, h1/h2 keep markdown double-size rules, li -> '- ', blockquote -> '> ', tags stripped, common and numeric entities decoded, mostly-image chapter says [This chapter is mostly images.], images not drawn",
+            "zip.nvl zip_read_entry_mem: stored/deflate entries read into the lazy 16.8 MB work block in memory with size, CRC-32 and safe-name checks; no disk extraction or book writes",
+            "Read EPUB mode: left chapter list up to 128 titles, right text scrolling with arrows and Page Up/Down, [ and ] previous/next chapter, Tab switches list/text, Enter opens chapter, Esc hides list then closes book, header book title, Chapter N of M line, optional author line, double purple focus rings at 100% and 150%, plain text-file reading unchanged",
+            "Files Enter on .epub and Read library both open the book in Read; plain refusals for over 8 MiB, more than 128 spine items, over 256 KiB chapter text, missing container.xml or OPF, unreadable spine item and DRM (META-INF/encryption.xml present)",
+            "Tests: new 103_epub builds real fixtures at test time (valid EPUB with mimetype/container/OPF/two XHTML chapters/nav, no-nav, DRM, missing OPF, 300 KiB chapter, entities/list/blockquote/headings/images, missing container, 129 spine items, unreadable spine item, no title/author, plain text; over-8-MiB EPUB created at run time) and checks title, author, spine order, chapter text, entity decoding, refusals, session memory and plain text path; host suite 95 passed, 0 failed",
+            "Build: .nvl code lines 56,702; kernel 5,567,488 bytes compressed 1,123,073 bytes; ISO 9,949,184 bytes SHA-256 746c5589eda8636e1bdcd987322b48164f61afb1ce3b5cc4cef6f7c84d10c149; version 0.3.71",
+            "QEMU proof at 100% and 150% on fresh installed 64 MiB disks: opened /books/valid.epub from Files, chapter list with double purple focus ring and Chapter 1 of 2 with title and author, ] to Chapter 2 of 2 with text focus ring and [ back, Tab/Down/Enter picked Second Step from the list, Esc twice then Enter reopened to Chapter 2 of 2 proving session position kept; opened /books/drm.epub from Files and saw DRM-protected EPUB not supported; host SHA-256 checks of all books on both disks matched originals",
+            "Limits: images not drawn (plain mostly-images note); DRM detected by META-INF/encryption.xml only; nav/NCX parsing covers plain anchors/navPoints; session chapter memory holds 8 books and clears on reboot; 125% not re-proven and update path not re-run for 0.3.71"
+          ]
+        },
         {
           "date": "2026-12-19",
           "version": "0.3.70",
