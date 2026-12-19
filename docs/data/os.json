@@ -1,19 +1,19 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.68.",
-  "version": "0.3.68",
-  "size": "9.4 MB",
-  "sizeBytes": 9889792,
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.69.",
+  "version": "0.3.69",
+  "size": "9.5 MB",
+  "sizeBytes": 9910272,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.68.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.69.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
-      "Start the virtual machine. A fresh boot opens the Launcher as the only window. Close it or use its Apps tab to open an app; the desktop with icons and the task bar is behind it.",
+      "Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
       "Detach the ISO from the optical drive and boot the virtual machine again. It now starts from the disk and keeps files across reboots."
     ],
@@ -248,6 +248,16 @@
           "Rename changes the title in meta.txt only and keeps the folder. New with the same title makes the slug unique with -2, -3 and so on (for example renamed-site-2). Delete asks Delete site <title>? Enter to delete, Esc to cancel before removing the folder and its file.",
           "Sites keeps at most 16 sites and 64 KiB per file. At the limit it shows site limit reached: max 16 sites; a file over 64 KiB is refused with a plain message; a bad name or a full disk is also refused plainly."
         ]
+      },
+      {
+        "title": "Open Home, read the cards and turn on Open Home at boot",
+        "steps": [
+          "Press Win+H, or open Home from the Start menu, Launcher Apps or the command palette (Home). The window shows a big 24-hour clock, the date, nvll 0.3.69 and up since HH:MM.",
+          "Quick apps has Files, Editor, Terminal, Notes, Sites and Browser. Use Left and Right to pick one and Enter to open it. Tab and Shift+Tab move between cards, Left and Right move inside a card, Enter acts and F5 reloads. The clock updates on the minute.",
+          "Open Editor from Quick apps, press Ctrl+T, type a line, save with Ctrl+Shift+S as /home-proof.txt and save again with Ctrl+S. Win+H returns to Home: Recent files shows home-proof.txt with its folder. Tab to the card and press Enter to reopen it in Editor. Folders and Trash entries are skipped and the card hides when nothing is recent.",
+          "Install Tasks, add tasks and mark one done, then return to Home. Today shows Open tasks, Done today and the newest journal line with its date; each line hides when empty. Disk shows used and free KiB and Sites 3/16 when Sites has sites. Speed shows boot ms and open windows.",
+          "Open Settings, Display and turn Open Home at boot On (or press H in Display). /settings.txt saves homeboot=1 and the next fresh boot opens Home instead of the Launcher. Turn it Off to save homeboot=0; the next boot opens the Launcher again."
+        ]
       }
     ]
   },
@@ -283,7 +293,7 @@
         {
           "name": "QEMU settings",
           "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.68.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.69.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
         },
         {
           "name": "Install to a disk",
@@ -457,7 +467,7 @@
         },
         {
           "name": "Saved settings",
-          "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, sound, lock_idle, wallpaper, net, ip, mask, gw and dns. sound accepts 1 (On, default) or 0 (Off) and old files without it load as On. scale accepts 100, 125 or 150; old scale=100 and scale=150 files load, a missing scale defaults to 100 and an invalid value falls back to 100. wallpaper is default, solid, grid, diagonals, rings, stars or custom; default is omitted, old files load as Default, and missing or invalid values fall back to Default. A custom drawing is stored in /wallpaper/wallpaper.bmp; a missing or bad file falls back to Default with a plain line. The lock screen password hash lives in /lock.txt, not in /settings.txt.",
+          "what": "Settings saves atomically: it writes /settings.tmp, reads it back, then swaps it into /settings.txt and keeps /settings.old. A stale temp file is removed at boot and the old file is restored when needed. Missing or bad values fall back to defaults. The file can hold scale, tz, tz_min, dst, read_scale, notices, sound, lock_idle, homeboot, wallpaper, net, ip, mask, gw and dns. sound accepts 1 (On, default) or 0 (Off) and old files without it load as On. scale accepts 100, 125 or 150; old scale=100 and scale=150 files load, a missing scale defaults to 100 and an invalid value falls back to 100. wallpaper is default, solid, grid, diagonals, rings, stars or custom; default is omitted, old files load as Default, and missing or invalid values fall back to Default. A custom drawing is stored in /wallpaper/wallpaper.bmp; a missing or bad file falls back to Default with a plain line. homeboot accepts 1 (On) or 0 (Off), defaults to Off and is saved as homeboot=1 or homeboot=0 when Open Home at boot is toggled in Display (keyboard H). The lock screen password hash lives in /lock.txt, not in /settings.txt.",
           "how": "Changes save when you pick them in Settings. Read the file in Terminal with cat /settings.txt."
         }
       ]
@@ -474,6 +484,11 @@
           "name": "Sites",
           "what": "Makes simple local websites in nvll style. Window kind 20; two panes: a site list with title, updated date, index.html and folder slug, and for the chosen site a title field, a wrapped plain text HTML editor, Save (F6) and Preview (F5). New makes /sites/<slug>/index.html and meta.txt (title, created, updated) from one starter template with the title as H1 and the paragraph Start writing here. in nvll colours with no purple. Slugs use lower case letters, digits and dashes from the title and are made unique with -2, -3 and so on. Rename changes the title in meta.txt only and keeps the folder; Delete confirms with Delete site <title>? Enter to delete, Esc to cancel and removes the folder and file. Save shows a notice and a dirty title shows *; closing, Restart or Shut down while dirty asks Save, Discard or Cancel like Editor. The app holds at most 16 sites and 64 KiB per file with plain refusal messages for the limit, a too-big file, a bad name or a full disk. Tab moves between the list, title field, text and buttons; Enter picks a site; Esc backs out of a confirm; every control has a purple focus ring at 100% and 150%.",
           "how": "Open Sites from Launcher Apps, the Start menu or the command palette (Sites). Choose New and type a title, edit the HTML and press F6 to save, then F5 to preview in Browser. Rename keeps the folder and Delete removes it after the confirm."
+        },
+        {
+          "name": "Home",
+          "what": "Built-in Home window (kind 21) fed by real OS data. A big 24-hour clock and the date sit above Quick apps (Files, Editor, Terminal, Notes, Sites, Browser), Recent files (last 5 touched by Editor, Notes or Files, newest first, name and folder; Enter opens in Editor; hidden when empty), Today (open tasks, done tasks and the newest journal line with date; empty lines hidden), Disk (used and free KiB plus Sites 3/16 when sites exist) and Speed (boot ms and open windows). Every card has a purple focus ring at 100%, 125% and 150%; empty cards collapse with no gap. Tab/Shift+Tab move between cards, Left/Right move inside a card, Enter acts, F5 reloads, the clock updates on the minute and Win+H opens Home. Settings Display has Open Home at boot, saved as homeboot=1 or 0 with default off; when on a fresh boot opens Home instead of Launcher.",
+          "how": "Press Win+H or open Home from Launcher Apps, the Start menu or the command palette. Use Tab and the arrow keys, Enter to open a quick app or recent file, and F5 to reload. In Settings, Display turn Open Home at boot On or Off."
         },
         {
           "name": "Editor",
@@ -688,6 +703,11 @@
           "name": "Sites limits",
           "what": "Sites keeps at most 16 sites and 64 KiB for one index.html. The title is at most 48 characters and the slug uses lower case letters, digits and dashes with a base of at most 24 characters and a full slug of at most 28. There is one starter template, one page per site and no asset folders or uploads. It edits plain text HTML only, with no WYSIWYG view; Preview shows the saved file in Browser and is refused while the editor has unsaved changes. meta.txt holds only title, created and updated; rename changes the title only and never the folder slug. At the site limit, a too-big file, a bad name or a full disk Sites shows a plain message and changes nothing.",
           "how": "Keep each site to one HTML file at or under 65536 bytes and at most 16 sites. Save before Preview, and delete an old site to make room."
+        },
+        {
+          "name": "Home limits",
+          "what": "Recent files are kept in memory for the session only, like Launcher recent apps, and are cleared on reboot. Done today is the checked task count in /tasks.txt because tasks have no per-task date. The Recent files card hides when empty, each Today line hides when there is nothing to show, and the Sites 3/16 line appears only when Sites has at least one site. Card clicks and the On/Off buttons were host-checked, while QEMU used the keyboard.",
+          "how": "Reopen files from Editor, Notes or Files to fill Recent files again after a reboot. Use F5 in Home to reload the card numbers."
         }
       ]
     }
@@ -711,9 +731,28 @@
     "No accounts, no cloud sync, no legacy BIOS boot (UEFI only). Sound is PC speaker blips plus PCM WAV playback through AC97; the blips have no volume control and only one tone plays at a time.",
     "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU.",
     "Trash items live under /trash on the same disk and take disk space until emptied; there is no automatic cleanup or Trash size limit beyond the disk. Restore never overwrites an existing name, and Trash is not encrypted or hidden from Terminal commands.",
-    "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows."
+    "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows.",
+    "Home recent files live in memory for the session only and are not restored after reboot."
   ],
   "history": [
+    {
+      "date": "2026-12-19",
+      "version": "0.3.69",
+      "title": "Home window",
+      "summary": "Adds the Home window (kind 21, os/kernel/home.nvl with pure rules in os/kernel/homerules.nvl): a big 24-hour clock and date, nvll version and up since time, Quick apps for Files, Editor, Terminal, Notes, Sites and Browser, Recent files from Editor, Notes and Files, Today open and done tasks plus the newest journal line, Disk used and free KiB with Sites N/16 when sites exist, and Speed boot ms and open windows. Keyboard only with Tab between cards, Left/Right inside, Enter and F5, clock updates on the minute, purple focus rings at 100%, 125% and 150%. Settings Display adds Open Home at boot saved as homeboot=1 or 0 (default off, keyboard H), so a fresh boot opens Home when on and Launcher when off.",
+      "points": [
+        "Window kind 21 os/kernel/home.nvl with pure rules os/kernel/homerules.nvl; task bar label Home; opens from the Start menu, Launcher Apps, palette command 32 Home and Win+H",
+        "Header: scale-4 24-hour clock HH:MM, date Sat 19 Dec 2026, nvll 0.3.69 and up since HH:MM from boot time; clock updates on the minute",
+        "Quick apps row Files, Editor, Terminal, Notes, Sites and Browser with Left/Right and Enter; Recent files last 5 files touched by Editor, Notes or Files, newest first, name and folder, folders and Trash skipped, Enter opens in Editor, card hidden when empty",
+        "Today open tasks, done tasks and newest journal line with date (empty lines hidden); Disk used and free KiB plus Sites N/16 when sites exist; Speed boot ms and open windows refreshed on each draw",
+        "Keyboard: Tab/Shift+Tab cards, Left/Right inside a card, Enter acts, F5 reloads, Page Up/Down scrolls at 150%, every card has a purple focus ring at 100%, 125% and 150%; empty cards collapse with no gap",
+        "Settings Display Open Home at boot saved as homeboot=1 or 0 (default off, keyboard H); desktop boot opens Home (21) when on and Launcher (11) when off; window rules (max size, 12 slots, snap, session restore, dirty-close) unchanged",
+        "Launcher lists 20 entries (14 built-in apps), About shows 14 built-in apps, palette has 33 commands, speed and Task Manager track 22 app kinds, app icons have 22 glyphs (nvll-home), version 0.3.69",
+        "Tests: new 101_home for recent order and filtering, task counts, newest journal line, hidden empty disk/site lines, boot setting load and save and quick-app mapping; Launcher, About, palette, icon, Task Manager, speed and first-boot tests updated; host suite 93 passed, 0 failed",
+        "QEMU proof at 100%, 125% and 150%: default Launcher, Win+H Home with clock and date, Editor from Quick apps, save /home-proof.txt, Recent files and Enter reopen, two Tasks with 1 open and 1 done counts, Open Home at boot on saves homeboot=1 and reboot opens Home, off saves homeboot=0 and reboot opens Launcher, purple focus rings on every card",
+        "Build: .nvl code lines 54,256; kernel 5,395,456 bytes compressed 1,084,157 bytes; ISO 9,910,272 bytes SHA-256 83638621da7661b6ebfde5ca4f4e3c4c55159f0b7b61eb20ae94b3624432d64d"
+      ]
+    },
     {
       "date": "2026-12-19",
       "version": "0.3.68",
