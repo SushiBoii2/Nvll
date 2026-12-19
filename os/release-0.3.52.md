@@ -63,8 +63,8 @@ bar pager and Win+Shift shortcuts.
 * 150% evidence: pager and icon-only Launcher fit, Editor on desktop 1, empty
   desktop 2, Notes on desktop 2, switch back and forth, empty desktop 3
   removed, and Restart restoring both desktops with their windows.
-* Update path: proven from 0.3.43 to 0.3.50 on an installed disk, keeping user
-  files. `update apply` must run in the same session as `update download`
+* Update path: proven on 0.3.43 and 0.3.50 at that release on an installed disk, keeping user
+  files. `update apply` had to run in the same session as `update download` in older builds
   because the verified-image marker is in RAM only.
 
 ## Limits left
@@ -74,5 +74,4 @@ bar pager and Win+Shift shortcuts.
   live across all desktops.
 * An empty extra desktop is removed when you switch away from it, so it is not
   kept as a dead desktop.
-* The update path is proven from 0.3.43 to 0.3.50; `update apply` must run in
-  the same session as `update download`.
+* The update path is proven on 0.3.43 and 0.3.50 at that release; `update apply` had to run in the same session as `update download` in older builds.

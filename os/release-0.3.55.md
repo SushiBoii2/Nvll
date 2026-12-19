@@ -49,8 +49,8 @@ Settings, Display offers 100%, 125% and 150%, and 125% is saved as
   `/scale125.txt` through F2 Save As; and a Restart rebooted with Settings
   still on 125%. Extracting `/settings.txt` from the disk read `scale=125` and
   `/scale125.txt` read `scale 125 saved ok`.
-* Update path: still proven from 0.3.43 to 0.3.50 on an installed disk.
-  `update apply` must run in the same session as `update download`.
+* Update path: still proven on 0.3.43 and 0.3.50 at that release on an installed disk.
+  `update apply` had to run in the same session as `update download` in older builds.
 
 ## Limits left
 
@@ -58,5 +58,4 @@ Settings, Display offers 100%, 125% and 150%, and 125% is saved as
   2 px; there are no fractional font sizes.
 * At 125% and 150% the Launcher button is icon-only and narrow task bar window
   buttons use the existing compact two-letter labels.
-* The update path is proven from 0.3.43 to 0.3.50; `update apply` must run in
-  the same session as `update download`.
+* The update path is proven on 0.3.43 and 0.3.50 at that release; `update apply` had to run in the same session as `update download` in older builds.

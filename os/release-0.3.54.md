@@ -51,8 +51,8 @@ Settings Lock screen page, Win+L and Start menu / command palette Lock.
   and Settings page inside the screen; `/lock.txt` contains only salt and hash.
 * Idle lock is implemented and saved, but the 5-minute timeout was not waited
   out in QEMU.
-* Update path: still proven from 0.3.43 to 0.3.50 on an installed disk.
-  `update apply` must run in the same session as `update download`.
+* Update path: still proven on 0.3.43 and 0.3.50 at that release on an installed disk.
+  `update apply` had to run in the same session as `update download` in older builds.
 
 ## Limits left
 
@@ -62,5 +62,4 @@ Settings Lock screen page, Win+L and Start menu / command palette Lock.
 * Clicking the lock screen does nothing; only the keyboard unlocks it.
 * Shut down and Restart are available only from the unlocked desktop.
 * The idle lock timeout was not waited out in QEMU.
-* The update path is proven from 0.3.43 to 0.3.50; `update apply` must run in
-  the same session as `update download`.
+* The update path is proven on 0.3.43 and 0.3.50 at that release; `update apply` had to run in the same session as `update download` in older builds.

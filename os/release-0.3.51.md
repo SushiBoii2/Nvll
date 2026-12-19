@@ -51,8 +51,8 @@ extensions, window actions and system actions from one text field.
   window actions disabled with `No focused window`.
 * 150% evidence: palette open fits at 150%, filtered list for `notes`, Notes
   opened with Enter, and Esc closed the palette with nothing done.
-* Update path: proven from 0.3.43 to 0.3.50 on an installed disk, keeping user
-  files. `update apply` must run in the same session as `update download`
+* Update path: proven on 0.3.43 and 0.3.50 at that release on an installed disk, keeping user
+  files. `update apply` had to run in the same session as `update download` in older builds
   because the verified-image marker is in RAM only.
 
 ## Limits left
@@ -60,5 +60,4 @@ extensions, window actions and system actions from one text field.
 * The palette filters command names only, not descriptions.
 * Window actions need a focused window; with no focused window they are shown
   disabled with `No focused window`.
-* The update path is proven from 0.3.43 to 0.3.50; `update apply` must run in
-  the same session as `update download`.
+* The update path is proven on 0.3.43 and 0.3.50 at that release; `update apply` had to run in the same session as `update download` in older builds.

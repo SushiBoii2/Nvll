@@ -45,13 +45,12 @@ Show notices toggle in Settings.
   toast; `/settings.txt` reads `notices=0`.
 * 150% evidence: the same save, update found, 3-stack, auto-hide, click
   dismiss and toggle off checks, with every toast inside the screen.
-* Update path: still proven from 0.3.43 to 0.3.50 on an installed disk.
-  `update apply` must run in the same session as `update download` because
+* Update path: still proven on 0.3.43 and 0.3.50 at that release on an installed disk.
+  `update apply` had to run in the same session as `update download` in older builds because
   the verified-image marker is in RAM only.
 
 ## Limits left
 
 * Up to 3 toasts show at once; a fourth drops the oldest.
 * Toasts are informational; clicking only dismisses, it does not open the app.
-* The update path is proven from 0.3.43 to 0.3.50; `update apply` must run in
-  the same session as `update download`.
+* The update path is proven on 0.3.43 and 0.3.50 at that release; `update apply` had to run in the same session as `update download` in older builds.

@@ -56,8 +56,7 @@ window layout across a restart.
 
 ## Limits left
 
-* The update path is proven from 0.3.43 to 0.3.50. `update apply` must run in
-  the same session as `update download` because the verified-image marker is
+* The update path is proven on 0.3.43 and 0.3.50 at that release. `update apply` had to run in the same session as `update download` in older builds because the verified-image marker is
   in RAM only.
 * Restored Editor, Notes and Journal windows open empty: window layout and
   state are restored, not file contents.
