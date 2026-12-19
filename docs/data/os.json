@@ -1,17 +1,17 @@
 {
   "id": "os",
   "name": "nvll OS",
-  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.66.",
-  "version": "0.3.66",
+  "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.67.",
+  "version": "0.3.67",
   "size": "9.4 MB",
-  "sizeBytes": 9805824,
+  "sizeBytes": 9832448,
   "sizeKind": "ISO",
   "platform": "x86-64 UEFI",
   "source": "closed source",
   "order": 0,
   "guide": {
     "firstStart": [
-      "Download nvll-os-0.3.66.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+      "Download nvll-os-0.3.67.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
       "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
       "Start the virtual machine. A fresh boot opens the Launcher as the only window. Close it or use its Apps tab to open an app; the desktop with icons and the task bar is behind it.",
       "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -227,6 +227,16 @@
           "Scroll the preview with the wheel, Page Up, Page Down, Home or End. Press Ctrl+Shift+P again or click Edit to return to editing with the cursor and selection unchanged. Each tab remembers its own preview on or off; new tabs start in edit mode. Find bar, save, tabs and undo keep working.",
           "Inline bold, italic and code markers are dropped because the text layer has no per-word styles; H3 to H6 have no larger size beyond H1 and H2. There is no HTML rendering and no image drawing; links are shown as label plus URL and images as alt text plus path."
         ]
+      },
+      {
+        "title": "Split Files panes, copy or move between them and use the disk map",
+        "steps": [
+          "Open Files and press F9. A second pane appears beside the first, each with its own path header and tabs. The active pane has the purple underline and gets the arrow keys and typing; Tab and Shift+Tab switch panes.",
+          "Navigate one pane to the source folder and the other pane to the target folder. Select a file, folder or use Space to mark several entries, then press F6 to copy them into the other pane folder or Shift+F6 to move them. An existing target name gets ' (2)' before the extension, for example report (2).txt.",
+          "Try to move a folder into itself or one of its own children: Files refuses with the plain notice move failed: folder into itself and changes nothing.",
+          "Press the Map header button or open the command palette with Win+K and run Files map. Arrows move the purple outline over sibling rectangles, Enter opens the selected folder or file in Files, and Escape closes the map. In a window too small for the map, a plain list of the top 12 folders by size is shown instead.",
+          "Press F9 again to return to one pane. The first pane keeps its folder and tabs."
+        ]
       }
     ]
   },
@@ -262,7 +272,7 @@
         {
           "name": "QEMU settings",
           "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.66.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+          "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.67.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
         },
         {
           "name": "Install to a disk",
@@ -446,7 +456,7 @@
       "items": [
         {
           "name": "Files",
-          "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Files windows keep up to 8 tabs: the tab bar shows the folder name on each tab with a purple underline on the active tab; Ctrl+T opens a new tab at the current folder, Ctrl+W closes the active tab (the last tab stays open and resets to root), Ctrl+Tab and Ctrl+Shift+Tab switch tabs, clicking a tab switches, and each tab keeps its own folder, selection, scroll position and search query. The window title shows the active tab's folder. The search box under the tab bar filters the active folder by name, case-insensitive substring, and shows a match count; Esc or Clear empties it and shows all entries, and typing there does not trigger type-ahead. F8, the small Preview header button or palette command 29 Files preview toggles a preview pane on the right: about a third of the window wide and full height, and full width below 480 px. A selected text file shows its name, size, full path and the first 4 KiB (4096 bytes) of wrapped text; other files show the exact words not text; a selected folder shows its name, path and entry count; nothing selected shows select a file. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete moves the selected or marked items to the on-disk Trash after a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder. The Trash row is hidden in normal root browsing; use the Trash button to open the Trash view. Renaming or deleting in one tab updates the others, and a tab pointing at a folder that no longer exists falls back to root with the notice folder no longer exists - back at /.",
+          "what": "Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Files windows keep up to 8 tabs: the tab bar shows the folder name on each tab with a purple underline on the active tab; Ctrl+T opens a new tab at the current folder, Ctrl+W closes the active tab (the last tab stays open and resets to root), Ctrl+Tab and Ctrl+Shift+Tab switch tabs, clicking a tab switches, and each tab keeps its own folder, selection, scroll position and search query. The window title shows the active tab's folder. The search box under the tab bar filters the active folder by name, case-insensitive substring, and shows a match count; Esc or Clear empties it and shows all entries, and typing there does not trigger type-ahead. F8, the small Preview header button or palette command 29 Files preview toggles a preview pane on the right: about a third of the window wide and full height, and full width below 480 px. A selected text file shows its name, size, full path and the first 4 KiB (4096 bytes) of wrapped text; other files show the exact words not text; a selected folder shows its name, path and entry count; nothing selected shows select a file. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete moves the selected or marked items to the on-disk Trash after a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder. The Trash row is hidden in normal root browsing; use the Trash button to open the Trash view. Renaming or deleting in one tab updates the others, and a tab pointing at a folder that no longer exists falls back to root with the notice folder no longer exists - back at /. Split panes: F9 opens a second pane beside the first, each with its own folder, tabs, selection, scroll and small path header; the active pane has the purple underline and gets the keyboard, Tab and Shift+Tab switch panes, and F9 off keeps the first pane folder and tabs. F6 copies and Shift+F6 moves selected files, folders or multi-selection into the other pane folder; an existing name gets ' (2)' before the extension, and a folder moved into itself or its own child shows move failed: folder into itself. The Map header button or palette command 30 Files map opens a two-level disk map sized by file bytes: folders hold their children, labels draw only where they fit, empty folders show as small plain boxes, the footer shows used and free space, arrows move over siblings with a purple 2 px outline, Enter opens the folder or file in Files, Escape closes, and a small window shows the top 12 folders by size as a plain list.",
           "how": "Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player. The Trash button in the Files toolbar opens the Trash view. F8 or the Preview button toggles the preview pane, Ctrl+F focuses the search box, and Ctrl+T, Ctrl+W, Ctrl+Tab and Ctrl+Shift+Tab manage tabs."
         },
         {
@@ -652,6 +662,11 @@
           "name": "Desktop limits",
           "what": "At most 4 desktops can be open at a time. Session restore keeps at most 8 windows even though 12 window slots exist live across all desktops. An empty extra desktop is removed when you switch away from it, so it is not kept as a dead desktop.",
           "how": "Switch away from an empty extra desktop to remove it; desktop 1 stays. Close windows to free slots before opening more."
+        },
+        {
+          "name": "Files split panes and disk map limits",
+          "what": "Each Files window has two panes, and each pane holds at most 8 tabs with a 40-byte search query. The disk map draws two levels only: root entries and their direct children, with at most 96 nodes and labels only on rectangles wide enough for the name. Empty folders show as small plain boxes. A Files window below 300x160 logical pixels for the map area shows a plain list of the top 12 folders by size instead of rectangles. The map is read-only and resizes with the window.",
+          "how": "Use F9 in Files, F6 or Shift+F6 in split view, and the Map button or command palette command 30 Files map."
         }
       ]
     }
@@ -678,6 +693,24 @@
     "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows."
   ],
   "history": [
+    {
+      "date": "2026-12-19",
+      "version": "0.3.67",
+      "title": "Files split panes and disk map",
+      "summary": "Files gains split panes and a disk map. F9 opens a second pane with its own folder, tabs, selection, scroll and path header; Tab and Shift+Tab switch panes and F9 off keeps the first pane folder and tabs. F6 copies and Shift+F6 moves selected entries to the other pane folder, collisions get ' (2)' before the extension, and moving a folder into itself or its own child is refused. The Map button and palette command 30 open a two-level treemap sized by file bytes with arrow selection, purple 2 px outline, Enter to open, Escape to close, and a top-12 folder list fallback in a small window.",
+      "points": [
+        "Pure os/kernel/filepanes.nvl holds split and active-pane state, 24-key pane mapping (pane 1 uses uid + 12), numbered collision names with ' (2)' before the extension, path containment and refused folder moves",
+        "F9 toggles a second Files pane beside the first; each pane has its own folder, tabs, selection, scroll and small path header; the active pane has the purple underline and gets the keyboard, Tab and Shift+Tab switch panes, F9 off returns to one pane keeping pane 0 folder and tabs",
+        "F6 copies and Shift+F6 moves selected files, folders and multi-selection into the other pane folder through os/kernel/filetransfer.nvl; collisions get ' (2)' before the extension and a folder moved into itself or its own child shows move failed: folder into itself",
+        "Both panes keep tabs, search, preview of the active pane selection, Trash, rename, delete, new folder and the missing-folder fallback notice; filetabs.nvl now holds 24 keys for two panes per Files window",
+        "Map header button and palette command 30 Files map open a two-level disk-map treemap from diskmap.nvl and filemap.nvl sized by fs_tree_bytes; folders hold children, labels draw only when wide enough, empty folders show as small plain boxes, and the footer shows used and free bytes",
+        "Arrows move the disk-map selection over siblings with a purple 2 px outline, Enter opens the folder or file in Files, Escape closes the map, and a window below 300x160 shows a plain list of the top 12 folders by size",
+        "kbd.nvl maps F9 0x114, Shift+F6 0x118 and Shift+Tab 0x126; paletterules.nvl adds command 30 Files map and pr_cmd_max=31; nvlfs.nvl adds fs_tree_bytes",
+        "Host suite 91 passed, 0 failed with new 98_files_split (split state, per-pane folder/tab memory, ' (2)' naming, refused move) and 99_disk_map (treemap totals match used bytes, list fallback shape); palette expectations in 83_palette, 88_wallpaper and 95_markdown updated",
+        "QEMU proof at 100% and 150%: split on with pane 0 tabs /docs and /notes and pane 1 tabs /docs/sub and /notes, copy /docs/report.txt to /notes showing copied report (2).txt, move /docs/alpha.txt, refused move of sub/ into /docs/sub showing move failed: folder into itself, map selection moved to notes, Enter opened /notes, map reopened and closed with Escape, and F9 off kept /docs and its tabs; extra check copied two marked files with copied 2 items and used pane 1 preview and search",
+        "Build: .nvl code lines 51,149; kernel 4,954,624 bytes compressed 1,006,130 bytes; ISO 9,832,448 bytes SHA-256 db9b285a579a7521e285e65a6c9edc90f452fcf881a3bdde40150e41cd4914c7"
+      ]
+    },
     {
       "date": "2026-12-19",
       "version": "0.3.66",

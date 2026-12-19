@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.66.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.67.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.66.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.67.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.66</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.67</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.66</span>
-          <h3>nvll OS 0.3.66 — Files tabs, search and preview</h3>
+          <span class="micro">Latest stable · v0.3.67</span>
+          <h3>nvll OS 0.3.67 — Files split panes and disk map</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>6519b595d0a8a6b5cf7e66f07d1581edfe7fd2088e17bea5891f0d630a6d79d8</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.66.iso" download>Download ISO (9.4 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.66.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>db9b285a579a7521e285e65a6c9edc90f452fcf881a3bdde40150e41cd4914c7</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.67.iso" download>Download ISO (9.4 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.67.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.66.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.67.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. A fresh boot opens the Launcher as the only window. Close it or use its Apps tab to open an app; the desktop with icons and the task bar is behind it.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -337,6 +337,16 @@
               <li>Inline bold, italic and code markers are dropped because the text layer has no per-word styles; H3 to H6 have no larger size beyond H1 and H2. There is no HTML rendering and no image drawing; links are shown as label plus URL and images as alt text plus path.</li>
             </ol>
           </article>
+          <article class="docs-task" id="task-20">
+            <h4 class="docs-task__title">Split Files panes, copy or move between them and use the disk map</h4>
+            <ol class="docs-steps">
+              <li>Open Files and press F9. A second pane appears beside the first, each with its own path header and tabs. The active pane has the purple underline and gets the arrow keys and typing; Tab and Shift+Tab switch panes.</li>
+              <li>Navigate one pane to the source folder and the other pane to the target folder. Select a file, folder or use Space to mark several entries, then press F6 to copy them into the other pane folder or Shift+F6 to move them. An existing target name gets ' (2)' before the extension, for example report (2).txt.</li>
+              <li>Try to move a folder into itself or one of its own children: Files refuses with the plain notice move failed: folder into itself and changes nothing.</li>
+              <li>Press the Map header button or open the command palette with Win+K and run Files map. Arrows move the purple outline over sibling rectangles, Enter opens the selected folder or file in Files, and Escape closes the map. In a window too small for the map, a plain list of the top 12 folders by size is shown instead.</li>
+              <li>Press F9 again to return to one pane. The first pane keeps its folder and tabs.</li>
+            </ol>
+          </article>
           </div>
         </div>
       </section>
@@ -347,7 +357,7 @@
             <span class="micro">Reference</span>
             <h2 class="section-title" id="functions-title">Every feature and setting</h2>
           </div>
-          <p class="section-lede">78 topics in 7 groups. Each entry says what it does and how to find it.</p>
+          <p class="section-lede">79 topics in 7 groups. Each entry says what it does and how to find it.</p>
         </div>
 
         <nav class="docs-jump" aria-label="Feature groups">
@@ -409,7 +419,7 @@
             <h4 class="docs-fn__name">QEMU settings</h4>
             <p class="docs-fn__what">The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.66.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
+              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.67.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-7">
@@ -669,7 +679,7 @@
           <ul class="docs-fn-list">
           <li class="docs-fn" id="fn-os-40">
             <h4 class="docs-fn__name">Files</h4>
-            <p class="docs-fn__what">Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Files windows keep up to 8 tabs: the tab bar shows the folder name on each tab with a purple underline on the active tab; Ctrl+T opens a new tab at the current folder, Ctrl+W closes the active tab (the last tab stays open and resets to root), Ctrl+Tab and Ctrl+Shift+Tab switch tabs, clicking a tab switches, and each tab keeps its own folder, selection, scroll position and search query. The window title shows the active tab's folder. The search box under the tab bar filters the active folder by name, case-insensitive substring, and shows a match count; Esc or Clear empties it and shows all entries, and typing there does not trigger type-ahead. F8, the small Preview header button or palette command 29 Files preview toggles a preview pane on the right: about a third of the window wide and full height, and full width below 480 px. A selected text file shows its name, size, full path and the first 4 KiB (4096 bytes) of wrapped text; other files show the exact words not text; a selected folder shows its name, path and entry count; nothing selected shows select a file. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete moves the selected or marked items to the on-disk Trash after a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder. The Trash row is hidden in normal root browsing; use the Trash button to open the Trash view. Renaming or deleting in one tab updates the others, and a tab pointing at a folder that no longer exists falls back to root with the notice folder no longer exists - back at /.</p>
+            <p class="docs-fn__what">Browses folders, opens folders with Enter or double-click and goes up with Backspace or the parent row. Shows names and sizes. Files windows keep up to 8 tabs: the tab bar shows the folder name on each tab with a purple underline on the active tab; Ctrl+T opens a new tab at the current folder, Ctrl+W closes the active tab (the last tab stays open and resets to root), Ctrl+Tab and Ctrl+Shift+Tab switch tabs, clicking a tab switches, and each tab keeps its own folder, selection, scroll position and search query. The window title shows the active tab's folder. The search box under the tab bar filters the active folder by name, case-insensitive substring, and shows a match count; Esc or Clear empties it and shows all entries, and typing there does not trigger type-ahead. F8, the small Preview header button or palette command 29 Files preview toggles a preview pane on the right: about a third of the window wide and full height, and full width below 480 px. A selected text file shows its name, size, full path and the first 4 KiB (4096 bytes) of wrapped text; other files show the exact words not text; a selected folder shows its name, path and entry count; nothing selected shows select a file. Space marks items, Shift+Up/Down and Shift+click mark ranges, Ctrl+click toggles one item, and Esc clears marks. N makes a folder, F2 renames, Delete moves the selected or marked items to the on-disk Trash after a confirm, F5 or R refreshes. Ctrl+C copies, Ctrl+X cuts, Ctrl+V pastes files and folders, with name clash, self-copy and space checks. Type-ahead selects the first matching name. The wheel and scroll bar scroll long lists. New disks hold 256 entries per folder. The Trash row is hidden in normal root browsing; use the Trash button to open the Trash view. Renaming or deleting in one tab updates the others, and a tab pointing at a folder that no longer exists falls back to root with the notice folder no longer exists - back at /. Split panes: F9 opens a second pane beside the first, each with its own folder, tabs, selection, scroll and small path header; the active pane has the purple underline and gets the keyboard, Tab and Shift+Tab switch panes, and F9 off keeps the first pane folder and tabs. F6 copies and Shift+F6 moves selected files, folders or multi-selection into the other pane folder; an existing name gets ' (2)' before the extension, and a folder moved into itself or its own child shows move failed: folder into itself. The Map header button or palette command 30 Files map opens a two-level disk map sized by file bytes: folders hold their children, labels draw only where they fit, empty folders show as small plain boxes, the footer shows used and free space, arrows move over siblings with a purple 2 px outline, Enter opens the folder or file in Files, Escape closes, and a small window shows the top 12 folders by size as a plain list.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Files from the desktop icon, start menu or Launcher. Enter on a text file opens Editor; Enter on a .png, .bmp or .wav opens Player. The Trash button in the Files toolbar opens the Trash view. F8 or the Preview button toggles the preview pane, Ctrl+F focuses the search box, and Ctrl+T, Ctrl+W, Ctrl+Tab and Ctrl+Shift+Tab manage tabs.</dd></div>
             </dl>
@@ -891,7 +901,7 @@
         <section class="docs-group" id="group-known-limits">
           <div class="docs-group__head">
             <h3 class="docs-group__name">Known limits</h3>
-            <span class="docs-count">10</span>
+            <span class="docs-count">11</span>
           </div>
           <ul class="docs-fn-list">
           <li class="docs-fn" id="fn-os-69">
@@ -964,6 +974,13 @@
               <div><dt>How</dt><dd>Switch away from an empty extra desktop to remove it; desktop 1 stays. Close windows to free slots before opening more.</dd></div>
             </dl>
           </li>
+          <li class="docs-fn" id="fn-os-79">
+            <h4 class="docs-fn__name">Files split panes and disk map limits</h4>
+            <p class="docs-fn__what">Each Files window has two panes, and each pane holds at most 8 tabs with a 40-byte search query. The disk map draws two levels only: root entries and their direct children, with at most 96 nodes and labels only on rectangles wide enough for the name. Empty folders show as small plain boxes. A Files window below 300x160 logical pixels for the map area shows a plain list of the top 12 folders by size instead of rectangles. The map is read-only and resizes with the window.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Use F9 in Files, F6 or Shift+F6 in split view, and the Map button or command palette command 30 Files map.</dd></div>
+            </dl>
+          </li>
           </ul>
         </section>
         </div>
@@ -975,14 +992,37 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.66, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.67, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-67" data-app="os" data-version="0.3.67">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.67</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-19">Dec 19, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Files split panes and disk map</h3>
+              <p>Files gains split panes and a disk map. F9 opens a second pane with its own folder, tabs, selection, scroll and path header; Tab and Shift+Tab switch panes and F9 off keeps the first pane folder and tabs. F6 copies and Shift+F6 moves selected entries to the other pane folder, collisions get ' (2)' before the extension, and moving a folder into itself or its own child is refused. The Map button and palette command 30 open a two-level treemap sized by file bytes with arrow selection, purple 2 px outline, Enter to open, Escape to close, and a top-12 folder list fallback in a small window.</p>
+              <ul class="timeline__points">
+                <li>Pure os/kernel/filepanes.nvl holds split and active-pane state, 24-key pane mapping (pane 1 uses uid + 12), numbered collision names with ' (2)' before the extension, path containment and refused folder moves</li>
+                <li>F9 toggles a second Files pane beside the first; each pane has its own folder, tabs, selection, scroll and small path header; the active pane has the purple underline and gets the keyboard, Tab and Shift+Tab switch panes, F9 off returns to one pane keeping pane 0 folder and tabs</li>
+                <li>F6 copies and Shift+F6 moves selected files, folders and multi-selection into the other pane folder through os/kernel/filetransfer.nvl; collisions get ' (2)' before the extension and a folder moved into itself or its own child shows move failed: folder into itself</li>
+                <li>Both panes keep tabs, search, preview of the active pane selection, Trash, rename, delete, new folder and the missing-folder fallback notice; filetabs.nvl now holds 24 keys for two panes per Files window</li>
+                <li>Map header button and palette command 30 Files map open a two-level disk-map treemap from diskmap.nvl and filemap.nvl sized by fs_tree_bytes; folders hold children, labels draw only when wide enough, empty folders show as small plain boxes, and the footer shows used and free bytes</li>
+                <li>Arrows move the disk-map selection over siblings with a purple 2 px outline, Enter opens the folder or file in Files, Escape closes the map, and a window below 300x160 shows a plain list of the top 12 folders by size</li>
+                <li>kbd.nvl maps F9 0x114, Shift+F6 0x118 and Shift+Tab 0x126; paletterules.nvl adds command 30 Files map and pr_cmd_max=31; nvlfs.nvl adds fs_tree_bytes</li>
+                <li>Host suite 91 passed, 0 failed with new 98_files_split (split state, per-pane folder/tab memory, ' (2)' naming, refused move) and 99_disk_map (treemap totals match used bytes, list fallback shape); palette expectations in 83_palette, 88_wallpaper and 95_markdown updated</li>
+                <li>QEMU proof at 100% and 150%: split on with pane 0 tabs /docs and /notes and pane 1 tabs /docs/sub and /notes, copy /docs/report.txt to /notes showing copied report (2).txt, move /docs/alpha.txt, refused move of sub/ into /docs/sub showing move failed: folder into itself, map selection moved to notes, Enter opened /notes, map reopened and closed with Escape, and F9 off kept /docs and its tabs; extra check copied two marked files with copied 2 items and used pane 1 preview and search</li>
+                <li>Build: .nvl code lines 51,149; kernel 4,954,624 bytes compressed 1,006,130 bytes; ISO 9,832,448 bytes SHA-256 db9b285a579a7521e285e65a6c9edc90f452fcf881a3bdde40150e41cd4914c7</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-66" data-app="os" data-version="0.3.66">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.66</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.66</span></div>
               <time datetime="2026-12-19">Dec 19, 2026</time>
             </div>
             <div class="timeline__body">
