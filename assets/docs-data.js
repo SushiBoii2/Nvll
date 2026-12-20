@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-20T18:23:35.309Z",
+  "generated": "2026-12-20T18:41:21.905Z",
   "apps": [
     {
       "id": "launcher",
@@ -13411,9 +13411,10 @@ window.NVLL_DOCS = {
             "Lock screen password: Settings section 5 Lock screen has a plain password field (asterisks as typed) that sets, changes or removes a 4 to 31 character password. /lock.txt is 120 bytes with header nvll-lock 1, a 16-byte random salt as 32 hex chars and SHA-256(salt bytes + password bytes) as 64 hex chars; no plaintext password is stored. Win+L locks; a wrong password shows Wrong password; the right one unlocks; with no password set the screen says No password set: Win+L only hides the screen and Enter unlocks. After Restart the desktop started on the lock screen and the same password unlocked; /lock.txt was byte-identical",
             "Files routing at 125% and 150%: from Files, Enter opened .avi in Video, .png in Player, .wav in Player, .csv in Tables and .zip in Compress; V opened .txt in Read (Files Enter on .txt still opens Editor by design). Serial logs recorded speed open Video, Player, Player, Read, Tables and Compress at both scales",
             "Tests: host suite 101 passed, 0 failed, including new 108_video_snap_layout (real snap rectangles at 100/125/150 and pure videolayout checks) and 109_lock_code (lock rules, hash, round trip, wrong/right password, no password, change, remove and length limits)",
-            "Build: .nvl code lines 63,747; 3,513 functions; kernel 5,949,952 bytes compressed 1,227,887 bytes; ISO 10,053,632 bytes SHA-256 441880c3581af0d05254473462f1e8f659ee6ca1247f8a27f9a2dae4f96c9c8a; version 0.3.76 in ver.nvl, kernelboot.nvl, desktop.nvl and browserfetch.nvl",
+            "Build: .nvl code lines 63,747; 3,513 functions; kernel 5,950,464 bytes compressed 1,227,888 bytes; ISO 10,053,632 bytes SHA-256 441880c3581af0d05254473462f1e8f659ee6ca1247f8a27f9a2dae4f96c9c8a; version 0.3.76 in ver.nvl, kernelboot.nvl, desktop.nvl and browserfetch.nvl",
             "QEMU smoke at 100%, 125% and 150%: Files, Editor, About, Terminal, Settings, Notes, Compress, Read, Player, Video, Browser, Task Manager, Wallpaper, Sites, Home and Tables opened from the Start menu at all three scales; Launcher was already open at boot and focused",
-            "Limits: QEMU with OVMF at 1024x768 only; power and lock proofs at 100% only; 5-minute idle lock not waited out; no password recovery or retry delay; no audio in Video and the QEMU test had no AC97 card, so .wav opened in Player but showed audio device not found; VirtualBox and real hardware were not tested"
+            "Limits: QEMU with OVMF at 1024x768 only; power and lock proofs at 100% only; 5-minute idle lock not waited out; no password recovery or retry delay; no audio in Video and the QEMU test had no AC97 card, so .wav opened in Player but showed audio device not found; VirtualBox and real hardware were not tested",
+            "Update path proved in QEMU with e1000 at 125% and 100%: installed 0.3.75 from the published ISO (SHA-256 53ea35bc7efb825e971f3d176880412a4005b88c5364cb4c1a3e8d4a6c00f9cc), kept /keep76.txt, /keep2.txt and /settings.txt (scale=125 or scale=100, tz=0); update check saw latest 0.3.76 (ISO 10053632 bytes); update download saved /nvll-0.3.76.iso with matching SHA-256 441880c3581af0d05254473462f1e8f659ee6ca1247f8a27f9a2dae4f96c9c8a; update apply verified NVLL.NEW 1227888 bytes and swapped it; cold boot printed nvll OS 0.3.76 (63747 .nvl lines), kept keep76.txt, keep2.txt and settings.txt byte-identical, showed Settings Display 125% on the 125% disk and 100% on the 100% disk, and the downloaded ISO matched the manifest and live site ISO"
           ]
         },
         {

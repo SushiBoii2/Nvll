@@ -29,10 +29,18 @@ The look stays monochrome with purple only for focus, selection and cursor. Vide
 ## Tests and proof
 
 * Host suite: **101 passed, 0 failed** (`docs/evidence/p74-0.3.76-tests.log`), including `108_video_snap_layout` and `109_lock_code`.
-* Build: `.nvl` code lines 63,747; 3,513 functions; kernel 5,949,952 bytes compressed 1,227,887 bytes; ISO 10,053,632 bytes with the SHA-256 above (`docs/evidence/p74-0.3.76-build.log`).
+* Build: `.nvl` code lines 63,747; 3,513 functions; kernel 5,950,464 bytes compressed 1,227,888 bytes; ISO 10,053,632 bytes with the SHA-256 above (`docs/evidence/p74-0.3.76-build.log`).
 * QEMU smoke at 100%, 125% and 150%: Files, Editor, About, Terminal, Settings, Notes, Compress, Read, Player, Video, Browser, Task Manager, Wallpaper, Sites, Home and Tables opened from the Start menu at all three scales; Launcher was already open at boot and focused.
 * Evidence: `docs/evidence/p74-0.3.76-*`.
 
 ## Update path from 0.3.75
 
-This section is filled in after the live update proof against the published 0.3.76 manifest completes.
+The update path from the published 0.3.75 ISO to 0.3.76 is proved in QEMU with OVMF and an e1000 card at **125%** and at **100%**.
+
+1. Installed 0.3.75 from the published ISO (SHA-256 `53ea35bc7efb825e971f3d176880412a4005b88c5364cb4c1a3e8d4a6c00f9cc`) onto fresh 64 MiB disks. Kept `/keep76.txt` (24 bytes) and `/keep2.txt` (23 bytes), and `/settings.txt` (15 bytes) with `scale=125`/`tz=0` on the 125% disk and `scale=100`/`tz=0` on the 100% disk.
+2. Booted the installed 0.3.75 disk with e1000. `update check` reported `you have 0.3.75, latest is 0.3.76` (ISO 10,053,632 bytes).
+3. `update download` fetched `nvll-os-0.3.76.iso`, matched the manifest SHA-256 `441880c3581af0d05254473462f1e8f659ee6ca1247f8a27f9a2dae4f96c9c8a`, saved `/nvll-0.3.76.iso` (10,053,632 bytes) and printed `verified /nvll-0.3.76.iso for 0.3.76`.
+4. `update apply` read the manifest again, re-hashed the download (`sha256 ... ok`), backed up the old kernel to `NVLL.OLD` (1,225,082 bytes) and old loader to `BOOTX64.OLD` (56,320 bytes), wrote and verified `NVLL.NEW` (1,227,888 bytes), and swapped it in.
+5. Cold booted the disk with no ISO and no network card. The boot banner and About showed `nvll OS 0.3.76` with 63,747 `.nvl` lines; `ls` showed `/keep76.txt`, `/keep2.txt`, `/settings.txt` and `/nvll-0.3.76.iso`; Settings Display showed 125% on the 125% disk and 100% on the 100% disk. Host checks confirmed the files were byte-identical before and after (125%: `keep76` SHA-256 `4a01e113...`, `keep2` `b321e80d...`, `settings` `8d15b897...`; 100%: `keep76` `3081beb9...`, `keep2` `7bc38d03...`, `settings` `663760b7...`), and the downloaded ISO matched the manifest and the live site ISO.
+
+Evidence: `docs/evidence/p74-0.3.76-update-*`, `p74-0.3.76-update-verify.txt`.
