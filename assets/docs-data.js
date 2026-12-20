@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-20T20:41:44.305Z",
+  "generated": "2026-12-20T21:11:09.116Z",
   "apps": [
     {
       "id": "launcher",
