@@ -34,4 +34,13 @@ nvll OS 0.3.77 closes the lock screen and Power menu gaps at 125% and 150%, wait
 
 ## Update path from 0.3.76
 
-The update path from the published 0.3.76 ISO to 0.3.77 at **150%** is proved in QEMU with OVMF and an e1000 card. This section is updated with the full download, apply and cold-boot facts after the proof is recorded.
+The update path from the published 0.3.76 ISO to 0.3.77 is proved in QEMU with OVMF and an e1000 card at **150%**.
+
+1. Installed the published 0.3.76 ISO (SHA-256 `441880c3581af0d05254473462f1e8f659ee6ca1247f8a27f9a2dae4f96c9c8a`) onto a fresh 64 MiB disk. Kept `/keep77.txt` (23 bytes) and `/settings.txt` 15 bytes with `scale=150` and `tz=0`, and in 0.3.76 Terminal made `/notes` and wrote `/notes/update77.txt` (28 bytes, `0.3.77 note survives at 150`).
+2. With e1000 at 150%, `update check` printed `latest is 0.3.77, ISO 10063872 bytes` and `you have 0.3.76, latest is 0.3.77`.
+3. `update download` read the live manifest, fetched the ISO, checked the hash against the manifest and saved `/nvll-0.3.77.iso` (10,063,872 bytes) with SHA-256 `ac7217c1f0464e8829a6a585406bd5251238d6c29f93752df3a2069f3c48d59b`.
+4. After a separate boot at 150% with e1000, `update apply` read the manifest again, re-hashed `/nvll-0.3.77.iso`, wrote `NVLL.NEW` (1,237,076 bytes), verified it, swapped `NVLL.KER` and `NVLL.SHA`, and printed `the new system is on the disk; the files are untouched`.
+5. A cold boot with no ISO and no network card started **nvll OS 0.3.77** at **150%**. Terminal `about` showed 64,377 `.nvl` code lines; `ls` showed `settings.txt`, `keep77.txt`, `notes/` and `nvll-0.3.77.iso`; `cat /notes/update77.txt` printed `0.3.77 note survives at 150`; Settings Display showed Scale 150%.
+6. Host checks confirmed `/settings.txt` (sha256 `c85dbd12...`), `/keep77.txt` (`5d3886b1...`) and `/notes/update77.txt` (`0308fbfb...`) were byte-identical before and after the update, the downloaded ISO matched the final and live ISO, and QEMU exited rc 0 for each run.
+
+Evidence: `docs/evidence/p75-0.3.77-upd150-*.png`, `p75-0.3.77-upd150*.serial.log`, `p75-0.3.77-update-verify.txt`.
