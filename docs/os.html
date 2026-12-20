@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.73.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.74.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.73.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.74.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.73</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.74</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.73</span>
-          <h3>nvll OS 0.3.73 — Read PDF files in place</h3>
+          <span class="micro">Latest stable · v0.3.74</span>
+          <h3>nvll OS 0.3.74 — Video app</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>1d2844b6652fe0040dc0ae2b2bb89b45dbb68424d5c39ab08d63ae30416cfbea</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.73.iso" download>Download ISO (9.6 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.73.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>2caafb5001a9bd4d679bd135774ffa20c80bd06e8289c5d30bdc19c12dc6c203</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.74.iso" download>Download ISO (9.6 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.74.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.73.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.74.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -376,6 +376,14 @@
               <li>Plain text must be up to 64 KiB. PDF pages are plain text only: there is no image drawing, no merged export, scanned pages are refused, encrypted and form PDFs are refused, vertical and CJK fonts are refused, and base-14 widths without /Widths are approximate.</li>
             </ol>
           </article>
+          <article class="docs-task" id="task-24">
+            <h4 class="docs-task__title">Play a video file</h4>
+            <ol class="docs-steps">
+              <li>Open Files, select a .avi file and press Enter, or open Video from the desktop, start menu or Launcher and pick a file in its library.</li>
+              <li>Space plays or pauses, S stops, Left and Right seek one second, comma and dot step one frame back or forward, Home and End jump to the first or last frame, and Tab switches the library and stage.</li>
+              <li>Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers. The confirmed frame budget is 15 fps (66 ms per frame). Files are capped at 320x240, 8 MiB, 1200 frames and 1..15 fps.</li>
+            </ol>
+          </article>
           </div>
         </div>
       </section>
@@ -386,7 +394,7 @@
             <span class="micro">Reference</span>
             <h2 class="section-title" id="functions-title">Every feature and setting</h2>
           </div>
-          <p class="section-lede">85 topics in 7 groups. Each entry says what it does and how to find it.</p>
+          <p class="section-lede">86 topics in 7 groups. Each entry says what it does and how to find it.</p>
         </div>
 
         <nav class="docs-jump" aria-label="Feature groups">
@@ -418,9 +426,9 @@
           </li>
           <li class="docs-fn" id="fn-os-2">
             <h4 class="docs-fn__name">Download the ISO</h4>
-            <p class="docs-fn__what">nvll-os-0.3.72.iso is a bootable UEFI image, 9,951,232 bytes (9.5 MB), with SHA-256 96a45985668cd35fea9acb661407973c32c6be673d426da56cdb9dc188563d6d. It is not a Windows installer. Do not double-click it in Windows.</p>
+            <p class="docs-fn__what">nvll-os-0.3.74.iso is a bootable UEFI image, 10,035,200 bytes (9.6 MB), with SHA-256 2caafb5001a9bd4d679bd135774ffa20c80bd06e8289c5d30bdc19c12dc6c203. It is not a Windows installer. Do not double-click it in Windows.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.72.iso.</dd></div>
+              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.74.iso.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-3">
@@ -448,7 +456,7 @@
             <h4 class="docs-fn__name">QEMU settings</h4>
             <p class="docs-fn__what">The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.72.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
+              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.74.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-7">
@@ -531,7 +539,7 @@
           </li>
           <li class="docs-fn" id="fn-os-17">
             <h4 class="docs-fn__name">Focus and raise a window</h4>
-            <p class="docs-fn__what">Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are 12 window slots; Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once, each with its own state, while About, Settings, Compress, Read, Player and Launcher stay single-window. When all 12 slots are full, a new window shows the plain line no room for another window and the system keeps running.</p>
+            <p class="docs-fn__what">Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are 12 window slots; Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once, each with its own state, while About, Settings, Compress, Read, Player, Video and Launcher stay single-window. When all 12 slots are full, a new window shows the plain line no room for another window and the system keeps running.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Click the window or its task bar button. Press Alt+Tab to cycle through visible windows.</dd></div>
             </dl>
@@ -703,7 +711,7 @@
         <section class="docs-group" id="group-default-apps">
           <div class="docs-group__head">
             <h3 class="docs-group__name">Default apps</h3>
-            <span class="docs-count">17</span>
+            <span class="docs-count">18</span>
           </div>
           <ul class="docs-fn-list">
           <li class="docs-fn" id="fn-os-40">
@@ -791,34 +799,41 @@
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-52">
+            <h4 class="docs-fn__name">Video</h4>
+            <p class="docs-fn__what">Plays uncompressed 24-bit RGB AVI files from Files or its own library, in window kind 22 (720x450). The left library browses folders; the right stage draws frames with the OS's own fb_blit_rgb and fit up to 400%. The overlay shows time, duration, file fps, measured fps and state. Keys: Space play/pause, S or Esc stop, Left/Right seek 1 second, comma and dot step one frame back or forward, Home/End first or last frame, Tab library/stage, and Enter/Backspace/F5/R in the library. Double purple focus rings show on the focused library or stage at 100%, 125% and 150%; the palette stays monochrome with purple only for focus, selection and cursor. The confirmed frame budget is 15 fps (66 ms per frame). Limits, stated plainly: Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers. Files up to 320x240, 8 MiB, 1200 frames and 1..15 fps. There is no playlist, volume control or resume position. Plain refusals: not an AVI video file; unsupported video codec (only uncompressed RGB AVI plays); unsupported colour depth (only 24-bit RGB AVI plays); video is too large (max 320 x 240); no video stream in AVI file; unsupported frame rate (must be 1 to 15 fps); video has too many frames (max 1200); video frame is cut short; AVI file is damaged or has no video frames; video file is too large (max 8 MiB). Files Enter opens .avi, .mp4, .mkv, .mov, .webm and .m4v in Video.</p>
+            <dl class="docs-fn__meta">
+              <div><dt>How</dt><dd>Open Files, select a video file and press Enter, or open Video from the desktop, start menu or Launcher, pick /vid.avi in the library and press Enter. Use Space, S, Left/Right, comma and dot; Tab switches panes.</dd></div>
+            </dl>
+          </li>
+          <li class="docs-fn" id="fn-os-53">
             <h4 class="docs-fn__name">Browser</h4>
             <p class="docs-fn__what">A small text web browser. Type an address in the address bar and press Enter. It fetches HTTP or HTTPS with the same TLS client, certificate checks and nine pinned roots as the updater. The TLS client offers TLS 1.3 with ChaCha20-Poly1305 or AES-128-GCM and TLS 1.2 ECDHE AES-GCM. It follows a few redirects and shows 404 and 500 as plain messages. HTML is stripped to readable text with common entities decoded; links are listed and numbered under the page. Chunked, Content-Length and close-delimited replies work. The wheel and scroll bar move through the page. Pages are capped at 1 MiB of HTML; rendered text stops at 256 KiB and 64 links are kept. A bad certificate shows the plain line page failed: TLS failed. Alt+Left or Backspace on the page goes back; F1 shows help. A tab bar above the address bar shows open tabs with short titles and marks the active tab. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list; switching tabs restores the page and scroll. Ctrl+T opens a blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, Ctrl+L focuses the address bar, and Ctrl+click or middle-click on a link opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Browser from the desktop, start menu or Launcher. Type an address or follow a link in the active tab; use the tab bar, its x buttons or the tab keys to manage tabs.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-53">
+          <li class="docs-fn" id="fn-os-54">
             <h4 class="docs-fn__name">Browser tabs</h4>
             <p class="docs-fn__what">Each Browser window has a tab bar with short tab titles; the active tab is marked. Each tab keeps its own address, loaded page, scroll position, back/forward history and link list, so switching tabs restores the page and scroll. Ctrl+T opens a new blank tab, Ctrl+W closes the active tab, Ctrl+Tab and Ctrl+Shift+Tab move between tabs, and Ctrl+L focuses the address bar. Ctrl+click or middle-click on a link in the links list opens it in a new tab. Closing the last tab opens a fresh blank tab. A window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap; when full, the plain line no room for another tab appears and the system keeps running. Each tab owns one heap block that returns to a Browser free list and is reused when the tab closes.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Click a tab to switch and its x to close it, or use Ctrl+T, Ctrl+W, Ctrl+Tab, Ctrl+Shift+Tab and Ctrl+L. Ctrl+click or middle-click a link in the links list to open it in a new tab.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-54">
+          <li class="docs-fn" id="fn-os-55">
             <h4 class="docs-fn__name">Launcher</h4>
             <p class="docs-fn__what">The nvll Launcher has two tabs, Home and Apps, and stays a single window. Home shows a big clock and full local date from the OS clock, a greeting that changes with the local hour, a Continue where you left off row of the last four opened apps (one click opens one), and four widgets fed by real OS data: Tasks open count and first open items from /tasks.txt when Tasks is installed, the latest Journal entry from /journal when Journal is installed, System version and latest release, and Storage free space and memory. Missing extensions say not installed and an unchecked release says not checked, never fake numbers. Widgets refresh on open, tab switch, F5 and once a second. The Apps tab is one 3-column paged list of all 17 apps with shared icons: 11 built-in apps and all six extensions in the same tab, with a name search box and installed/not installed labels on extension rows. Enter or click opens an installed app or installs a missing extension; the Install/Remove button or Delete removes an extension after confirmation. Arrow keys and Enter work in both tabs, F2 switches tabs, and the footer shows the installed count and page N/2.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Launcher from the desktop icon, start menu or task bar button. Home opens first; press F2 or click Apps for the app list, and F2 again for Home.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-55">
+          <li class="docs-fn" id="fn-os-56">
             <h4 class="docs-fn__name">Task Manager</h4>
             <p class="docs-fn__what">Built-in Task Manager window with Processes, Performance and About pages, an overview strip of four small monochrome curves and a status bar. Processes lists each running app's open windows with recent CPU percent over a 1 s sample, CPU ticks, heap bytes charged to the app, 512-byte disk read/write sectors, network frame bytes sent/received and window count. Columns sort, the search box filters, selecting a row shows details, and End task asks to confirm before closing every window of that app. Performance shows the CPU curve over time, a heap memory bar, disk activity and network counters from real kernel counters; unmeasured values are left out. About shows the OS version, one 8254-timed processor, usable RAM and heap, uptime and what it reads. Ctrl+Shift+Esc opens or focuses it; it also has a desktop icon, Start menu entry, Launcher cell and task bar button. Ctrl+C/X/V work in the search box. At 150% the table uses compact columns so the details panel fits.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Task Manager from its desktop icon, Start menu, Launcher or task bar button, or press Ctrl+Shift+Esc. Click a column header to sort, click the search box or press / or Ctrl+F, select a row for details, and use End task (Enter confirms, Esc cancels). Switch pages with the tabs or Ctrl+Tab/Ctrl+Shift+Tab.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-56">
+          <li class="docs-fn" id="fn-os-57">
             <h4 class="docs-fn__name">Trash</h4>
             <p class="docs-fn__what">Deleted files and folders wait in the on-disk Trash at /trash and survive Restart. The Trash view lists each item with its name, size and original path (from /...); the list scrolls. Enter or R restores the selected item to its original full path, and folders come back with their contents. If a file with that name exists now, restore refuses with a plain error and leaves the item in Trash. Del inside Trash asks Delete permanently? and removes the item with a confirm; Empty Trash clears everything after one confirm; an empty view shows Trash is empty. Open in Editor, rename, copy, cut and paste are not offered from Trash. Normal browsing hides /trash so trash files are not opened into apps by accident.</p>
             <dl class="docs-fn__meta">
@@ -833,63 +848,63 @@
             <span class="docs-count">9</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-57">
+          <li class="docs-fn" id="fn-os-58">
             <h4 class="docs-fn__name">How extensions work</h4>
             <p class="docs-fn__what">Extensions are optional apps that are not installed by default: Tasks, Journal, Today, Search, Board and Tables. The Launcher Apps tab lists every built-in app except Launcher itself, including nvll Wallpaper, plus all six extensions: 18 entries in one list, with each extension labelled installed or not installed. The footer shows 12 built-in apps plus installed extensions. Installed names are saved one per line in /extensions.txt and survive reboot. Installed extensions appear on the desktop, in the start menu and in the Apps list; the list pages when more apps are installed.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Launcher, press F2 or click Apps, then select the extension row.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-58">
+          <li class="docs-fn" id="fn-os-59">
             <h4 class="docs-fn__name">Install an extension</h4>
             <p class="docs-fn__what">Select an uninstalled extension in the Apps list and press Enter or click it, or choose Install. Its name is saved in /extensions.txt, and its desktop icon, start menu row and Apps entry appear. Tasks opens a to-do list, Journal opens daily entries, and so on.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Launcher, Apps tab, select the extension with the arrow keys, then press Enter or click the row or Install.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-59">
+          <li class="docs-fn" id="fn-os-60">
             <h4 class="docs-fn__name">Remove an extension</h4>
             <p class="docs-fn__what">Select an installed extension in the Apps list and choose Remove or press Delete. It asks first. Removing closes its window and removes its desktop icon, start menu row and Apps entry. Its files stay on disk, for example /tasks.txt, /journal and /board.bmp.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Launcher, Apps tab, select the extension, choose Remove or press Delete and confirm with Enter or click Remove.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-60">
+          <li class="docs-fn" id="fn-os-61">
             <h4 class="docs-fn__name">Tasks</h4>
             <p class="docs-fn__what">A simple to-do list stored in /tasks.txt. A or N adds an item, Space or Enter marks it done, Delete asks before removing it, and F5 reloads. When Tasks is not installed, the file stays safe on disk. Tasks survives reboot.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Tasks from Launcher, Extensions, then open it from the desktop, start menu or Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-61">
+          <li class="docs-fn" id="fn-os-62">
             <h4 class="docs-fn__name">Journal</h4>
             <p class="docs-fn__what">Keeps one plain-text entry per day in /journal/YYYY-MM-DD.txt. The left pane lists entries newest first; the right pane edits the selected entry with a 65536-byte (64 KiB) buffer, undo/redo, selection and shared clipboard. Entries over 65536 bytes show the plain line entry too large (max 65536 bytes). Ctrl+N or N creates today's entry, F2 or Ctrl+S saves, F5 refreshes and Delete asks before removing an entry. Removing Journal keeps the entry files.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Journal from Launcher, Extensions, then open it and press Ctrl+N to start today's entry.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-62">
+          <li class="docs-fn" id="fn-os-63">
             <h4 class="docs-fn__name">Today</h4>
             <p class="docs-fn__what">A read-only home dashboard. It shows a greeting based on the local hour, the open task count and the latest journal entry. It reads the same files as Tasks and Journal. If one is not installed its section says so. F5 refreshes the view.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Today from Launcher, Extensions, then open it from the desktop, start menu or Launcher.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-63">
+          <li class="docs-fn" id="fn-os-64">
             <h4 class="docs-fn__name">Search</h4>
             <p class="docs-fn__what">A read-only plain-text search. Type words and press Enter. It walks /, /notes, /journal and their subfolders, reads .txt files, skips system folders and matches case-insensitively. Results show path, line number and matching line, sorted by path then line. Enter opens a result in Read. The cap is 200 results and the footer says stopped at 200 results. Ctrl+C/X/V work in the query box. F5 searches again. Up/Down, wheel, PgUp/PgDn, Home/End and the scroll bar move results.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Search from Launcher, Extensions, then open it, type a word and press Enter.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-64">
+          <li class="docs-fn" id="fn-os-65">
             <h4 class="docs-fn__name">Board</h4>
             <p class="docs-fn__what">A whiteboard drawn with the mouse on a 640x360 canvas. The toolbar holds pen colours (background, white, muted grey and dark purple) and save/load actions. Mouse press, drag and release draw straight segments. Save writes /board.bmp as a real 24-bit BMP; Load reads it back.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Install Board from Launcher, Extensions, then open it, pick a colour and drag on the canvas.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-65">
+          <li class="docs-fn" id="fn-os-66">
             <h4 class="docs-fn__name">Tables</h4>
             <p class="docs-fn__what">A CSV spreadsheet editor. Start with a file list (folders first, then .csv files). Enter or F2 edits the selected cell; Enter confirms and Esc cancels. A adds a row at the end, D deletes the selected row after a confirm (the header row is protected), and S sorts by the selected column. Ctrl+S saves back to the same .csv; F2 saves when the table is dirty. The footer shows a cell view line with the full value of the selected cell and a position counter; Shift+Left and Shift+Right scroll the focused cell in 8-character steps, and Enter/F2 opens a wide edit input across the window. Limits: 64 KiB file, 128 rows including header, 8 columns and 120 bytes per cell. Quoted fields may contain commas and escaped quotes, but not line breaks. Columns have equal width; the grid itself does not scroll sideways, but the cell view line and horizontal table scroll of the focused cell show and edit the full value.</p>
             <dl class="docs-fn__meta">
@@ -904,35 +919,35 @@
             <span class="docs-count">5</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-66">
+          <li class="docs-fn" id="fn-os-67">
             <h4 class="docs-fn__name">update check</h4>
             <p class="docs-fn__what">Reads os/stable-os.json over HTTPS and compares the latest version with the running version. It prints the manifest URL, latest version and ISO size, then you have X, latest is Y or up to date. A manifest without a usable 64-hex sha256 is refused with could not read the manifest: the manifest has no 64-hex sha256= line. Connect the network card and run dhcp first if needed.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update check.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-67">
+          <li class="docs-fn" id="fn-os-68">
             <h4 class="docs-fn__name">update download</h4>
             <p class="docs-fn__what">Fetches the latest ISO from the public site into a temporary file on disk, prints progress, computes the SHA-256 of the file on disk and compares it with the manifest. A match prints hash matches the release manifest and saves /nvll-&lt;version&gt;.iso. A mismatch prints update failed: bad hash, deletes the download and leaves the disk unchanged. A bad or missing manifest hash is refused before download.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update download.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-68">
+          <li class="docs-fn" id="fn-os-69">
             <h4 class="docs-fn__name">update apply</h4>
             <p class="docs-fn__what">Rechecks the downloaded image before writing: after a restart the in-memory verified marker is gone, so apply reads the release manifest again over HTTPS, finds /nvll-&lt;version&gt;.iso and requires the manifest size, the manifest SHA-256 and a newer version. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses a missing file, bad size, bad hash, an older image, no network or an unknown clock, with a plain line and without writing. The update command checks, downloads, verifies and offers to apply in one flow.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update apply, now or after a restart, then reboot. The command update runs the whole flow.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-69">
+          <li class="docs-fn" id="fn-os-70">
             <h4 class="docs-fn__name">Backup and fallback</h4>
             <p class="docs-fn__what">The loader is a small stable stub that checks NVLL.KER against NVLL.SHA before starting the kernel. If the kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG or a temp file remains from a cut-short apply, it starts the old kernel and shows last update incomplete: old version is running. The line is printed on firmware console, COM1 and at the top of the desktop. A clean boot deletes the marker. Rerun update check, update download and update apply to finish.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Read the line at the top of the desktop or on the console. Reboot and run the update again after an incomplete apply.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-70">
+          <li class="docs-fn" id="fn-os-71">
             <h4 class="docs-fn__name">Update messages</h4>
             <p class="docs-fn__what">Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; and the loader lines last update failed: old version is running and last update incomplete: old version is running.</p>
             <dl class="docs-fn__meta">
@@ -947,105 +962,105 @@
             <span class="docs-count">15</span>
           </div>
           <ul class="docs-fn-list">
-          <li class="docs-fn" id="fn-os-71">
+          <li class="docs-fn" id="fn-os-72">
             <h4 class="docs-fn__name">Editor and text caps</h4>
             <p class="docs-fn__what">Editor, Notes and Read stop at 64 KiB (65536 bytes) per file and show a plain message past the cap. Journal uses a 64 KiB buffer with its own 640 KiB undo pool. The shared clipboard keeps 8 entries of up to 4096 bytes in RAM only, cleared on reboot and never written to disk, and Editor and Notes undo history uses a 640 KiB pool, so a nearly full 64 KiB file keeps about 9 undo steps. Other apps have their own caps: Browser 1 MiB of HTML, 256 KiB of rendered text and 64 links, Tables 64 KiB / 128 rows / 8 columns / 120 bytes per cell, Search 200 results. Long lines scroll horizontally in Editor; Read wraps text.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Keep files at or under 65536 bytes, or split large text into smaller files. Read opens text up to 64 KiB.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-72">
+          <li class="docs-fn" id="fn-os-73">
             <h4 class="docs-fn__name">Browser tab limits</h4>
             <p class="docs-fn__what">A Browser window holds at most 8 tabs and all Browser windows together hold at most 16 tabs within a 24 MiB cap. Each tab has 1 MiB of HTML, 256 KiB of rendered text and 64 links. Closing a tab returns its block to a Browser free list and new tabs reuse it; the kernel heap high-water mark does not shrink. When the cap is reached a new tab shows the plain line no room for another tab and the system keeps running.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Close a tab with Ctrl+W or its x to free room. Use Ctrl+T for a blank tab, Ctrl+Tab or Ctrl+Shift+Tab to switch, and Ctrl+click or middle-click a link to open it in a new tab.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-73">
+          <li class="docs-fn" id="fn-os-74">
             <h4 class="docs-fn__name">Files tabs, search and preview limits</h4>
             <p class="docs-fn__what">A Files window holds at most 8 tabs. Each tab's search query is at most 40 bytes. The preview pane is read-only: it shows up to the first 4096 bytes (4 KiB) of a text file, wrapped to the pane width, and shows not text for binary or unreadable files. The preview pane takes the full window width when the window is narrower than 480 px. Tab search filters names in the active folder only, not file contents.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd></dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-74">
+          <li class="docs-fn" id="fn-os-75">
             <h4 class="docs-fn__name">Keyboard and input limits</h4>
             <p class="docs-fn__what">The keyboard layout is US English only; there is no layout switch. Keyboard, mouse and timer are polled, not interrupt driven. The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window. The memory-out path for a new window was not forced in QEMU. Desktop icons are fixed in place. A middle click on a Browser link opens it in a new tab; elsewhere it does nothing. A Browser window holds at most 8 tabs and all Browser windows hold at most 16 within 24 MiB. Snapped windows use the desktop above the task bar; at 150% a half is 341x476 logical pixels and a quarter is 341x238, and on small screens snapped sizes clamp to at least 1 px.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the US layout and the printed shortcuts. Use New window, Shift+click a desktop icon or open again from Launcher for another window of the same app; close another window to free a slot.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-75">
+          <li class="docs-fn" id="fn-os-76">
             <h4 class="docs-fn__name">Network and TLS limits</h4>
             <p class="docs-fn__what">There is no Wi-Fi and no wireless driver. The PCnet-FAST III card stalls after one received frame, so use Intel PRO/1000 MT Desktop or e1000. The TLS client uses nine pinned roots and speaks TLS 1.3 (ChaCha20-Poly1305 or AES-128-GCM, x25519 or P-256) and TLS 1.2 (ECDHE secp256r1 with AES-128/256-GCM and SHA-256/384). It does not implement TLS 1.3 AES-256-GCM-SHA384, HelloRetryRequest, CBC or RSA key exchange. Certificate chains stop at 16 certificates and 48 KiB, handshake messages at 49,152 bytes and the transcript at 81,920 bytes. The CRL fetcher buffers 16 KiB and 64 serials, so a 1.2 MB DigiCert CRL is not decoded; the Browser does not fetch CRLs. It does not do OCSP, Certificate Transparency, session resumption or 0-RTT, and it speaks HTTP/1.1 only. ECDSA P-521 and RSA keys over 8192 bits are refused with a plain message. The certificate clock comes from a plain HTTP Date header. The crypto has no constant-time guarantee and no fuzzing. TCP handles one connection at a time with no window scaling or reassembly beyond a contiguous stream.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use an e1000 adapter. Ordinary public HTTPS sites load; unsupported suites, over-limit chains or untrusted roots are refused by name.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-76">
+          <li class="docs-fn" id="fn-os-77">
             <h4 class="docs-fn__name">Tables and display limits</h4>
             <p class="docs-fn__what">Tables uses equal-width columns and clips long cell text at both 100% and 150%; there is no horizontal table scroll. Display resolution is chosen by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered. There is no display or keyboard layout setting.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Shorten long cell text, or use another app for wide data. Use 150% for larger text.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-77">
+          <li class="docs-fn" id="fn-os-78">
             <h4 class="docs-fn__name">Install and storage limits</h4>
             <p class="docs-fn__what">nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. A memory disk is 8 MiB and loses files at reboot. Install rewrites the whole disk with a fixed layout: an 8 MiB FAT16 EFI system partition and nvlfs in the rest. There is no way to keep an old file system across install; only update apply keeps files. The ATA driver is PIO on the primary master, LBA28 only; no AHCI or SATA. Legacy BIOS does not boot the ISO; it is UEFI only.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use a 64 MiB or larger disk on the IDE primary master for installs and updates.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-78">
+          <li class="docs-fn" id="fn-os-79">
             <h4 class="docs-fn__name">Tested and untested paths</h4>
             <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end on installed disks from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43, and on the current release from 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64. Older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart: it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download. Update download and apply were not re-run for 0.3.66; the latest proven update paths end at 0.3.64.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-79">
+          <li class="docs-fn" id="fn-os-80">
             <h4 class="docs-fn__name">Task Manager readings</h4>
             <p class="docs-fn__what">Task Manager reads CPU ticks measured around each app's draw, click, key, wheel and open calls over 1 s samples, heap bytes charged through kmalloc, 512-byte block read/write sectors, Ethernet frame bytes and window counts. The Performance page also has a small Speed block above the curves: last boot ms, slowest recent window open ms with the app name (max of the last 8 opens) and used/free/total heap in KiB. F5 refresh also rewrites /speed.txt.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Task Manager and read the Performance and About pages; the About page lists what is read and what is left out. In Settings About read Last boot, Used memory and Free memory; open /speed.txt in Files to see boot_ms=, mem_total_kib=, mem_used_kib=, mem_free_kib=, slowest_open_ms= and slowest_app=.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-80">
+          <li class="docs-fn" id="fn-os-81">
             <h4 class="docs-fn__name">Desktop limits</h4>
             <p class="docs-fn__what">At most 4 desktops can be open at a time. Session restore keeps at most 8 windows even though 12 window slots exist live across all desktops. An empty extra desktop is removed when you switch away from it, so it is not kept as a dead desktop.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Switch away from an empty extra desktop to remove it; desktop 1 stays. Close windows to free slots before opening more.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-81">
+          <li class="docs-fn" id="fn-os-82">
             <h4 class="docs-fn__name">Files split panes and disk map limits</h4>
             <p class="docs-fn__what">Each Files window has two panes, and each pane holds at most 8 tabs with a 40-byte search query. The disk map draws two levels only: root entries and their direct children, with at most 96 nodes and labels only on rectangles wide enough for the name. Empty folders show as small plain boxes. A Files window below 300x160 logical pixels for the map area shows a plain list of the top 12 folders by size instead of rectangles. The map is read-only and resizes with the window.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use F9 in Files, F6 or Shift+F6 in split view, and the Map button or command palette command 30 Files map.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-82">
+          <li class="docs-fn" id="fn-os-83">
             <h4 class="docs-fn__name">Sites limits</h4>
             <p class="docs-fn__what">Sites keeps at most 16 sites and 64 KiB for one index.html. The title is at most 48 characters and the slug uses lower case letters, digits and dashes with a base of at most 24 characters and a full slug of at most 28. There is one starter template, one page per site and no asset folders or uploads. It edits plain text HTML only, with no WYSIWYG view; Preview shows the saved file in Browser and is refused while the editor has unsaved changes. meta.txt holds only title, created and updated; rename changes the title only and never the folder slug. At the site limit, a too-big file, a bad name or a full disk Sites shows a plain message and changes nothing.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Keep each site to one HTML file at or under 65536 bytes and at most 16 sites. Save before Preview, and delete an old site to make room.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-83">
+          <li class="docs-fn" id="fn-os-84">
             <h4 class="docs-fn__name">ZIP compression limits</h4>
             <p class="docs-fn__what">Compress writes only fixed Huffman blocks with greedy LZ77 (32 KiB window, hash chains, max chain 32); there is no dynamic Huffman and no lazy matching. Files at or below 1 KiB and files over 1 MiB (def_max_in = 1,048,576) are stored without trying deflate, and a deflate attempt that reaches its output cap or def_max_probes = 500,000 probe budget falls back to stored. Method 8 is written only when it is strictly smaller than stored, so a compressed entry never grows above the stored size. Files over 8 MiB are still refused on extraction. Standard unzip -t reads OS-made ZIPs; the reader and extractor, entry list, (2) clash names, safe names, disk-full handling and keyboard paths are unchanged.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Compress normal text files up to 1 MiB to get method 8 entries. Small, random, already-compressed or over-1-MiB files stay stored by design. Use a standard unzip tool to test an archive made by the OS.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-84">
+          <li class="docs-fn" id="fn-os-85">
             <h4 class="docs-fn__name">EPUB limits</h4>
             <p class="docs-fn__what">EPUB books are read in place with an 8 MiB file cap, at most 128 spine items and at most 256 KiB of text per chapter, each refused with a plain message. DRM is detected by the presence of META-INF/encryption.xml and refused as DRM-protected EPUB not supported. Missing container.xml or OPF and missing/unreadable spine entries are refused plainly. Images are not drawn; a mostly-image chapter shows the plain note [This chapter is mostly images.]. Chapter titles come from simple nav XHTML anchors or NCX navPoints, else Chapter N. The open chapter per book is remembered for the session only in an 8-book RAM table and clears on reboot. The book file is never written and nothing is extracted to disk.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Keep EPUBs at or under 8 MiB, up to 128 spine items and chapters at or under 256 KiB of text. Use non-DRM EPUBs and return to the same book during the session to continue where you left off.</dd></div>
             </dl>
           </li>
-          <li class="docs-fn" id="fn-os-85">
+          <li class="docs-fn" id="fn-os-86">
             <h4 class="docs-fn__name">Home limits</h4>
             <p class="docs-fn__what">Recent files are kept in memory for the session only, like Launcher recent apps, and are cleared on reboot. Done today is the checked task count in /tasks.txt because tasks have no per-task date. The Recent files card hides when empty, each Today line hides when there is nothing to show, and the Sites 3/16 line appears only when Sites has at least one site. Card clicks and the On/Off buttons were host-checked, while QEMU used the keyboard.</p>
             <dl class="docs-fn__meta">
@@ -1063,14 +1078,37 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.73, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.74, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-74" data-app="os" data-version="0.3.74">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.74</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-20">Dec 20, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Video app</h3>
+              <p>nvll OS 0.3.74 adds the Video app. Video opens uncompressed 24-bit RGB AVI files from Files or its own library, draws frames with the OS's own drawing, plays at a steady rate, and shows a small overlay with time and measured fps. Space plays or pauses, S stops, Left and Right seek one second, comma and dot step one frame, and Tab switches the library and stage. Double purple focus rings show at 100%, 125% and 150%. The confirmed frame budget is 15 fps (66 ms per frame). Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers; files cap at 320x240, 8 MiB, 1200 frames and 1..15 fps. Bad files show a plain message with the reason.</p>
+              <ul class="timeline__points">
+                <li>New pure kernel module os/kernel/videoplay.nvl: AVI RIFF parser for uncompressed 24-bit BI_RGB frames, frame offset table, BGR to 0xRRGGBB conversion, fit percent up to 400%, plain refusal text and the play/pause/stop/seek/step state machine</li>
+                <li>Confirmed frame budget 15 fps (66 ms per frame); at most 320x240, 8 MiB, 1200 frames and 1..15 fps; files over 8 MiB are refused with video file is too large (max 8 MiB)</li>
+                <li>Video UI: window kind 22 (720x450), library browsing folders, stage drawing with fb_blit_rgb, overlay with time, duration, file fps, measured fps and state, Space/S/Left/Right/comma/dot/Home/End/Tab keys, double purple focus rings at 100%, 125% and 150%, monochrome palette with purple only for focus, selection and cursor</li>
+                <li>Files Enter opens .avi, .mp4, .mkv, .mov, .webm and .m4v in Video; desktop icon, start menu row, Launcher entry, task manager and speed names, session name video and nvll-video icon added</li>
+                <li>Plain refusals: not an AVI video file; unsupported video codec (only uncompressed RGB AVI plays); unsupported colour depth; video too large; no video stream; unsupported frame rate; too many frames; video frame is cut short; AVI file is damaged or has no video frames; video file is too large (max 8 MiB)</li>
+                <li>Tests: new tests/cases/106_video covers AVI parse, pixels, fit, refusals and the play state machine; updated app count tests; host suite 98 passed, 0 failed</li>
+                <li>Build: .nvl code lines 62,952; 3,468 functions; kernel 5,882,880 bytes compressed 1,209,500 bytes; ISO 10,035,200 bytes SHA-256 2caafb5001a9bd4d679bd135774ffa20c80bd06e8289c5d30bdc19c12dc6c203; version 0.3.74</li>
+                <li>QEMU proof at 100%, 125% and 150% on fresh installed 64 MiB disks: opened /vid.avi from Files at all three scales and from the Video library at all three scales; measured 15.0 fps; play, pause, stop, seek and one-frame step proved; double purple focus rings on library and stage; Player PNG and Player WAV (AC97 capture, 86,095 stereo frames, peak 11999, RMS 8476) re-run at 100%</li>
+                <li>Refusals proved in QEMU: codec at 100%/125%/150%, not AVI, damaged AVI and cut-short frame at 100%, and oversized 8,388,609-byte /big.avi refused with video file is too large (max 8 MiB)</li>
+                <li>Limits: Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers; no playlist, volume or resume position</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-73" data-app="os" data-version="0.3.73">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.73</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.73</span></div>
               <time datetime="2026-12-20">Dec 20, 2026</time>
             </div>
             <div class="timeline__body">
@@ -2542,6 +2580,7 @@
             <li>Read PDF pages are plain text only. Images are not drawn; a page with both text and an image adds a plain [images not shown] note. There is no page zoom, column reflow, link following or merged document export; pages stay separate and can be copied one page at a time.</li>
             <li>Scanned or image-only PDF pages are refused with no extractable text (image-only or scanned page). Encrypted PDFs, interactive form fields and bad files are refused with plain messages. PDF vertical fonts and CJK CMaps are refused. Base-14 font widths are approximate when a PDF has no /Widths. PDF limits: file 8 MiB, decoded stream 8 MiB, page text 256 KiB, 512 pages.</li>
             <li>Read session memory holds 8 books or PDFs per path in RAM and is cleared on reboot. The Read PDF page list does not remember a scroll position across close and reopen; it returns to the top of the saved page.</li>
+            <li>Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers. The confirmed frame budget is 15 fps (66 ms per frame). Video limits: 320x240, 8 MiB, 1200 frames and 1..15 fps; no playlist, volume or resume position. Refused files show plain messages for not an AVI file, unsupported codec, unsupported colour depth, too large, no video stream, bad frame rate, too many frames, cut frame, damaged AVI and video file over 8 MiB.</li>
         </ul>
       </section>
 

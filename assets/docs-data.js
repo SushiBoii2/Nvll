@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-20T12:49:43.751Z",
+  "generated": "2026-12-20T14:42:19.891Z",
   "apps": [
     {
       "id": "launcher",
@@ -12653,15 +12653,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.73.",
-      "version": "0.3.73",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.74.",
+      "version": "0.3.74",
       "size": "9.6 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.73.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.74.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12920,6 +12920,15 @@ window.NVLL_DOCS = {
               "Plain text must be up to 64 KiB. PDF pages are plain text only: there is no image drawing, no merged export, scanned pages are refused, encrypted and form PDFs are refused, vertical and CJK fonts are refused, and base-14 widths without /Widths are approximate."
             ],
             "anchor": "task-23"
+          },
+          {
+            "title": "Play a video file",
+            "steps": [
+              "Open Files, select a .avi file and press Enter, or open Video from the desktop, start menu or Launcher and pick a file in its library.",
+              "Space plays or pauses, S stops, Left and Right seek one second, comma and dot step one frame back or forward, Home and End jump to the first or last frame, and Tab switches the library and stage.",
+              "Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers. The confirmed frame budget is 15 fps (66 ms per frame). Files are capped at 320x240, 8 MiB, 1200 frames and 1..15 fps."
+            ],
+            "anchor": "task-24"
           }
         ]
       },
@@ -12934,8 +12943,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.72.iso is a bootable UEFI image, 9,951,232 bytes (9.5 MB), with SHA-256 96a45985668cd35fea9acb661407973c32c6be673d426da56cdb9dc188563d6d. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.72.iso."
+              "what": "nvll-os-0.3.74.iso is a bootable UEFI image, 10,035,200 bytes (9.6 MB), with SHA-256 2caafb5001a9bd4d679bd135774ffa20c80bd06e8289c5d30bdc19c12dc6c203. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.74.iso."
             },
             {
               "name": "Stable update manifest",
@@ -12955,7 +12964,7 @@ window.NVLL_DOCS = {
             {
               "name": "QEMU settings",
               "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.72.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.74.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
             },
             {
               "name": "Install to a disk",
@@ -13014,7 +13023,7 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Focus and raise a window",
-              "what": "Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are 12 window slots; Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once, each with its own state, while About, Settings, Compress, Read, Player and Launcher stay single-window. When all 12 slots are full, a new window shows the plain line no room for another window and the system keeps running.",
+              "what": "Keyboard input goes only to the focused window. The focused window has a purple title bar, an accent border and a filled square before its title. Click a window to focus and raise it. There are 12 window slots; Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once, each with its own state, while About, Settings, Compress, Read, Player, Video and Launcher stay single-window. When all 12 slots are full, a new window shows the plain line no room for another window and the system keeps running.",
               "how": "Click the window or its task bar button. Press Alt+Tab to cycle through visible windows."
             },
             {
@@ -13196,6 +13205,11 @@ window.NVLL_DOCS = {
               "name": "Player",
               "what": "Views PNG and BMP images and plays PCM WAV sound through the AC97 driver. Images are fitted inside the window and can be zoomed and panned. Caps: 1 MiB per image, 1024 pixels per side and 1,048,576 pixels. WAV must be PCM 8-bit or 16-bit, mono or stereo. Other files show open failed: not supported.",
               "how": "Open Player from the desktop, start menu or Launcher, or press Enter on a .png, .bmp or .wav file in Files."
+            },
+            {
+              "name": "Video",
+              "what": "Plays uncompressed 24-bit RGB AVI files from Files or its own library, in window kind 22 (720x450). The left library browses folders; the right stage draws frames with the OS's own fb_blit_rgb and fit up to 400%. The overlay shows time, duration, file fps, measured fps and state. Keys: Space play/pause, S or Esc stop, Left/Right seek 1 second, comma and dot step one frame back or forward, Home/End first or last frame, Tab library/stage, and Enter/Backspace/F5/R in the library. Double purple focus rings show on the focused library or stage at 100%, 125% and 150%; the palette stays monochrome with purple only for focus, selection and cursor. The confirmed frame budget is 15 fps (66 ms per frame). Limits, stated plainly: Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers. Files up to 320x240, 8 MiB, 1200 frames and 1..15 fps. There is no playlist, volume control or resume position. Plain refusals: not an AVI video file; unsupported video codec (only uncompressed RGB AVI plays); unsupported colour depth (only 24-bit RGB AVI plays); video is too large (max 320 x 240); no video stream in AVI file; unsupported frame rate (must be 1 to 15 fps); video has too many frames (max 1200); video frame is cut short; AVI file is damaged or has no video frames; video file is too large (max 8 MiB). Files Enter opens .avi, .mp4, .mkv, .mov, .webm and .m4v in Video.",
+              "how": "Open Files, select a video file and press Enter, or open Video from the desktop, start menu or Launcher, pick /vid.avi in the library and press Enter. Use Space, S, Left/Right, comma and dot; Tab switches panes."
             },
             {
               "name": "Browser",
@@ -13385,6 +13399,24 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-20",
+          "version": "0.3.74",
+          "title": "Video app",
+          "summary": "nvll OS 0.3.74 adds the Video app. Video opens uncompressed 24-bit RGB AVI files from Files or its own library, draws frames with the OS's own drawing, plays at a steady rate, and shows a small overlay with time and measured fps. Space plays or pauses, S stops, Left and Right seek one second, comma and dot step one frame, and Tab switches the library and stage. Double purple focus rings show at 100%, 125% and 150%. The confirmed frame budget is 15 fps (66 ms per frame). Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers; files cap at 320x240, 8 MiB, 1200 frames and 1..15 fps. Bad files show a plain message with the reason.",
+          "points": [
+            "New pure kernel module os/kernel/videoplay.nvl: AVI RIFF parser for uncompressed 24-bit BI_RGB frames, frame offset table, BGR to 0xRRGGBB conversion, fit percent up to 400%, plain refusal text and the play/pause/stop/seek/step state machine",
+            "Confirmed frame budget 15 fps (66 ms per frame); at most 320x240, 8 MiB, 1200 frames and 1..15 fps; files over 8 MiB are refused with video file is too large (max 8 MiB)",
+            "Video UI: window kind 22 (720x450), library browsing folders, stage drawing with fb_blit_rgb, overlay with time, duration, file fps, measured fps and state, Space/S/Left/Right/comma/dot/Home/End/Tab keys, double purple focus rings at 100%, 125% and 150%, monochrome palette with purple only for focus, selection and cursor",
+            "Files Enter opens .avi, .mp4, .mkv, .mov, .webm and .m4v in Video; desktop icon, start menu row, Launcher entry, task manager and speed names, session name video and nvll-video icon added",
+            "Plain refusals: not an AVI video file; unsupported video codec (only uncompressed RGB AVI plays); unsupported colour depth; video too large; no video stream; unsupported frame rate; too many frames; video frame is cut short; AVI file is damaged or has no video frames; video file is too large (max 8 MiB)",
+            "Tests: new tests/cases/106_video covers AVI parse, pixels, fit, refusals and the play state machine; updated app count tests; host suite 98 passed, 0 failed",
+            "Build: .nvl code lines 62,952; 3,468 functions; kernel 5,882,880 bytes compressed 1,209,500 bytes; ISO 10,035,200 bytes SHA-256 2caafb5001a9bd4d679bd135774ffa20c80bd06e8289c5d30bdc19c12dc6c203; version 0.3.74",
+            "QEMU proof at 100%, 125% and 150% on fresh installed 64 MiB disks: opened /vid.avi from Files at all three scales and from the Video library at all three scales; measured 15.0 fps; play, pause, stop, seek and one-frame step proved; double purple focus rings on library and stage; Player PNG and Player WAV (AC97 capture, 86,095 stereo frames, peak 11999, RMS 8476) re-run at 100%",
+            "Refusals proved in QEMU: codec at 100%/125%/150%, not AVI, damaged AVI and cut-short frame at 100%, and oversized 8,388,609-byte /big.avi refused with video file is too large (max 8 MiB)",
+            "Limits: Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers; no playlist, volume or resume position"
+          ]
+        },
         {
           "date": "2026-12-20",
           "version": "0.3.73",
@@ -14469,7 +14501,8 @@ window.NVLL_DOCS = {
         "Home recent files live in memory for the session only and are not restored after reboot.",
         "Read PDF pages are plain text only. Images are not drawn; a page with both text and an image adds a plain [images not shown] note. There is no page zoom, column reflow, link following or merged document export; pages stay separate and can be copied one page at a time.",
         "Scanned or image-only PDF pages are refused with no extractable text (image-only or scanned page). Encrypted PDFs, interactive form fields and bad files are refused with plain messages. PDF vertical fonts and CJK CMaps are refused. Base-14 font widths are approximate when a PDF has no /Widths. PDF limits: file 8 MiB, decoded stream 8 MiB, page text 256 KiB, 512 pages.",
-        "Read session memory holds 8 books or PDFs per path in RAM and is cleared on reboot. The Read PDF page list does not remember a scroll position across close and reopen; it returns to the top of the saved page."
+        "Read session memory holds 8 books or PDFs per path in RAM and is cleared on reboot. The Read PDF page list does not remember a scroll position across close and reopen; it returns to the top of the saved page.",
+        "Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers. The confirmed frame budget is 15 fps (66 ms per frame). Video limits: 320x240, 8 MiB, 1200 frames and 1..15 fps; no playlist, volume or resume position. Refused files show plain messages for not an AVI file, unsupported codec, unsupported colour depth, too large, no video stream, bad frame rate, too many frames, cut frame, damaged AVI and video file over 8 MiB."
       ]
     }
   ]
