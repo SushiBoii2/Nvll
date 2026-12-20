@@ -44,4 +44,12 @@ Does not work, stated plainly:
 
 The previous image is [nvll-os-0.3.72.iso](https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.72.iso).
 
-The update path from 0.3.72 to 0.3.73 is checked after publication and recorded here and in `docs/progress.md`.
+The update path from 0.3.72 to 0.3.73 was proved after publication on a fresh 64 MiB disk installed from the published 0.3.72 ISO, with `/keep73.txt` (59 bytes) added to its file system and network enabled:
+
+* Before the update, Terminal `about` showed `nvll OS 0.3.72` and `ls` showed `keep73.txt 59 bytes`.
+* `update check` printed `latest is 0.3.73, ISO 10014720 bytes` and `you have 0.3.72, latest is 0.3.73`.
+* `update download` fetched `https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.73.iso`, printed `hash matches the release manifest`, and saved `/nvll-0.3.73.iso, 10014720 bytes` with no stalls or resumes.
+* `update apply` read the manifest, printed `manifest says latest is 0.3.73, ISO 10014720 bytes`, hashed `/nvll-0.3.73.iso` again and printed `apply the new system is on the disk; the files are untouched. reboot to finish`.
+* A cold boot with no disc and no network showed `nvll OS 0.3.73` in the loader banner and `nvll OS 0.3.73` from Terminal `about`; `ls` still showed `keep73.txt 59 bytes` and `nvll-0.3.73.iso 10014720 bytes`. Host extraction confirmed `/keep73.txt` matched the original 59 bytes and the saved ISO SHA-256 matched the release manifest.
+
+Evidence: `docs/evidence/p68-0.3.73-update-*` (logs, screenshots and verify file). See M79 of `docs/progress.md`.
