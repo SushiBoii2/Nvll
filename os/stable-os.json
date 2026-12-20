@@ -1,7 +1,7 @@
 {
-  "version": "0.3.76",
-  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.76.iso",
-  "notes": "video-snap-lock-power",
-  "size": 10053632,
-  "sha256": "441880c3581af0d05254473462f1e8f659ee6ca1247f8a27f9a2dae4f96c9c8a"
+  "version": "0.3.77",
+  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.77.iso",
+  "size": 10063872,
+  "sha256": "ac7217c1f0464e8829a6a585406bd5251238d6c29f93752df3a2069f3c48d59b",
+  "notes": "lock-scale-idle-recovery"
 }

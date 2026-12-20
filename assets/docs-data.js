@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-20T18:41:21.905Z",
+  "generated": "2026-12-20T19:39:02.892Z",
   "apps": [
     {
       "id": "launcher",
@@ -12653,15 +12653,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.76.",
-      "version": "0.3.76",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.77.",
+      "version": "0.3.77",
       "size": "9.6 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.76.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.77.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12943,8 +12943,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.76.iso is a bootable UEFI image, 10,053,632 bytes (9.6 MB), with SHA-256 441880c3581af0d05254473462f1e8f659ee6ca1247f8a27f9a2dae4f96c9c8a. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.76.iso."
+              "what": "nvll-os-0.3.77.iso is a bootable UEFI image, 10,053,632 bytes (9.6 MB), with SHA-256 441880c3581af0d05254473462f1e8f659ee6ca1247f8a27f9a2dae4f96c9c8a. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.77.iso."
             },
             {
               "name": "Stable update manifest",
@@ -12964,7 +12964,7 @@ window.NVLL_DOCS = {
             {
               "name": "QEMU settings",
               "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.76.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.77.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
             },
             {
               "name": "Install to a disk",
@@ -13092,9 +13092,9 @@ window.NVLL_DOCS = {
               "how": "Settings, Display, Show notices, click On or Off."
             },
             {
-              "name": "Lock screen password",
-              "what": "Settings, Lock screen has a plain password field: click Set password, type 4 to 31 characters (shown as asterisks), then type it again. Change password and Remove password need the current password. Only a random 16-byte salt and a salted SHA-256 hash are stored in /lock.txt (header nvll-lock 1, salt= 32 hex chars, hash= 64 hex chars); the plain password is never saved, shown or logged. A wrong password is refused with plain text; the right one unlocks; Restart keeps the password. With no password set, Win+L only hides the screen. An optional Lock after 5 minutes idle setting turns on idle lock and is saved as lock_idle=1 in /settings.txt only when on; the default is off.",
-              "how": "Settings, Lock screen: click Set password, Change password or Remove password. For idle lock click On or Off beside Lock after 5 minutes idle."
+              "name": "Lock screen password, retry wait and recovery code",
+              "what": "Settings, Lock screen has a plain password field: click Set password, type 4 to 31 characters (shown as asterisks), then type it again. Change password and Remove password need the current password. Only a random 16-byte salt and a salted SHA-256 hash are stored in /lock.txt (header nvll-lock 1, salt= 32 hex chars, hash= 64 hex chars); the plain password is never saved, shown or logged. Setting or changing the password shows a one-time recovery code of 12 lowercase hex characters in 4-4-4 groups; only its random 16-byte salt (rsalt= 32 hex chars) and salted SHA-256 hash (rhash= 64 hex chars) are stored in /lock.txt, never the plain code. A wrong password is refused with plain text; after 3 wrong tries the lock screen waits 30 seconds and shows the remaining seconds on screen, blocking input during the wait. The lock screen has a Forgot password button: it takes the recovery code, refuses a wrong code plainly with \"Wrong recovery code\", and lets the user set a new password and get a new one-time code. With no password set, Win+L only hides the screen. An optional Lock after 5 minutes idle setting turns on idle lock and is saved as lock_idle=1 in /settings.txt only when on; the default is off. Older 0.3.76 /lock.txt files load with no recovery code until the password is changed or New recovery code is used.",
+              "how": "Settings, Lock screen: click Set password, Change password or Remove password. For idle lock click On or Off beside Lock after 5 minutes idle. On the lock screen click Forgot password or press Tab then Enter. When an older /lock.txt has no recovery hash, click New recovery code after entering the current password."
             },
             {
               "name": "Time zone",
@@ -13399,6 +13399,22 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "version": "0.3.77",
+          "date": "2026-12-20",
+          "title": "Lock and power at 125%/150%, real 5-minute idle lock, retry delay and recovery code",
+          "summary": "nvll OS 0.3.77 makes the lock screen and Power menu solid at 125% and 150%, waits out the real 5-minute idle lock in QEMU, and adds password safety. The lock screen layout fits fully at both scales with Forgot password visible; Win+L locks, a wrong password is refused, and the right one unlocks at 125% and 150%. Restart restores the desktops, windows and files, and Shut down exits cleanly with /session.txt cleared, at both scales. The real 5-minute idle lock was waited out at 100% with no input; the serial log printed lock idle 306488 ms waited 300000 ms and screenshots showed the desktop unlocked just before 5 minutes and the lock screen after. After 3 wrong passwords the lock screen waits 30 seconds and shows the remaining seconds. A one-time 12-hex recovery code is shown when a password is set, stored only as a salted SHA-256 hash in /lock.txt; Forgot password accepts it, refuses a wrong code plainly, lets the user set a new password and shows a new code. The 0.3.76 to 0.3.77 update path is proved at 150%.",
+          "points": [
+            "Lock and power at 125% and 150%: fresh installed 0.3.77 disks with scale=125 or scale=150 and a password. Boot started locked and the lock screen fit inside 1024x768 with the Forgot password button and footer full; a wrong password was refused, the right one unlocked, and Win+L relocked with Tab reaching Forgot password. Start menu Restart rebooted to 0.3.77 (two boot banners) and restored desktop 2 (Terminal) and desktop 1 (Files and Terminal); Start menu Shut down exited QEMU rc 0, cleared /session.txt, and kept /keep125.txt, /desk2.txt and /shut125.txt (125%) or /keep150.txt, /desk2.txt and /shut150.txt (150%).",
+            "Real 5-minute idle lock: fresh installed 100% disk with lock_idle=1 and password idlepass; unlocked once, then no input. Serial log: lock idle 306488 ms waited 300000 ms. Screenshots at 19:30:28, 19:30:34 and 19:30:37 showed the desktop unlocked; 19:30:39 and 19:30:42 showed the lock screen, proving it did not lock early.",
+            "Retry wait: after 3 wrong passwords the lock screen shows Too many wrong tries. Wait N seconds... with remaining seconds (29 and 27 captured), refuses the right password during the wait (Wait 21 captured), and unlocks after the wait ends. The wait is RAM-only and resets on lock, unlock or expiry.",
+            "Recovery code: setting password swordfish in Settings showed one-time code 1cd3 55b8 39c0; /lock.txt was 230 bytes with salt/hash/rsalt/rhash and no plain password or code. Win+L, Forgot password: wrong code deadbeefdead refused with Wrong recovery code; right code accepted; new password newpass1 typed twice; new code 1930 9e8e df84 shown once and Enter unlocked. Old password was refused and new password unlocked; /lock.txt hashes verify newpass1 and 19309e8edf84 only.",
+            "Host tests: 103 passed, 0 failed, including 86_lock updated for the lock screen and new 110_lock_retry and 111_lock_recovery.",
+            "Build: .nvl code lines 64,377; 3,551 functions; kernel 6,002,688 bytes compressed 1,237,076 bytes; ISO 10,063,872 bytes SHA-256 ac7217c1f0464e8829a6a585406bd5251238d6c29f93752df3a2069f3c48d59b; version 0.3.77 in ver.nvl, kernelboot.nvl, desktop.nvl and browserfetch.nvl.",
+            "Limits: QEMU OVMF at 1024x768 only; idle lock, retry wait and recovery code flow proved at 100%, lock/power proved at 125% and 150%, recovery screens also checked at 150%; 125% recovery/error layout and idle lock at 125%/150% not proved; retry wait is RAM-only; old 0.3.76 /lock.txt files have no recovery until changed; VirtualBox and real hardware were not tested.",
+            "Update path from 0.3.76 to 0.3.77 at 150% recorded in the release notes."
+          ]
+        },
         {
           "date": "2026-12-20",
           "version": "0.3.76",
@@ -14531,7 +14547,7 @@ window.NVLL_DOCS = {
         "Update download and apply were not re-run on every release. The latest proven end-to-end paths include 0.3.43 to 0.3.64, 0.3.62 to 0.3.64, 0.3.73 to 0.3.74, 0.3.74 to 0.3.75 and 0.3.75 to 0.3.76 (at 125% and at 100%); older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart because it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.",
         "Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.",
         "No accounts, no cloud sync, no legacy BIOS boot (UEFI only). Sound is PC speaker blips plus PCM WAV playback through AC97; the blips have no volume control and only one tone plays at a time.",
-        "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU.",
+        "The 5-minute idle lock was waited out in QEMU at 100% only (exactly 300,000 ms; serial log lock idle 306488 ms waited 300000 ms); idle lock at 125% and 150% was not waited out. The retry wait and recovery code flow were proved in QEMU at 100% and their layout at 150%; a lock screen error or recovery code at 125% was not shown. The 30-second retry wait is kept in RAM only and resets when the screen locks or unlocks.",
         "Trash items live under /trash on the same disk and take disk space until emptied; there is no automatic cleanup or Trash size limit beyond the disk. Restore never overwrites an existing name, and Trash is not encrypted or hidden from Terminal commands.",
         "Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows.",
         "Home recent files live in memory for the session only and are not restored after reboot.",
@@ -14539,9 +14555,9 @@ window.NVLL_DOCS = {
         "Scanned or image-only PDF pages are refused with no extractable text (image-only or scanned page). Encrypted PDFs, interactive form fields and bad files are refused with plain messages. PDF vertical fonts and CJK CMaps are refused. Base-14 font widths are approximate when a PDF has no /Widths. PDF limits: file 8 MiB, decoded stream 8 MiB, page text 256 KiB, 512 pages.",
         "Read session memory holds 8 books or PDFs per path in RAM and is cleared on reboot. The Read PDF page list does not remember a scroll position across close and reopen; it returns to the top of the saved page.",
         "Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers. The confirmed frame budget is 15 fps (66 ms per frame). Video limits: 320x240, 8 MiB, 1200 frames and 1..15 fps; no playlist, volume or resume position. Refused files show plain messages for not an AVI file, unsupported codec, unsupported colour depth, too large, no video stream, bad frame rate, too many frames, cut frame, damaged AVI and video file over 8 MiB.",
-        "Video in 0.3.76: os/kernel/videolayout.nvl adds a responsive layout. A half-width Video window at 100%, 125% and 150% keeps the time/duration/fps overlay and bottom status bar fully inside, and frames keep advancing on left and right halves; at 100% the library stays 140 px wide, at 125% and 150% it hides under 440 px wide app area, and the bottom bar switches to the short hint. At 150% a single full-width Video window now fits with a one-line overlay. Up to two Video windows can still be open at once. Video still plays uncompressed 24-bit RGB AVI only (max 320x240, 8 MiB, 1200 frames, 1..15 fps), with no audio, no compressed codecs, no other containers, and no playlist, volume or resume position.",
+        "Lock and power in 0.3.77: the lock screen fits at 125% and 150% with the Forgot password button, countdown, recovery prompt and footer inside 1024x768, and Win+L lock, wrong-password refusal, unlock, Restart with session restore and Shut down were proved at both scales. The real 5-minute idle lock was waited out at 100%: the serial log printed lock idle 306488 ms waited 300000 ms, screenshots at 19:30:28, 19:30:34 and 19:30:37 showed the desktop still unlocked, and 19:30:39 and 19:30:42 showed the lock screen. After 3 wrong passwords the lock screen waits 30 seconds with the remaining seconds; a recovery code of 12 lowercase hex characters is shown once, stored only as rsalt= and rhash= in /lock.txt, and Forgot password accepts the right code, refuses a wrong code plainly, and sets a new password with a new code. Older 0.3.76 /lock.txt files have no recovery code until changed.",
         "Shortcuts sheet: Settings section 7 Shortcuts is a reference list of 138 shortcuts in 9 groups (147 display rows). The host test 107_shortcuts checks each listed key code against its handler region; not every row was pressed in QEMU. Up/Down, PgUp/PgDn and Home/End scroll the sheet and Esc closes it.",
-        "In 0.3.76 the QEMU Video layout proof ran at 1024x768 with OVMF at 100%, 125% and 150%; other resolutions were not tested. Power menu and command palette Restart/Shut down were proved at 100% only. Lock screen password was proved at 100% only; the 5-minute idle lock timeout was still not waited out. The lock password has no recovery and no retry delay. Files Enter on a .txt still opens Editor; V opens a read-only view in Read."
+        "In 0.3.77 the lock and power proofs ran at 125% and 150%; the idle lock, retry wait and recovery code flow ran at 100%, with recovery screen layout also checked at 150%. QEMU with OVMF at 1024x768 is the only proof target; VirtualBox and real hardware were not tested. The retry wait is RAM-only and not saved across reboot. No Wi-Fi and no wireless adapter driver; no accounts, cloud sync or legacy BIOS boot."
       ]
     }
   ]
