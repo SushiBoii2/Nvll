@@ -138,6 +138,8 @@ const requiredTerms = [
   "stable-os.json",
   "nvll-os-0.3.74.iso",
   "videoplay.nvl",
+  "0.3.73 to 0.3.74",
+  "keep74.txt",
   "Play a video file",
   "uncompressed 24-bit RGB AVI only",
   "no audio",

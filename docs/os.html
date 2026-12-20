@@ -1102,6 +1102,7 @@
                 <li>QEMU proof at 100%, 125% and 150% on fresh installed 64 MiB disks: opened /vid.avi from Files at all three scales and from the Video library at all three scales; measured 15.0 fps; play, pause, stop, seek and one-frame step proved; double purple focus rings on library and stage; Player PNG and Player WAV (AC97 capture, 86,095 stereo frames, peak 11999, RMS 8476) re-run at 100%</li>
                 <li>Refusals proved in QEMU: codec at 100%/125%/150%, not AVI, damaged AVI and cut-short frame at 100%, and oversized 8,388,609-byte /big.avi refused with video file is too large (max 8 MiB)</li>
                 <li>Limits: Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers; no playlist, volume or resume position</li>
+                <li>Update path proved in QEMU with e1000: installed 0.3.73 from the published ISO, wrote /keep74.txt, ran update check, update download (10035200 bytes, SHA-256 2caafb5001a9bd4d679bd135774ffa20c80bd06e8289c5d30bdc19c12dc6c203 matched manifest), update apply (NVLL.NEW 1209500 bytes verified and swapped), then cold booted 0.3.74 with no ISO or network; about showed 0.3.74 with 62,952 .nvl lines and keep74.txt and nvll-0.3.74.iso survived</li>
               </ul>
             </div>
           </li>
@@ -2570,7 +2571,7 @@
             <li>nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.</li>
             <li>The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.</li>
             <li>NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.</li>
-            <li>Update download and apply were not re-run on every release. The latest proven end-to-end paths are 0.3.43 to 0.3.64 and 0.3.62 to 0.3.64; older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart because it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.</li>
+            <li>Update download and apply were not re-run on every release. The latest proven end-to-end paths include 0.3.43 to 0.3.64, 0.3.62 to 0.3.64 and 0.3.73 to 0.3.74; older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart because it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.</li>
             <li>Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.</li>
             <li>No accounts, no cloud sync, no legacy BIOS boot (UEFI only). Sound is PC speaker blips plus PCM WAV playback through AC97; the blips have no volume control and only one tone plays at a time.</li>
             <li>The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU.</li>

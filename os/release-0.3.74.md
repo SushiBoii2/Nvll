@@ -39,4 +39,12 @@ Does not work, stated plainly:
 
 ## Update path from 0.3.73
 
-The update path from the published 0.3.73 ISO to 0.3.74 is proved after publication and recorded in the following site commit.
+The update path from the published 0.3.73 ISO to 0.3.74 is proved in QEMU with OVMF and an e1000 card.
+
+1. Installed 0.3.73 from the published ISO (10,014,720 bytes, SHA-256 `1d2844b6652fe0040dc0ae2b2bb89b45dbb68424d5c39ab08d63ae30416cfbea`) onto a fresh 64 MiB disk, then wrote `/keep74.txt` (66 bytes, SHA-256 `b484899839c7815c551a67e733ec4d52c06ff27bc4f6c36f34f9334d73dbd84a`).
+2. Booted the installed 0.3.73 disk with no ISO. `about` showed `nvll OS 0.3.73` with 61,796 `.nvl` code lines and `ls` showed `/keep74.txt`. `update check` read `os/stable-os.json` and reported `you have 0.3.73, latest is 0.3.74` (ISO 10,035,200 bytes).
+3. `update download` fetched `nvll-os-0.3.74.iso`, checked its SHA-256 `2caafb5001a9bd4d679bd135774ffa20c80bd06e8289c5d30bdc19c12dc6c203` against the manifest, printed `update hash matches the release manifest`, saved `/nvll-0.3.74.iso` (10,035,200 bytes) and printed `verified /nvll-0.3.74.iso for 0.3.74`.
+4. Booted the same disk and ran `update apply`. It read the manifest again, hashed `/nvll-0.3.74.iso` again (`sha256 ... ok`), backed up the old kernel to `NVLL.OLD` (1,187,842 bytes) and the old loader to `BOOTX64.OLD` (56,320 bytes), wrote `NVLL.NEW` (1,209,500 bytes), verified it on disk, and swapped it in (`apply the new system is on the disk; the files are untouched; reboot to finish`).
+5. Booted the disk with no ISO and no network card. `about` showed `nvll OS 0.3.74` with 62,952 `.nvl` code lines, and `ls` still showed `/keep74.txt` and `/nvll-0.3.74.iso`. On the host, `/keep74.txt` matched the original bytes and SHA-256, and `/nvll-0.3.74.iso` matched the manifest and the live site ISO SHA-256 `2caafb5001a9bd4d679bd135774ffa20c80bd06e8289c5d30bdc19c12dc6c203`.
+
+Evidence: `docs/evidence/p70-0.3.74-update-*`.
