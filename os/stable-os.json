@@ -1,7 +1,7 @@
 {
-  "version": "0.3.77",
-  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.77.iso",
-  "size": 10063872,
-  "sha256": "ac7217c1f0464e8829a6a585406bd5251238d6c29f93752df3a2069f3c48d59b",
-  "notes": "lock-scale-idle-recovery"
+  "version": "0.3.78",
+  "url": "https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.78.iso",
+  "size": 10067968,
+  "sha256": "6da0f60b27c9b95a2fbe3e65a0834c0876961954553a9265846eabe95d77cb2e",
+  "notes": "boot-update-recovery-growing-wait"
 }

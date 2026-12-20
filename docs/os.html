@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.77.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.78.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,11 +63,11 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.77.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.78.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.77</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.78</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.77</span>
-          <h3>nvll OS 0.3.77 — Lock and power at 125%/150%, real 5-minute idle lock, retry delay and recovery code</h3>
+          <span class="micro">Latest stable · v0.3.78</span>
+          <h3>nvll OS 0.3.78 — Boot update recovery, growing password wait, and lock gaps closed at 125%/150%</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>ac7217c1f0464e8829a6a585406bd5251238d6c29f93752df3a2069f3c48d59b</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.77.iso" download>Download ISO (9.6 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.77.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>6da0f60b27c9b95a2fbe3e65a0834c0876961954553a9265846eabe95d77cb2e</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.78.iso" download>Download ISO (9.6 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.78.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.77.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.78.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -212,7 +212,7 @@
             <ol class="docs-steps">
               <li>Connect the network card (Intel PRO/1000 MT Desktop in VirtualBox, or e1000 in QEMU). Open Terminal and run update check. It prints your version and the latest version on the public site.</li>
               <li>Run update download. It fetches the ISO and compares its SHA-256 with stable-os.json. A bad or missing hash is refused with a plain message.</li>
-              <li>Run update apply. It may run now or after a restart: if the in-memory verified marker is gone, update apply reads the manifest again, finds the downloaded image, and checks its size and SHA-256 before writing. It then hashes the image again, writes a backup, writes and verifies the new kernel, swaps it in and leaves user files untouched.</li>
+              <li>Run update apply. It may run now or after a restart: if the in-memory verified marker is gone, update apply reads the manifest again, finds the downloaded image, and checks its size and SHA-256 before writing. It then hashes the image again, writes a backup, writes and verifies the new kernel, stages the boot loader for later updates, swaps the kernel and hash in and leaves user files untouched.</li>
               <li>Reboot to finish. If the apply was cut short or the new kernel fails its check, the loader starts the old kernel and shows a plain fallback line at the top of the desktop.</li>
             </ol>
           </article>
@@ -426,9 +426,9 @@
           </li>
           <li class="docs-fn" id="fn-os-2">
             <h4 class="docs-fn__name">Download the ISO</h4>
-            <p class="docs-fn__what">nvll-os-0.3.77.iso is a bootable UEFI image, 10,053,632 bytes (9.6 MB), with SHA-256 441880c3581af0d05254473462f1e8f659ee6ca1247f8a27f9a2dae4f96c9c8a. It is not a Windows installer. Do not double-click it in Windows.</p>
+            <p class="docs-fn__what">nvll-os-0.3.78.iso is a bootable UEFI image, 10,067,968 bytes (9.6 MB), with SHA-256 6da0f60b27c9b95a2fbe3e65a0834c0876961954553a9265846eabe95d77cb2e. It is not a Windows installer. Do not double-click it in Windows.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.77.iso.</dd></div>
+              <div><dt>How</dt><dd>Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.78.iso.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-3">
@@ -456,7 +456,7 @@
             <h4 class="docs-fn__name">QEMU settings</h4>
             <p class="docs-fn__what">The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.77.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
+              <div><dt>How</dt><dd>Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.78.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-7">
@@ -638,7 +638,7 @@
           </li>
           <li class="docs-fn" id="fn-os-30">
             <h4 class="docs-fn__name">Lock screen password, retry wait and recovery code</h4>
-            <p class="docs-fn__what">Settings, Lock screen has a plain password field: click Set password, type 4 to 31 characters (shown as asterisks), then type it again. Change password and Remove password need the current password. Only a random 16-byte salt and a salted SHA-256 hash are stored in /lock.txt (header nvll-lock 1, salt= 32 hex chars, hash= 64 hex chars); the plain password is never saved, shown or logged. Setting or changing the password shows a one-time recovery code of 12 lowercase hex characters in 4-4-4 groups; only its random 16-byte salt (rsalt= 32 hex chars) and salted SHA-256 hash (rhash= 64 hex chars) are stored in /lock.txt, never the plain code. A wrong password is refused with plain text; after 3 wrong tries the lock screen waits 30 seconds and shows the remaining seconds on screen, blocking input during the wait. The lock screen has a Forgot password button: it takes the recovery code, refuses a wrong code plainly with &quot;Wrong recovery code&quot;, and lets the user set a new password and get a new one-time code. With no password set, Win+L only hides the screen. An optional Lock after 5 minutes idle setting turns on idle lock and is saved as lock_idle=1 in /settings.txt only when on; the default is off. Older 0.3.76 /lock.txt files load with no recovery code until the password is changed or New recovery code is used.</p>
+            <p class="docs-fn__what">Settings, Lock screen has a plain password field: click Set password, type 4 to 31 characters (shown as asterisks), then type it again. Change password and Remove password need the current password. Only a random 16-byte salt and a salted SHA-256 hash are stored in /lock.txt (header nvll-lock 1, salt= 32 hex chars, hash= 64 hex chars); the plain password is never saved, shown or logged. Setting or changing the password shows a one-time recovery code of 12 lowercase hex characters in 4-4-4 groups; only its random 16-byte salt (rsalt= 32 hex chars) and salted SHA-256 hash (rhash= 64 hex chars) are stored in /lock.txt, never the plain code. A wrong password is refused with plain text. The first three wrong tries have no wait; then the wait grows: 30 seconds, 60 seconds, 120 seconds, and stays at 120 seconds. The remaining seconds count down on screen and input is blocked during the wait. The wait and wrong count are kept in RAM only: a right password, a recovery-code reset or a reboot clears them; waiting out a wait keeps the count. The lock screen has a Forgot password button: it takes the recovery code, refuses a wrong code plainly with &quot;Wrong recovery code&quot;, and lets the user set a new password and get a new one-time code. With no password set, Win+L only hides the screen. An optional Lock after 5 minutes idle setting turns on idle lock and is saved as lock_idle=1 in /settings.txt only when on; the default is off. Older 0.3.76 /lock.txt files load with no recovery code until the password is changed or New recovery code is used.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Settings, Lock screen: click Set password, Change password or Remove password. For idle lock click On or Off beside Lock after 5 minutes idle. On the lock screen click Forgot password or press Tab then Enter. When an older /lock.txt has no recovery hash, click New recovery code after entering the current password.</dd></div>
             </dl>
@@ -935,21 +935,21 @@
           </li>
           <li class="docs-fn" id="fn-os-69">
             <h4 class="docs-fn__name">update apply</h4>
-            <p class="docs-fn__what">Rechecks the downloaded image before writing: after a restart the in-memory verified marker is gone, so apply reads the release manifest again over HTTPS, finds /nvll-&lt;version&gt;.iso and requires the manifest size, the manifest SHA-256 and a newer version. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, then swaps NVLL.NEW into NVLL.KER and NVLLN.SHA into NVLL.SHA, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses a missing file, bad size, bad hash, an older image, no network or an unknown clock, with a plain line and without writing. The update command checks, downloads, verifies and offers to apply in one flow.</p>
+            <p class="docs-fn__what">Rechecks the downloaded image before writing: after a restart the in-memory verified marker is gone, so apply reads the release manifest again over HTTPS, finds /nvll-&lt;version&gt;.iso and requires the manifest size, the manifest SHA-256 and a newer version. It writes marker NVLL.FLG, backs up the old kernel, hash and loader as NVLL.OLD, NVLLO.SHA and BOOTX64.OLD, writes the new kernel as NVLL.NEW, verifies NVLL.NEW against NVLL.SHA on disk, stages the new boot loader as BOOTX64.NEW, then swaps NVLL.NEW into NVLL.KER, NVLLN.SHA into NVLL.SHA and BOOTX64.NEW into BOOTX64.EFI, and deletes the marker. It prints apply the new system is on the disk; the files are untouched and reboot to finish. It refuses a missing file, bad size, bad hash, an older image, no network or an unknown clock, with a plain line and without writing. The update command checks, downloads, verifies and offers to apply in one flow.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Open Terminal and type update apply, now or after a restart, then reboot. The command update runs the whole flow.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-70">
             <h4 class="docs-fn__name">Backup and fallback</h4>
-            <p class="docs-fn__what">The loader is a small stable stub that checks NVLL.KER against NVLL.SHA before starting the kernel. If the kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG or a temp file remains from a cut-short apply, it starts the old kernel and shows last update incomplete: old version is running. The line is printed on firmware console, COM1 and at the top of the desktop. A clean boot deletes the marker. Rerun update check, update download and update apply to finish.</p>
+            <p class="docs-fn__what">The loader checks NVLL.KER against NVLL.SHA before starting the kernel. If the current kernel is missing or the hash fails, it starts NVLL.OLD and shows last update failed: old version is running. If NVLL.FLG, NVLL.NEW, NVLLN.SHA or a temp file remains from a cut-short apply, and NVLL.NEW still matches the hash in NVLLN.SHA, the loader finishes the swap on that boot, starts the new kernel and shows last update finished: new version is running. If the new kernel is missing or fails its hash, it drops NVLL.NEW and NVLLN.SHA, clears the flag, boots the old version and shows last update failed: old version is running. A clean boot deletes the marker. Rerun update check, update download and update apply to finish an update only after a failure; a finished swap lands on the new version.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Read the line at the top of the desktop or on the console. Reboot and run the update again after an incomplete apply.</dd></div>
+              <div><dt>How</dt><dd>Read the line at the top of the desktop or on the console. If it says the update finished, the new version is running. If it says the update failed, reboot and run the update again.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-71">
             <h4 class="docs-fn__name">Update messages</h4>
-            <p class="docs-fn__what">Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; and the loader lines last update failed: old version is running and last update incomplete: old version is running.</p>
+            <p class="docs-fn__what">Plain messages in Terminal: manifest ... latest is X, ISO N bytes; update you have X, latest is Y; update up to date: you have X, latest is X; update hash matches the release manifest; update failed: bad hash; apply no verified image: run update download first; apply the verified file is gone: run update download again; and the loader lines last update failed: old version is running, last update finished: new version is running and last update incomplete: old version is running.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Read the Terminal output or the line at the top of the desktop.</dd></div>
             </dl>
@@ -1013,7 +1013,7 @@
           </li>
           <li class="docs-fn" id="fn-os-79">
             <h4 class="docs-fn__name">Tested and untested paths</h4>
-            <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end on installed disks from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43, and on the current release from 0.3.43 to 0.3.64, 0.3.62 to 0.3.64, 0.3.73 to 0.3.74, 0.3.74 to 0.3.75, 0.3.75 to 0.3.76 and 0.3.76 to 0.3.77 (at 150%). Older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart: it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download. Update download and apply were not re-run for 0.3.66; the latest proven update paths end at 0.3.64.</p>
+            <p class="docs-fn__what">QEMU with OVMF is the tested path. The VirtualBox steps are written but not tested here for the current builds; the owner booted 0.1.0 on VirtualBox 7.2.18 with EFI on and 256 MB. The 1280x800 firmware fallback is proven with a test build that skips 1024x768 in QEMU OVMF, not on a real machine whose firmware omits the mode. NTP proof used a local NTP responder because the build sandbox blocked outbound UDP 123, so a live public NTP server was not contacted. Update download/apply was proven end-to-end on installed disks from 0.3.39 to 0.3.41, from 0.3.41 to 0.3.43, and on the current release from 0.3.43 to 0.3.64, 0.3.62 to 0.3.64, 0.3.73 to 0.3.74, 0.3.74 to 0.3.75, 0.3.75 to 0.3.76 and 0.3.76 to 0.3.77 (at 150%) and 0.3.77 to 0.3.78 (at 125%). Older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart: it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download. Update download and apply were not re-run for 0.3.66; the latest proven update paths end at 0.3.64.</p>
             <dl class="docs-fn__meta">
               <div><dt>How</dt><dd>Use the tested QEMU path for the most proven setup, and treat VirtualBox and real-hardware fallbacks as untested.</dd></div>
             </dl>
@@ -1078,22 +1078,41 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.77, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.78, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-78" data-app="os" data-version="0.3.78">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.78</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-20">Dec 20, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Boot update recovery, growing password wait, and lock gaps closed at 125%/150%</h3>
+              <p>nvll OS 0.3.78 finishes an interrupted update at boot, makes the wrong-password wait grow, and closes the last lock gaps at scale. If a cut leaves NVLL.NEW and NVLLN.SHA on disk matching, the loader finishes the swap on that boot, starts the new version and says last update finished: new version is running; if the new kernel is missing or fails its hash, it drops the temp files, clears the flag, boots the old version and says last update failed: old version is running. The first three wrong passwords have no wait; then the wait grows 30, 60, 120 seconds and stays at 120 seconds, with the countdown on screen. The 5-minute idle lock was waited out at 125% and 150%, and the recovery-code screen with countdown was shown at 125%. Host suite: 105 passed.</p>
+              <ul class="timeline__points">
+                <li>Boot update recovery in the loader: with NVLL.NEW and NVLLN.SHA on disk and the hash matching, the loader swaps kernel and hash, deletes NVLL.NEW/NVLLN.SHA, boots the new version and shows last update finished: new version is running. With NVLL.NEW missing or failing its hash it drops NVLL.NEW, NVLLN.SHA and BOOTX64.NEW, clears NVLL.FLG, boots NVLL.OLD (or current) and shows last update failed: old version is running. Host tests 112_update_boot cover both decisions; QEMU killed the guest at the swap point, then booted 0.3.78 with files kept, and both failure paths booted the old 0.3.77 with the failed line.</li>
+                <li>Growing wrong-password wait: first three wrong passwords or recovery codes have no wait; then the lock screen waits 30 s, 60 s, 120 s and stays at 120 s until a right password, a recovery-code reset or a reboot. Waiting out a wait keeps the count; the countdown still shows on screen. The wait and count are RAM-only, so a reboot clears them. Host test 113_lock_wait_grow covers the schedule; QEMU screens at 100%, 125% and 150% show Wait 30/29, and at 125% the growth run shows Wait 60, Wait 120 and Wait 120 again.</li>
+                <li>Lock gaps at scale: real 5-minute idle lock waited out in QEMU at 125% (serial lock idle 306177 ms waited 300,000 ms; unlocked screenshot 20:35:08, locked 20:35:33) and 150% (lock idle 306577 ms waited 300,000 ms; unlocked 20:35:10, locked 20:35:35); recovery-code screen and countdown shown at 125% (Wait 29 then 27).</li>
+                <li>Host tests: 105 passed, 0 failed, including updated 110_lock_retry and 111_lock_recovery and new 112_update_boot and 113_lock_wait_grow.</li>
+                <li>Build: .nvl code lines 64,455; 3,553 functions; kernel 6,004,224 bytes compressed 1,237,385 bytes; ISO 10,067,968 bytes SHA-256 6da0f60b27c9b95a2fbe3e65a0834c0876961954553a9265846eabe95d77cb2e; version 0.3.78 in ver.nvl, kernelboot.nvl, desktop.nvl and browserfetch.nvl.</li>
+                <li>Limits: QEMU OVMF 1024x768 only; update-recovery QEMU proof used a 0.3.77 disk with the 0.3.78 loader in place (a disk updated from 0.3.77 keeps the old loader for that update; 0.3.78 stages the loader for later updates); the wait is RAM-only and a reboot clears it; old 0.3.76 /lock.txt files have no recovery until changed; VirtualBox and real hardware were not tested.</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-77" data-app="os" data-version="0.3.77">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.77</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.77</span></div>
               <time datetime="2026-12-20">Dec 20, 2026</time>
             </div>
             <div class="timeline__body">
               <h3 class="timeline__title">Lock and power at 125%/150%, real 5-minute idle lock, retry delay and recovery code</h3>
-              <p>nvll OS 0.3.77 makes the lock screen and Power menu solid at 125% and 150%, waits out the real 5-minute idle lock in QEMU, and adds password safety. The lock screen layout fits fully at both scales with Forgot password visible; Win+L locks, a wrong password is refused, and the right one unlocks at 125% and 150%. Restart restores the desktops, windows and files, and Shut down exits cleanly with /session.txt cleared, at both scales. The real 5-minute idle lock was waited out at 100% with no input; the serial log printed lock idle 306488 ms waited 300000 ms and screenshots showed the desktop unlocked just before 5 minutes and the lock screen after. After 3 wrong passwords the lock screen waits 30 seconds and shows the remaining seconds. A one-time 12-hex recovery code is shown when a password is set, stored only as a salted SHA-256 hash in /lock.txt; Forgot password accepts it, refuses a wrong code plainly, lets the user set a new password and shows a new code. The 0.3.76 to 0.3.77 update path is proved at 150%.</p>
+              <p>nvll OS 0.3.77 makes the lock screen and Power menu solid at 125% and 150%, waits out the real 5-minute idle lock in QEMU, and adds password safety. The lock screen layout fits fully at both scales with Forgot password visible; Win+L locks, a wrong password is refused, and the right one unlocks at 125% and 150%. Restart restores the desktops, windows and files, and Shut down exits cleanly with /session.txt cleared, at both scales. The real 5-minute idle lock was waited out at 100% with no input; the serial log printed lock idle 306488 ms waited 300,000 ms and screenshots showed the desktop unlocked just before 5 minutes and the lock screen after. After 3 wrong passwords the lock screen waits 30 seconds and shows the remaining seconds. A one-time 12-hex recovery code is shown when a password is set, stored only as a salted SHA-256 hash in /lock.txt; Forgot password accepts it, refuses a wrong code plainly, lets the user set a new password and shows a new code. The 0.3.76 to 0.3.77 update path is proved at 150%.</p>
               <ul class="timeline__points">
                 <li>Lock and power at 125% and 150%: fresh installed 0.3.77 disks with scale=125 or scale=150 and a password. Boot started locked and the lock screen fit inside 1024x768 with the Forgot password button and footer full; a wrong password was refused, the right one unlocked, and Win+L relocked with Tab reaching Forgot password. Start menu Restart rebooted to 0.3.77 (two boot banners) and restored desktop 2 (Terminal) and desktop 1 (Files and Terminal); Start menu Shut down exited QEMU rc 0, cleared /session.txt, and kept /keep125.txt, /desk2.txt and /shut125.txt (125%) or /keep150.txt, /desk2.txt and /shut150.txt (150%).</li>
-                <li>Real 5-minute idle lock: fresh installed 100% disk with lock_idle=1 and password idlepass; unlocked once, then no input. Serial log: lock idle 306488 ms waited 300000 ms. Screenshots at 19:30:28, 19:30:34 and 19:30:37 showed the desktop unlocked; 19:30:39 and 19:30:42 showed the lock screen, proving it did not lock early.</li>
+                <li>Real 5-minute idle lock: fresh installed 100% disk with lock_idle=1 and password idlepass; unlocked once, then no input. Serial log: lock idle 306488 ms waited 300,000 ms. Screenshots at 19:30:28, 19:30:34 and 19:30:37 showed the desktop unlocked; 19:30:39 and 19:30:42 showed the lock screen, proving it did not lock early.</li>
                 <li>Retry wait: after 3 wrong passwords the lock screen shows Too many wrong tries. Wait N seconds... with remaining seconds (29 and 27 captured), refuses the right password during the wait (Wait 21 captured), and unlocks after the wait ends. The wait is RAM-only and resets on lock, unlock or expiry.</li>
                 <li>Recovery code: setting password swordfish in Settings showed one-time code 1cd3 55b8 39c0; /lock.txt was 230 bytes with salt/hash/rsalt/rhash and no plain password or code. Win+L, Forgot password: wrong code deadbeefdead refused with Wrong recovery code; right code accepted; new password newpass1 typed twice; new code 1930 9e8e df84 shown once and Enter unlocked. Old password was refused and new password unlocked; /lock.txt hashes verify newpass1 and 19309e8edf84 only.</li>
                 <li>Host tests: 103 passed, 0 failed, including 86_lock updated for the lock screen and new 110_lock_retry and 111_lock_recovery.</li>
@@ -2637,10 +2656,10 @@
             <li>nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.</li>
             <li>The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.</li>
             <li>NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.</li>
-            <li>Update download and apply were not re-run on every release. The latest proven end-to-end paths include 0.3.43 to 0.3.64, 0.3.62 to 0.3.64, 0.3.73 to 0.3.74, 0.3.74 to 0.3.75 and 0.3.75 to 0.3.76 (at 125% and at 100%) and 0.3.76 to 0.3.77 (at 150%); older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart because it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.</li>
+            <li>Update download and apply were not re-run on every release. The latest proven end-to-end paths include 0.3.43 to 0.3.64, 0.3.62 to 0.3.64, 0.3.73 to 0.3.74, 0.3.74 to 0.3.75 and 0.3.75 to 0.3.76 (at 125% and at 100%) and 0.3.76 to 0.3.77 (at 150%) and 0.3.77 to 0.3.78 (at 125%); older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart because it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.</li>
             <li>Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.</li>
             <li>No accounts, no cloud sync, no legacy BIOS boot (UEFI only). Sound is PC speaker blips plus PCM WAV playback through AC97; the blips have no volume control and only one tone plays at a time.</li>
-            <li>The 5-minute idle lock was waited out in QEMU at 100% only (exactly 300,000 ms; serial log lock idle 306488 ms waited 300000 ms); idle lock at 125% and 150% was not waited out. The retry wait and recovery code flow were proved in QEMU at 100% and their layout at 150%; a lock screen error or recovery code at 125% was not shown. The 30-second retry wait is kept in RAM only and resets when the screen locks or unlocks.</li>
+            <li>The 5-minute idle lock was waited out in QEMU at 125% and 150% in 0.3.78 (serial logs lock idle 306177 ms waited 300,000 ms at 125% and lock idle 306577 ms waited 300,000 ms at 150%) and at 100% in 0.3.77. The growing wrong-password wait was proved at 100%, 125% and 150% in QEMU (Wait 30 at all three scales; at 125% Wait 29, Wait 60, Wait 120 and Wait 120 again after another wait), and the recovery-code screen with countdown was shown at 125%. The wait and wrong count are kept in RAM only, so a reboot clears them; waiting out a wait keeps the count. Old 0.3.76 /lock.txt files still have no recovery code until changed.</li>
             <li>Trash items live under /trash on the same disk and take disk space until emptied; there is no automatic cleanup or Trash size limit beyond the disk. Restore never overwrites an existing name, and Trash is not encrypted or hidden from Terminal commands.</li>
             <li>Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows.</li>
             <li>Home recent files live in memory for the session only and are not restored after reboot.</li>
@@ -2648,9 +2667,10 @@
             <li>Scanned or image-only PDF pages are refused with no extractable text (image-only or scanned page). Encrypted PDFs, interactive form fields and bad files are refused with plain messages. PDF vertical fonts and CJK CMaps are refused. Base-14 font widths are approximate when a PDF has no /Widths. PDF limits: file 8 MiB, decoded stream 8 MiB, page text 256 KiB, 512 pages.</li>
             <li>Read session memory holds 8 books or PDFs per path in RAM and is cleared on reboot. The Read PDF page list does not remember a scroll position across close and reopen; it returns to the top of the saved page.</li>
             <li>Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers. The confirmed frame budget is 15 fps (66 ms per frame). Video limits: 320x240, 8 MiB, 1200 frames and 1..15 fps; no playlist, volume or resume position. Refused files show plain messages for not an AVI file, unsupported codec, unsupported colour depth, too large, no video stream, bad frame rate, too many frames, cut frame, damaged AVI and video file over 8 MiB.</li>
-            <li>Lock and power in 0.3.77: the lock screen fits at 125% and 150% with the Forgot password button, countdown, recovery prompt and footer inside 1024x768, and Win+L lock, wrong-password refusal, unlock, Restart with session restore and Shut down were proved at both scales. The real 5-minute idle lock was waited out at 100%: the serial log printed lock idle 306488 ms waited 300000 ms, screenshots at 19:30:28, 19:30:34 and 19:30:37 showed the desktop still unlocked, and 19:30:39 and 19:30:42 showed the lock screen. After 3 wrong passwords the lock screen waits 30 seconds with the remaining seconds; a recovery code of 12 lowercase hex characters is shown once, stored only as rsalt= and rhash= in /lock.txt, and Forgot password accepts the right code, refuses a wrong code plainly, and sets a new password with a new code. Older 0.3.76 /lock.txt files have no recovery code until changed.</li>
+            <li>Lock and power in 0.3.77: the lock screen fits at 125% and 150% with the Forgot password button, countdown, recovery prompt and footer inside 1024x768, and Win+L lock, wrong-password refusal, unlock, Restart with session restore and Shut down were proved at both scales. The real 5-minute idle lock was waited out at 100%: the serial log printed lock idle 306488 ms waited 300,000 ms, screenshots at 19:30:28, 19:30:34 and 19:30:37 showed the desktop still unlocked, and 19:30:39 and 19:30:42 showed the lock screen. After 3 wrong passwords the lock screen waits 30 seconds with the remaining seconds; a recovery code of 12 lowercase hex characters is shown once, stored only as rsalt= and rhash= in /lock.txt, and Forgot password accepts the right code, refuses a wrong code plainly, and sets a new password with a new code. Older 0.3.76 /lock.txt files have no recovery code until changed.</li>
             <li>Shortcuts sheet: Settings section 7 Shortcuts is a reference list of 138 shortcuts in 9 groups (147 display rows). The host test 107_shortcuts checks each listed key code against its handler region; not every row was pressed in QEMU. Up/Down, PgUp/PgDn and Home/End scroll the sheet and Esc closes it.</li>
             <li>In 0.3.77 the lock and power proofs ran at 125% and 150%; the idle lock, retry wait and recovery code flow ran at 100%, with recovery screen layout also checked at 150%. QEMU with OVMF at 1024x768 is the only proof target; VirtualBox and real hardware were not tested. The retry wait is RAM-only and not saved across reboot. No Wi-Fi and no wireless adapter driver; no accounts, cloud sync or legacy BIOS boot.</li>
+            <li>Interrupted-update recovery at boot is new in the 0.3.78 loader. A disk installed from 0.3.78 has that loader. A disk updated from 0.3.77 uses the old 0.3.77 loader for that update (0.3.77 updates only the kernel and hash); 0.3.78 stages the new loader for later updates. The QEMU interrupted-update proof used a 0.3.77 disk with the 0.3.78 loader in place. VirtualBox and real hardware were not tested for 0.3.78.</li>
         </ul>
       </section>
 
