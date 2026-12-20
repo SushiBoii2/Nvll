@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-20T15:03:02.046Z",
+  "generated": "2026-12-20T16:55:49.937Z",
   "apps": [
     {
       "id": "launcher",
@@ -12653,15 +12653,15 @@ window.NVLL_DOCS = {
     {
       "id": "os",
       "name": "nvll OS",
-      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.74.",
-      "version": "0.3.74",
+      "shortDescription": "A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.75.",
+      "version": "0.3.75",
       "size": "9.6 MB",
       "sizeKind": "ISO",
       "platform": "x86-64 UEFI",
       "href": "os.html",
       "guide": {
         "firstStart": [
-          "Download nvll-os-0.3.74.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
+          "Download nvll-os-0.3.75.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.",
           "Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.",
           "Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.",
           "To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.",
@@ -12943,8 +12943,8 @@ window.NVLL_DOCS = {
             },
             {
               "name": "Download the ISO",
-              "what": "nvll-os-0.3.74.iso is a bootable UEFI image, 10,035,200 bytes (9.6 MB), with SHA-256 2caafb5001a9bd4d679bd135774ffa20c80bd06e8289c5d30bdc19c12dc6c203. It is not a Windows installer. Do not double-click it in Windows.",
-              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.74.iso."
+              "what": "nvll-os-0.3.75.iso is a bootable UEFI image, 10,051,584 bytes (9.6 MB), with SHA-256 53ea35bc7efb825e971f3d176880412a4005b88c5364cb4c1a3e8d4a6c00f9cc. It is not a Windows installer. Do not double-click it in Windows.",
+              "how": "Use the Download ISO link at the top of this page, or https://sushiboii2.github.io/Nvll/os/nvll-os-0.3.75.iso."
             },
             {
               "name": "Stable update manifest",
@@ -12964,7 +12964,7 @@ window.NVLL_DOCS = {
             {
               "name": "QEMU settings",
               "what": "The tested command uses QEMU with OVMF firmware, 256 MB RAM and q35 or pc. Add an e1000 card with user-mode networking for updates, and a 64 MiB IDE disk for an install. With no disk, nvll OS uses an 8 MiB memory disk and warns that files are lost on reboot.",
-              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.74.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
+              "how": "Boot with -machine q35 -m 256 and the OVMF CODE and VARS drives, plus -cdrom nvll-os-0.3.75.iso. For network use -netdev user,id=n0 -device e1000,netdev=n0,romfile=."
             },
             {
               "name": "Install to a disk",
@@ -13399,6 +13399,22 @@ window.NVLL_DOCS = {
         }
       ],
       "history": [
+        {
+          "date": "2026-12-20",
+          "version": "0.3.75",
+          "title": "Shortcut sheet and two Video windows",
+          "summary": "nvll OS 0.3.75 ships the polish from pieces 71 and 72. Settings section 7 Shortcuts shows a scrollable reference sheet of 138 shortcuts in 9 groups (147 display rows). Video can keep up to two windows open at once and a third open shows two Video windows at most. Files now routes .webm to Video, and .webm and .mkv show the plain refusal open failed: not an AVI video file. The look stays monochrome with purple only for focus, selection and cursor. Video limits stay: uncompressed 24-bit RGB AVI only, no audio, no compressed codecs, no other containers, no playlist or volume.",
+          "points": [
+            "Shortcuts sheet: os/kernel/shortcutrules.nvl drives Settings section 7 Shortcuts with 138 shortcuts in 9 groups (Windows, Desktops, Text boxes, Files, Read and EPUB, Video, Palette, Clipboard, Power) and 147 display rows; Up/Down, PgUp/PgDn and Home/End scroll, Esc closes, and purple is only for focus, selection and cursor",
+            "Video windows: up to two Video windows stay open at once, each with its own context; a third open shows two Video windows at most",
+            "Files routing: .webm now goes from Files to Video, and .webm and .mkv show open failed: not an AVI video file in plain words",
+            "Video limits unchanged: uncompressed 24-bit RGB AVI only (max 320x240, 8 MiB, 1200 frames, 1..15 fps), no audio, no compressed codecs, no other containers, no playlist, volume or resume position",
+            "Tests: host suite 99 passed, 0 failed, including 107_shortcuts (138 shortcuts, 9 groups, all key codes handled)",
+            "Build: .nvl code lines 63,583; 3,496 functions; kernel 5,935,104 bytes compressed 1,225,082 bytes; ISO 10,051,584 bytes SHA-256 53ea35bc7efb825e971f3d176880412a4005b88c5364cb4c1a3e8d4a6c00f9cc; version 0.3.75",
+            "QEMU fresh-disk smoke at 100%, 125% and 150%: Settings page 7 Shortcuts opened and scrolled (top, down, PgDn, End, Home); Video played /vid.avi and opened a second Video window; Files sent cw.webm and ak.mkv to Video and both showed open failed: not an AVI video file. At 150% the single full-width Video overlay is clipped but frame diffs proved playback",
+            "Limits: not every shortcut row was pressed in QEMU; VirtualBox and real hardware were not tested; all QEMU runs used OVMF at 1024x768"
+          ]
+        },
         {
           "date": "2026-12-20",
           "version": "0.3.74",
@@ -14489,11 +14505,11 @@ window.NVLL_DOCS = {
         "The TLS client has no constant-time guarantee and no fuzzing. The certificate clock comes from a plain HTTP Date header. The Browser does not fetch CRLs; the shell CRL fetcher buffers 16 KiB and 64 serials and uses HTTP.",
         "Tables uses equal-width columns and clips long cell text at 100% and 150%. There is no horizontal table scroll.",
         "The desktop has 12 window slots. Files, Editor, Notes, Terminal, Browser and the extensions allow several windows at once; About, Settings, Compress, Read, Player and Launcher stay single. When all 12 slots are full, a new window shows no room for another window and the system keeps running. Desktop icons are fixed in place. A middle click does nothing.",
-        "Display resolution is fixed by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). Only 100% and 150% scale are offered.",
+        "Display resolution is fixed by firmware (1024x768 when listed, otherwise the firmware mode such as 1280x800). 100%, 125% and 150% scale are offered.",
         "nvlfs has no journal, permissions or timestamps and is capped at 64 MiB. Install rewrites the whole disk with a fixed layout. A memory disk loses files at reboot.",
         "The TCP client handles one connection at a time, with no window scaling and no reassembly beyond a contiguous stream.",
         "NTP sync uses pool.ntp.org. The QEMU proof used a local NTP responder because the sandbox blocked outbound UDP 123, so a live public NTP server was not contacted in that proof.",
-        "Update download and apply were not re-run on every release. The latest proven end-to-end paths include 0.3.43 to 0.3.64, 0.3.62 to 0.3.64 and 0.3.73 to 0.3.74; older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart because it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.",
+        "Update download and apply were not re-run on every release. The latest proven end-to-end paths include 0.3.43 to 0.3.64, 0.3.62 to 0.3.64, 0.3.73 to 0.3.74 and 0.3.74 to 0.3.75; older releases were not re-run separately. In 0.3.64 and later, update apply can run after a restart because it reads the manifest again and rechecks size and SHA-256. Older installed versions still need update apply in the same session as update download.",
         "Session restore saves at most 8 windows to /session.txt and never restores the Launcher. Restored Editor, Notes and Journal windows open empty: window layout and state are restored, not file contents. A missing or corrupt /session.txt gives a clean boot.",
         "No accounts, no cloud sync, no legacy BIOS boot (UEFI only). Sound is PC speaker blips plus PCM WAV playback through AC97; the blips have no volume control and only one tone plays at a time.",
         "The Lock after 5 minutes idle setting is implemented and saved, but the 5-minute timeout was not waited out in QEMU.",
@@ -14503,7 +14519,10 @@ window.NVLL_DOCS = {
         "Read PDF pages are plain text only. Images are not drawn; a page with both text and an image adds a plain [images not shown] note. There is no page zoom, column reflow, link following or merged document export; pages stay separate and can be copied one page at a time.",
         "Scanned or image-only PDF pages are refused with no extractable text (image-only or scanned page). Encrypted PDFs, interactive form fields and bad files are refused with plain messages. PDF vertical fonts and CJK CMaps are refused. Base-14 font widths are approximate when a PDF has no /Widths. PDF limits: file 8 MiB, decoded stream 8 MiB, page text 256 KiB, 512 pages.",
         "Read session memory holds 8 books or PDFs per path in RAM and is cleared on reboot. The Read PDF page list does not remember a scroll position across close and reopen; it returns to the top of the saved page.",
-        "Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers. The confirmed frame budget is 15 fps (66 ms per frame). Video limits: 320x240, 8 MiB, 1200 frames and 1..15 fps; no playlist, volume or resume position. Refused files show plain messages for not an AVI file, unsupported codec, unsupported colour depth, too large, no video stream, bad frame rate, too many frames, cut frame, damaged AVI and video file over 8 MiB."
+        "Video plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs and no other containers. The confirmed frame budget is 15 fps (66 ms per frame). Video limits: 320x240, 8 MiB, 1200 frames and 1..15 fps; no playlist, volume or resume position. Refused files show plain messages for not an AVI file, unsupported codec, unsupported colour depth, too large, no video stream, bad frame rate, too many frames, cut frame, damaged AVI and video file over 8 MiB.",
+        "Video in 0.3.75: up to two Video windows can be open at once; a third shows two Video windows at most. Files routes .webm to Video, and .webm, .mkv, .mov and .m4v show open failed: not an AVI video file in Video. Video still plays uncompressed 24-bit RGB AVI only, with no audio, no compressed codecs, no other containers, and no playlist, volume or resume position.",
+        "Shortcuts sheet: Settings section 7 Shortcuts is a reference list of 138 shortcuts in 9 groups (147 display rows). The host test 107_shortcuts checks each listed key code against its handler region; not every row was pressed in QEMU. Up/Down, PgUp/PgDn and Home/End scroll the sheet and Esc closes it.",
+        "At 150%, a single full-width Video window is taller than the desktop, so its playback overlay and bottom status bar are clipped; the video frames still advance. Snap or stack the window to see the overlay at 150%."
       ]
     }
   ]
