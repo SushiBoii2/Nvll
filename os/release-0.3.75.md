@@ -36,4 +36,12 @@ Does not work or is limited, stated plainly:
 
 ## Update path from 0.3.74
 
-This section is filled in after the live update proof against the published 0.3.75 manifest completes.
+The update path from the published 0.3.74 ISO to 0.3.75 is proved in QEMU with OVMF and an e1000 card.
+
+1. Installed 0.3.74 from the published ISO onto a fresh 64 MiB disk. Kept `/keep75.txt` (66 bytes, SHA-256 `bf909734eb0886f693250da3458772ede50a3c28687441121bee228e0e9479da`), created `/notes/keep75.txt` (32 bytes, SHA-256 `eef07e416aa1e7188e959907747e107263d8798995079f6abec3f54ac08a6433`) and saved it in Notes, set `/settings.txt` to `scale=125`, moved `/trashme.txt` (25 bytes, SHA-256 `e4f06c0e85817c2d1d057f166ad7f122e3bcf838d8092ba8f2284ce614f990cd`) to Trash from Files, and saved two desktops in `/session.txt` (desktop 1: Files and Notes; desktop 2: Terminal).
+2. Booted the installed 0.3.74 disk with e1000. `about` showed `nvll OS 0.3.74` with 62,952 `.nvl` lines and `ls` showed `/keep75.txt`. `update check` read `os/stable-os.json` and reported `you have 0.3.74, latest is 0.3.75` (ISO 10,051,584 bytes).
+3. `update download` fetched `nvll-os-0.3.75.iso`, checked its SHA-256 `53ea35bc7efb825e971f3d176880412a4005b88c5364cb4c1a3e8d4a6c00f9cc` against the manifest, printed `update hash matches the release manifest`, saved `/nvll-0.3.75.iso` (10,051,584 bytes) and printed `verified /nvll-0.3.75.iso for 0.3.75`.
+4. `update apply` read the manifest again, hashed `/nvll-0.3.75.iso` again (`sha256 ... ok`), backed up the old kernel to `NVLL.OLD` (1,209,500 bytes) and the old loader to `BOOTX64.OLD` (56,320 bytes), wrote `NVLL.NEW` (1,225,082 bytes), verified it on disk, and swapped it in (`apply the new system is on the disk; the files are untouched; reboot to finish`). Restart saved `/session.txt` with the two desktops and three windows.
+5. Cold booted the disk with no ISO and no network card. `about` showed `nvll OS 0.3.75` with 63,583 `.nvl` lines; `ls` showed `/keep75.txt`, `/notes/`, `/trash/`, `/settings.txt` and `/nvll-0.3.75.iso`. On the host, `/keep75.txt`, `/notes/keep75.txt`, `/settings.txt` (`scale=125`/`tz=0`), `/trash/t1/data` and its meta, and the saved two-desktop session were identical to the pre-update state; the cold boot restored desktop 2 with Terminal and desktop 1 with Files and Notes (`keep75` open). The downloaded ISO matched the manifest and the live site ISO SHA-256 `53ea35bc7efb825e971f3d176880412a4005b88c5364cb4c1a3e8d4a6c00f9cc`.
+
+Evidence: `docs/evidence/p73-0.3.75-update-*`.

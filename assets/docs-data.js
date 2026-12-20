@@ -1,5 +1,5 @@
 window.NVLL_DOCS = {
-  "generated": "2026-12-20T16:55:49.937Z",
+  "generated": "2026-12-20T17:14:33.287Z",
   "apps": [
     {
       "id": "launcher",
@@ -13412,7 +13412,8 @@ window.NVLL_DOCS = {
             "Tests: host suite 99 passed, 0 failed, including 107_shortcuts (138 shortcuts, 9 groups, all key codes handled)",
             "Build: .nvl code lines 63,583; 3,496 functions; kernel 5,935,104 bytes compressed 1,225,082 bytes; ISO 10,051,584 bytes SHA-256 53ea35bc7efb825e971f3d176880412a4005b88c5364cb4c1a3e8d4a6c00f9cc; version 0.3.75",
             "QEMU fresh-disk smoke at 100%, 125% and 150%: Settings page 7 Shortcuts opened and scrolled (top, down, PgDn, End, Home); Video played /vid.avi and opened a second Video window; Files sent cw.webm and ak.mkv to Video and both showed open failed: not an AVI video file. At 150% the single full-width Video overlay is clipped but frame diffs proved playback",
-            "Limits: not every shortcut row was pressed in QEMU; VirtualBox and real hardware were not tested; all QEMU runs used OVMF at 1024x768"
+            "Limits: not every shortcut row was pressed in QEMU; VirtualBox and real hardware were not tested; all QEMU runs used OVMF at 1024x768",
+            "Update path proved in QEMU with e1000: installed 0.3.74 from the published ISO, kept /keep75.txt, a /notes/keep75.txt note, two desktops in /session.txt with Files, Notes and Terminal, scale=125 in /settings.txt and a Trash item at /trash/t1; update check saw latest 0.3.75 (ISO 10051584 bytes); update download saved /nvll-0.3.75.iso with matching SHA-256 53ea35bc7efb825e971f3d176880412a4005b88c5364cb4c1a3e8d4a6c00f9cc; update apply verified NVLL.NEW 1225082 bytes and swapped it; Restart saved the session; cold boot 0.3.75 (63583 .nvl lines) kept keep75.txt, the note, both desktops and their windows, scale=125 and the Trash item; the downloaded ISO matched the live site ISO"
           ]
         },
         {

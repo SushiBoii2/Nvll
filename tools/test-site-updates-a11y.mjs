@@ -142,6 +142,8 @@ const requiredTerms = [
   "147 display rows",
   "two Video windows at most",
   "not an AVI video file",
+  "keep75.txt",
+  "0.3.74 to 0.3.75",
   "videoplay.nvl",
   "0.3.73 to 0.3.74",
   "keep74.txt",
