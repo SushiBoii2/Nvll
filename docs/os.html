@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.72.">
+  <meta name="description" content="How to download, install and use nvll OS. Desktop basics, settings, default apps, extensions, safe updates, known limits and the full release timeline from 0.1.0 to 0.3.73.">
   <meta name="theme-color" content="#0F0F10">
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <link rel="canonical" href="https://sushiboii2.github.io/Nvll/docs/os.html">
@@ -63,15 +63,15 @@
       <div class="shell">
         <p class="docs-crumb"><a href="index.html">Docs</a><span aria-hidden="true"> / </span><span>nvll OS</span></p>
         <h1 class="docs-title">nvll OS</h1>
-        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.72.</p>
+        <p class="docs-lede">A small x86-64 operating system that boots a machine itself. It has its own UEFI loader, kernel, desktop, file system, network stack and updater, written almost entirely in .nvl. This page covers install, first boot, desktop use, settings, apps, extensions, safe updates, known limits and every release from 0.1.0 to 0.3.73.</p>
         <dl class="docs-meta">
           <div class="docs-meta__item">
             <dt>Version</dt>
-            <dd data-doc-app="os" data-doc-field="version">0.3.72</dd>
+            <dd data-doc-app="os" data-doc-field="version">0.3.73</dd>
           </div>
           <div class="docs-meta__item">
             <dt>Size</dt>
-            <dd><span data-doc-app="os" data-doc-field="size">9.5 MB</span> <span class="docs-meta__kind">ISO</span></dd>
+            <dd><span data-doc-app="os" data-doc-field="size">9.6 MB</span> <span class="docs-meta__kind">ISO</span></dd>
           </div>
           <div class="docs-meta__item">
             <dt>Platform</dt>
@@ -111,11 +111,11 @@
           <p class="section-lede">The newest stable image, its checksum and the manifest the updater reads. The image is a bootable UEFI ISO, not a Windows installer. Do not double-click it in Windows.</p>
         </div>
         <div class="callout">
-          <span class="micro">Latest stable · v0.3.72</span>
-          <h3>nvll OS 0.3.72 — Compress makes real ZIPs</h3>
+          <span class="micro">Latest stable · v0.3.73</span>
+          <h3>nvll OS 0.3.73 — Read PDF files in place</h3>
           <p>A small x86-64 operating system with its own UEFI loader, kernel, desktop, nvlfs file system, network stack and updater. Boot it in a virtual machine with UEFI firmware, or install it to a disk for files and safe updates that survive reboot.</p>
-          <p class="fine">SHA-256 <code>96a45985668cd35fea9acb661407973c32c6be673d426da56cdb9dc188563d6d</code></p>
-          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.72.iso" download>Download ISO (9.5 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.72.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
+          <p class="fine">SHA-256 <code>1d2844b6652fe0040dc0ae2b2bb89b45dbb68424d5c39ab08d63ae30416cfbea</code></p>
+          <p class="fine"><a class="btn btn--sm" href="../os/nvll-os-0.3.73.iso" download>Download ISO (9.6 MB)</a> <a class="link-btn" href="../os/stable-os.json">stable-os.json</a> <a class="link-btn" href="../os/release-0.3.73.md">Release notes</a> <a class="link-btn" href="../index.html#os">nvll OS on the home page</a></p>
         </div>
       </section>
 
@@ -132,7 +132,7 @@
           <div class="docs-guide-panel" id="guide-first-start">
             <span class="micro">First start</span>
             <ol class="docs-steps">
-            <li>Download nvll-os-0.3.72.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
+            <li>Download nvll-os-0.3.73.iso from the nvll OS section of this site, or use the download link at the top of this page. Check its SHA-256 if you want to confirm the file.</li>
             <li>Make a virtual machine with UEFI firmware (EFI), at least 256 MB RAM and a 64 MB or larger disk. Put the ISO in the optical drive.</li>
             <li>Start the virtual machine. A fresh boot opens the Launcher as the only window, or the Home window when Settings, Display has Open Home at boot on. Close the window or use Launcher Apps to open an app; the desktop with icons and the task bar is behind it.</li>
             <li>To keep files and updates, open Terminal and type install. Read the disk name it shows, then type install yes.</li>
@@ -366,6 +366,14 @@
               <li>Open Editor from Quick apps, press Ctrl+T, type a line, save with Ctrl+Shift+S as /home-proof.txt and save again with Ctrl+S. Win+H returns to Home: Recent files shows home-proof.txt with its folder. Tab to the card and press Enter to reopen it in Editor. Folders and Trash entries are skipped and the card hides when nothing is recent.</li>
               <li>Install Tasks, add tasks and mark one done, then return to Home. Today shows Open tasks, Done today and the newest journal line with its date; each line hides when empty. Disk shows used and free KiB and Sites 3/16 when Sites has sites. Speed shows boot ms and open windows.</li>
               <li>Open Settings, Display and turn Open Home at boot On (or press H in Display). /settings.txt saves homeboot=1 and the next fresh boot opens Home instead of the Launcher. Turn it Off to save homeboot=0; the next boot opens the Launcher again.</li>
+            </ol>
+          </article>
+          <article class="docs-task" id="task-23">
+            <h4 class="docs-task__title">Read a PDF, EPUB or text file</h4>
+            <ol class="docs-steps">
+              <li>Open Files, go to the folder, select read.txt and press V to view plain text in Read, or select a .epub or .pdf file and press Enter. Read's own library also opens .epub and .pdf files.</li>
+              <li>In PDF mode, [ and ] step pages, Tab switches the page list and text, arrows and Page Up/Down scroll, Home/End go to top and bottom, Enter opens the selected page, and Esc hides the list then closes the PDF. Ctrl+A and Ctrl+C copy the current page text.</li>
+              <li>Plain text must be up to 64 KiB. PDF pages are plain text only: there is no image drawing, no merged export, scanned pages are refused, encrypted and form PDFs are refused, vertical and CJK fonts are refused, and base-14 widths without /Widths are approximate.</li>
             </ol>
           </article>
           </div>
@@ -770,9 +778,9 @@
           </li>
           <li class="docs-fn" id="fn-os-50">
             <h4 class="docs-fn__name">Read</h4>
-            <p class="docs-fn__what">A read-only text viewer and EPUB reader. The left pane browses folders and the right pane shows wrapped text for plain text files; + and - change text size between 1x, 1.5x and 2x; the wheel, arrows and scroll bar move through the file; the footer shows the file name, line and total wrapped lines; Ctrl+A selects all and Ctrl+C copies up to 4096 bytes, while Ctrl+X and Ctrl+V show plain read only messages; text files over 64 KiB are refused with a plain message. Read also opens .epub books in place without extracting them to disk or writing the book file. os/kernel/epub.nvl reads META-INF/container.xml for the OPF path, parses the first dc:title and dc:creator (Untitled and no author line when missing), the manifest and the spine order up to 128 items, resolves each spine href against the OPF folder and loads chapter XHTML through zipread.nvl, inflate.nvl and zip.nvl's zip_read_entry_mem (in-memory ZIP entry reader with size, CRC-32 and safe-name checks). Titles come from a nav XHTML or NCX item when present, else Chapter N. XHTML becomes plain text: p, div, br and headings become line breaks, h1 and h2 draw with the markdown double-size rules (2x scale, 16 px cells, 2 rows), li gets a - prefix, blockquote a &gt; prefix, tags are stripped, common and numeric entities are decoded, and a mostly-image chapter says [This chapter is mostly images.]; images are not drawn. The left chapter list shows up to 128 titles with a scrollbar; the right pane scrolls with arrows, Page Up/Down and the wheel; [ and ] step chapters; Tab switches list and text; Enter opens the chosen chapter; Esc hides the list and then closes the book; the header shows the book title; the page and footer show Chapter N of M; the author line appears only when a creator exists; double purple focus rings frame the focused list and text at 100% and 150%. The open chapter is remembered per book path for the session only (up to 8 books, cleared on reboot). Plain refusals: file over 8 MiB, more than 128 spine items, chapter text over 256 KiB, missing container.xml or OPF, unreadable spine item and DRM (META-INF/encryption.xml present, 'DRM-protected EPUB not supported').</p>
+            <p class="docs-fn__what">A read-only text viewer that opens plain text files, .epub books and .pdf files in place. The left library browses folders; the right pane shows wrapped text for plain text files (up to 64 KiB) with + and - text size 1x/1.5x/2x, wheel, arrows and scroll bar scrolling, footer file name, line and total wrapped lines, Ctrl+A and Ctrl+C copy up to 4096 bytes, plain read-only messages for cut and paste, and a plain refusal for files over 64 KiB. EPUB mode uses os/kernel/epub.nvl and the ZIP reader (zipread.nvl, inflate.nvl, zip_read_entry_mem): left chapter list from nav or NCX titles else Chapter N, wrapped chapter text with h1/h2 double-size headings, optional author, Chapter N of M, [ and ] chapter steps, Enter to open, Esc to hide the list then close, plain refusals for files over 8 MiB, DRM (META-INF/encryption.xml), missing container/OPF, unreadable spine items, more than 128 spine items and chapters over 256 KiB, and session chapter memory. Images are not drawn in either mode. New in 0.3.73: PDF mode uses os/kernel/pdfbook.nvl, pdfread.nvl and pdftext.nvl. The header shows the document title from /Info /Title or the file name; the left page list shows Page N rows with a current-page * mark, scrollbar and double purple focus ring; the right pane shows Page N of M, optional /Info Author, wrapped page text and a scrollbar, with double purple focus rings at 100%, 125% and 150%. [ and ] step pages, Tab switches list and text, Enter opens the selected page, arrows and Page Up/Down scroll, Home/End go to top and bottom, and Esc hides the list then closes the PDF. Ctrl+A and Ctrl+C copy the current page text through the shared clipboard. The current page is remembered per path for the session in an 8-book RAM table. PDF limits, stated plainly: pages are plain text only; images are not drawn (a mixed text and image page adds a plain [images not shown] note); there is no merged document export; scanned or image-only pages are refused with no extractable text (image-only or scanned page); encrypted PDFs, interactive form fields and bad files are refused with plain messages; vertical fonts and CJK CMaps are refused; base-14 font widths are approximate when a PDF has no /Widths. Files over 8 MiB, decoded streams over 8 MiB, page text over 256 KiB and more than 512 pages are refused plainly.</p>
             <dl class="docs-fn__meta">
-              <div><dt>How</dt><dd>Open Read from the desktop, start menu or Launcher, or press V on a text file in Files. Enter on a .epub in Files or in Read's own library opens the EPUB in Read; use [ and ], Tab, arrows, Enter and Esc in EPUB mode.</dd></div>
+              <div><dt>How</dt><dd>Open Read from the desktop, start menu or Launcher, or press V on a text file in Files. Enter on .epub or .pdf in Files (or in Read's own library) opens it in Read. In Epub mode use [ ], Tab, arrows, Enter and Esc. In PDF mode use [ ] for pages, Tab for list/text, arrows and Page Up/Down to scroll, Enter to open a page, Esc to hide the list then close, and Ctrl+A then Ctrl+C to copy the current page text.</dd></div>
             </dl>
           </li>
           <li class="docs-fn" id="fn-os-51">
@@ -1055,14 +1063,35 @@
             <span class="micro">History</span>
             <h2 class="section-title" id="history-title">Version history</h2>
           </div>
-          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.72, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
+          <p class="section-lede">Every nvll OS release from 0.1.0 to 0.3.73, newest first. See app releases on the <a href="../updates.html">Updates page</a>.</p>
         </div>
 
         <ol class="timeline docs-history">
+          <li class="timeline__item" id="history-0-3-73" data-app="os" data-version="0.3.73">
+            <div class="timeline__meta">
+              <span class="timeline__app">nvll OS</span>
+              <div class="timeline__version"><span>v0.3.73</span> <span class="timeline__badge">Latest</span></div>
+              <time datetime="2026-12-20">Dec 20, 2026</time>
+            </div>
+            <div class="timeline__body">
+              <h3 class="timeline__title">Read PDF files in place</h3>
+              <p>Read now opens .pdf files in place from Files or Read's own library. os/kernel/pdfbook.nvl holds the PDF reading state machine: page count and current page, open/step/load/close, /Info /Title and /Info /Author text (including UTF-16BE) with file-name fallback, an 8-book RAM session table, plain refusal messages and image-only text errors. os/kernel/pdfread.nvl, os/kernel/pdftext.nvl and os/kernel/pdfbook.nvl handle syntax, stream filters, page content assembly, font encodings and text extraction; Read draws a page list on the left and wrapped page text on the right, with Page N of M, header title, optional author, double purple focus rings, page stepping, scrolling, session restore and Ctrl+A/C copy of the current page. Read also keeps plain text and EPUB reading. Limits are stated plainly: no image drawing, no merged export, scanned pages refused, encrypted and form PDFs refused, CJK and vertical fonts refused, and base-14 widths approximate.</p>
+              <ul class="timeline__points">
+                <li>New pure kernel module os/kernel/pdfbook.nvl: state machine for open/load/step/close, page count/current, /Info /Title and /Info /Author decoding including UTF-16BE with file-name fallback, 8-book RAM session table, plain refusal messages and image-only text errors</li>
+                <li>PDF syntax and text modules: pdfread.nvl reads classic xref, xref streams, ObjStm and /Prev objects, page trees, inherited resources, stream filters and /Contents arrays; pdftext.nvl extracts page text from content streams with font encodings, ToUnicode, Type0 Identity-H widths and spacing, bounded by 8 MiB files and streams and 256 KiB page text, 512 pages</li>
+                <li>Read PDF UI: header title or file-name fallback, page list with Page N rows, current * mark, scrollbar and double purple focus ring, right text pane with Page N of M, optional author, wrapped page text and double purple focus ring at 100%, 125% and 150%; footer Page N of M and scale; [ and ] page steps, Tab list/text, Enter open selected page, arrows/PgUp/PgDn scroll, Home/End, Esc hide list then close; current page remembered per path for the session</li>
+                <li>Ctrl+A selects the current PDF page text and Ctrl+C copies it through the shared clipboard; plain text and EPUB modes remain available and unchanged</li>
+                <li>Tests: tests/cases/105_pdf covers 31 PDF fixtures and the pdfbook state machine (names, stepping, session restore, title/author metadata, UTF-16, refusal messages, scanned text error and unchanged bytes); host suite 97 passed, 0 failed</li>
+                <li>QEMU proof at 100%, 125% and 150% on fresh installed 64 MiB disks with /pdfs/base14.pdf (4 pages), long.pdf, scanned.pdf, encrypted.pdf, form.pdf, bad.pdf, /books/valid.epub and /notes/read.txt: opened base14, showed Page 1 of 4, stepped ] to Page 2 of 4 and back, copied 104 bytes with Ctrl+A/C, closed with Esc and Enter reopened at Page 2 of 4, proving session restore and double purple focus rings at all three scales; plain text and EPUB were re-run at all three scales; encrypted and scanned refusals passed at 100%/125%/150%, form and bad-file refusals repeated at 150%, and the Clipboard panel showed the copied page text</li>
+                <li>Build: .nvl code lines 61,796; kernel 5,804,032 bytes compressed 1,187,842 bytes; ISO 10,014,720 bytes SHA-256 1d2844b6652fe0040dc0ae2b2bb89b45dbb68424d5c39ab08d63ae30416cfbea; version 0.3.73</li>
+                <li>Limits: no PDF image drawing (mixed pages add [images not shown]); no merged document export; scanned/image-only pages refused; encrypted PDFs, interactive form fields and bad files refused; vertical fonts and CJK CMaps refused; base-14 widths approximate; 8 MiB file/stream cap, 256 KiB page text cap, 512 pages; session memory is RAM-only</li>
+              </ul>
+            </div>
+          </li>
           <li class="timeline__item" id="history-0-3-72" data-app="os" data-version="0.3.72">
             <div class="timeline__meta">
               <span class="timeline__app">nvll OS</span>
-              <div class="timeline__version"><span>v0.3.72</span> <span class="timeline__badge">Latest</span></div>
+              <div class="timeline__version"><span>v0.3.72</span></div>
               <time datetime="2026-12-19">Dec 19, 2026</time>
             </div>
             <div class="timeline__body">
@@ -2510,6 +2539,9 @@
             <li>Trash items live under /trash on the same disk and take disk space until emptied; there is no automatic cleanup or Trash size limit beyond the disk. Restore never overwrites an existing name, and Trash is not encrypted or hidden from Terminal commands.</li>
             <li>Editor and Notes keep at most 8 tabs per window and all open Editor and Notes tabs share a 24 MiB text memory cap; a new tab over either limit shows a plain notice. Each tab keeps the 64 KiB per-file text cap, and each tab allocates one 720,896-byte text and undo block, so the practical shared limit is 34 live tabs across all windows.</li>
             <li>Home recent files live in memory for the session only and are not restored after reboot.</li>
+            <li>Read PDF pages are plain text only. Images are not drawn; a page with both text and an image adds a plain [images not shown] note. There is no page zoom, column reflow, link following or merged document export; pages stay separate and can be copied one page at a time.</li>
+            <li>Scanned or image-only PDF pages are refused with no extractable text (image-only or scanned page). Encrypted PDFs, interactive form fields and bad files are refused with plain messages. PDF vertical fonts and CJK CMaps are refused. Base-14 font widths are approximate when a PDF has no /Widths. PDF limits: file 8 MiB, decoded stream 8 MiB, page text 256 KiB, 512 pages.</li>
+            <li>Read session memory holds 8 books or PDFs per path in RAM and is cleared on reboot. The Read PDF page list does not remember a scroll position across close and reopen; it returns to the top of the saved page.</li>
         </ul>
       </section>
 
